@@ -8,7 +8,11 @@ Semantic versioning; the two packages release in lockstep until 1.0.
 ### Fixed — apex-ui
 - The alert sets its own font (`font-family: var(--font-sans)` on `.apex-alert-overlay`), like the kit's other
   components. It is drawn at the end of `<body>`, so an app that sets its font on a layout rather than on `<html>`
-  showed the alert in the browser's serif (apex-landlord). (`tests/alert-font.spec.ts`.)
+  showed the alert in the browser's serif (apex-landlord). (`tests/alert-font.spec.ts`; it now finds the stylesheet
+  from the package root, as `__dirname` tripped the fatal-typecheck gate.)
+- An alert opened while the previous one was still leaving (a follow-up question straight after a result) was
+  open, pending and invisible: the old panel's `@after-leave` set `showing = false` after the new open. It now sets
+  `showing = state.open` (apex-landlord: the plan-migration offer). (`tests/alert-reopen.spec.ts`.)
 
 ## [0.5.0] — 2026-11-15
 

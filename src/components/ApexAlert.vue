@@ -33,7 +33,10 @@
            `animation: apex-alert-pop` moved onto the transition: alerts
            have had no entrance since, and the exit working is what made it
            visible. -->
-      <Transition v-bind="panelTransition" appear @after-leave="showing = false">
+      <!-- `showing = state.open`, not `false`: an alert opened WHILE the last one was
+           leaving (a confirm straight after a result) would otherwise be hidden when
+           the old panel's leave ends — open, pending, and invisible. apex-landlord. -->
+      <Transition v-bind="panelTransition" appear @after-leave="showing = state.open">
       <!-- Standalone conditions, not a v-if/v-else pair: the <Transition>
            sits between them and breaks the adjacency Vue requires. -->
       <div

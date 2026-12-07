@@ -10,7 +10,8 @@ import { resolve } from 'path';
  * sets `font-family: var(--font-sans)` itself, looked right. jsdom computes no styles, so the rule is read from
  * the stylesheet (with fs — Vite stubs a CSS import to an empty string under vitest).
  */
-const css = readFileSync(resolve(__dirname, '../src/styles/apex-ui.css'), 'utf8');
+// From the package root (vitest's cwd): `__dirname` is not defined under this module config.
+const css = readFileSync(resolve(process.cwd(), 'src/styles/apex-ui.css'), 'utf8');
 const rule = (selector: string) => {
     const at = css.indexOf(`${selector}{`);
     expect(at, `no rule for ${selector}`).toBeGreaterThan(-1);
