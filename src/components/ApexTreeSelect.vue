@@ -263,7 +263,7 @@ const isFloat = useFloatLabel(props);
           <span v-if="overflow" class="apex-chip apex-chip--more" :class="ui.chip">+{{ overflow }}</span>
         </template>
         <span v-else-if="filled" class="apex-ctl__value" :class="ui.value">{{ singleLabel }}</span>
-        <span v-if="!filled" class="apex-ctl__ph" :class="ui.placeholder">{{ placeholder || t('apexui.select') }}</span>
+        <span v-if="!filled" class="apex-ctl__ph" :class="ui.placeholder">{{ placeholder || (isFloat ? '' : t('apexui.select')) }}</span>
 
         <button v-if="clearable && filled && !disabled" type="button" class="apex-ctl__btn" :class="ui.button"
                 :aria-label="t('apexui.clear')" @click.stop="clear">

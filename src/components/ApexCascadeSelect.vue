@@ -211,7 +211,7 @@ const isFloat = useFloatLabel(props);
         <ApexIcon v-else-if="selectedLeaf && selectedLeaf.icon" :name="selectedLeaf.icon" class="apex-ctl__icon" :class="ui.icon" />
         <ApexIcon v-else-if="leadingIcon" :name="leadingIcon" class="apex-ctl__icon" :class="ui.icon" />
         <span v-if="filled" class="apex-ctl__value" :class="ui.value">{{ displayValue }}</span>
-        <span v-else class="apex-ctl__ph" :class="ui.placeholder">{{ placeholder || t('apexui.select') }}</span>
+        <span v-else class="apex-ctl__ph" :class="ui.placeholder">{{ placeholder || (isFloat ? '' : t('apexui.select')) }}</span>
         <ApexIcon v-if="loading" name="progress_activity" spin class="apex-ctl__icon" :class="ui.icon" />
         <button v-if="clearable && filled && !disabled" type="button" class="apex-ctl__btn" :class="ui.button"
                 :aria-label="t('apexui.clear')" @click.stop="emit('update:modelValue', null)">

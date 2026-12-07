@@ -262,6 +262,18 @@ check:
 origin: [TL7/009](https://github.com/exorgroup/apex-tbx/blob/main/.claude/apextill/phases/TL7/reports/TL7-009.md)
 The field counts `null` as empty, so the label stays down inside the box while the select shows the `null` option's label. Give "None" a real value (`'none'`) and map it to `null` through a computed `get` / `set` (apex-till POS Tills' card reader).
 
+### A select with a floating label draws no default "Select…"
+kind: hard
+check: `tests/select-float-placeholder.spec.ts`
+origin: apex-landlord (Billing country, Suspend category)
+The label floated only for a placeholder the screen passed, while ApexSelect / Multiselect / CascadeSelect / TreeSelect drew their default "Select…" regardless: an empty field showed the label across the text. Under a floating label the label is the placeholder now (as on ApexInput). Pass `placeholder` when an empty field should say something more.
+
+### An alert opened while the last one is leaving stays visible
+kind: hard
+check: `tests/alert-reopen.spec.ts`
+origin: apex-landlord (the plan-migration question after "Plan saved")
+The old panel's `@after-leave` set `showing = false` after the new alert opened, so it was open, pending and invisible. It now sets `showing = state.open`. A follow-up `confirm()` straight after a `run()` needs no delay.
+
 ## Tests and the gallery
 
 ### The gallery runs the mirror (`web/*.js` in apex-ui-docs), not the SFC

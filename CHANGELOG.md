@@ -3,9 +3,14 @@
 All notable changes to `@exorgroup/apex-ui` and `@exorgroup/apex-form`.
 Semantic versioning; the two packages release in lockstep until 1.0.
 
-## [Unreleased]
+## [0.5.1] — 2026-12-07
+
+apex-landlord's kit fixes.
 
 ### Fixed — apex-ui
+- ApexSelect, ApexMultiselect, ApexCascadeSelect and ApexTreeSelect draw no default "Select…" under a floating label:
+  the label floated only for a placeholder the screen passed, so an empty field showed both, one over the other. A
+  placeholder the screen gives, and the default without a floating label, are unchanged. (`tests/select-float-placeholder.spec.ts`.)
 - The alert sets its own font (`font-family: var(--font-sans)` on `.apex-alert-overlay`), like the kit's other
   components. It is drawn at the end of `<body>`, so an app that sets its font on a layout rather than on `<html>`
   showed the alert in the browser's serif (apex-landlord). (`tests/alert-font.spec.ts`; it now finds the stylesheet

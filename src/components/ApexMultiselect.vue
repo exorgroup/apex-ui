@@ -185,7 +185,7 @@ const isFloat = useFloatLabel(props);
           </button>
         </span>
         <span v-if="overflow" class="apex-chip apex-chip--more" :class="ui.chip">+{{ overflow }}</span>
-        <span v-if="!chips.length" class="apex-ctl__ph" :class="ui.placeholder">{{ placeholder || t('apexui.select') }}</span>
+        <span v-if="!chips.length" class="apex-ctl__ph" :class="ui.placeholder">{{ placeholder || (isFloat ? '' : t('apexui.select')) }}</span>
         <ApexIcon v-if="loading" name="progress_activity" spin class="apex-ctl__icon" :class="ui.icon" />
         <button v-if="clearable && chips.length && !disabled" type="button" class="apex-ctl__btn" :class="ui.button"
                 :aria-label="t('apexui.clear')" @click.stop="emit('update:modelValue', [])">

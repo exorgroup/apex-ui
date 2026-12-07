@@ -151,6 +151,9 @@ watch(open, (v) => {
 onBeforeUnmount(() => {
   if (typeof document !== 'undefined') document.removeEventListener('mousedown', onDocClick);
 });
+/* With a floating label the LABEL is the placeholder (as on ApexInput): the default "Select…" is
+   drawn only when the screen asked for no float, or the two overlap — the label floats only for
+   a placeholder the screen passed itself. The same rule in Multiselect, CascadeSelect, TreeSelect. */
 const isFloat = useFloatLabel(props);
 </script>
 
@@ -166,7 +169,7 @@ const isFloat = useFloatLabel(props);
               :aria-invalid="invalid || undefined" :aria-label="labelPlacement === 'hidden' ? label : undefined"
               @change="emit('update:modelValue', ($event.target as HTMLSelectElement).value); emit('change')"
               @focus="focused = true" @blur="focused = false">
-        <option value="" disabled>{{ placeholder || t('apexui.select') }}</option>
+        <option value="" disabled>{{ placeholder || (isFloat ? '' : t('apexui.select')) }}</option>
         <option v-for="o in opts" :key="String(o.value)" :value="o.value" :disabled="o.disabled">{{ o.label }}</option>
       </select>
       <ApexIcon v-if="statusGlyph" :name="statusGlyph" class="apex-ctl__status" :size="18" />
@@ -188,7 +191,7 @@ const isFloat = useFloatLabel(props);
         <ApexIcon v-else-if="selected && selected.icon" :name="selected.icon" class="apex-ctl__icon" :class="ui.icon" />
         <ApexIcon v-else-if="leadingIcon" :name="leadingIcon" class="apex-ctl__icon" :class="ui.icon" />
         <span v-if="selected" class="apex-ctl__value" :class="ui?.value">{{ selected.label }}</span>
-        <span v-else class="apex-ctl__ph" :class="ui.placeholder">{{ placeholder || t('apexui.select') }}</span>
+        <span v-else class="apex-ctl__ph" :class="ui.placeholder">{{ placeholder || (isFloat ? '' : t('apexui.select')) }}</span>
         <ApexIcon v-if="loading" name="progress_activity" spin class="apex-ctl__icon" :class="ui.icon" />
         <button v-if="clearable && filled && !disabled" type="button" class="apex-ctl__btn" :class="ui.button"
                 :aria-label="t('apexui.clear')" @click.stop="emit('update:modelValue', null)">
