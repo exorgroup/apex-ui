@@ -3394,7 +3394,9 @@ position:absolute;z-index:50;inset-block-start:calc(100% + 6px);list-style:none;
  * app stylesheet next to the component; here they belong with everything else
  * the package ships, or a consumer gets the markup and none of the motion.
  */
-.apex-alert-overlay{position:fixed;inset:0;z-index:var(--apex-alert-z,11000);display:grid;place-items:center;padding:5vh 4vw;
+/* Its own font, like the kit's other components: the alert is drawn at the end of <body>, so an app that
+ * sets its font on a layout rather than on <html> got the browser's serif (apex-landlord). */
+.apex-alert-overlay{position:fixed;inset:0;z-index:var(--apex-alert-z,11000);display:grid;place-items:center;padding:5vh 4vw;font-family:var(--font-sans);
 background:var(--apex-alert-mask,rgba(15,20,28,.5));backdrop-filter:blur(var(--apex-alert-mask-blur,7px));-webkit-backdrop-filter:blur(var(--apex-alert-mask-blur,7px))}
 .apex-alert{position:relative;width:100%;max-width:var(--apex-alert-width,480px);background:var(--apex-alert-bg,var(--bg-elevated));border-radius:var(--apex-alert-radius,var(--r-xl));
 box-shadow:var(--apex-alert-shadow,0 5px 5px rgba(8,12,20,.28),0 24px 60px -24px rgba(8,12,20,.45),0 0 0 1px var(--border-subtle));

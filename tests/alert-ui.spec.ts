@@ -50,8 +50,9 @@ describe('the --apex-alert-* layer', () => {
   it('names every variable with the library prefix', () => {
     /* Pando's stylesheet used a bare `--ring`, and the port brought it across.
        Every variable here is --apex-*; AF2-131/141/170 normalised the rest
-       away, and this one arrived after that sweep had run. */
-    const bare = [...ALERT_CSS.matchAll(/var\(\s*(--(?!apex-|bg-|fg-|border-|accent-|r-|t-|dur-|ease-|len)[a-z-]+)/g)]
+       away, and this one arrived after that sweep had run. The kit's own token families
+       (`--bg-*`, `--font-*`, …) are not bare: they are the theme. */
+    const bare = [...ALERT_CSS.matchAll(/var\(\s*(--(?!apex-|bg-|fg-|border-|accent-|r-|t-|dur-|ease-|font-|len)[a-z-]+)/g)]
       .map((m) => m[1]);
     expect([...new Set(bare)], 'no un-prefixed variables').toEqual([]);
   });

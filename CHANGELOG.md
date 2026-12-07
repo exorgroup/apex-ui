@@ -5,6 +5,11 @@ Semantic versioning; the two packages release in lockstep until 1.0.
 
 ## [Unreleased]
 
+### Fixed — apex-ui
+- The alert sets its own font (`font-family: var(--font-sans)` on `.apex-alert-overlay`), like the kit's other
+  components. It is drawn at the end of `<body>`, so an app that sets its font on a layout rather than on `<html>`
+  showed the alert in the browser's serif (apex-landlord). (`tests/alert-font.spec.ts`.)
+
 ## [0.5.0] — 2026-11-15
 
 TBX TL7's kit work: a switch or checkbox whose help is long.
