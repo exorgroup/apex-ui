@@ -760,6 +760,7 @@ defineExpose({ submit, cancel, focusField, isOpen, reset });
       <header v-if="sch.title" class="apex-form__head" :class="ui?.head">
         <span v-if="sch.icon" class="apex-form__badge" :class="ui?.badge"><ApexIcon :name="sch.icon" :size="24" /></span>
         <div class="apex-form__titles" :class="ui?.titles">
+          <span v-if="sch.eyebrow" class="apex-form__eyebrow" :class="ui?.eyebrow">{{ sch.eyebrow }}</span>
           <h2>{{ sch.title }}</h2>
           <p v-if="sch.subtitle">{{ sch.subtitle }}</p>
         </div>

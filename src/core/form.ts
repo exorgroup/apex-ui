@@ -580,6 +580,8 @@ export interface FormSection {
 }
 
 export interface NormalisedSchema {
+  /** A small caption above the title, e.g. the record type ("COUPON"). */
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
   icon?: string;
@@ -592,6 +594,8 @@ export interface NormalisedSchema {
 }
 
 export interface FormSchema {
+  /** A small caption above the title, e.g. the record type ("COUPON"). */
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
   icon?: string;
@@ -724,6 +728,7 @@ export function normalise(schema?: FormSchema): NormalisedSchema {
     },
   )) as FormSection[];
   return {
+    eyebrow: s.eyebrow,
     title: s.title,
     subtitle: s.subtitle,
     icon: s.icon,

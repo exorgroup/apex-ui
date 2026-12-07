@@ -22,6 +22,12 @@ const props = withDefaults(defineProps<ApexOverlayTransition & {
   /** Text under the header. */
   subtitle?: string;
   icon?: string;
+  /**
+   * A small label above the header ("Coupon", "Tenant"). With it, the head takes
+   * ApexForm's record look — the icon in a filled tile, the header as a title —
+   * so a plain dialog and a form dialog in one app read as the same family.
+   */
+  eyebrow?: string;
   position?: DialogPosition;
   /** Blocks the page behind, and traps focus. */
   modal?: boolean;
@@ -220,12 +226,15 @@ defineExpose({ close, panel });
              role="dialog" :aria-modal="modal || undefined" :aria-label="header || undefined"
              tabindex="-1" @click.stop>
           <div v-if="header || icon || closable || $slots.header" class="apex-dlg__head"
+               :data-eyebrow="eyebrow ? 'true' : undefined"
                :data-draggable="draggable ? 'true' : 'false'"
                @pointerdown="onDragStart" @pointermove="onDragMove"
                @pointerup="onDragEnd" @pointercancel="onDragEnd">
             <slot name="header">
-              <ApexIcon v-if="icon" :name="icon" class="apex-dlg__headicon" :size="20" />
+              <span v-if="icon && eyebrow" class="apex-dlg__badge"><ApexIcon :name="icon" :size="24" /></span>
+              <ApexIcon v-else-if="icon" :name="icon" class="apex-dlg__headicon" :size="20" />
               <span class="apex-dlg__titles">
+                <span v-if="eyebrow" class="apex-dlg__eyebrow">{{ eyebrow }}</span>
                 <strong v-if="header">{{ header }}</strong>
                 <em v-if="subtitle">{{ subtitle }}</em>
               </span>

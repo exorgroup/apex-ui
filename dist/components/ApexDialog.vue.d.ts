@@ -7,6 +7,12 @@ type __VLS_Props = ApexOverlayTransition & {
     /** Text under the header. */
     subtitle?: string;
     icon?: string;
+    /**
+     * A small label above the header ("Coupon", "Tenant"). With it, the head takes
+     * ApexForm's record look — the icon in a filled tile, the header as a title —
+     * so a plain dialog and a form dialog in one app read as the same family.
+     */
+    eyebrow?: string;
     position?: DialogPosition;
     /** Blocks the page behind, and traps focus. */
     modal?: boolean;
@@ -34,13 +40,13 @@ type __VLS_Props = ApexOverlayTransition & {
     contentClass?: string;
 };
 declare function close(): void;
-declare var __VLS_21: {}, __VLS_29: {}, __VLS_31: {};
+declare var __VLS_21: {}, __VLS_32: {}, __VLS_34: {};
 type __VLS_Slots = {} & {
     header?: (props: typeof __VLS_21) => any;
 } & {
-    default?: (props: typeof __VLS_29) => any;
+    default?: (props: typeof __VLS_32) => any;
 } & {
-    footer?: (props: typeof __VLS_31) => any;
+    footer?: (props: typeof __VLS_34) => any;
 };
 declare const __VLS_component: import("vue").DefineComponent<__VLS_Props, {
     close: typeof close;

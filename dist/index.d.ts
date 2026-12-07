@@ -10464,6 +10464,7 @@ export declare const components: {
             header?: string;
             subtitle?: string;
             icon?: string;
+            eyebrow?: string;
             position?: import(".").DialogPosition;
             modal?: boolean;
             draggable?: boolean;
@@ -10514,6 +10515,7 @@ export declare const components: {
             header?: string;
             subtitle?: string;
             icon?: string;
+            eyebrow?: string;
             position?: import(".").DialogPosition;
             modal?: boolean;
             draggable?: boolean;
@@ -10556,6 +10558,7 @@ export declare const components: {
         header?: string;
         subtitle?: string;
         icon?: string;
+        eyebrow?: string;
         position?: import(".").DialogPosition;
         modal?: boolean;
         draggable?: boolean;

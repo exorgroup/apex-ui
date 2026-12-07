@@ -182,6 +182,8 @@ export interface FormSection {
     [key: string]: unknown;
 }
 export interface NormalisedSchema {
+    /** A small caption above the title, e.g. the record type ("COUPON"). */
+    eyebrow?: string;
     title?: string;
     subtitle?: string;
     icon?: string;
@@ -193,6 +195,8 @@ export interface NormalisedSchema {
     rules: unknown[];
 }
 export interface FormSchema {
+    /** A small caption above the title, e.g. the record type ("COUPON"). */
+    eyebrow?: string;
     title?: string;
     subtitle?: string;
     icon?: string;

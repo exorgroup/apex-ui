@@ -570,6 +570,11 @@ box-shadow:var(--shadow-lg);color:var(--fg-default)}
 .apex-dlg__titles{display:flex;flex-direction:column;gap:3px;flex:1 1 auto;min-width:0}
 .apex-dlg__titles strong{font-size:17px;letter-spacing:-.02em;font-weight:700}
 .apex-dlg__titles em{font-style:normal;font-size:13px;color:var(--fg-muted);line-height:1.5}
+/* The record look (an eyebrow is set): ApexForm's head, so the two dialogs match. */
+.apex-dlg__head[data-eyebrow]{gap:14px}
+.apex-dlg__badge{display:grid;place-items:center;inline-size:44px;block-size:44px;flex-shrink:0;border-radius:var(--r-md);background:var(--accent-primary);color:#fff}
+.apex-dlg__eyebrow{display:block;margin:0 0 -1px;font-size:var(--t-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-primary)}
+.apex-dlg__head[data-eyebrow] .apex-dlg__titles strong{font-size:var(--t-2xl);line-height:1.25}
 .apex-dlg__close{display:grid;place-items:center;flex:0 0 auto;inline-size:30px;block-size:30px;
 margin:-4px -6px 0 0;border:0;border-radius:var(--r-sm);background:transparent;color:var(--fg-subtle);cursor:pointer}
 .apex-dlg__close:hover{background:var(--bg-muted);color:var(--fg-default)}
@@ -5071,6 +5076,7 @@ color:var(--fg-muted);font-family:var(--font-sans);font-size:12px;cursor:pointer
   border-radius: var(--r-md); background: var(--accent-primary); color: #fff;
 }
 .apex-form__titles { min-inline-size: 0; }
+.apex-form .apex-form__eyebrow { display: block; margin: 0 0 2px; font-size: var(--t-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-primary); }
 .apex-form .apex-form__titles h2 { margin: 0; font-size: var(--t-2xl); font-weight: 700; letter-spacing: -.02em; text-transform: none; color: var(--fg-default); font-family: inherit; line-height: 1.25; }
 .apex-form .apex-form__titles p { margin: 3px 0 0; font-size: var(--t-sm); font-weight: 400; color: var(--fg-muted); text-transform: none; letter-spacing: normal; text-wrap: pretty; }
 

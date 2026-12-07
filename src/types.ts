@@ -880,6 +880,8 @@ export interface ApexFormClasses {
   head?: string;
   /** `.apex-form__titles` */
   titles?: string;
+  /** `.apex-form__eyebrow` — the caption above the title */
+  eyebrow?: string;
   /** `.apex-form__dirty` — shown only after a change */
   dirty?: string;
   /** `.apex-form__validating` — shown while a Precognition round trip is in flight */

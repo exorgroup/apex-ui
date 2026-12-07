@@ -3,8 +3,18 @@
 All notable changes to `@exorgroup/apex-ui` and `@exorgroup/apex-form`.
 Semantic versioning; the two packages release in lockstep until 1.0.
 
-## [0.5.1] — 2026-12-07
+## [Unreleased]
 
+## [0.5.2] — 2026-12-08
+
+### Added — apex-ui
+- ApexForm `eyebrow`: a small caption above the title naming the record type ("COUPON" over "New Coupon"),
+  styled with the accent; `ui.eyebrow` reaches it. (`tests/form-eyebrow.spec.ts`; apex-landlord.)
+- ApexDialog `eyebrow`: with it, the head takes ApexForm's record look (the icon in a filled accent
+  tile, the caption over a larger title), so a plain dialog and a form dialog read as one family.
+  Without it the head is unchanged. (`tests/dialog-eyebrow.spec.ts`.)
+
+## [0.5.1] — 2026-12-07
 apex-landlord's kit fixes.
 
 ### Fixed — apex-ui
