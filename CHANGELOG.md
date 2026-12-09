@@ -5,6 +5,23 @@ Semantic versioning; the two packages release in lockstep until 1.0.
 
 ## [Unreleased]
 
+## [0.5.3] — 2026-12-09
+Text colours apart from fills (LexAI: its dark accent and faint grey fail WCAG AA as text).
+
+### Added — apex-ui
+- Two tokens, `--accent-primary-text` and `--fg-help`, in the light block and both dark blocks of `tokens.css`. They
+  default to `--accent-primary` and `--fg-subtle`, so nothing changes until an app sets them.
+- `--apex-btn-ink` (set by the primary severity) and `--apex-tabs-active-fg`, for the label colour apart from the fill.
+
+### Changed — apex-ui
+- Wherever the kit drew the accent as text (links and text buttons, outlined and link buttons, selected options,
+  active tabs, segments, breadcrumbs, menus, pickers, calendar and scheduler tones, chips), it now reads
+  `--accent-primary-text`. Fills, borders and rings still read `--accent-primary`.
+- Help lines, hints and notes (a field's message, the checkbox, radio, popover and button-group help, the file upload
+  hint, the keyboard and dialog notes, the confirm and alert footnotes, the form's "validating" line) read `--fg-help`.
+  `--apex-msg-fg` is declared on the field root, so an app could only change it field by field before.
+- ApexTabs `activeColor` sets the label colour too, as it did before the split. (`tests/text-colour-tokens.spec.ts`.)
+
 ## [0.5.2] — 2026-12-08
 
 ### Added — apex-ui

@@ -10,12 +10,12 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 @keyframes apex-spin{to{transform:rotate(360deg)}}
 
 /* ─── field shell ──────────────────────────────────────── */
-.apex-field{--apex-ctl-bg:var(--bg-surface);--apex-ctl-border:var(--border-default);--apex-ctl-border-w:1px;--apex-ctl-radius:var(--r-md);--apex-ctl-border-hover:var(--border-strong);--apex-ctl-border-focus:var(--accent-primary);--apex-ctl-ring:color-mix(in srgb,var(--accent-primary) 15%,transparent);--apex-ctl-bg-disabled:var(--bg-muted);--apex-ctl-fg:var(--fg-default);--apex-ctl-placeholder:var(--fg-subtle);--apex-ctl-fg-disabled:var(--fg-muted);--apex-ctl-icon:var(--fg-subtle);--apex-ctl-affix:var(--fg-subtle);--apex-ctl-btn:var(--fg-subtle);--apex-ctl-btn-hover:var(--fg-default);--apex-ctl-btn-hover-bg:var(--bg-muted);--apex-label-fg:var(--fg-default);--apex-msg-fg:var(--fg-subtle);--apex-msg-fs:12.5px;--apex-pop-bg:var(--bg-elevated);--apex-pop-border:var(--border-default);--apex-pop-radius:var(--r-md);--apex-opt-fg:var(--fg-default);--apex-opt-hover-bg:var(--bg-muted);--apex-opt-selected-fg:var(--accent-primary);--apex-field-danger:var(--accent-danger);--apex-field-warning:var(--accent-warning);--apex-field-success:var(--accent-success);--apex-field-required:var(--accent-danger);--apex-ctl-h:42px;--apex-ctl-fs:14.5px;--apex-ctl-pad:12px;--apex-label-fs:13px;display:flex;flex-direction:column;gap:6px;min-width:0;font-family:var(--font-sans);color:var(--fg-default)}
+.apex-field{--apex-ctl-bg:var(--bg-surface);--apex-ctl-border:var(--border-default);--apex-ctl-border-w:1px;--apex-ctl-radius:var(--r-md);--apex-ctl-border-hover:var(--border-strong);--apex-ctl-border-focus:var(--accent-primary);--apex-ctl-ring:color-mix(in srgb,var(--accent-primary) 15%,transparent);--apex-ctl-bg-disabled:var(--bg-muted);--apex-ctl-fg:var(--fg-default);--apex-ctl-placeholder:var(--fg-subtle);--apex-ctl-fg-disabled:var(--fg-muted);--apex-ctl-icon:var(--fg-subtle);--apex-ctl-affix:var(--fg-subtle);--apex-ctl-btn:var(--fg-subtle);--apex-ctl-btn-hover:var(--fg-default);--apex-ctl-btn-hover-bg:var(--bg-muted);--apex-label-fg:var(--fg-default);--apex-msg-fg:var(--fg-help);--apex-msg-fs:12.5px;--apex-pop-bg:var(--bg-elevated);--apex-pop-border:var(--border-default);--apex-pop-radius:var(--r-md);--apex-opt-fg:var(--fg-default);--apex-opt-hover-bg:var(--bg-muted);--apex-opt-selected-fg:var(--accent-primary-text);--apex-field-danger:var(--accent-danger);--apex-field-warning:var(--accent-warning);--apex-field-success:var(--accent-success);--apex-field-required:var(--accent-danger);--apex-ctl-h:42px;--apex-ctl-fs:14.5px;--apex-ctl-pad:12px;--apex-label-fs:13px;display:flex;flex-direction:column;gap:6px;min-width:0;font-family:var(--font-sans);color:var(--fg-default)}
 .apex-field[data-size="sm"]{--apex-ctl-h:34px;--apex-ctl-fs:13px;--apex-ctl-pad:10px;--apex-label-fs:12px;--apex-icon-size:18px}
 .apex-field[data-size="lg"]{--apex-ctl-h:50px;--apex-ctl-fs:16px;--apex-ctl-pad:14px;--apex-label-fs:14px;--apex-icon-size:22px}
 .apex-field__body{display:flex;flex-direction:column;gap:5px;min-width:0}
 .apex-field__info{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;padding:0;margin:0;background:transparent;color:var(--fg-subtle);cursor:pointer;border-radius:50%;line-height:0;font:inherit}
-.apex-field__info:hover{color:var(--accent-primary)}
+.apex-field__info:hover{color:var(--accent-primary-text)}
 .apex-field__info:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .apex-field__info-pop{font-size:12.5px;line-height:1.5;color:var(--fg-default);white-space:normal}
 .apex-field__label{font-size:var(--apex-label-fs);font-weight:600;letter-spacing:-.003em;color:var(--apex-label-fg);display:inline-flex;align-items:center;gap:6px;min-width:0}
@@ -55,7 +55,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-field[data-lp="float-on"][data-float="true"] .apex-field__label,.apex-field[data-lp="floating"][data-float="true"] .apex-field__label{inset-inline-start:calc(var(--apex-ctl-pad) - 2px);inset-block-start:0;transform:translateY(-50%);font-size:11.5px;font-weight:600;padding-inline:5px;background:var(--bg-surface);border-radius:3px;color:var(--fg-muted)}
 .apex-field[data-lp="float-over"][data-float="true"] .apex-field__label{inset-block-start:-7px;transform:translateY(-100%);font-size:12.5px;font-weight:600;color:var(--fg-muted);inset-inline-start:1px}
 .apex-field[data-lp="float-in"][data-float="true"] .apex-field__label{inset-block-start:9px;transform:none;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-.apex-field[data-lp^="float"][data-float="true"][data-focused="true"] .apex-field__label,.apex-field[data-lp="floating"][data-float="true"][data-focused="true"] .apex-field__label{color:var(--accent-primary)}
+.apex-field[data-lp^="float"][data-float="true"][data-focused="true"] .apex-field__label,.apex-field[data-lp="floating"][data-float="true"][data-focused="true"] .apex-field__label{color:var(--accent-primary-text)}
 .apex-field[data-lp^="float"][data-tone="danger"] .apex-field__label{color:var(--apex-field-danger)}
 /* static in-box label */
 .apex-field[data-lp="inline"]{--apex-ctl-h:58px}
@@ -126,7 +126,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-ctl__ph{color:var(--apex-ctl-placeholder,var(--fg-subtle));font-size:var(--apex-ctl-fs);flex:1 1 auto}
 .apex-chip__img{inline-size:15px;block-size:15px;border-radius:2px;object-fit:cover}
 .apex-chip--more{background:var(--apex-token-more-bg,var(--bg-muted));font-weight:600;padding-inline:10px;color:var(--apex-token-more-fg,var(--fg-muted))}
-.apex-pop__all{display:flex;align-items:center;justify-content:space-between;width:100%;padding-block:7px;padding-inline:10px;margin-block-end:3px;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--apex-pop-all-fg,var(--accent-primary));border-radius:var(--apex-opt-radius,var(--r-sm));cursor:pointer;border-block-end:1px solid var(--apex-pop-all-border,var(--border-subtle))}
+.apex-pop__all{display:flex;align-items:center;justify-content:space-between;width:100%;padding-block:7px;padding-inline:10px;margin-block-end:3px;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--apex-pop-all-fg,var(--accent-primary-text));border-radius:var(--apex-opt-radius,var(--r-sm));cursor:pointer;border-block-end:1px solid var(--apex-pop-all-border,var(--border-subtle))}
 .apex-pop__all:hover{background:var(--apex-pop-all-hover-bg,var(--bg-muted))}
 .apex-pop__all span{color:var(--apex-pop-all-count-fg,var(--fg-subtle));font-weight:500;font-family:var(--font-mono);font-size:11px}
 .apex-pop__box{inline-size:17px;block-size:17px;border-radius:var(--apex-pop-box-radius,var(--r-xs));border:1.5px solid var(--apex-pop-box-border,var(--border-strong));display:grid;place-items:center;flex:0 0 auto;color:var(--apex-pop-box-fg,#fff);transition:background var(--dur-fast),border-color var(--dur-fast)}
@@ -142,7 +142,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-pop__filter .apex-icon{color:var(--apex-pop-filter-icon,var(--fg-subtle));--apex-icon-size:18px}
 .apex-pop__img{inline-size:20px;block-size:20px;border-radius:3px;object-fit:cover;flex:0 0 auto}
 .apex-ctl__img{inline-size:20px;block-size:20px;border-radius:3px;object-fit:cover;flex:0 0 auto}
-.apex-pop__help{display:block;font-size:12px;color:var(--apex-pop-help-fg,var(--fg-subtle));margin-block-start:1px}
+.apex-pop__help{display:block;font-size:12px;color:var(--apex-pop-help-fg,var(--fg-help));margin-block-start:1px}
 .apex-pop__empty{padding:12px;font-size:13px;color:var(--apex-pop-empty-fg,var(--fg-subtle));text-align:center}
 .apex-pop__tick{margin-inline-start:auto;--apex-icon-size:17px}
 
@@ -150,7 +150,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-cascade{position:absolute;z-index:40;inset-block-start:calc(100% + 6px);inset-inline-start:0;display:flex;align-items:flex-start;gap:6px}
 .apex-cascade__panel{position:static;min-inline-size:210px;max-inline-size:280px;inset:auto}
 .apex-cascade__heading{margin:0 0 4px;padding:6px 10px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--apex-cascade-heading-fg,var(--fg-subtle));border-block-end:1px solid var(--apex-cascade-heading-border,var(--border-subtle))}
-.apex-cascade__footer{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-block-start:4px;padding-block:9px;border:0;border-block-start:1px solid var(--apex-cascade-footer-border,var(--border-subtle));background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--apex-cascade-footer-fg,var(--accent-primary));cursor:pointer;border-radius:var(--apex-cascade-footer-radius,var(--r-sm))}
+.apex-cascade__footer{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-block-start:4px;padding-block:9px;border:0;border-block-start:1px solid var(--apex-cascade-footer-border,var(--border-subtle));background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--apex-cascade-footer-fg,var(--accent-primary-text));cursor:pointer;border-radius:var(--apex-cascade-footer-radius,var(--r-sm))}
 .apex-cascade__footer:hover{background:var(--apex-cascade-footer-hover-bg,var(--bg-muted))}
 [dir="rtl"] .apex-pop__opt .apex-icon[data-glyph="chevron_right"]{transform:scaleX(-1)}
 
@@ -160,7 +160,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-cal__nav{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-block-end:6px}
 .apex-cal__title{display:flex;align-items:center;gap:6px}
 .apex-cal__title button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--apex-dp-nav-fg,var(--fg-default));cursor:pointer;padding:4px 8px;border-radius:var(--apex-dp-day-radius,var(--r-sm))}
-.apex-cal__title button:hover{background:var(--apex-dp-nav-hover-bg,var(--bg-muted));color:var(--apex-dp-nav-hover-fg,var(--accent-primary))}
+.apex-cal__title button:hover{background:var(--apex-dp-nav-hover-bg,var(--bg-muted));color:var(--apex-dp-nav-hover-fg,var(--accent-primary-text))}
 .apex-cal__months{display:flex;gap:16px}
 .apex-cal__month{flex:1 1 0;min-inline-size:238px}
 .apex-cal__mlabel{margin:0 0 6px;text-align:center;font-size:12px;font-weight:700;color:var(--apex-dp-month-fg,var(--fg-muted))}
@@ -182,11 +182,11 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-cal__spin{display:flex;flex-direction:column;align-items:center}
 .apex-cal__spin>span:not(.apex-icon){font-family:var(--apex-dp-time-font,var(--font-mono));font-size:16px;font-weight:600;padding-block:2px}
 .apex-cal__spin button{border:0;background:transparent;color:var(--apex-dp-spin-fg,var(--fg-subtle));cursor:pointer;padding:1px 6px;border-radius:var(--apex-dp-day-radius,var(--r-sm));display:grid;place-items:center;min-inline-size:34px;line-height:1}
-.apex-cal__spin button:hover{background:var(--apex-dp-spin-hover-bg,var(--bg-muted));color:var(--apex-dp-spin-hover-fg,var(--accent-primary))}
+.apex-cal__spin button:hover{background:var(--apex-dp-spin-hover-bg,var(--bg-muted));color:var(--apex-dp-spin-hover-fg,var(--accent-primary-text))}
 .apex-cal__mer{margin-inline-start:6px;border:1px solid var(--apex-dp-mer-border,var(--border-default));background:var(--apex-dp-mer-bg,var(--bg-surface));font:inherit;font-size:12px;font-weight:700;color:var(--apex-dp-mer-fg,var(--fg-default));padding:6px 10px;border-radius:var(--apex-dp-day-radius,var(--r-sm));cursor:pointer}
-.apex-cal__mer:hover{border-color:var(--apex-dp-mer-hover,var(--accent-primary));color:var(--apex-dp-mer-hover,var(--accent-primary))}
+.apex-cal__mer:hover{border-color:var(--apex-dp-mer-hover,var(--accent-primary));color:var(--apex-dp-mer-hover,var(--accent-primary-text))}
 .apex-cal__bar{display:flex;justify-content:space-between;gap:8px;padding-block-start:9px;margin-block-start:8px;border-block-start:1px solid var(--apex-dp-bar-border,var(--border-subtle))}
-.apex-cal__bar button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--apex-dp-bar-fg,var(--accent-primary));cursor:pointer;padding:5px 9px;border-radius:var(--apex-dp-day-radius,var(--r-sm))}
+.apex-cal__bar button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--apex-dp-bar-fg,var(--accent-primary-text));cursor:pointer;padding:5px 9px;border-radius:var(--apex-dp-day-radius,var(--r-sm))}
 .apex-cal__bar button:hover{background:var(--apex-dp-bar-hover-bg,var(--bg-muted))}
 
 /* ─── colour picker ────────────────────────────────────── */
@@ -215,7 +215,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-picker__slider input::-moz-range-thumb{inline-size:var(--apex-picker-slider-thumb-size,14px);block-size:var(--apex-picker-slider-thumb-size,14px);border-radius:50%;background:var(--apex-picker-slider-thumb,#fff);border:1px solid rgba(0,0,0,.35);cursor:pointer}
 .apex-picker__formats{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--apex-picker-formats-border,var(--border-default));border-radius:var(--apex-picker-formats-radius,var(--r-md));background:var(--apex-picker-formats-bg,var(--bg-subtle));align-self:flex-start}
 .apex-picker__formats button{border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--apex-picker-format-fg,var(--fg-muted));padding:5px 10px;border-radius:var(--apex-picker-format-radius,var(--r-sm));cursor:pointer}
-.apex-picker__formats button[aria-pressed="true"]{background:var(--apex-picker-format-on-bg,var(--bg-surface));color:var(--apex-picker-format-on-fg,var(--accent-primary));box-shadow:var(--apex-picker-format-on-shadow,var(--shadow-xs))}
+.apex-picker__formats button[aria-pressed="true"]{background:var(--apex-picker-format-on-bg,var(--bg-surface));color:var(--apex-picker-format-on-fg,var(--accent-primary-text));box-shadow:var(--apex-picker-format-on-shadow,var(--shadow-xs))}
 .apex-picker__channels{display:flex;gap:6px}
 .apex-picker__channels label{display:flex;flex-direction:column;gap:3px;flex:1 1 0;min-width:0}
 .apex-picker__channels span{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--apex-picker-channel-fg,var(--fg-subtle));text-align:center}
@@ -237,7 +237,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-otp__box[data-filled="true"]{border-color:var(--border-strong)}
 .apex-otp__box:disabled{background:var(--bg-muted);color:var(--fg-muted);cursor:not-allowed}
 .apex-otp[data-variant="filled"] .apex-otp__box{background:var(--bg-muted);border-color:transparent;font-size:24px}
-.apex-otp[data-variant="filled"] .apex-otp__box[data-filled="true"]{background:color-mix(in srgb,var(--accent-primary) 10%,var(--bg-surface));border-color:color-mix(in srgb,var(--accent-primary) 35%,transparent);color:var(--accent-primary)}
+.apex-otp[data-variant="filled"] .apex-otp__box[data-filled="true"]{background:color-mix(in srgb,var(--accent-primary) 10%,var(--bg-surface));border-color:color-mix(in srgb,var(--accent-primary) 35%,transparent);color:var(--accent-primary-text)}
 .apex-otp[data-variant="filled"] .apex-otp__box:focus{background:var(--bg-surface);border-color:var(--accent-primary)}
 /* ApexKeyPad — keys never below 44px (touch); --apex-keypad-key sets their height. */
 .apex-keypad{--apex-keypad-key:56px;--apex-keypad-gap:8px;display:flex;flex-direction:column;gap:var(--apex-keypad-gap);inline-size:100%;max-inline-size:var(--apex-keypad-w,none);outline:none;font-family:var(--font-sans);color:var(--fg-default)}
@@ -335,7 +335,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-listbox__group{padding:9px 10px 5px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--apex-listbox-group-fg,var(--fg-subtle));display:flex;align-items:center;gap:6px}
 .apex-listbox__opt{display:flex;align-items:center;gap:9px;padding-block:9px;padding-inline:10px;font-size:14px;color:var(--apex-listbox-opt-fg,var(--fg-default));border-radius:var(--apex-listbox-opt-radius,var(--r-sm));cursor:pointer}
 .apex-listbox__opt:hover,.apex-listbox__opt[data-active="true"]{background:var(--apex-listbox-opt-hover-bg,var(--bg-muted))}
-.apex-listbox__opt[data-selected="true"]{background:var(--apex-listbox-opt-selected-bg,color-mix(in srgb,var(--accent-primary) 10%,transparent));color:var(--apex-listbox-opt-selected-fg,var(--accent-primary));font-weight:600}
+.apex-listbox__opt[data-selected="true"]{background:var(--apex-listbox-opt-selected-bg,color-mix(in srgb,var(--accent-primary) 10%,transparent));color:var(--apex-listbox-opt-selected-fg,var(--accent-primary-text));font-weight:600}
 .apex-listbox__opt[data-disabled="true"]{opacity:.45;cursor:not-allowed}
 .apex-listbox__txt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
 .apex-field[data-tone="danger"] .apex-listbox{border-color:var(--apex-field-danger)}
@@ -366,7 +366,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-tree__branch{display:block}
 .apex-tree__row{display:flex;align-items:center;gap:8px;padding-block:var(--apex-treesel-row-pad,8px);padding-inline-end:10px;border-radius:var(--apex-treesel-row-radius,var(--r-sm));cursor:pointer;font-size:var(--apex-treesel-row-fs,14px);color:var(--apex-treesel-row-fg,var(--fg-default))}
 .apex-tree__row:hover{background:var(--apex-treesel-row-hover-bg,var(--bg-muted))}
-.apex-tree__row[data-state="on"]{background:var(--apex-treesel-row-selected-bg,color-mix(in srgb,var(--accent-primary) 12%,transparent));color:var(--apex-treesel-row-selected-fg,var(--accent-primary));font-weight:600}
+.apex-tree__row[data-state="on"]{background:var(--apex-treesel-row-selected-bg,color-mix(in srgb,var(--accent-primary) 12%,transparent));color:var(--apex-treesel-row-selected-fg,var(--accent-primary-text));font-weight:600}
 .apex-tree__row[data-disabled="true"]{opacity:.45;cursor:not-allowed}
 .apex-tree__twisty{display:grid;place-items:center;border:0;background:transparent;color:var(--apex-treesel-twisty-fg,var(--fg-subtle));cursor:pointer;padding:0;inline-size:var(--apex-treesel-twisty-size,20px);block-size:var(--apex-treesel-twisty-size,20px);border-radius:var(--apex-treesel-twisty-radius,var(--r-xs));flex:0 0 auto}
 .apex-tree__twisty:hover{background:var(--apex-treesel-twisty-hover-bg,var(--bg-subtle));color:var(--apex-treesel-twisty-hover-fg,var(--fg-default))}
@@ -388,7 +388,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-seg[data-block="true"] .apex-seg__btn{flex:1 1 0}
 .apex-seg__btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;font:inherit;font-size:calc(var(--apex-ctl-fs) - .5px);font-weight:600;color:var(--apex-seg-fg,var(--fg-muted));padding-block:calc((var(--apex-ctl-h) - 22px) / 2 - 3px);padding-inline:18px;border-radius:var(--apex-seg-btn-radius,var(--r-md));cursor:pointer;transition:all var(--dur-fast) var(--ease-out);white-space:nowrap}
 .apex-seg__btn:hover:not(:disabled){color:var(--apex-seg-hover-fg,var(--fg-default))}
-.apex-seg__btn[aria-checked="true"]{background:var(--apex-seg-on-bg,var(--bg-surface));color:var(--apex-seg-on-fg,var(--accent-primary));box-shadow:var(--shadow-xs),0 0 0 1px var(--apex-seg-on-ring,color-mix(in srgb,var(--accent-primary) 20%,transparent))}
+.apex-seg__btn[aria-checked="true"]{background:var(--apex-seg-on-bg,var(--bg-surface));color:var(--apex-seg-on-fg,var(--accent-primary-text));box-shadow:var(--shadow-xs),0 0 0 1px var(--apex-seg-on-ring,color-mix(in srgb,var(--accent-primary) 20%,transparent))}
 .apex-seg__btn:disabled{opacity:.5;cursor:not-allowed}
 .apex-seg__btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 
@@ -454,7 +454,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-tb:hover:not(:disabled){border-color:var(--apex-tb-hover-border,var(--border-strong));color:var(--apex-tb-hover-fg,var(--fg-default))}
 .apex-tb[data-on="true"]{background:var(--apex-tb-on,var(--accent-primary));border-color:var(--apex-tb-on,var(--accent-primary));color:var(--apex-tb-on-text,#fff);box-shadow:var(--shadow-xs)}
 .apex-tb[data-on="true"]:hover:not(:disabled){filter:brightness(1.06);color:var(--apex-tb-on-text,#fff)}
-.apex-tb[data-variant="outline"][data-on="true"]{background:transparent;color:var(--apex-tb-on,var(--accent-primary));box-shadow:inset 0 0 0 1px var(--apex-tb-on,var(--accent-primary))}
+.apex-tb[data-variant="outline"][data-on="true"]{background:transparent;color:var(--apex-tb-on,var(--accent-primary-text));box-shadow:inset 0 0 0 1px var(--apex-tb-on,var(--accent-primary))}
 .apex-tb:disabled{opacity:.5;cursor:not-allowed}
 .apex-tb:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .apex-field[data-tone="danger"] .apex-tb{border-color:var(--apex-field-danger)}
@@ -510,7 +510,7 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
    the ui classes and the variables. */
 .apex-radio__lead{display:inline-flex;align-items:center;gap:6px;font-weight:500}
 .apex-radio__img{inline-size:20px;block-size:20px;border-radius:var(--r-xs);object-fit:cover;flex:0 0 auto}
-.apex-radio__help{font-size:var(--apex-radio-help-fs,12.5px);color:var(--apex-radio-help-fg,var(--fg-subtle));line-height:1.45}
+.apex-radio__help{font-size:var(--apex-radio-help-fs,12.5px);color:var(--apex-radio-help-fg,var(--fg-help));line-height:1.45}
 .apex-radio[data-disabled="true"]{opacity:.5;cursor:not-allowed}
 
 /* ─── checkbox ─────────────────────────────────────────── */
@@ -527,13 +527,13 @@ font-variation-settings:'FILL' var(--apex-icon-fill,0),'wght' var(--apex-icon-wg
 .apex-cb[data-disabled="true"]{opacity:.5;cursor:not-allowed}
 .apex-cb__txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .apex-cb__lead{display:inline-flex;align-items:center;gap:6px;font-weight:500}
-.apex-cb__help{font-size:12.5px;color:var(--apex-cb-help-fg,var(--fg-subtle));line-height:1.45}
+.apex-cb__help{font-size:12.5px;color:var(--apex-cb-help-fg,var(--fg-help));line-height:1.45}
 .apex-cb__img{inline-size:18px;block-size:18px;border-radius:3px;object-fit:cover}
 .apex-cb--before{flex-direction:row-reverse;justify-content:flex-end}
 .apex-checks{display:grid;gap:var(--apex-checks-gap,9px)}
 .apex-checks[data-inline="true"]{grid-auto-flow:column;grid-auto-columns:max-content;gap:18px}
 .apex-checks[data-cols]{grid-template-columns:repeat(var(--apex-check-cols,2),minmax(0,1fr));grid-auto-flow:row}
-.apex-checks__all{justify-self:start;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--apex-checks-all-fg,var(--accent-primary));cursor:pointer;padding:2px 0}
+.apex-checks__all{justify-self:start;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--apex-checks-all-fg,var(--accent-primary-text));cursor:pointer;padding:2px 0}
 .apex-checks__all:hover{text-decoration:underline}
 
 /* ─── dialog ───────────────────────────────────────────── */
@@ -573,7 +573,7 @@ box-shadow:var(--shadow-lg);color:var(--fg-default)}
 /* The record look (an eyebrow is set): ApexForm's head, so the two dialogs match. */
 .apex-dlg__head[data-eyebrow]{gap:14px}
 .apex-dlg__badge{display:grid;place-items:center;inline-size:44px;block-size:44px;flex-shrink:0;border-radius:var(--r-md);background:var(--accent-primary);color:#fff}
-.apex-dlg__eyebrow{display:block;margin:0 0 -1px;font-size:var(--t-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-primary)}
+.apex-dlg__eyebrow{display:block;margin:0 0 -1px;font-size:var(--t-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-primary-text)}
 .apex-dlg__head[data-eyebrow] .apex-dlg__titles strong{font-size:var(--t-2xl);line-height:1.25}
 .apex-dlg__close{display:grid;place-items:center;flex:0 0 auto;inline-size:30px;block-size:30px;
 margin:-4px -6px 0 0;border:0;border-radius:var(--r-sm);background:transparent;color:var(--fg-subtle);cursor:pointer}
@@ -776,8 +776,8 @@ color:var(--cfm-icon);background:color-mix(in srgb,var(--cfm-icon) 8%,transparen
 .apex-cfm__actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .apex-cfm__body[data-icon-pos="top"]~.apex-dlg__foot .apex-cfm__actions{justify-content:center}
 .apex-cfm .apex-dlg__foot .apex-cfm__actions{justify-content:center}
-.apex-cfm__footnote{margin:14px 0 0;text-align:center;font-size:13px;color:var(--fg-subtle)}
-.apex-cfm__footnote a{color:var(--accent-primary)}
+.apex-cfm__footnote{margin:14px 0 0;text-align:center;font-size:13px;color:var(--fg-help)}
+.apex-cfm__footnote a{color:var(--accent-primary-text)}
 
 /* ─── confirm popup ────────────────────────────────────── */
 .apex-cpop{--pop-bg:var(--bg-elevated);--pop-border:var(--border-default);--pop-radius:var(--r-md);
@@ -888,7 +888,7 @@ opacity:0;transform:scale(.96);transition:opacity var(--dur-fast) var(--ease-out
 .apex-ic__bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .apex-ic__size{margin-inline-start:auto;font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;
   letter-spacing:.06em;color:var(--fg-muted)}
-.apex-ic__size em{font-style:normal;color:var(--accent-primary)}
+.apex-ic__size em{font-style:normal;color:var(--accent-primary-text)}
 .apex-ic__frame{position:relative;overflow:hidden;background:var(--ic-bg);border:1px solid var(--border-default);
   border-radius:var(--r-md);max-block-size:var(--ic-max-h);
   /* The frame IS the measuring stick: `scale` divides its clientWidth by the
@@ -944,7 +944,7 @@ opacity:0;transform:scale(.96);transition:opacity var(--dur-fast) var(--ease-out
 .apex-fu__basic{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .apex-fu__basicname{display:flex;align-items:baseline;gap:8px;font-size:13.5px;min-width:0}
 .apex-fu__basicname em{font-style:normal;font-size:12px;color:var(--fg-subtle)}
-.apex-fu__hint,.apex-fu__drop em{font-style:normal;font-size:12.5px;color:var(--fg-subtle)}
+.apex-fu__hint,.apex-fu__drop em{font-style:normal;font-size:12.5px;color:var(--fg-help)}
 .apex-fu__bar{display:flex;gap:8px;flex-wrap:wrap}
 .apex-fu__progress{margin-block-start:-2px}
 .apex-fu__error{display:flex;align-items:center;gap:7px;margin:0;font-size:12.5px;color:var(--accent-danger)}
@@ -973,7 +973,7 @@ overflow:hidden;border-radius:var(--r-sm);background:var(--bg-muted);color:var(-
 .apex-fu__status{flex:0 0 auto;font-size:11px;letter-spacing:.03em;text-transform:uppercase;
 padding:3px 8px;border-radius:999px;background:var(--bg-muted);color:var(--fg-muted)}
 .apex-fu__status[data-status="complete"]{background:color-mix(in oklch,var(--accent-success) 16%,transparent);color:var(--accent-success)}
-.apex-fu__status[data-status="uploading"]{background:color-mix(in oklch,var(--accent-primary) 16%,transparent);color:var(--accent-primary)}
+.apex-fu__status[data-status="uploading"]{background:color-mix(in oklch,var(--accent-primary) 16%,transparent);color:var(--accent-primary-text)}
 .apex-fu__status[data-status="error"]{background:color-mix(in oklch,var(--accent-danger) 16%,transparent);color:var(--accent-danger)}
 .apex-fu__x{display:grid;place-items:center;flex:0 0 auto;inline-size:28px;block-size:28px;border:0;
 border-radius:var(--r-sm);background:transparent;color:var(--fg-subtle);cursor:pointer}
@@ -992,7 +992,7 @@ background:var(--bg-elevated);box-shadow:var(--shadow-sm);opacity:0;transition:o
 .apex-fu__list[data-layout="grid"] .apex-fu__x:focus-visible{opacity:1}
 
 /* ─── breadcrumb ───────────────────────────────────────── */
-.apex-bc{--bc-fg:var(--fg-muted);--bc-active:var(--fg-default);--bc-hover:var(--accent-primary);
+.apex-bc{--bc-fg:var(--fg-muted);--bc-active:var(--fg-default);--bc-hover:var(--accent-primary-text);
 --bc-sep:var(--fg-subtle);--bc-gap:8px;--bc-bg:transparent;--bc-pad:0px;--bc-radius:var(--r-md);--bc-size:13.5px;
 padding:var(--bc-pad);background:var(--bc-bg);border-radius:var(--bc-radius);font-family:var(--font-sans)}
 .apex-bc[data-size="sm"]{--bc-size:12.5px;--bc-gap:6px}
@@ -1080,7 +1080,7 @@ transform:var(--dock-child-t,none)}
 
 /* ─── mega menu ────────────────────────────────────────── */
 .apex-mega{--mega-bg:var(--bg-surface);--mega-panel-bg:var(--bg-elevated);--mega-border:var(--border-default);
---mega-radius:var(--r-md);--mega-pad:6px;--mega-active:var(--accent-primary);--mega-colw:190px;--mega-cardw:150px;
+--mega-radius:var(--r-md);--mega-pad:6px;--mega-active:var(--accent-primary-text);--mega-colw:190px;--mega-cardw:150px;
 position:relative;display:flex;align-items:center;gap:10px;padding:var(--mega-pad);
 background:var(--mega-bg);border:1px solid var(--mega-border);border-radius:var(--mega-radius);
 font-family:var(--font-sans)}
@@ -1135,7 +1135,7 @@ background:var(--bg-muted);flex:0 0 auto}
 .apex-mega__linktext strong{font-weight:550;color:inherit}
 .apex-mega__linktext em{font-style:normal;font-size:12px;color:var(--fg-subtle);line-height:1.45}
 .apex-mega__badge{margin-inline-start:auto;padding:1px 7px;border-radius:999px;
-background:color-mix(in oklch,var(--accent-primary) 15%,transparent);color:var(--accent-primary);font-size:10.5px}
+background:color-mix(in oklch,var(--accent-primary) 15%,transparent);color:var(--accent-primary-text);font-size:10.5px}
 .apex-mega__colfoot,.apex-mega__cta{display:inline-flex;align-items:center;gap:6px;margin-block-start:4px;
 color:var(--mega-active);font-size:13px;font-weight:600;text-decoration:none}
 .apex-mega__colfoot:hover,.apex-mega__cta:hover{text-decoration:none;opacity:.8}
@@ -1160,7 +1160,7 @@ padding-block-start:18px;border-block-start:1px solid var(--border-subtle)}
 --mnu-pad:6px;--mnu-w:240px;--mnu-maxh:none;
 --mnu-fg:var(--fg-default);--mnu-hover-bg:var(--bg-muted);--mnu-hover-fg:var(--mnu-fg);
 --mnu-label-fg:var(--fg-subtle);--mnu-icon:var(--fg-subtle);
---mnu-active-fg:var(--accent-primary);--mnu-active-bg:color-mix(in oklch,var(--accent-primary) 12%,transparent);
+--mnu-active-fg:var(--accent-primary-text);--mnu-active-bg:color-mix(in oklch,var(--accent-primary) 12%,transparent);
 display:flex;flex-direction:column;inline-size:var(--mnu-w);max-block-size:var(--mnu-maxh);
 padding:var(--mnu-pad);background:var(--mnu-bg);border:1px solid var(--mnu-border);
 border-radius:var(--mnu-radius);font-family:var(--font-sans);color:var(--mnu-fg)}
@@ -1200,13 +1200,13 @@ font-size:13.5px;text-align:start;text-decoration:none;cursor:pointer}
 .apex-mnu__text strong{font-weight:inherit}
 .apex-mnu__text em{font-style:normal;font-size:12px;color:var(--fg-subtle);line-height:1.45}
 .apex-mnu__badge{padding:1px 7px;border-radius:999px;font-size:10.5px;
-background:color-mix(in oklch,var(--accent-primary) 15%,transparent);color:var(--accent-primary)}
+background:color-mix(in oklch,var(--accent-primary) 15%,transparent);color:var(--accent-primary-text)}
 .apex-mnu__hint{font-family:var(--font-mono);font-size:11.5px;color:var(--fg-subtle)}
 
 /* ─── menubar ──────────────────────────────────────────── */
 .apex-mbar{--mbar-bg:var(--bg-surface);--mbar-border:var(--border-default);--mbar-radius:var(--r-md);
 --mbar-pad:6px;--mbar-fg:var(--fg-default);--mbar-hover-bg:var(--bg-muted);--mbar-hover-fg:var(--mbar-fg);
---mbar-open-bg:var(--bg-muted);--mbar-open-fg:var(--accent-primary);--mbar-icon:var(--fg-subtle);--mbar-size:13.5px;
+--mbar-open-bg:var(--bg-muted);--mbar-open-fg:var(--accent-primary-text);--mbar-icon:var(--fg-subtle);--mbar-size:13.5px;
 display:flex;align-items:center;gap:10px;padding:var(--mbar-pad);background:var(--mbar-bg);
 border:1px solid var(--mbar-border);border-radius:var(--mbar-radius);font-family:var(--font-sans)}
 .apex-mbar[data-size="sm"]{--mbar-size:12.5px;--mbar-pad:4px}
@@ -1656,12 +1656,12 @@ white-space:nowrap;vertical-align:middle}
 .apex-chp[data-size="sm"]{--apex-chip-size:24px;--apex-chip-fs:12px;--apex-chip-pad:0 9px;--apex-chip-gap:5px}
 .apex-chp[data-size="lg"]{--apex-chip-size:38px;--apex-chip-fs:14.5px;--apex-chip-pad:0 15px;--apex-chip-gap:8px}
 .apex-chp[data-severity="neutral"]{--apex-chip-ink:var(--fg-default)}
-.apex-chp[data-severity="primary"]{--apex-chip-ink:var(--accent-primary)}
+.apex-chp[data-severity="primary"]{--apex-chip-ink:var(--accent-primary-text)}
 .apex-chp[data-severity="secondary"]{--apex-chip-ink:var(--fg-subtle)}
 .apex-chp[data-severity="success"]{--apex-chip-ink:var(--accent-success)}
 .apex-chp[data-severity="warn"]{--apex-chip-ink:var(--accent-warning)}
 .apex-chp[data-severity="danger"]{--apex-chip-ink:var(--accent-danger)}
-.apex-chp[data-severity="info"]{--apex-chip-ink:var(--accent-info,var(--accent-primary))}
+.apex-chp[data-severity="info"]{--apex-chip-ink:var(--accent-info,var(--accent-primary-text))}
 .apex-chp[data-severity="contrast"]{--apex-chip-ink:var(--fg-default)}
 .apex-chp[data-variant="solid"]{--apex-chip-bg:var(--apex-chip-ink);--apex-chip-fg:var(--bg-surface)}
 /* the tinted variants darken the ink: an accent at full strength over its own
@@ -2021,7 +2021,7 @@ color:var(--fg-muted);font-size:10.5px;font-weight:650;letter-spacing:.02em}
 color:var(--fg-subtle);font-size:11.5px}
 .apex-kb__chip{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
 .apex-kb__chip .apex-icon{--apex-icon-size:14px}
-.apex-kb__note{color:var(--fg-subtle)}
+.apex-kb__note{color:var(--fg-help)}
 .apex-kb__prio{padding:2px 6px;border-radius:var(--r-sm);font-size:10.5px;font-weight:700;
 text-transform:uppercase;letter-spacing:.04em;
 background:color-mix(in oklch,var(--fg-default) 10%,transparent);color:var(--fg-muted)}
@@ -2033,7 +2033,7 @@ background:color-mix(in oklch,var(--accent-warning) 18%,transparent);
 color:color-mix(in oklch,var(--accent-warning) 82%,#000)}
 .apex-kb__prio[data-prio="low"],.apex-kb__prio[data-prio="p3"],.apex-kb__prio[data-prio="p4"]{
 background:color-mix(in oklch,var(--accent-primary) 13%,transparent);
-color:color-mix(in oklch,var(--accent-primary) 84%,#000)}
+color:color-mix(in oklch,var(--accent-primary-text) 84%,#000)}
 .apex-kb__who{display:flex;align-items:center;gap:-2px;margin-inline-start:auto}
 .apex-kb__who>*+*{margin-inline-start:-6px}
 .apex-kb__more{padding-inline-start:8px;font-size:11px;font-weight:650}
@@ -2268,7 +2268,7 @@ font-family:var(--font-sans)}
 .apex-tbar__region[data-region="end"]{flex:1 0 0;justify-content:flex-end}
 
 /* ─── tabs ─────────────────────────────────────────────── */
-.apex-tabs{--apex-tabs-active:var(--accent-primary);--apex-tabs-indicator:var(--apex-tabs-active);--apex-tabs-fg:var(--fg-muted);
+.apex-tabs{--apex-tabs-active:var(--accent-primary);--apex-tabs-active-fg:var(--accent-primary-text);--apex-tabs-indicator:var(--apex-tabs-active);--apex-tabs-fg:var(--fg-muted);
 --apex-tabs-strip-bg:transparent;--apex-tabs-border:var(--border-default);--apex-tabs-radius:var(--r-md);--apex-tabs-pad:18px;
 --apex-tabs-strip-w:180px;--apex-tabs-fs:14px;--apex-tabs-tab-y:11px;--apex-tabs-tab-x:16px;
 display:flex;flex-direction:column;min-width:0;font-family:var(--font-sans);color:var(--fg-default)}
@@ -2302,7 +2302,7 @@ cursor:pointer;white-space:nowrap;position:relative;transition:color var(--dur-f
 .apex-tabs__tab:hover:not(:disabled){color:var(--fg-default)}
 .apex-tabs__tab:disabled{opacity:.45;cursor:not-allowed}
 .apex-tabs__tab:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--apex-tabs-active);border-radius:var(--r-sm)}
-.apex-tabs__tab[data-on="true"]{color:var(--apex-tabs-active)}
+.apex-tabs__tab[data-on="true"]{color:var(--apex-tabs-active-fg,var(--apex-tabs-active))}
 .apex-tabs__label{min-width:0;overflow:hidden;text-overflow:ellipsis}
 
 /* the badge reuses the data-table badge tones */
@@ -2362,7 +2362,7 @@ inline-size var(--dur-mid) var(--ease-out),block-size var(--dur-mid) var(--ease-
 /* overflow controls appear only when the strip actually overflows */
 .apex-tabs__scroll{display:grid;place-items:center;flex:0 0 auto;inline-size:30px;block-size:30px;
 border:0;background:var(--bg-surface);color:var(--fg-muted);cursor:pointer;padding:0;border-radius:var(--r-sm)}
-.apex-tabs__scroll:hover{color:var(--accent-primary);background:var(--bg-muted)}
+.apex-tabs__scroll:hover{color:var(--accent-primary-text);background:var(--bg-muted)}
 .apex-tabs__scroll:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .apex-tabs[data-vertical="true"] .apex-tabs__scroll{inline-size:100%;block-size:24px}
 
@@ -2404,7 +2404,7 @@ display:inline-flex;align-items:center;justify-content:center;gap:7px;position:r
 .apex-btn__txt{display:block}
 
 /* severities */
-.apex-btn[data-severity="primary"]{--apex-btn-color:var(--accent-primary);--apex-btn-hover:var(--accent-primary-hover);--apex-btn-label:#fff;--apex-btn-tint:color-mix(in srgb,var(--accent-primary) 10%,transparent)}
+.apex-btn[data-severity="primary"]{--apex-btn-color:var(--accent-primary);--apex-btn-ink:var(--accent-primary-text);--apex-btn-hover:var(--accent-primary-hover);--apex-btn-label:#fff;--apex-btn-tint:color-mix(in srgb,var(--accent-primary) 10%,transparent)}
 .apex-btn[data-severity="secondary"]{--apex-btn-color:var(--fg-muted);--apex-btn-hover:var(--fg-default);--apex-btn-label:#fff;--apex-btn-tint:var(--bg-muted)}
 .apex-btn[data-severity="success"]{--apex-btn-color:var(--accent-success);--apex-btn-hover:var(--apex-green-600);--apex-btn-label:#fff;--apex-btn-tint:color-mix(in srgb,var(--accent-success) 12%,transparent)}
 .apex-btn[data-severity="info"]{--apex-btn-color:var(--apex-blue-400);--apex-btn-hover:var(--apex-blue-500);--apex-btn-label:#fff;--apex-btn-tint:color-mix(in srgb,var(--apex-blue-400) 12%,transparent)}
@@ -2416,11 +2416,11 @@ display:inline-flex;align-items:center;justify-content:center;gap:7px;position:r
 /* variants */
 .apex-btn[data-variant="solid"]{background:var(--apex-btn-color);color:var(--apex-btn-label);border-color:var(--apex-btn-color)}
 .apex-btn[data-variant="solid"]:hover:not(:disabled){background:var(--apex-btn-hover);border-color:var(--apex-btn-hover)}
-.apex-btn[data-variant="outlined"]{background:transparent;color:var(--apex-btn-color);border-color:color-mix(in srgb,var(--apex-btn-color) 45%,transparent)}
+.apex-btn[data-variant="outlined"]{background:transparent;color:var(--apex-btn-ink,var(--apex-btn-color));border-color:color-mix(in srgb,var(--apex-btn-color) 45%,transparent)}
 .apex-btn[data-variant="outlined"]:hover:not(:disabled){background:var(--apex-btn-tint);border-color:var(--apex-btn-color)}
-.apex-btn[data-variant="text"]{background:transparent;color:var(--apex-btn-color);border-color:transparent}
+.apex-btn[data-variant="text"]{background:transparent;color:var(--apex-btn-ink,var(--apex-btn-color));border-color:transparent}
 .apex-btn[data-variant="text"]:hover:not(:disabled){background:var(--apex-btn-tint)}
-.apex-btn[data-variant="link"]{background:transparent;color:var(--apex-btn-color);border-color:transparent;padding-inline:4px;text-decoration:none}
+.apex-btn[data-variant="link"]{background:transparent;color:var(--apex-btn-ink,var(--apex-btn-color));border-color:transparent;padding-inline:4px;text-decoration:none}
 .apex-btn[data-variant="link"]:hover:not(:disabled){color:var(--apex-btn-hover)}
 /* secondary outlined keeps the neutral chrome the rest of the library uses */
 .apex-btn[data-severity="secondary"][data-variant="outlined"]{background:var(--bg-surface);color:var(--fg-default);border-color:var(--border-default)}
@@ -2658,7 +2658,7 @@ background:var(--apex-fieldset-bg);font-family:var(--font-sans);color:var(--fg-d
 .apex-fs[data-align="end"] .apex-fs__legend{margin-inline-start:auto;margin-inline-end:8px}
 .apex-fs__label{display:inline-flex;align-items:center;gap:7px;padding:2px 8px;border:0;background:var(--apex-fieldset-legend-bg);color:var(--apex-fieldset-legend-fg);font:inherit;font-size:var(--apex-fieldset-fs);font-weight:600;letter-spacing:-.005em;border-radius:var(--r-sm)}
 button.apex-fs__label{cursor:pointer;transition:color var(--dur-fast)}
-button.apex-fs__label:hover{color:var(--accent-primary)}
+button.apex-fs__label:hover{color:var(--accent-primary-text)}
 button.apex-fs__label:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 button.apex-fs__label:disabled{cursor:not-allowed}
 .apex-fs__toggle{display:grid;place-items:center;color:var(--fg-subtle);transition:transform var(--dur-mid) var(--ease-out)}
@@ -2802,7 +2802,7 @@ display:flex;flex-direction:column;gap:var(--apex-accordion-gap);font-family:var
 .apex-tt .apex-dt__global{position:static;margin:0;border-radius:var(--r-md);background:var(--bg-surface);min-inline-size:200px;margin-inline-start:auto}
 
 /* ─── tree ─────────────────────────────────────────────── */
-.apex-tr{--apex-tree-indent:20px;--apex-tree-hover:var(--bg-muted);--apex-tree-sel-bg:color-mix(in srgb,var(--accent-primary) 12%,transparent);--apex-tree-sel-fg:var(--accent-primary);--apex-tree-icon:var(--fg-subtle);--apex-tree-radius:var(--r-sm);
+.apex-tr{--apex-tree-indent:20px;--apex-tree-hover:var(--bg-muted);--apex-tree-sel-bg:color-mix(in srgb,var(--accent-primary) 12%,transparent);--apex-tree-sel-fg:var(--accent-primary-text);--apex-tree-icon:var(--fg-subtle);--apex-tree-radius:var(--r-sm);
 display:flex;flex-direction:column;font-family:var(--font-sans);color:var(--fg-default);min-width:0}
 .apex-tr[data-bordered="true"]{border:1px solid var(--border-default);border-radius:var(--r-md);background:var(--bg-surface);overflow:hidden}
 .apex-tr__head{display:flex;align-items:center;gap:10px;padding:9px 12px;border-block-end:1px solid var(--border-default);background:var(--bg-subtle)}
@@ -2830,7 +2830,7 @@ display:flex;flex-direction:column;font-family:var(--font-sans);color:var(--fg-d
 .apex-tr__row[data-drop="inside"]{box-shadow:inset 0 0 0 2px var(--accent-primary)}
 .apex-tr__row[draggable="true"]{cursor:grab}
 .apex-tr__empty{display:grid;place-items:center;gap:8px;padding:36px 16px;color:var(--fg-subtle);font-size:13px;text-align:center}
-.apex-tr__overlay{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg-surface) 72%,transparent);color:var(--accent-primary);z-index:5}
+.apex-tr__overlay{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg-surface) 72%,transparent);color:var(--accent-primary-text);z-index:5}
 
 /* ─── progress bar ─────────────────────────────────────── */
 .apex-pb{--apex-pb-h:8px;--apex-pb-track:var(--bg-muted);--apex-pb-fill:var(--accent-primary);--apex-pb-radius:var(--r-full);
@@ -2916,7 +2916,7 @@ display:flex;font-family:var(--font-sans);color:var(--fg-default);min-width:0}
 /* ─── pick list ────────────────────────────────────────── */
 .apex-pl{--apex-pl-border:var(--border-default);--apex-pl-border-w:1px;--apex-pl-radius:var(--r-md);
 --apex-pl-head-bg:var(--bg-subtle);--apex-pl-head-fg:var(--fg-muted);--apex-pl-list-bg:var(--bg-surface);--apex-pl-item-fg:var(--fg-default);
---apex-pl-sel-bg:color-mix(in srgb,var(--accent-primary) 12%,transparent);--apex-pl-sel-fg:var(--accent-primary);--apex-pl-sel-border:var(--accent-primary);--apex-pl-gap:12px;
+--apex-pl-sel-bg:color-mix(in srgb,var(--accent-primary) 12%,transparent);--apex-pl-sel-fg:var(--accent-primary-text);--apex-pl-sel-border:var(--accent-primary);--apex-pl-gap:12px;
 display:flex;align-items:stretch;gap:var(--apex-pl-gap);font-family:var(--font-sans);min-width:0}
 .apex-pl[data-stacked="true"]{flex-direction:column;align-items:stretch}
 .apex-pl[data-disabled="true"]{opacity:.62}
@@ -2945,7 +2945,7 @@ display:flex;align-items:stretch;gap:var(--apex-pl-gap);font-family:var(--font-s
 .apex-pl[data-stacked="true"] .apex-pl__transfer button:nth-child(1) .apex-icon,.apex-pl[data-stacked="true"] .apex-pl__transfer button:nth-child(2) .apex-icon{transform:rotate(90deg)}
 .apex-pl[data-stacked="true"] .apex-pl__transfer button:nth-child(3) .apex-icon,.apex-pl[data-stacked="true"] .apex-pl__transfer button:nth-child(4) .apex-icon{transform:rotate(90deg)}
 .apex-pl__ctrls button,.apex-pl__transfer button{display:grid;place-items:center;inline-size:32px;block-size:32px;border:1px solid var(--apex-pl-border);border-radius:var(--r-sm);background:var(--bg-surface);color:var(--fg-muted);cursor:pointer;padding:0;transition:color var(--dur-fast),border-color var(--dur-fast),background var(--dur-fast)}
-.apex-pl__ctrls button:hover:not(:disabled),.apex-pl__transfer button:hover:not(:disabled){border-color:var(--accent-primary);color:var(--accent-primary);background:color-mix(in srgb,var(--accent-primary) 8%,transparent)}
+.apex-pl__ctrls button:hover:not(:disabled),.apex-pl__transfer button:hover:not(:disabled){border-color:var(--accent-primary);color:var(--accent-primary-text);background:color-mix(in srgb,var(--accent-primary) 8%,transparent)}
 .apex-pl__ctrls button:disabled,.apex-pl__transfer button:disabled{opacity:.4;cursor:not-allowed}
 .apex-pl__ctrls button:focus-visible,.apex-pl__transfer button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 @media (max-width:620px){.apex-pl{flex-direction:column}.apex-pl__panel{flex:0 0 auto}.apex-pl__ctrls,.apex-pl__transfer{flex-direction:row;justify-content:center}}
@@ -2990,7 +2990,7 @@ font-family:var(--font-sans);color:var(--fg-default);overflow:auto;padding:6px 2
 .apex-oc__sub{font-size:11.5px;color:currentColor;opacity:.62}
 .apex-oc__toggle{position:absolute;inset-block-end:calc(-1 * (var(--apex-oc-level) + 22px) / 2);inset-inline-start:50%;transform:translateX(-50%);display:grid;place-items:center;inline-size:22px;block-size:22px;border:1px solid var(--border-default);border-radius:var(--r-full);background:var(--bg-surface);color:var(--fg-muted);cursor:pointer;padding:0;z-index:2;box-shadow:0 0 0 3px var(--bg-surface)}
 [dir="rtl"] .apex-oc__toggle{transform:translateX(50%)}
-.apex-oc__toggle:hover{border-color:var(--accent-primary);color:var(--accent-primary)}
+.apex-oc__toggle:hover{border-color:var(--accent-primary);color:var(--accent-primary-text)}
 .apex-oc__toggle:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 
 /* horizontal: the same three strokes, rotated a quarter turn */
@@ -3019,7 +3019,7 @@ font-family:var(--font-sans);color:var(--fg-default);overflow:auto;padding:6px 2
 .apex-dv__switch:only-child,.apex-dv__caption+.apex-dv__switch{margin-inline-start:auto}
 .apex-dv__switch button{display:grid;place-items:center;inline-size:28px;block-size:26px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--fg-muted);cursor:pointer;padding:0}
 .apex-dv__switch button:hover{color:var(--fg-default)}
-.apex-dv__switch button[data-on="true"]{background:var(--bg-surface);color:var(--accent-primary);box-shadow:var(--shadow-xs)}
+.apex-dv__switch button[data-on="true"]{background:var(--bg-surface);color:var(--accent-primary-text);box-shadow:var(--shadow-xs)}
 .apex-dv__switch button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .apex-dv__main{position:relative;min-width:0}
 .apex-dv__items{display:flex;flex-direction:column}
@@ -3032,7 +3032,7 @@ font-family:var(--font-sans);color:var(--fg-default);overflow:auto;padding:6px 2
 .apex-dv__skelmedia{inline-size:64px;block-size:64px;border-radius:var(--r-sm);flex:0 0 auto}
 .apex-dv__skellines{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-width:0}
 .apex-dv__empty{display:grid;place-items:center;gap:8px;padding:48px 16px;color:var(--fg-subtle);text-align:center;font-size:13.5px}
-.apex-dv__overlay{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg-surface) 72%,transparent);color:var(--accent-primary);z-index:5}
+.apex-dv__overlay{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg-surface) 72%,transparent);color:var(--accent-primary-text);z-index:5}
 .apex-dv .apex-pager{border-block-start:1px solid var(--border-default)}
 
 /* ─── data table ───────────────────────────────────────── */
@@ -3045,7 +3045,7 @@ display:flex;flex-direction:column;gap:0;font-family:var(--font-sans);color:var(
 
 .apex-dt__bar{display:flex;align-items:center;gap:12px;padding:11px 14px;border-block-end:1px solid var(--apex-dt-border);background:var(--bg-surface);flex-wrap:wrap}
 .apex-dt__caption{margin:0;font-size:14px;font-weight:600}
-.apex-dt__count{margin-inline-start:auto;font-size:12px;font-weight:600;color:var(--accent-primary);background:color-mix(in srgb,var(--apex-dt-sel) 12%,transparent);padding:4px 10px;border-radius:var(--r-full)}
+.apex-dt__count{margin-inline-start:auto;font-size:12px;font-weight:600;color:var(--accent-primary-text);background:color-mix(in srgb,var(--apex-dt-sel) 12%,transparent);padding:4px 10px;border-radius:var(--r-full)}
 
 .apex-dt__main{position:relative;min-width:0;display:flex;flex-direction:column}
 .apex-dt[data-flexible="true"] .apex-dt__main{flex:1 1 auto;min-block-size:0}
@@ -3060,7 +3060,7 @@ display:flex;flex-direction:column;gap:0;font-family:var(--font-sans);color:var(
 .apex-dt__sort:hover{color:var(--fg-default)}
 .apex-dt__sort:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--r-xs)}
 .apex-dt__arrow{color:var(--fg-subtle);transition:color var(--dur-fast)}
-.apex-dt__arrow[data-active="true"]{color:var(--accent-primary)}
+.apex-dt__arrow[data-active="true"]{color:var(--accent-primary-text)}
 .apex-dt__rank{display:grid;place-items:center;min-inline-size:15px;block-size:15px;padding-inline:3px;border-radius:var(--r-full);background:var(--accent-primary);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:0}
 
 .apex-dt__table tbody td,.apex-dt__table tfoot td{padding:var(--apex-dt-pad-y) var(--apex-dt-pad-x);vertical-align:middle;color:var(--fg-default)}
@@ -3103,9 +3103,9 @@ display:flex;flex-direction:column;gap:0;font-family:var(--font-sans);color:var(
 .apex-dtf__x:hover{color:var(--accent-danger);background:var(--bg-muted)}
 .apex-dtf__menu{position:relative;display:inline-flex;margin-inline-start:5px;vertical-align:middle}
 .apex-dtf__trigger{position:relative;display:grid;place-items:center;inline-size:24px;block-size:24px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--fg-subtle);cursor:pointer;padding:0}
-.apex-dtf__trigger:hover{color:var(--accent-primary);background:var(--bg-muted)}
+.apex-dtf__trigger:hover{color:var(--accent-primary-text);background:var(--bg-muted)}
 .apex-dtf__trigger:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.apex-dtf__trigger[data-on="true"]{color:var(--accent-primary)}
+.apex-dtf__trigger[data-on="true"]{color:var(--accent-primary-text)}
 .apex-dtf__badge{position:absolute;inset-block-start:-3px;inset-inline-end:-3px;min-inline-size:14px;block-size:14px;display:grid;place-items:center;border-radius:var(--r-full);background:var(--accent-primary);color:#fff;font-size:9px;font-weight:700;letter-spacing:0}
 .apex-dtf__pop{position:absolute;z-index:40;inset-block-start:calc(100% + 6px);inset-inline-start:0;inline-size:270px;background:var(--bg-elevated);border:1px solid var(--border-default);border-radius:var(--r-md);box-shadow:var(--shadow-md);padding:12px;display:flex;flex-direction:column;gap:8px;text-transform:none;letter-spacing:0;font-weight:400}
 .apex-dtf__rule{display:flex;flex-direction:column;gap:5px}
@@ -3121,7 +3121,7 @@ display:flex;flex-direction:column;gap:0;font-family:var(--font-sans);color:var(
 .apex-dtf__anyof-opt{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.35;cursor:pointer}
 .apex-dtf__anyof-opt input{inline-size:14px;block-size:14px;margin:0;accent-color:var(--accent-primary);cursor:pointer}
 .apex-dtf__op{align-self:flex-start;font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.05em;padding:3px 7px;border:1px solid var(--border-default);border-radius:var(--r-sm);background:var(--bg-subtle);color:var(--fg-muted);outline:none}
-.apex-dtf__add{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent-primary);cursor:pointer;padding:2px 0}
+.apex-dtf__add{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent-primary-text);cursor:pointer;padding:2px 0}
 .apex-dtf__actions{display:flex;justify-content:flex-end;gap:6px;padding-block-start:4px;border-block-start:1px solid var(--border-subtle)}
 
 /* row groups */
@@ -3137,7 +3137,7 @@ display:flex;flex-direction:column;gap:0;font-family:var(--font-sans);color:var(
 .apex-dt__editcol{inline-size:auto;white-space:nowrap;padding-inline:8px!important;text-align:center!important}
 .apex-dt__rowbtn{display:inline-grid;place-items:center;inline-size:28px;block-size:28px;border:1px solid transparent;border-radius:var(--r-sm);background:transparent;color:var(--fg-subtle);cursor:pointer;padding:0;opacity:.5;transition:opacity var(--dur-fast),color var(--dur-fast),background var(--dur-fast)}
 .apex-dt__table tbody tr:hover .apex-dt__rowbtn{opacity:1}
-.apex-dt__rowbtn:hover{color:var(--accent-primary);background:var(--bg-muted)}
+.apex-dt__rowbtn:hover{color:var(--accent-primary-text);background:var(--bg-muted)}
 .apex-dt__rowbtn:focus-visible{outline:none;box-shadow:var(--focus-ring);opacity:1}
 .apex-dt__rowbtn[data-tone]{opacity:1}
 .apex-dt__rowbtn[data-tone="save"]{color:var(--accent-success);background:color-mix(in srgb,var(--accent-success) 12%,transparent)}
@@ -3157,9 +3157,9 @@ td[data-numeric="true"] .apex-dte__ctl{font-family:var(--font-mono);text-align:e
 
 .apex-dt__expcol{inline-size:42px;padding-inline:6px!important;text-align:center!important}
 .apex-dt__exp{display:grid;place-items:center;inline-size:28px;block-size:28px;margin-inline:auto;border:0;border-radius:var(--r-sm);background:transparent;color:var(--fg-subtle);cursor:pointer;padding:0;transition:color var(--dur-fast),background var(--dur-fast)}
-.apex-dt__exp:hover{color:var(--accent-primary);background:var(--bg-muted)}
+.apex-dt__exp:hover{color:var(--accent-primary-text);background:var(--bg-muted)}
 .apex-dt__exp:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.apex-dt__exp[data-on="true"]{color:var(--accent-primary)}
+.apex-dt__exp[data-on="true"]{color:var(--accent-primary-text)}
 .apex-dt__table tbody tr[data-expanded="true"]{--apex-dt-row-bg:color-mix(in srgb,var(--accent-primary) 6%,var(--bg-surface));background:var(--apex-dt-row-bg)}
 .apex-dt__table tbody tr[data-expanded="true"] td{border-block-end-color:transparent}
 .apex-dt__detail>td{padding:0!important;background:var(--bg-subtle);border-block-end:1px solid var(--apex-dt-border)}
@@ -3171,9 +3171,9 @@ td[data-numeric="true"] .apex-dte__ctl{font-family:var(--font-mono);text-align:e
 .apex-dt__lockcol .apex-icon{color:var(--fg-subtle)}
 .apex-dt__lock{display:grid;place-items:center;inline-size:28px;block-size:28px;margin-inline:auto;border:1px solid transparent;border-radius:var(--r-sm);background:transparent;color:var(--fg-subtle);cursor:pointer;padding:0;opacity:.45;transition:opacity var(--dur-fast),color var(--dur-fast),background var(--dur-fast),border-color var(--dur-fast)}
 .apex-dt__table tbody tr:hover .apex-dt__lock,.apex-dt__lock:focus-visible{opacity:1}
-.apex-dt__lock:hover{color:var(--accent-primary);background:var(--bg-muted)}
+.apex-dt__lock:hover{color:var(--accent-primary-text);background:var(--bg-muted)}
 .apex-dt__lock:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.apex-dt__lock[data-on="true"]{opacity:1;color:var(--accent-primary);background:color-mix(in srgb,var(--accent-primary) 12%,transparent);border-color:color-mix(in srgb,var(--accent-primary) 28%,transparent)}
+.apex-dt__lock[data-on="true"]{opacity:1;color:var(--accent-primary-text);background:color-mix(in srgb,var(--accent-primary) 12%,transparent);border-color:color-mix(in srgb,var(--accent-primary) 28%,transparent)}
 .apex-dt__gutter{inline-size:46px;padding-inline:14px!important;text-align:start}
 .apex-dt__gutter .apex-cb__box,.apex-dt__gutter .apex-radio__dot{cursor:pointer}
 .apex-dt__gutter .apex-radio__dot[data-on="true"]{border-color:var(--accent-primary);border-width:5px}
@@ -3235,7 +3235,7 @@ td[data-numeric="true"] .apex-dte__ctl{font-family:var(--font-mono);text-align:e
 
 /* badges in cells */
 .apex-dt__badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:var(--r-full);font-size:11.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;background:var(--bg-muted);color:var(--fg-muted)}
-.apex-dt__badge[data-tone="primary"]{background:color-mix(in srgb,var(--accent-primary) 14%,transparent);color:var(--accent-primary)}
+.apex-dt__badge[data-tone="primary"]{background:color-mix(in srgb,var(--accent-primary) 14%,transparent);color:var(--accent-primary-text)}
 .apex-dt__badge[data-tone="success"]{background:color-mix(in srgb,var(--accent-success) 16%,transparent);color:var(--accent-success)}
 .apex-dt__badge[data-tone="warning"]{background:color-mix(in srgb,var(--accent-warning) 16%,transparent);color:var(--accent-warning)}
 .apex-dt__badge[data-tone="danger"]{background:color-mix(in srgb,var(--accent-danger) 14%,transparent);color:var(--apex-red-600)}
@@ -3245,7 +3245,7 @@ td[data-numeric="true"] .apex-dte__ctl{font-family:var(--font-mono);text-align:e
 .apex-dt__empty td{padding:44px 16px!important;text-align:center;color:var(--fg-subtle)}
 .apex-dt__empty td>*{display:block;margin-inline:auto}
 .apex-dt__empty span{margin-block-start:8px;font-size:13.5px}
-.apex-dt__overlay{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg-surface) 72%,transparent);backdrop-filter:blur(1px);color:var(--accent-primary);z-index:5}
+.apex-dt__overlay{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg-surface) 72%,transparent);backdrop-filter:blur(1px);color:var(--accent-primary-text);z-index:5}
 .apex-skel{display:block;block-size:11px;border-radius:var(--r-full);background:linear-gradient(90deg,var(--bg-muted) 25%,var(--bg-subtle) 50%,var(--bg-muted) 75%);background-size:200% 100%;animation:apex-shimmer 1.3s linear infinite}
 @keyframes apex-shimmer{to{background-position:-200% 0}}
 
@@ -3275,7 +3275,7 @@ td[data-numeric="true"] .apex-dte__ctl{font-family:var(--font-mono);text-align:e
 .apex-order__controls{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
 .apex-order[data-controls="top"] .apex-order__controls{flex-direction:row}
 .apex-order__btn{display:grid;place-items:center;inline-size:var(--apex-order-btn-size,34px);block-size:var(--apex-order-btn-size,34px);border:1px solid var(--apex-order-btn-border,var(--border-default));border-radius:var(--apex-order-btn-radius,var(--r-sm));background:var(--apex-order-btn-bg,var(--bg-surface));color:var(--apex-order-btn-fg,var(--fg-muted));cursor:pointer;padding:0;transition:background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast)}
-.apex-order__btn:hover:not(:disabled){border-color:var(--apex-order-btn-hover-border,var(--accent-primary));color:var(--apex-order-btn-hover-fg,var(--accent-primary));background:var(--apex-order-btn-hover-bg,var(--bg-subtle))}
+.apex-order__btn:hover:not(:disabled){border-color:var(--apex-order-btn-hover-border,var(--accent-primary));color:var(--apex-order-btn-hover-fg,var(--accent-primary-text));background:var(--apex-order-btn-hover-bg,var(--bg-subtle))}
 .apex-order__btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .apex-order__btn:disabled{opacity:.4;cursor:not-allowed}
 .apex-order__panel{flex:1 1 auto;min-width:0;border:1px solid var(--apex-order-panel-border,var(--border-default));border-radius:var(--apex-order-panel-radius,var(--r-md));background:var(--apex-order-panel-bg,var(--bg-surface));overflow:hidden}
@@ -3284,7 +3284,7 @@ td[data-numeric="true"] .apex-dte__ctl{font-family:var(--font-mono);text-align:e
 .apex-order__row{display:flex;align-items:center;gap:9px;padding-block:var(--apex-order-row-pad,9px);padding-inline:8px;font-size:var(--apex-order-row-fs,14px);color:var(--apex-order-row-fg,var(--fg-default));border-radius:var(--apex-order-row-radius,var(--r-sm));cursor:pointer;outline:none;border:1px solid transparent;transition:background var(--dur-fast),border-color var(--dur-fast),opacity var(--dur-fast)}
 .apex-order__row:hover{background:var(--apex-order-row-hover-bg,var(--bg-muted))}
 .apex-order__row:focus-visible{box-shadow:var(--focus-ring)}
-.apex-order__row[data-selected="true"]{background:var(--apex-order-row-selected-bg,color-mix(in srgb,var(--accent-primary) 10%,transparent));border-color:var(--apex-order-row-selected-border,color-mix(in srgb,var(--accent-primary) 30%,transparent));color:var(--apex-order-row-selected-fg,var(--accent-primary));font-weight:600}
+.apex-order__row[data-selected="true"]{background:var(--apex-order-row-selected-bg,color-mix(in srgb,var(--accent-primary) 10%,transparent));border-color:var(--apex-order-row-selected-border,color-mix(in srgb,var(--accent-primary) 30%,transparent));color:var(--apex-order-row-selected-fg,var(--accent-primary-text));font-weight:600}
 .apex-order__row[data-disabled="true"]{opacity:.45;cursor:not-allowed}
 .apex-order__row[data-dragging="true"]{opacity:.4}
 .apex-order__row[data-dragover="true"]{border-color:var(--apex-order-row-dragover-border,var(--accent-primary));background:var(--apex-order-row-dragover-bg,var(--bg-subtle))}
@@ -3352,7 +3352,7 @@ position:absolute;z-index:50;inset-block-start:calc(100% + 6px);list-style:none;
 .apex-dial__items{list-style:none;margin:0;padding:0;position:absolute;inset-block-start:0;inset-inline-start:0;inline-size:var(--apex-dial-btn);block-size:var(--apex-dial-btn);z-index:2}
 .apex-dial__item{position:absolute;inset:0;display:grid;place-items:center;transition:transform var(--dur-mid) var(--ease-spring),opacity var(--dur-fast) linear}
 .apex-dial__btn{inline-size:calc(var(--apex-dial-btn) - 6px);block-size:calc(var(--apex-dial-btn) - 6px);display:grid;place-items:center;border:1px solid var(--apex-dial-action-border,var(--border-default));border-radius:var(--apex-dial-action-radius,var(--r-full));background:var(--apex-dial-action-bg,var(--bg-surface));color:var(--apex-dial-action-fg,var(--fg-muted));cursor:pointer;box-shadow:var(--shadow-sm);padding:0;text-decoration:none;transition:background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast),box-shadow var(--dur-fast)}
-.apex-dial__btn:hover:not(:disabled){color:var(--apex-dial-action-hover-fg,var(--accent-primary));border-color:var(--apex-dial-action-hover-border,var(--accent-primary));box-shadow:var(--shadow-md)}
+.apex-dial__btn:hover:not(:disabled){color:var(--apex-dial-action-hover-fg,var(--accent-primary-text));border-color:var(--apex-dial-action-hover-border,var(--accent-primary));box-shadow:var(--shadow-md)}
 .apex-dial__btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .apex-dial__btn:disabled{opacity:.45;cursor:not-allowed}
 .apex-dial__item:hover .apex-dial__tip,.apex-dial__btn:focus-visible + .apex-dial__tip{opacity:1}
@@ -3381,7 +3381,7 @@ position:absolute;z-index:50;inset-block-start:calc(100% + 6px);list-style:none;
 /* A literal character on a stepper button, sized to sit like the icon it replaces. */
 .apex-stepper__glyph{font-size:var(--apex-stepper-glyph-fs,17px);font-weight:600;line-height:1}
 /* Button group help. Was .apex-field__msg, which coupled it to a component it has nothing to do with. */
-.apex-btngroup__help{margin:0;font-size:var(--apex-btngroup-help-fs,12.5px);line-height:1.45;color:var(--apex-btngroup-help-fg,var(--fg-subtle))}
+.apex-btngroup__help{margin:0;font-size:var(--apex-btngroup-help-fs,12.5px);line-height:1.45;color:var(--apex-btngroup-help-fg,var(--fg-help))}
 /* Visually hidden, still read aloud. Used where a control carries its own
    visible affordance but needs a name — the picker's hue and opacity
    tracks, for instance. */
@@ -3389,9 +3389,9 @@ position:absolute;z-index:50;inset-block-start:calc(100% + 6px);list-style:none;
 /* The "Add new" row. Pinned at the foot so a long list cannot scroll it
    out of reach, and ruled off so it reads as an action rather than as one
    more option. */
-.apex-pop__add{position:sticky;inset-block-end:-5px;z-index:1;display:flex;align-items:center;gap:9px;inline-size:100%;text-align:start;margin:3px -5px -5px;padding-block:9px;padding-inline:14px;border:0;border-block-start:1px solid var(--apex-pop-add-border,var(--border-subtle));background:var(--apex-pop-add-bg,var(--bg-elevated));font:inherit;font-size:13.5px;font-weight:600;color:var(--apex-pop-add-fg,var(--accent-primary));cursor:pointer}
+.apex-pop__add{position:sticky;inset-block-end:-5px;z-index:1;display:flex;align-items:center;gap:9px;inline-size:100%;text-align:start;margin:3px -5px -5px;padding-block:9px;padding-inline:14px;border:0;border-block-start:1px solid var(--apex-pop-add-border,var(--border-subtle));background:var(--apex-pop-add-bg,var(--bg-elevated));font:inherit;font-size:13.5px;font-weight:600;color:var(--apex-pop-add-fg,var(--accent-primary-text));cursor:pointer}
 .apex-pop__add:hover,.apex-pop__add[data-active="true"]{background:var(--apex-pop-add-hover-bg,var(--bg-muted))}
-.apex-pop__add .apex-icon{color:var(--apex-pop-add-icon,var(--apex-pop-add-fg,var(--accent-primary)))}
+.apex-pop__add .apex-icon{color:var(--apex-pop-add-icon,var(--apex-pop-add-fg,var(--accent-primary-text)))}
 
 /* ─── alert ────────────────────────────────────────────────
  * The animated figure is the reason this control looks the way it does, and
@@ -3498,8 +3498,8 @@ stroke-linejoin:round;stroke-dasharray:var(--len,120);stroke-dashoffset:0}
 inline-size:30px;block-size:30px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--apex-alert-close-fg,var(--fg-subtle));cursor:pointer}
 .apex-alert-close:hover{background:var(--apex-alert-close-hover-bg,var(--bg-muted));color:var(--fg-default)}
 
-.apex-alert-footnote{margin:14px 0 0;font-size:var(--t-sm);color:var(--apex-alert-footnote-fg,var(--fg-subtle))}
-.apex-alert-footnote a{color:var(--accent-primary)}
+.apex-alert-footnote{margin:14px 0 0;font-size:var(--t-sm);color:var(--apex-alert-footnote-fg,var(--fg-help))}
+.apex-alert-footnote a{color:var(--accent-primary-text)}
 
 /* The autoClose countdown, drawn rather than described — a bar that empties is
    read at a glance where "closing in 4s" has to be re-read every second. */
@@ -3538,7 +3538,7 @@ transform-origin:left;animation:apex-alert-countdown var(--apex-alert-life,3000m
 .apex-sched__gchip{display:inline-flex;align-items:center;gap:6px;block-size:30px;padding:0 12px;border-radius:var(--r-full);border:1px solid var(--border-default);background:var(--bg-surface);color:var(--fg-muted);font-family:inherit;font-size:var(--t-sm);font-weight:500;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
 .apex-sched__gchip:hover{border-color:var(--border-strong);color:var(--fg-default)}
 .apex-sched__gchip:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.apex-sched__gchip[aria-pressed="true"]{background:var(--apex-blue-50);border-color:color-mix(in srgb,var(--accent-primary) 40%,transparent);color:var(--accent-primary)}
+.apex-sched__gchip[aria-pressed="true"]{background:var(--apex-blue-50);border-color:color-mix(in srgb,var(--accent-primary) 40%,transparent);color:var(--accent-primary-text)}
 .apex-sched__ord{font-size:10px;font-weight:700;inline-size:16px;block-size:16px;border-radius:50%;display:grid;place-items:center;background:var(--accent-primary);color:#fff}
 .apex-sched__gfixed{display:inline-flex;align-items:center;gap:6px;block-size:30px;padding:0 12px;border-radius:var(--r-full);background:var(--bg-muted);color:var(--fg-subtle);font-size:var(--t-sm);font-weight:500}
 .apex-sched__arrow{color:var(--fg-subtle)}
@@ -3557,7 +3557,7 @@ transform-origin:left;animation:apex-alert-countdown var(--apex-alert-life,3000m
 .apex-sched__tier1 > div{flex-shrink:0;border-inline-end:1px solid var(--border-default);padding:7px 12px;font-weight:600;font-size:var(--t-sm);color:var(--fg-default);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .apex-sched__tier2 > div{flex-shrink:0;border-inline-end:1px solid var(--border-subtle);text-align:center;font-size:11px;color:var(--fg-muted);padding:5px 2px;display:flex;flex-direction:column;line-height:1.2}
 .apex-sched__wd{font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-subtle)}
-.apex-sched__tier2 > div[data-today="true"]{background:var(--apex-blue-50);color:var(--accent-primary);font-weight:700}
+.apex-sched__tier2 > div[data-today="true"]{background:var(--apex-blue-50);color:var(--accent-primary-text);font-weight:700}
 .apex-sched__rows{position:relative}
 .apex-sched__row{display:flex}
 .apex-sched__rowhead{position:sticky;inset-inline-start:0;z-index:3;inline-size:var(--apex-sched-leftw);flex-shrink:0;background:var(--bg-surface);border-inline-end:1px solid var(--border-default);border-block-end:1px solid var(--border-subtle);display:flex;align-items:center;gap:8px;padding:0 12px 0 10px}
@@ -3568,7 +3568,7 @@ transform-origin:left;animation:apex-alert-countdown var(--apex-alert-life,3000m
 .apex-sched__twirl::before{content:'';inline-size:6px;block-size:6px;border-inline-end:1.5px solid currentColor;border-block-end:1.5px solid currentColor;transform:rotate(-45deg);transition:transform var(--dur-fast) var(--ease-out)}
 .apex-sched__twirl[aria-expanded="true"]::before{transform:rotate(45deg)}
 .apex-sched__rhicon{flex-shrink:0;display:grid;place-items:center;color:var(--fg-muted)}
-.apex-sched__rowhead[data-group="true"] .apex-sched__rhicon{color:var(--accent-primary)}
+.apex-sched__rowhead[data-group="true"] .apex-sched__rhicon{color:var(--accent-primary-text)}
 .apex-sched__rhbody{min-inline-size:0;flex:1}
 .apex-sched__rhname{font-size:var(--t-sm);font-weight:500;color:var(--fg-default);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .apex-sched__rowhead[data-group="true"] .apex-sched__rhname{font-weight:600}
@@ -3601,7 +3601,7 @@ transform-origin:left;animation:apex-alert-countdown var(--apex-alert-life,3000m
 .apex-sched__cell[data-today="true"]{background:color-mix(in srgb,var(--accent-primary) 6%,transparent)}
 /* One --apex-sched-tone-ink per tone, background mixed from it: the accent tokens flip with
    the theme, where a fixed pale-plus-dark-text pair does not and goes unreadable. */
-.apex-sched__chip{--apex-sched-tone-ink:var(--accent-primary);display:flex;flex-direction:row;align-items:flex-start;gap:5px;border-radius:4px;padding:2px 6px;font-size:10px;line-height:1.2;cursor:pointer;border:0;border-inline-start:3px solid var(--apex-sched-tone-ink);background:color-mix(in srgb,var(--apex-sched-tone-ink) 12%,var(--bg-surface));color:var(--apex-sched-tone-ink);font-family:inherit;text-align:start;overflow:hidden;transition:filter var(--dur-fast) var(--ease-out)}
+.apex-sched__chip{--apex-sched-tone-ink:var(--accent-primary-text);display:flex;flex-direction:row;align-items:flex-start;gap:5px;border-radius:4px;padding:2px 6px;font-size:10px;line-height:1.2;cursor:pointer;border:0;border-inline-start:3px solid var(--apex-sched-tone-ink);background:color-mix(in srgb,var(--apex-sched-tone-ink) 12%,var(--bg-surface));color:var(--apex-sched-tone-ink);font-family:inherit;text-align:start;overflow:hidden;transition:filter var(--dur-fast) var(--ease-out)}
 .apex-sched__chip:hover{filter:brightness(.97)}
 .apex-sched__chip:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .apex-sched__chip[data-tone="success"]{--apex-sched-tone-ink:var(--accent-success)}
@@ -3628,7 +3628,7 @@ transform-origin:left;animation:apex-alert-countdown var(--apex-alert-life,3000m
 .apex-sched__popbody h4{margin:0 0 8px;font-size:var(--t-md);font-weight:600}
 .apex-sched__popmeta{display:grid;grid-template-columns:16px 1fr;gap:6px 8px;font-size:var(--t-sm);color:var(--fg-muted);align-items:center}
 .apex-sched__popmeta .apex-icon{color:var(--fg-subtle)}
-.apex-sched__poprec{display:flex;align-items:center;gap:6px;margin-block-start:10px;padding:8px 10px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--accent-primary) 12%,var(--bg-surface));color:var(--accent-primary);font-size:11px;font-weight:500}
+.apex-sched__poprec{display:flex;align-items:center;gap:6px;margin-block-start:10px;padding:8px 10px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--accent-primary) 12%,var(--bg-surface));color:var(--accent-primary-text);font-size:11px;font-weight:500}
 .apex-sched__popfoot{display:flex;gap:8px;padding:0 16px 14px}
 .apex-sched__ctx{position:fixed;z-index:1250;font-family:var(--font-sans);min-inline-size:210px;background:var(--bg-elevated);border:1px solid var(--border-default);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:4px;overflow:hidden}
 .apex-sched__ctxtime{padding:8px 10px 6px;font-size:11px;color:var(--fg-subtle);border-block-end:1px solid var(--border-subtle);margin-block-end:4px}
@@ -3683,7 +3683,7 @@ body[data-sched-dragging="true"]{cursor:grabbing !important;user-select:none !im
 .apex-calendar__bgspan{--apex-cal-tone-ink:var(--accent-success);background:color-mix(in srgb,var(--apex-cal-tone-ink) 14%,transparent)}
 .apex-calendar__bgspan[data-tone="warn"]{--apex-cal-tone-ink:var(--accent-warning)}
 .apex-calendar__bgspan[data-tone="danger"]{--apex-cal-tone-ink:var(--accent-danger)}
-.apex-calendar__bgspan[data-tone="info"]{--apex-cal-tone-ink:var(--accent-primary)}
+.apex-calendar__bgspan[data-tone="info"]{--apex-cal-tone-ink:var(--accent-primary-text)}
 .apex-calendar__bgspan[data-tone="neutral"]{--apex-cal-tone-ink:var(--fg-muted)}
 /* The bar, number and "+N more" layers paint ABOVE the cells, so they must not
    take the pointer: without this a click in the lower half of a cell hit an empty
@@ -3694,9 +3694,9 @@ body[data-sched-dragging="true"]{cursor:grabbing !important;user-select:none !im
 .apex-calendar__lanes{grid-auto-rows:var(--apex-cal-lane);align-content:start;gap:2px 0}
 .apex-calendar__num{grid-row:1;padding:4px 6px 2px;text-align:end;font-size:var(--t-sm);font-variant-numeric:tabular-nums;color:var(--fg-default);pointer-events:none}
 .apex-calendar__num[data-outside="true"]{color:var(--fg-subtle)}
-.apex-calendar__num[data-today="true"]{font-weight:700;color:var(--accent-primary)}
+.apex-calendar__num[data-today="true"]{font-weight:700;color:var(--accent-primary-text)}
 /* bars: one grid item per row segment, so the span IS the cell span */
-.apex-calendar__bar-ev{--apex-cal-tone-ink:var(--accent-primary);display:flex;align-items:center;gap:5px;min-inline-size:0;margin-inline:3px;padding:1px 7px;border-radius:var(--r-xs);background:var(--apex-cal-tone-ink);color:#fff;font-size:11px;line-height:18px;font-weight:500;text-align:start;border:0;cursor:pointer;overflow:hidden;white-space:nowrap;font-family:inherit}
+.apex-calendar__bar-ev{--apex-cal-tone-ink:var(--accent-primary-text);display:flex;align-items:center;gap:5px;min-inline-size:0;margin-inline:3px;padding:1px 7px;border-radius:var(--r-xs);background:var(--apex-cal-tone-ink);color:#fff;font-size:11px;line-height:18px;font-weight:500;text-align:start;border:0;cursor:pointer;overflow:hidden;white-space:nowrap;font-family:inherit}
 .apex-calendar__bar-ev[data-tone="success"]{--apex-cal-tone-ink:var(--accent-success)}
 .apex-calendar__bar-ev[data-tone="warn"]{--apex-cal-tone-ink:var(--accent-warning)}
 .apex-calendar__bar-ev[data-tone="danger"]{--apex-cal-tone-ink:var(--accent-danger)}
@@ -3714,7 +3714,7 @@ body[data-sched-dragging="true"]{cursor:grabbing !important;user-select:none !im
 .apex-calendar__time{color:var(--fg-muted);font-variant-numeric:tabular-nums;flex-shrink:0}
 .apex-calendar__evtitle{overflow:hidden;text-overflow:ellipsis;min-inline-size:0}
 .apex-calendar__more{margin-inline:5px;padding:1px 4px;border:0;border-radius:var(--r-xs);background:none;color:var(--fg-subtle);font-family:inherit;font-size:10px;font-weight:600;text-align:start;cursor:pointer}
-.apex-calendar__more:hover{background:var(--bg-muted);color:var(--accent-primary)}
+.apex-calendar__more:hover{background:var(--bg-muted);color:var(--accent-primary-text)}
 .apex-calendar__more:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .apex-scope-catch{position:fixed;inset:0;z-index:1200}
 .apex-calendar__pop{box-sizing:border-box;position:fixed;z-index:1201;inline-size:260px;max-block-size:320px;overflow:auto;background:var(--bg-elevated);border:1px solid var(--border-default);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:10px;font-family:var(--font-sans);display:flex;flex-direction:column;gap:2px}
@@ -3738,8 +3738,8 @@ body[data-sched-dragging="true"]{cursor:grabbing !important;user-select:none !im
 .apex-calendar__dayhead{padding:6px 4px;text-align:center;border-inline-start:1px solid var(--border-subtle);min-inline-size:0}
 .apex-calendar__dayhead em{display:block;font-style:normal;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-subtle)}
 .apex-calendar__dayhead b{display:block;font-size:var(--t-lg);font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg-default)}
-.apex-calendar__dayhead[data-today="true"] b{color:var(--accent-primary)}
-.apex-calendar__dayhead[data-today="true"] em{color:var(--accent-primary)}
+.apex-calendar__dayhead[data-today="true"] b{color:var(--accent-primary-text)}
+.apex-calendar__dayhead[data-today="true"] em{color:var(--accent-primary-text)}
 /* the all-day strip IS a one-row month matrix, so it reuses the bar layers */
 .apex-calendar__allday{flex:0 0 auto;display:grid;grid-template-columns:var(--apex-cal-gutter) var(--apex-cal-cols);border-block-end:1px solid var(--border-default);background:var(--bg-subtle);min-block-size:26px}
 .apex-calendar__alllabel{grid-row:1;display:flex;align-items:center;justify-content:flex-end;padding:4px 8px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-subtle)}
@@ -3757,7 +3757,7 @@ body[data-sched-dragging="true"]{cursor:grabbing !important;user-select:none !im
 .apex-calendar__tgbg[data-tone="warn"]{--apex-cal-tone-ink:var(--accent-warning)}
 .apex-calendar__tgbg[data-tone="danger"]{--apex-cal-tone-ink:var(--accent-danger)}
 .apex-calendar__tgbg[data-tone="neutral"]{--apex-cal-tone-ink:var(--fg-muted)}
-.apex-calendar__block{--apex-cal-tone-ink:var(--accent-primary);position:absolute;overflow:hidden;border-radius:var(--r-xs);border:1px solid color-mix(in srgb,#000 12%,var(--apex-cal-tone-ink));background:var(--apex-cal-tone-ink);color:#fff;padding:2px 5px;font-size:11px;line-height:1.25;text-align:start;font-family:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(8,12,20,.16)}
+.apex-calendar__block{--apex-cal-tone-ink:var(--accent-primary-text);position:absolute;overflow:hidden;border-radius:var(--r-xs);border:1px solid color-mix(in srgb,#000 12%,var(--apex-cal-tone-ink));background:var(--apex-cal-tone-ink);color:#fff;padding:2px 5px;font-size:11px;line-height:1.25;text-align:start;font-family:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(8,12,20,.16)}
 .apex-calendar__block[data-tone="success"]{--apex-cal-tone-ink:var(--accent-success)}
 .apex-calendar__block[data-tone="warn"]{--apex-cal-tone-ink:var(--accent-warning)}
 .apex-calendar__block[data-tone="danger"]{--apex-cal-tone-ink:var(--accent-danger)}
@@ -3791,7 +3791,7 @@ body[data-sched-dragging="true"]{cursor:grabbing !important;user-select:none !im
 .apex-calendar__litem:hover{background:var(--bg-subtle)}
 .apex-calendar__litem:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .apex-calendar__ltime{color:var(--fg-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.apex-calendar__ldot{--apex-cal-tone-ink:var(--accent-primary);inline-size:10px;block-size:10px;border-radius:50%;background:var(--apex-cal-tone-ink)}
+.apex-calendar__ldot{--apex-cal-tone-ink:var(--accent-primary-text);inline-size:10px;block-size:10px;border-radius:50%;background:var(--apex-cal-tone-ink)}
 .apex-calendar__ldot[data-tone="success"]{--apex-cal-tone-ink:var(--accent-success)}
 .apex-calendar__ldot[data-tone="warn"]{--apex-cal-tone-ink:var(--accent-warning)}
 .apex-calendar__ldot[data-tone="danger"]{--apex-cal-tone-ink:var(--accent-danger)}
@@ -3820,7 +3820,7 @@ body[data-cal-dragging="resize"]{cursor:ns-resize !important;user-select:none !i
 .apex-scope h4{margin:0 0 2px;font-size:var(--t-sm);font-weight:600;color:var(--fg-default)}
 .apex-scope p{margin:0 0 6px;font-size:12px;color:var(--fg-muted)}
 .apex-scope button{padding:7px 10px;border:1px solid var(--border-default);border-radius:var(--r-sm);background:var(--bg-surface);color:var(--fg-default);font-family:inherit;font-size:var(--t-sm);text-align:start;cursor:pointer}
-.apex-scope button:hover{border-color:var(--accent-primary);color:var(--accent-primary)}
+.apex-scope button:hover{border-color:var(--accent-primary);color:var(--accent-primary-text)}
 .apex-scope button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .apex-scope button[data-cancel="true"]{border:0;background:none;color:var(--fg-subtle);text-align:center;padding-block:4px}
 /* the editor's field grid — two columns, with full-width rows for the long ones */
@@ -4072,10 +4072,10 @@ font-size:1em;font-style:normal;letter-spacing:normal}
 background:var(--bg-muted);color:var(--fg-default);
 font-family:var(--font-mono);font-size:.9em;font-weight:400;letter-spacing:normal}
 
-.apex-ed__host .ProseMirror a{color:var(--accent-primary);text-decoration:underline;
+.apex-ed__host .ProseMirror a{color:var(--accent-primary-text);text-decoration:underline;
 text-underline-offset:2px;font-weight:inherit;letter-spacing:normal}
 
-.apex-ed__host .ProseMirror a:hover{color:color-mix(in oklch,var(--accent-primary) 78%,#000)}
+.apex-ed__host .ProseMirror a:hover{color:color-mix(in oklch,var(--accent-primary-text) 78%,#000)}
 
 /* the browser's own selection colour is nearly invisible on a light surface once
    the editor is not focused, so the inactive case gets its own */
@@ -4305,7 +4305,7 @@ font-size:12.5px;font-weight:600;background:var(--accent-primary);color:#FFF;
 cursor:pointer}
 
 .apex-eddlg__note{margin:0;padding:0 16px 10px;font-family:var(--font-sans);
-font-size:11.5px;color:var(--fg-subtle)}
+font-size:11.5px;color:var(--fg-help)}
 
 /* Figures right-aligned and tabular, because the eye compares columns of
    numbers down their last digit. */
@@ -4336,7 +4336,7 @@ border-block-end:1px solid var(--border-subtle)}
 background:transparent;color:var(--fg-subtle);font:inherit;font-size:13px;
 font-weight:550;cursor:pointer}
 
-.apex-edimg__tab[data-on="true"]{color:var(--accent-primary);
+.apex-edimg__tab[data-on="true"]{color:var(--accent-primary-text);
 border-block-end-color:var(--accent-primary)}
 
 .apex-edimg__pane{display:flex;flex-direction:column;gap:11px;padding:14px 16px}
@@ -4362,7 +4362,7 @@ border:1px solid var(--border-default);border-radius:var(--r-sm);
 background:var(--bg-surface);color:var(--fg-subtle);cursor:pointer}
 
 .apex-edimg__lock[data-on="true"]{border-color:var(--accent-primary);
-color:var(--accent-primary)}
+color:var(--accent-primary-text)}
 
 .apex-edimg__drop{display:flex;flex-direction:column;align-items:center;gap:10px;
 padding:26px 16px;border:1.5px dashed var(--border-default);border-radius:var(--r-md);
@@ -4383,7 +4383,7 @@ font:inherit;font-size:12.5px;font-weight:550;cursor:pointer}
 .apex-edimg__file{display:none}
 
 .apex-edimg__note{margin:0;font-family:var(--font-sans);font-size:11.5px;
-color:var(--fg-subtle)}
+color:var(--fg-help)}
 
 .apex-edimg__err{margin:0;padding:0 16px 4px;font-family:var(--font-sans);
 font-size:12.5px;color:var(--accent-danger)}
@@ -4454,7 +4454,7 @@ color:var(--fg-default);font:inherit;font-size:13px;text-align:start;cursor:poin
 
 .apex-edslash__item .apex-icon{color:var(--fg-subtle)}
 
-.apex-edslash__item[data-on="true"] .apex-icon{color:var(--accent-primary)}
+.apex-edslash__item[data-on="true"] .apex-icon{color:var(--accent-primary-text)}
 
 /* ── tables ── */
 /* Fixed layout is what makes resizing work at all: with auto layout the browser
@@ -4699,7 +4699,7 @@ font-weight:600}
 
 .apex-hed__style[data-scope="disclosure"][data-on="true"]{
 background:color-mix(in oklch,var(--accent-primary) 14%,transparent);
-border-color:var(--accent-primary);color:var(--accent-primary)}
+border-color:var(--accent-primary);color:var(--accent-primary-text)}
 
 /* the menubar sits above the toolbar in the same stack: an index that floated
    over the document would cover the text it indexes */
@@ -5076,7 +5076,7 @@ color:var(--fg-muted);font-family:var(--font-sans);font-size:12px;cursor:pointer
   border-radius: var(--r-md); background: var(--accent-primary); color: #fff;
 }
 .apex-form__titles { min-inline-size: 0; }
-.apex-form .apex-form__eyebrow { display: block; margin: 0 0 2px; font-size: var(--t-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-primary); }
+.apex-form .apex-form__eyebrow { display: block; margin: 0 0 2px; font-size: var(--t-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color:var(--accent-primary-text); }
 .apex-form .apex-form__titles h2 { margin: 0; font-size: var(--t-2xl); font-weight: 700; letter-spacing: -.02em; text-transform: none; color: var(--fg-default); font-family: inherit; line-height: 1.25; }
 .apex-form .apex-form__titles p { margin: 3px 0 0; font-size: var(--t-sm); font-weight: 400; color: var(--fg-muted); text-transform: none; letter-spacing: normal; text-wrap: pretty; }
 
@@ -5090,7 +5090,7 @@ color:var(--fg-muted);font-family:var(--font-sans);font-size:12px;cursor:pointer
   font: inherit; font-size: var(--t-sm); font-weight: 600; cursor: pointer; white-space: nowrap;
 }
 .apex-form__tabs button:hover { color: var(--fg-default); }
-.apex-form__tabs button[aria-selected="true"] { color: var(--accent-primary); border-block-end-color: var(--accent-primary); }
+.apex-form__tabs button[aria-selected="true"] { color:var(--accent-primary-text); border-block-end-color: var(--accent-primary); }
 .apex-form__tabs button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 .apex-form__body { flex: 1 1 auto; min-block-size: 0; display: flex; background: var(--bg-subtle); }
@@ -5104,7 +5104,7 @@ color:var(--fg-muted);font-family:var(--font-sans);font-size:12px;cursor:pointer
   font: inherit; font-size: var(--t-sm); font-weight: 600; text-align: start; cursor: pointer;
 }
 .apex-form__side button:hover { background: var(--bg-muted); color: var(--fg-default); }
-.apex-form__side button[aria-selected="true"] { background: color-mix(in srgb, var(--accent-primary) 10%, transparent); color: var(--accent-primary); }
+.apex-form__side button[aria-selected="true"] { background: color-mix(in srgb, var(--accent-primary) 10%, transparent); color:var(--accent-primary-text); }
 .apex-form__side button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* The LABEL, by class. This was `.apex-form__side span`, and `ApexIcon` renders a
    <span> too — so the icon took `flex: 1` alongside the label, the two split the
@@ -5142,7 +5142,7 @@ color:var(--fg-muted);font-family:var(--font-sans);font-size:12px;cursor:pointer
   font: inherit; font-size: var(--t-sm); font-weight: 600; text-align: start; cursor: pointer;
 }
 .apex-form__rail button:hover { background: var(--bg-muted); color: var(--fg-default); }
-.apex-form__rail button[aria-current="true"] { background: color-mix(in srgb, var(--accent-primary) 10%, transparent); color: var(--accent-primary); }
+.apex-form__rail button[aria-current="true"] { background: color-mix(in srgb, var(--accent-primary) 10%, transparent); color:var(--accent-primary-text); }
 .apex-form__rail button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .apex-form__rail .apex-form__navlabel { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
 /* AD/002. Quiet by default — mono, small, no fill — so a rail full of `off` does
@@ -5154,7 +5154,7 @@ color:var(--fg-muted);font-family:var(--font-sans);font-size:12px;cursor:pointer
 .apex-form__railbadge[data-tone="success"] { color: var(--accent-success); }
 .apex-form__railbadge[data-tone="warn"] { color: var(--accent-warning); }
 .apex-form__railbadge[data-tone="danger"] { color: var(--accent-danger); }
-.apex-form__railbadge[data-tone="accent"] { color: var(--accent-primary); }
+.apex-form__railbadge[data-tone="accent"] { color:var(--accent-primary-text); }
 .apex-form__railend { margin-block-start: 12px; }
 /* AF/012. The same badge on the sidebar nav. */
 .apex-form__side .apex-form__railbadge { margin-inline-start: auto; }
@@ -5292,7 +5292,7 @@ color:var(--fg-muted);font-family:var(--font-sans);font-size:12px;cursor:pointer
 .apex-form__dirty { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-sm); color: var(--fg-subtle); }
 /* The same shape as the dirty note -- they occupy the same slot in the footer
    and swap, so a size difference between them would jog the action bar. */
-.apex-form__validating { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-sm); color: var(--fg-subtle); }
+.apex-form__validating { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-sm); color: var(--fg-help); }
 
 /* The pane a tab controls takes focus on switch, so a keyboard user lands in the
    content rather than back at the top of the form. */

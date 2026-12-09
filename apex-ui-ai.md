@@ -154,6 +154,12 @@ check:
 origin: [AF2-315](https://github.com/exorgroup/apex-tbx/blob/4922025e94dd836083cadb557ac0a9926cce9bc7/.claude/apexframework/phase-r-tasks.md)
 Only variables it merely READS with a fallback inherit. Setting a declared one on a wrapper does nothing, silently — put the rule on the element.
 
+### Text colours are their own tokens: `--accent-primary-text` and `--fg-help`
+kind: hard
+check: `tests/text-colour-tokens.spec.ts`
+origin: LexAI Phase 0 step 12 (0.5.3)
+Text drawn in the accent reads `--accent-primary-text`, and help lines and hints read `--fg-help`; both default to `--accent-primary` and `--fg-subtle`. When a palette's accent is too deep to read on a dark surface, or its faint grey is too light for help text, set these two (in every theme block the app's palette has) instead of restyling controls. Never paint text with `--accent-primary` in a new rule.
+
 ### `--accent-info` is consumed but never defined
 kind: hard
 check:

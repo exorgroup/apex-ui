@@ -192,7 +192,8 @@ const rootStyle = computed(() => {
   '--apex-tabs-pos': bar.value.pos + 'px',
     '--apex-tabs-size': bar.value.size + 'px',
   };
-  if (props.activeColor) s['--apex-tabs-active'] = props.activeColor;
+  // An explicit colour paints the label as well as the indicator, as it always has.
+  if (props.activeColor) { s['--apex-tabs-active'] = props.activeColor; s['--apex-tabs-active-fg'] = props.activeColor; }
   if (props.indicatorColor) s['--apex-tabs-indicator'] = props.indicatorColor;
   if (props.tabColor) s['--apex-tabs-fg'] = props.tabColor;
   if (props.stripBackground) s['--apex-tabs-strip-bg'] = props.stripBackground;

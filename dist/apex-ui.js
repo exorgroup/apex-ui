@@ -26084,7 +26084,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
         "--apex-tabs-pos": S.value.pos + "px",
         "--apex-tabs-size": S.value.size + "px"
       };
-      return t.activeColor && (W["--apex-tabs-active"] = t.activeColor), t.indicatorColor && (W["--apex-tabs-indicator"] = t.indicatorColor), t.tabColor && (W["--apex-tabs-fg"] = t.tabColor), t.stripBackground && (W["--apex-tabs-strip-bg"] = t.stripBackground), t.borderColor && (W["--apex-tabs-border"] = t.borderColor), t.radius && (W["--apex-tabs-radius"] = t.radius), t.padding && (W["--apex-tabs-pad"] = t.padding), t.stripWidth && (W["--apex-tabs-strip-w"] = t.stripWidth), W;
+      return t.activeColor && (W["--apex-tabs-active"] = t.activeColor, W["--apex-tabs-active-fg"] = t.activeColor), t.indicatorColor && (W["--apex-tabs-indicator"] = t.indicatorColor), t.tabColor && (W["--apex-tabs-fg"] = t.tabColor), t.stripBackground && (W["--apex-tabs-strip-bg"] = t.stripBackground), t.borderColor && (W["--apex-tabs-border"] = t.borderColor), t.radius && (W["--apex-tabs-radius"] = t.radius), t.padding && (W["--apex-tabs-pad"] = t.padding), t.stripWidth && (W["--apex-tabs-strip-w"] = t.stripWidth), W;
     });
     return n({ select: h, measure: A, activeIndex: c }), (W, F) => {
       var q, z, P, H, Q, G, oe;
