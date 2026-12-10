@@ -158,7 +158,7 @@ Only variables it merely READS with a fallback inherit. Setting a declared one o
 kind: hard
 check: `tests/text-colour-tokens.spec.ts`
 origin: LexAI Phase 0 step 12 (0.5.3)
-Text drawn in the accent reads `--accent-primary-text`, and help lines and hints read `--fg-help`; both default to `--accent-primary` and `--fg-subtle`. When a palette's accent is too deep to read on a dark surface, or its faint grey is too light for help text, set these two (in every theme block the app's palette has) instead of restyling controls. Never paint text with `--accent-primary` in a new rule.
+Text drawn in the accent reads `--accent-primary-text`, and help lines and hints read `--fg-help`; both default to `--accent-primary` and `--fg-subtle`. When a palette's accent is too deep to read on a dark surface, or its faint grey is too light for help text, set these two (in every theme block the app's palette has) instead of restyling controls. Never paint text with `--accent-primary` in a new rule. The label on a hovered primary fill is `--accent-primary-hover-text` (default white): set it, in every theme block, when the palette's hover colour is too light for white text.
 
 ### `--accent-info` is consumed but never defined
 kind: hard

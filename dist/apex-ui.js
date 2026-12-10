@@ -7515,6 +7515,8 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
         [a.color, "--apex-btn-color"],
         [a.hoverColor, "--apex-btn-hover"],
         [a.labelColor, "--apex-btn-label"],
+        // A custom label colour holds on hover too, over the severity's hover label.
+        [a.labelColor, "--apex-btn-label-hover"],
         [a.tintColor, "--apex-btn-tint"],
         [a.height, "--apex-btn-h"],
         [a.fontSize, "--apex-btn-fs"],

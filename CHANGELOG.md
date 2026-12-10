@@ -5,6 +5,16 @@ Semantic versioning; the two packages release in lockstep until 1.0.
 
 ## [Unreleased]
 
+## [0.5.4] — 2026-12-10
+The label on a hovered primary fill (LexAI: white on its dark hover colour, #79a6e9, is 2.5:1).
+
+### Added — apex-ui
+- `--accent-primary-hover-text`, in the light block and both dark blocks of `tokens.css`. It defaults to white, so
+  nothing changes until an app sets it.
+- `--apex-btn-label-hover`, set by the primary severity from that token; a solid button's hover reads it and falls
+  back to `--apex-btn-label`, so the other severities are unchanged. ApexButton `labelColor` sets both, so an explicit
+  label colour holds on hover. (`tests/primary-hover-text.spec.ts`.)
+
 ## [0.5.3] — 2026-12-09
 Text colours apart from fills (LexAI: its dark accent and faint grey fail WCAG AA as text).
 

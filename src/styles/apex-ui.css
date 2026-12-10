@@ -2404,7 +2404,7 @@ display:inline-flex;align-items:center;justify-content:center;gap:7px;position:r
 .apex-btn__txt{display:block}
 
 /* severities */
-.apex-btn[data-severity="primary"]{--apex-btn-color:var(--accent-primary);--apex-btn-ink:var(--accent-primary-text);--apex-btn-hover:var(--accent-primary-hover);--apex-btn-label:#fff;--apex-btn-tint:color-mix(in srgb,var(--accent-primary) 10%,transparent)}
+.apex-btn[data-severity="primary"]{--apex-btn-color:var(--accent-primary);--apex-btn-ink:var(--accent-primary-text);--apex-btn-hover:var(--accent-primary-hover);--apex-btn-label:#fff;--apex-btn-label-hover:var(--accent-primary-hover-text);--apex-btn-tint:color-mix(in srgb,var(--accent-primary) 10%,transparent)}
 .apex-btn[data-severity="secondary"]{--apex-btn-color:var(--fg-muted);--apex-btn-hover:var(--fg-default);--apex-btn-label:#fff;--apex-btn-tint:var(--bg-muted)}
 .apex-btn[data-severity="success"]{--apex-btn-color:var(--accent-success);--apex-btn-hover:var(--apex-green-600);--apex-btn-label:#fff;--apex-btn-tint:color-mix(in srgb,var(--accent-success) 12%,transparent)}
 .apex-btn[data-severity="info"]{--apex-btn-color:var(--apex-blue-400);--apex-btn-hover:var(--apex-blue-500);--apex-btn-label:#fff;--apex-btn-tint:color-mix(in srgb,var(--apex-blue-400) 12%,transparent)}
@@ -2415,7 +2415,7 @@ display:inline-flex;align-items:center;justify-content:center;gap:7px;position:r
 
 /* variants */
 .apex-btn[data-variant="solid"]{background:var(--apex-btn-color);color:var(--apex-btn-label);border-color:var(--apex-btn-color)}
-.apex-btn[data-variant="solid"]:hover:not(:disabled){background:var(--apex-btn-hover);border-color:var(--apex-btn-hover)}
+.apex-btn[data-variant="solid"]:hover:not(:disabled){background:var(--apex-btn-hover);border-color:var(--apex-btn-hover);color:var(--apex-btn-label-hover,var(--apex-btn-label))}
 .apex-btn[data-variant="outlined"]{background:transparent;color:var(--apex-btn-ink,var(--apex-btn-color));border-color:color-mix(in srgb,var(--apex-btn-color) 45%,transparent)}
 .apex-btn[data-variant="outlined"]:hover:not(:disabled){background:var(--apex-btn-tint);border-color:var(--apex-btn-color)}
 .apex-btn[data-variant="text"]{background:transparent;color:var(--apex-btn-ink,var(--apex-btn-color));border-color:transparent}

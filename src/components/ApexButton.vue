@@ -69,6 +69,8 @@ const btnStyle = computed(() => {
     [props.color, '--apex-btn-color'],
     [props.hoverColor, '--apex-btn-hover'],
     [props.labelColor, '--apex-btn-label'],
+    // A custom label colour holds on hover too, over the severity's hover label.
+    [props.labelColor, '--apex-btn-label-hover'],
     [props.tintColor, '--apex-btn-tint'],
     [props.height, '--apex-btn-h'],
     [props.fontSize, '--apex-btn-fs'],
