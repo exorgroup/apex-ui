@@ -3196,7 +3196,7 @@ export const ENTRIES: DocEntry[] = [
     ],
     props: [
       ['modelValue', 'string | number | null', '—', 'v-model'],
-      ['options', 'Array<{value,label,help?,icon?,image?,disabled?}> | string[]', '[]', 'image is a thumbnail URL — flags, avatars, product shots'],
+      ['options', 'Array<{value,label,help?,icon?,image?,disabled?}> | string[]', '[]', 'image is a thumbnail URL — flags, avatars, product shots. An option whose value is null ("All venues") is the empty choice: shown, with the label lifted, while the model is null'],
       ['clearable', 'boolean', 'false', 'Reset to null'],
       ['leadingIcon', 'string', '—', 'Icon before the value'],
       ['native', 'boolean', 'false', "Use the browser's <select>; the OS draws that menu and it cannot be styled"],
