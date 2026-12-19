@@ -5,6 +5,12 @@ Semantic versioning; the two packages release in lockstep until 1.0.
 
 ## [Unreleased]
 
+### Fixed — apex-ui
+- ApexSelect lifts its floating label over an option whose value is null or `''` — the "All venues" choice shown while
+  the model is empty. The label rose only for a model value, so it was drawn across the option (TBX's Till reports:
+  Venue, Outlet, Till, Channel, Event). The clear button still shows only for a value; a native select no longer adds
+  its empty placeholder option when an option shows. (`tests/select-float-placeholder.spec.ts`.)
+
 ## [0.5.4] — 2026-12-10
 The label on a hovered primary fill (LexAI: white on its dark hover colour, #79a6e9, is 2.5:1).
 

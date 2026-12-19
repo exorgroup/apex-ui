@@ -40,3 +40,43 @@ describe.each(CONTROLS)('%s', (_name, component, base) => {
     expect(placeholderOf(component, { ...base, label: 'Country', labelPlacement: 'top' })).not.toBe('');
   });
 });
+
+/**
+ * An "All" option — `{ value: null, label: 'All venues' }` — is SHOWN while the model is empty, so the
+ * label must rise for it (TL17/009b). The label rose only for a model value, and on the Till reports the
+ * label sat down across "All venues", "All outlets", … while a select with a real value ("Group by") was fine.
+ */
+describe('ApexSelect — an option for the empty value', () => {
+  const opts = [{ value: null, label: 'All venues' }, { value: 3, label: 'Hall' }];
+  const mountSel = (props: Record<string, unknown>) => {
+    const w = mount(ApexSelect as never, {
+      props: { label: 'Venue', labelPlacement: 'float-in', options: opts, ...props } as never,
+      global: { plugins: [[ApexUI, {}]] }, attachTo: document.body,
+    });
+    wrappers.push(w);
+    return w;
+  };
+  const floated = (w: ReturnType<typeof mount>) => w.find('[data-float]').attributes('data-float');
+
+  it('lifts the label over the option it shows for null', () => {
+    const w = mountSel({ modelValue: null });
+    expect(w.find('.apex-ctl__value').text()).toBe('All venues');
+    expect(floated(w)).toBe('true');
+  });
+
+  it('lifts it for a real value, and leaves it down when nothing is shown', () => {
+    expect(floated(mountSel({ modelValue: 3 }))).toBe('true');
+    expect(floated(mountSel({ modelValue: null, options: [{ value: 3, label: 'Hall' }] }))).toBe('false');
+  });
+
+  it('offers no clear button on the "All" option (nothing to clear)', () => {
+    expect(mountSel({ modelValue: null, clearable: true }).find('.apex-ctl__btn').exists()).toBe(false);
+  });
+
+  it('native: shows the "All" option, not an empty placeholder, and lifts the label', () => {
+    const w = mountSel({ modelValue: null, native: true });
+    const sel = w.find('select').element as HTMLSelectElement;
+    expect(sel.options[sel.selectedIndex].text).toBe('All venues');
+    expect(floated(w)).toBe('true');
+  });
+});

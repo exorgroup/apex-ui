@@ -1,4 +1,4 @@
-import { defineComponent as We, inject as Qa, computed as b, openBlock as i, createElementBlock as d, normalizeStyle as ge, toDisplayString as I, ref as _, watch as Ke, nextTick as It, onBeforeUnmount as Nt, createBlock as ne, Teleport as Ka, createVNode as de, Transition as rn, normalizeProps as ul, guardReactiveProps as dl, unref as ae, withCtx as tt, normalizeClass as p, createElementVNode as C, renderSlot as ue, createCommentVNode as k, toRef as An, withModifiers as lt, createTextVNode as Ye, getCurrentInstance as Vc, mergeProps as Bt, Fragment as Z, renderList as se, onMounted as Na, createSlots as Xl, withKeys as oa, h as la, resolveDynamicComponent as ya, withDirectives as Da, vShow as ko, createStaticVNode as Hc, onUpdated as Wc, resolveComponent as Cu, useSlots as cl, shallowRef as Nl, reactive as tl, toHandlers as Ur, onUnmounted as $u, vModelText as Hn, vModelCheckbox as Su, readonly as vi, markRaw as Mu, provide as So, toRaw as Kc, TransitionGroup as qc, watchEffect as jc } from "vue";
+import { defineComponent as We, inject as Qa, computed as b, openBlock as i, createElementBlock as d, normalizeStyle as he, toDisplayString as I, ref as P, watch as Ke, nextTick as It, onBeforeUnmount as Nt, createBlock as ne, Teleport as Ka, createVNode as ce, Transition as rn, normalizeProps as ul, guardReactiveProps as dl, unref as ae, withCtx as tt, normalizeClass as p, createElementVNode as C, renderSlot as de, createCommentVNode as k, toRef as An, withModifiers as lt, createTextVNode as Ye, getCurrentInstance as Vc, mergeProps as Bt, Fragment as Z, renderList as ue, onMounted as Na, createSlots as Xl, withKeys as oa, h as la, resolveDynamicComponent as ya, withDirectives as Da, vShow as ko, createStaticVNode as Hc, onUpdated as Wc, resolveComponent as Cu, useSlots as cl, shallowRef as Nl, reactive as tl, toHandlers as Ur, onUnmounted as $u, vModelText as Hn, vModelCheckbox as Su, readonly as vi, markRaw as Mu, provide as So, toRaw as Kc, TransitionGroup as qc, watchEffect as jc } from "vue";
 import { DOMParser as Uc, DOMSerializer as Yc } from "prosemirror-model";
 import { PluginKey as Gc, Plugin as Bu, TextSelection as Xc } from "prosemirror-state";
 import { DecorationSet as Zc, Decoration as Ti } from "prosemirror-view";
@@ -21,7 +21,7 @@ const al = Symbol("apex-ui:options"), tD = Symbol("apex-ui:adapter"), Qc = ["dat
     return (l, r) => (i(), d("span", {
       class: "apex-icon",
       "data-spin": e.spin ? "true" : "false",
-      style: ge(o.value),
+      style: he(o.value),
       "aria-hidden": e.label ? void 0 : "true",
       role: e.label ? "img" : void 0,
       "aria-label": e.label
@@ -92,7 +92,7 @@ function qn(e) {
   return b(() => String(e.labelPlacement || n.labelPlacement || "").startsWith("float"));
 }
 function af(e, n) {
-  const a = Qa(al, {}), t = b(() => e.id || mi("apex-f")), o = _(!1), l = b(() => {
+  const a = Qa(al, {}), t = b(() => e.id || mi("apex-f")), o = P(!1), l = b(() => {
     const h = { value: n.value, ...e.context || {} };
     let g;
     return (e.rules || []).forEach((x) => {
@@ -304,11 +304,11 @@ const rf = ["data-side", "data-arrow"], sf = { class: "apex-pov__content" }, uf 
   },
   emits: ["update:visible", "show", "hide"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = $l(t, () => "apex-pov"), r = _(!!t.visible);
+    const t = e, o = a, l = $l(t, () => "apex-pov"), r = P(!!t.visible);
     Ke(() => t.visible, (S) => {
       !!S !== r.value && (r.value = !!S);
     });
-    const s = _(null), u = _(t.target), c = _({ x: 0, y: 0, side: t.side, arrow: 0 }), f = _(!1);
+    const s = P(null), u = P(t.target), c = P({ x: 0, y: 0, side: t.side, arrow: 0 }), f = P(!1);
     function v() {
       const S = s.value, $ = Kn(u.value ?? t.target);
       if (!S || !$) return;
@@ -335,8 +335,8 @@ const rf = ["data-side", "data-arrow"], sf = { class: "apex-pov__content" }, uf 
       if (!t.dismissable) return;
       const $ = s.value, A = Kn(u.value ?? t.target);
       if (!$) return;
-      const D = S.target;
-      $.contains(D) || A && A.contains(D) || g();
+      const E = S.target;
+      $.contains(E) || A && A.contains(E) || g();
     }
     function M(S) {
       if (S.key === "Escape" && t.closeOnEscape) {
@@ -344,17 +344,17 @@ const rf = ["data-side", "data-arrow"], sf = { class: "apex-pov__content" }, uf 
         return;
       }
       if (S.key !== "Tab" || !t.trapFocus || !s.value) return;
-      const $ = [...s.value.querySelectorAll(Ri)].filter((R) => R.offsetParent !== null);
+      const $ = [...s.value.querySelectorAll(Ri)].filter((N) => N.offsetParent !== null);
       if (!$.length) return;
-      const A = $[0], D = $[$.length - 1];
-      S.shiftKey && document.activeElement === A ? (S.preventDefault(), D.focus()) : !S.shiftKey && document.activeElement === D && (S.preventDefault(), A.focus());
+      const A = $[0], E = $[$.length - 1];
+      S.shiftKey && document.activeElement === A ? (S.preventDefault(), E.focus()) : !S.shiftKey && document.activeElement === E && (S.preventDefault(), A.focus());
     }
     const B = () => v();
     Ke(r, (S) => {
       typeof document > "u" || (S ? (f.value = !1, It(() => {
-        var A, D;
+        var A, E;
         if (v(), !t.autoFocus) return;
-        const $ = ((A = s.value) == null ? void 0 : A.querySelector("[data-autofocus]")) || ((D = s.value) == null ? void 0 : D.querySelector(Ri));
+        const $ = ((A = s.value) == null ? void 0 : A.querySelector("[data-autofocus]")) || ((E = s.value) == null ? void 0 : E.querySelector(Ri));
         $ == null || $.focus();
       }), document.addEventListener("pointerdown", w, !0), document.addEventListener("keydown", M, !0), window.addEventListener("resize", B), window.addEventListener("scroll", B, !0)) : (document.removeEventListener("pointerdown", w, !0), document.removeEventListener("keydown", M, !0), window.removeEventListener("resize", B), window.removeEventListener("scroll", B, !0)));
     }), Nt(() => {
@@ -372,21 +372,21 @@ const rf = ["data-side", "data-arrow"], sf = { class: "apex-pov__content" }, uf 
       return t.width && (S["--pov-w"] = t.width), t.maxHeight && (S["--pov-maxh"] = t.maxHeight), t.padding && (S["--pov-pad"] = t.padding), t.background && (S["--pov-bg"] = t.background), t.radius && (S["--pov-radius"] = t.radius), t.borderColor && (S["--pov-border"] = t.borderColor), S;
     });
     return n({ show: h, hide: g, toggle: x, reposition: B, visible: r, panel: s }), (S, $) => (i(), ne(Ka, { to: "body" }, [
-      de(rn, ul(dl(ae(l))), {
+      ce(rn, ul(dl(ae(l))), {
         default: tt(() => [
           r.value ? (i(), d("div", {
             key: 0,
             ref_key: "panel",
             ref: s,
             class: p(["apex-pov", e.contentClass]),
-            style: ge(y.value),
+            style: he(y.value),
             "data-side": c.value.side,
             "data-arrow": e.showArrow ? "true" : "false",
             role: "dialog",
             tabindex: "-1"
           }, [
             C("div", sf, [
-              ue(S.$slots, "default", { hide: g })
+              de(S.$slots, "default", { hide: g })
             ]),
             e.showArrow ? (i(), d("span", uf)) : k("", !0)
           ], 14, rf)) : k("", !0)
@@ -486,10 +486,10 @@ const rf = ["data-side", "data-arrow"], sf = { class: "apex-pov__content" }, uf 
         const x = a[h];
         x != null && x !== "" && (m[g] = String(x));
       }), Object.keys(m).length ? m : void 0;
-    }), c = b(() => a.statusIcon ? Li[o.tone.value] : ""), f = _(null), v = _(!1);
+    }), c = b(() => a.statusIcon ? Li[o.tone.value] : ""), f = P(null), v = P(!1);
     return n({ state: o }), (m, h) => (i(), d("div", {
       class: p(["apex-field", [ae(o).ruleClass.value, s.value.root]]),
-      style: ge(u.value),
+      style: he(u.value),
       "data-size": ae(o).size.value,
       "data-lp": ae(o).labelPlacement.value,
       "data-tone": ae(o).tone.value,
@@ -520,7 +520,7 @@ const rf = ["data-side", "data-arrow"], sf = { class: "apex-pov__content" }, uf 
           "aria-expanded": v.value ? "true" : "false",
           onClick: h[0] || (h[0] = lt((g) => v.value = !v.value, ["prevent", "stop"]))
         }, [
-          de(U, {
+          ce(U, {
             name: "info",
             size: 14
           })
@@ -544,7 +544,7 @@ const rf = ["data-side", "data-arrow"], sf = { class: "apex-pov__content" }, uf 
       C("div", {
         class: p(["apex-field__body", s.value.body])
       }, [
-        ue(m.$slots, "default", ul(dl({
+        de(m.$slots, "default", ul(dl({
           id: ae(o).id.value,
           describedBy: ae(o).describedBy.value,
           tone: ae(o).tone.value,
@@ -572,7 +572,7 @@ const rf = ["data-side", "data-arrow"], sf = { class: "apex-pov__content" }, uf 
   }
 });
 function Zl(e) {
-  const n = _({ x: 0, y: 0, side: e.side ?? "bottom", arrow: 0 }), a = _(null), t = _(!1);
+  const n = P({ x: 0, y: 0, side: e.side ?? "bottom", arrow: 0 }), a = P(null), t = P(!1);
   function o() {
     const s = e.panel.value, u = e.anchor.value;
     if (!s || !u || typeof window > "u") return;
@@ -787,34 +787,34 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
   },
   emits: ["update:modelValue", "change", "blur", "focus", "clear", "action", "complete", "item-select"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = en(), r = _(!1), s = _(!1), u = _(null), c = _(null), f = _(!1), v = _(null), m = _(null), { style: h } = Zl({
+    const t = e, o = a, l = en(), r = P(!1), s = P(!1), u = P(null), c = P(null), f = P(!1), v = P(null), m = P(null), { style: h } = Zl({
       open: f,
       anchor: v,
       panel: m,
       matchWidth: !0,
       zIndex: 1150
-    }), g = _(-1);
+    }), g = P(-1);
     let x;
-    const w = b(() => t.type === "password"), M = b(() => w.value ? s.value ? "text" : "password" : t.type === "slug" ? "text" : t.type), B = b(() => t.modelValue != null && t.modelValue !== ""), y = b(() => t.transform || (t.type === "slug" ? "slug" : void 0)), S = b(() => t.clearable && B.value && !t.disabled && !t.readonly), $ = b(() => ra(t)), A = b(() => t.suggestions !== void 0), D = b(() => $n(t.suggestions)), R = b(() => "apex-ac-" + (t.id || t.name || "list"));
-    function T(xe, ve = !1) {
+    const w = b(() => t.type === "password"), M = b(() => w.value ? s.value ? "text" : "password" : t.type === "slug" ? "text" : t.type), B = b(() => t.modelValue != null && t.modelValue !== ""), y = b(() => t.transform || (t.type === "slug" ? "slug" : void 0)), S = b(() => t.clearable && B.value && !t.disabled && !t.readonly), $ = b(() => ra(t)), A = b(() => t.suggestions !== void 0), E = b(() => $n(t.suggestions)), N = b(() => "apex-ac-" + (t.id || t.name || "list"));
+    function T(xe, se = !1) {
       if (!A.value) return;
       clearTimeout(x);
-      const be = () => {
+      const ge = () => {
         o("complete", { query: xe }), f.value = !0, g.value = -1;
       };
-      ve || !t.delay ? be() : x = setTimeout(be, t.delay);
+      se || !t.delay ? ge() : x = setTimeout(ge, t.delay);
     }
-    function E(xe) {
-      const ve = xe.target.value, be = lf(ve, y.value);
-      be !== ve && u.value && (u.value.value = be), o("update:modelValue", be), A.value && (be.length >= t.minLength ? T(be) : (f.value = !1, clearTimeout(x)));
+    function z(xe) {
+      const se = xe.target.value, ge = lf(se, y.value);
+      ge !== se && u.value && (u.value.value = ge), o("update:modelValue", ge), A.value && (ge.length >= t.minLength ? T(ge) : (f.value = !1, clearTimeout(x)));
     }
     function W(xe) {
       o("update:modelValue", String(xe.value)), o("item-select", xe), f.value = !1, g.value = -1, It(() => {
-        var ve;
-        return (ve = u.value) == null ? void 0 : ve.focus();
+        var se;
+        return (se = u.value) == null ? void 0 : se.focus();
       });
     }
-    function F(xe) {
+    function V(xe) {
       if (Du(xe, t.keyFilter), !xe.defaultPrevented && A.value) {
         if (xe.key === "Escape") {
           f.value = !1;
@@ -829,21 +829,21 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
             T(String(t.modelValue ?? ""), !0);
             return;
           }
-          g.value = Math.min(g.value + 1, D.value.length - 1);
+          g.value = Math.min(g.value + 1, E.value.length - 1);
         }
-        xe.key === "ArrowUp" && (xe.preventDefault(), g.value = Math.max(g.value - 1, 0)), xe.key === "Enter" && f.value && D.value[g.value] && (xe.preventDefault(), W(D.value[g.value]));
+        xe.key === "ArrowUp" && (xe.preventDefault(), g.value = Math.max(g.value - 1, 0)), xe.key === "Enter" && f.value && E.value[g.value] && (xe.preventDefault(), W(E.value[g.value]));
       }
     }
     function q() {
       r.value = !0, o("focus", String(t.modelValue ?? "")), A.value && t.completeOnFocus && T(String(t.modelValue ?? ""), !0);
     }
-    function z() {
+    function D() {
       if (r.value = !1, o("blur", String(t.modelValue ?? "")), A.value && t.forceSelection) {
-        const xe = String(t.modelValue ?? ""), ve = D.value.some((be) => String(be.value) === xe || be.label === xe);
-        xe && !ve && o("update:modelValue", "");
+        const xe = String(t.modelValue ?? ""), se = E.value.some((ge) => String(ge.value) === xe || ge.label === xe);
+        xe && !se && o("update:modelValue", "");
       }
     }
-    function P() {
+    function _() {
       if (!t.disabled) {
         if (f.value) {
           f.value = !1;
@@ -855,9 +855,9 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
         });
       }
     }
-    function H(xe) {
-      const ve = Tu(xe, t.keyFilter);
-      ve !== null && (o("update:modelValue", ve), u.value && (u.value.value = ve));
+    function R(xe) {
+      const se = Tu(xe, t.keyFilter);
+      se !== null && (o("update:modelValue", se), u.value && (u.value.value = se));
     }
     function Q() {
       var xe;
@@ -874,17 +874,17 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
       var xe;
       return (xe = u.value) == null ? void 0 : xe.focus();
     } });
-    const oe = qn(t), ce = b(() => oe.value && !!t.label);
-    return (xe, ve) => (i(), ne(ia, Bt($.value, {
+    const oe = qn(t), be = b(() => oe.value && !!t.label);
+    return (xe, se) => (i(), ne(ia, Bt($.value, {
       value: e.modelValue,
-      filled: B.value || ce.value && !!e.placeholder,
+      filled: B.value || be.value && !!e.placeholder,
       focused: r.value
     }), {
-      default: tt(({ id: be, describedBy: j, invalid: K, statusGlyph: re, ui: Se }) => [
+      default: tt(({ id: ge, describedBy: j, invalid: K, statusGlyph: re, ui: Se }) => [
         C("div", {
           ref_key: "root",
           ref: c,
-          style: ge(A.value ? "position:relative" : void 0)
+          style: he(A.value ? "position:relative" : void 0)
         }, [
           C("div", {
             ref_key: "box",
@@ -893,7 +893,7 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
             "data-focused": r.value ? "true" : "false",
             "data-disabled": e.disabled ? "true" : "false"
           }, [
-            ue(xe.$slots, "leading", {}, () => [
+            de(xe.$slots, "leading", {}, () => [
               e.leadingIcon ? (i(), ne(U, {
                 key: 0,
                 name: e.leadingIcon,
@@ -908,11 +908,11 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
               ref_key: "el",
               ref: u,
               class: p(["apex-ctl__input", Se.input]),
-              id: be,
-              name: e.name || be,
+              id: ge,
+              name: e.name || ge,
               type: M.value,
               value: e.modelValue ?? "",
-              placeholder: ce.value ? void 0 : e.placeholder,
+              placeholder: be.value ? void 0 : e.placeholder,
               disabled: e.disabled,
               readonly: e.readonly,
               required: e.required,
@@ -923,17 +923,17 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
               "aria-label": e.labelPlacement === "hidden" ? e.label : void 0,
               role: A.value ? "combobox" : void 0,
               "aria-expanded": A.value ? f.value : void 0,
-              "aria-controls": A.value ? R.value : void 0,
+              "aria-controls": A.value ? N.value : void 0,
               "aria-autocomplete": A.value ? "list" : void 0,
-              "aria-activedescendant": A.value && g.value >= 0 ? R.value + "-" + g.value : void 0,
-              onInput: E,
-              onChange: ve[0] || (ve[0] = (Te) => o("change", Te.target.value)),
-              onKeydown: F,
-              onPaste: H,
-              onDrop: ve[1] || (ve[1] = lt(() => {
+              "aria-activedescendant": A.value && g.value >= 0 ? N.value + "-" + g.value : void 0,
+              onInput: z,
+              onChange: se[0] || (se[0] = (Te) => o("change", Te.target.value)),
+              onKeydown: V,
+              onPaste: R,
+              onDrop: se[1] || (se[1] = lt(() => {
               }, ["prevent"])),
               onFocus: q,
-              onBlur: z
+              onBlur: D
             }, null, 42, xf),
             e.suffix ? (i(), d("span", {
               key: 1,
@@ -953,7 +953,7 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
               "aria-label": ae(l)("apexui.clear"),
               onClick: Q
             }, [
-              de(U, {
+              ce(U, {
                 name: "close",
                 size: 17
               })
@@ -965,9 +965,9 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
               disabled: e.disabled,
               "aria-label": s.value ? ae(l)("apexui.hidePassword") : ae(l)("apexui.showPassword"),
               "aria-pressed": s.value,
-              onClick: ve[2] || (ve[2] = (Te) => s.value = !s.value)
+              onClick: se[2] || (se[2] = (Te) => s.value = !s.value)
             }, [
-              de(U, {
+              ce(U, {
                 name: s.value ? "visibility_off" : "visibility",
                 size: 18
               }, null, 8, ["name"])
@@ -978,9 +978,9 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
               class: p(["apex-ctl__btn", Se.button]),
               disabled: e.disabled || e.trailingAction.disabled,
               "aria-label": e.trailingAction.label,
-              onClick: ve[3] || (ve[3] = (Te) => o("action"))
+              onClick: se[3] || (se[3] = (Te) => o("action"))
             }, [
-              de(U, {
+              ce(U, {
                 name: e.trailingAction.icon,
                 size: 18
               }, null, 8, ["name"])
@@ -1001,27 +1001,27 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
               class: p(["apex-ctl__btn", Se.button]),
               disabled: e.disabled,
               "aria-label": ae(l)("apexui.select"),
-              onClick: P
+              onClick: _
             }, [
-              de(U, {
+              ce(U, {
                 name: "keyboard_arrow_down",
                 size: 19
               })
             ], 10, $f)) : k("", !0),
-            ue(xe.$slots, "trailing")
+            de(xe.$slots, "trailing")
           ], 10, bf),
-          A.value && f.value && (D.value.length || !e.loading) ? (i(), d("div", {
+          A.value && f.value && (E.value.length || !e.loading) ? (i(), d("div", {
             key: 0,
             ref_key: "pop",
             ref: m,
             class: p(["apex-pop", Se.popover]),
-            style: ge(ae(h)),
-            id: R.value,
+            style: he(ae(h)),
+            id: N.value,
             role: "listbox"
           }, [
-            (i(!0), d(Z, null, se(D.value, (Te, qe) => (i(), d("button", {
+            (i(!0), d(Z, null, ue(E.value, (Te, qe) => (i(), d("button", {
               key: String(Te.value),
-              id: R.value + "-" + qe,
+              id: N.value + "-" + qe,
               type: "button",
               class: p(["apex-pop__opt", Se.option]),
               role: "option",
@@ -1029,7 +1029,7 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
               "data-active": qe === g.value ? "true" : "false",
               disabled: Te.disabled,
               onMouseenter: (Ve) => g.value = qe,
-              onMousedown: ve[4] || (ve[4] = lt(() => {
+              onMousedown: se[4] || (se[4] = lt(() => {
               }, ["prevent"])),
               onClick: (Ve) => W(Te)
             }, [
@@ -1039,13 +1039,13 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
                 size: 18
               }, null, 8, ["name"])) : k("", !0),
               C("span", null, [
-                ue(xe.$slots, "option", { option: Te }, () => [
+                de(xe.$slots, "option", { option: Te }, () => [
                   Ye(I(Te.label), 1)
                 ]),
                 Te.help ? (i(), d("span", Bf, I(Te.help), 1)) : k("", !0)
               ])
             ], 42, Mf))), 128)),
-            D.value.length ? k("", !0) : (i(), d("p", Af, I(e.emptyMessage || ae(l)("apexui.noResults")), 1))
+            E.value.length ? k("", !0) : (i(), d("p", Af, I(e.emptyMessage || ae(l)("apexui.noResults")), 1))
           ], 14, Sf)) : k("", !0)
         ], 4)
       ]),
@@ -1113,7 +1113,7 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
   },
   emits: ["update:modelValue", "blur", "focus"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(!1), l = _(null), r = b(() => !!a.modelValue), s = b(() => String(a.modelValue ?? "").length), u = b(() => a.target ?? a.maxlength ?? 0), c = b(() => !!a.meter && u.value > 0), f = b(() => s.value > u.value ? "over" : s.value > u.value / 2 ? "good" : "short"), v = b(() => `${Math.min(100, s.value / (u.value || 1) * 100)}%`);
+    const a = e, t = n, o = P(!1), l = P(null), r = b(() => !!a.modelValue), s = b(() => String(a.modelValue ?? "").length), u = b(() => a.target ?? a.maxlength ?? 0), c = b(() => !!a.meter && u.value > 0), f = b(() => s.value > u.value ? "over" : s.value > u.value / 2 ? "good" : "short"), v = b(() => `${Math.min(100, s.value / (u.value || 1) * 100)}%`);
     function m() {
       !a.autogrow || !l.value || (l.value.style.height = "auto", l.value.style.height = `${l.value.scrollHeight + 2}px`);
     }
@@ -1132,7 +1132,7 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
       focused: o.value
     }), {
       default: tt(({ id: y, describedBy: S, invalid: $, statusGlyph: A }) => {
-        var D;
+        var E;
         return [
           C("div", {
             class: p(["apex-ctl apex-ctl--textarea", { "apex-ctl--mono": e.mono }]),
@@ -1155,15 +1155,15 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
               "aria-describedby": S,
               "aria-invalid": $ || void 0,
               "aria-label": e.labelPlacement === "hidden" ? e.label : void 0,
-              onInput: B[0] || (B[0] = (R) => t("update:modelValue", R.target.value)),
+              onInput: B[0] || (B[0] = (N) => t("update:modelValue", N.target.value)),
               onKeydown: x,
               onPaste: w,
               onDrop: B[1] || (B[1] = lt(() => {
               }, ["prevent"])),
-              onFocus: B[2] || (B[2] = (R) => {
+              onFocus: B[2] || (B[2] = (N) => {
                 o.value = !0, t("focus");
               }),
-              onBlur: B[3] || (B[3] = (R) => {
+              onBlur: B[3] || (B[3] = (N) => {
                 o.value = !1, t("blur");
               })
             }, null, 40, Ef),
@@ -1176,7 +1176,7 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
           ], 10, zf),
           e.counter ? (i(), d("p", {
             key: 0,
-            class: p(["apex-field__msg apex-ctl__counter", [(D = e.ui) == null ? void 0 : D.counter, { "apex-ctl__counter--meter": c.value }]])
+            class: p(["apex-field__msg apex-ctl__counter", [(E = e.ui) == null ? void 0 : E.counter, { "apex-ctl__counter--meter": c.value }]])
           }, [
             c.value ? (i(), d("span", {
               key: 0,
@@ -1189,7 +1189,7 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
               "aria-label": (e.label || "Length") + " " + s.value + " of " + u.value
             }, [
               C("span", {
-                style: ge({ width: v.value })
+                style: he({ width: v.value })
               }, null, 4)
             ], 8, Df)) : k("", !0),
             C("span", Tf, [
@@ -1273,7 +1273,7 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
   },
   emits: ["update:modelValue", "blur", "focus"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(!1), l = b(() => a.modelValue != null && a.modelValue !== "");
+    const a = e, t = n, o = P(!1), l = b(() => a.modelValue != null && a.modelValue !== "");
     function r(f) {
       const v = f.target.value;
       t("update:modelValue", v === "" ? null : Number(v));
@@ -1399,7 +1399,7 @@ const bf = ["data-focused", "data-disabled"], xf = ["id", "name", "type", "value
   },
   emits: ["update:modelValue"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = en(), l = _(!1), r = b(() => Number(a.modelValue ?? 0)), s = b(() => a.min != null && r.value <= a.min), u = b(() => a.max != null && r.value >= a.max), c = b(() => ra(a));
+    const a = e, t = n, o = en(), l = P(!1), r = b(() => Number(a.modelValue ?? 0)), s = b(() => a.min != null && r.value <= a.min), u = b(() => a.max != null && r.value >= a.max), c = b(() => ra(a));
     function f(v) {
       if (a.disabled) return;
       let m = r.value + v * a.step;
@@ -1490,6 +1490,7 @@ function Jl() {
   };
 }
 const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disabled", "required", "aria-describedby", "aria-invalid", "aria-label"], jf = {
+  key: 0,
   value: "",
   disabled: ""
 }, Uf = ["value", "disabled"], Yf = ["id", "aria-expanded", "aria-controls", "aria-describedby", "aria-invalid", "aria-label", "aria-activedescendant", "tabindex", "data-focused", "data-disabled"], Gf = ["src"], Xf = ["aria-label"], Zf = ["id", "aria-activedescendant"], Jf = ["value", "placeholder", "aria-label"], Qf = ["aria-label"], ev = ["id", "aria-selected", "data-active", "disabled", "onMouseenter", "onClick"], tv = ["src"], av = ["data-active"], Wn = /* @__PURE__ */ We({
@@ -1557,108 +1558,108 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
   },
   emits: ["update:modelValue", "change", "add-new"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = en(), l = _(!1), r = _(!1), s = _(-1), u = _(null), c = _(null), f = _(null), { style: v } = Zl({
+    const a = e, t = n, o = en(), l = P(!1), r = P(!1), s = P(-1), u = P(null), c = P(null), f = P(null), { style: v } = Zl({
       open: r,
       anchor: c,
       panel: f,
       matchWidth: !0,
       zIndex: 1150
-    }), m = b(() => $n(a.options)), h = _(""), g = b(() => a.filter || a.filterThreshold != null && m.value.length >= a.filterThreshold), x = Jl(), w = b(() => a.addNew && x(a.canAddNew, a.resource)), M = b(() => h.value.trim() ? `Add “${h.value.trim()}”` : a.addNewLabel || o("apexui.addNew"));
+    }), m = b(() => $n(a.options)), h = P(""), g = b(() => a.filter || a.filterThreshold != null && m.value.length >= a.filterThreshold), x = Jl(), w = b(() => a.addNew && x(a.canAddNew, a.resource)), M = b(() => h.value.trim() ? `Add “${h.value.trim()}”` : a.addNewLabel || o("apexui.addNew"));
     function B() {
       r.value = !1, t("add-new", { query: h.value.trim() });
     }
     const y = b(() => {
-      const z = h.value.toLowerCase().trim();
-      return z ? m.value.filter((P) => P.label.toLowerCase().includes(z)) : m.value;
-    }), S = _(null), $ = b(() => a.modelValue != null && a.modelValue !== ""), A = b(() => m.value.find((z) => z.value === a.modelValue)), D = b(() => "apex-sel-" + (a.id || a.name || "list")), R = b(() => ra(a));
-    function T(z) {
-      z.disabled || (t("update:modelValue", z.value), t("change"), r.value = !1, It(() => {
-        var P;
-        return (P = c.value) == null ? void 0 : P.focus();
+      const _ = h.value.toLowerCase().trim();
+      return _ ? m.value.filter((R) => R.label.toLowerCase().includes(_)) : m.value;
+    }), S = P(null), $ = b(() => a.modelValue != null && a.modelValue !== ""), A = b(() => m.value.find((_) => _.value === a.modelValue)), E = b(() => "apex-sel-" + (a.id || a.name || "list")), N = b(() => ra(a));
+    function T(_) {
+      _.disabled || (t("update:modelValue", _.value), t("change"), r.value = !1, It(() => {
+        var R;
+        return (R = c.value) == null ? void 0 : R.focus();
       }));
     }
-    function E() {
-      a.disabled || a.readonly || (h.value = "", r.value = !0, s.value = Math.max(0, y.value.findIndex((z) => z.value === a.modelValue)), g.value && It(() => {
-        var z;
-        return (z = S.value) == null ? void 0 : z.focus();
+    function z() {
+      a.disabled || a.readonly || (h.value = "", r.value = !0, s.value = Math.max(0, y.value.findIndex((_) => _.value === a.modelValue)), g.value && It(() => {
+        var _;
+        return (_ = S.value) == null ? void 0 : _.focus();
       }));
     }
-    function W(z) {
+    function W(_) {
       if (a.disabled) return;
-      if (z.key === "Escape") {
+      if (_.key === "Escape") {
         r.value = !1;
         return;
       }
-      if (z.key === "Tab") {
+      if (_.key === "Tab") {
         r.value = !1;
         return;
       }
-      if (!r.value && (z.key === "Enter" || z.key === " " || z.key === "ArrowDown")) {
-        z.preventDefault(), E();
+      if (!r.value && (_.key === "Enter" || _.key === " " || _.key === "ArrowDown")) {
+        _.preventDefault(), z();
         return;
       }
       if (!r.value) return;
-      const P = y.value.length - 1 + (w.value ? 1 : 0);
-      z.key === "ArrowDown" && (z.preventDefault(), s.value = Math.min(s.value + 1, P)), z.key === "ArrowUp" && (z.preventDefault(), s.value = Math.max(s.value - 1, 0)), z.key === "Home" && (z.preventDefault(), s.value = 0), z.key === "End" && (z.preventDefault(), s.value = P), (z.key === "Enter" || z.key === " ") && (z.preventDefault(), w.value && s.value === y.value.length ? B() : y.value[s.value] && T(y.value[s.value]));
+      const R = y.value.length - 1 + (w.value ? 1 : 0);
+      _.key === "ArrowDown" && (_.preventDefault(), s.value = Math.min(s.value + 1, R)), _.key === "ArrowUp" && (_.preventDefault(), s.value = Math.max(s.value - 1, 0)), _.key === "Home" && (_.preventDefault(), s.value = 0), _.key === "End" && (_.preventDefault(), s.value = R), (_.key === "Enter" || _.key === " ") && (_.preventDefault(), w.value && s.value === y.value.length ? B() : y.value[s.value] && T(y.value[s.value]));
     }
-    function F(z) {
-      u.value && !u.value.contains(z.target) && (r.value = !1);
+    function V(_) {
+      u.value && !u.value.contains(_.target) && (r.value = !1);
     }
-    Ke(r, (z) => {
-      typeof document > "u" || (z ? document.addEventListener("mousedown", F) : document.removeEventListener("mousedown", F));
+    Ke(r, (_) => {
+      typeof document > "u" || (_ ? document.addEventListener("mousedown", V) : document.removeEventListener("mousedown", V));
     }), Nt(() => {
-      typeof document < "u" && document.removeEventListener("mousedown", F);
+      typeof document < "u" && document.removeEventListener("mousedown", V);
     });
-    const q = qn(a);
-    return (z, P) => (i(), ne(ia, Bt(R.value, {
+    const q = qn(a), D = b(() => $.value || !!A.value);
+    return (_, R) => (i(), ne(ia, Bt(N.value, {
       value: e.modelValue,
-      filled: $.value || ae(q) && !!e.placeholder,
+      filled: D.value || ae(q) && !!e.placeholder,
       focused: l.value || r.value
     }), {
-      default: tt(({ id: H, describedBy: Q, invalid: G, statusGlyph: oe, ui: ce }) => [
+      default: tt(({ id: Q, describedBy: G, invalid: oe, statusGlyph: be, ui: xe }) => [
         e.native ? (i(), d("div", {
           key: 0,
-          class: p(["apex-ctl apex-ctl--select", ce.control]),
+          class: p(["apex-ctl apex-ctl--select", xe.control]),
           "data-focused": l.value ? "true" : "false",
           "data-disabled": e.disabled ? "true" : "false"
         }, [
           e.leadingIcon ? (i(), ne(U, {
             key: 0,
             name: e.leadingIcon,
-            class: p(["apex-ctl__icon", ce.icon])
+            class: p(["apex-ctl__icon", xe.icon])
           }, null, 8, ["name", "class"])) : k("", !0),
           C("select", {
-            class: p(["apex-ctl__input", ce.input]),
-            id: H,
-            name: e.name || H,
+            class: p(["apex-ctl__input", xe.input]),
+            id: Q,
+            name: e.name || Q,
             value: e.modelValue ?? "",
             disabled: e.disabled,
             required: e.required,
-            "aria-describedby": Q,
-            "aria-invalid": G || void 0,
+            "aria-describedby": G,
+            "aria-invalid": oe || void 0,
             "aria-label": e.labelPlacement === "hidden" ? e.label : void 0,
-            onChange: P[0] || (P[0] = (xe) => {
-              t("update:modelValue", xe.target.value), t("change");
+            onChange: R[0] || (R[0] = (se) => {
+              t("update:modelValue", se.target.value), t("change");
             }),
-            onFocus: P[1] || (P[1] = (xe) => l.value = !0),
-            onBlur: P[2] || (P[2] = (xe) => l.value = !1)
+            onFocus: R[1] || (R[1] = (se) => l.value = !0),
+            onBlur: R[2] || (R[2] = (se) => l.value = !1)
           }, [
-            C("option", jf, I(e.placeholder || (ae(q) ? "" : ae(o)("apexui.select"))), 1),
-            (i(!0), d(Z, null, se(y.value, (xe) => (i(), d("option", {
-              key: String(xe.value),
-              value: xe.value,
-              disabled: xe.disabled
-            }, I(xe.label), 9, Uf))), 128))
+            A.value ? k("", !0) : (i(), d("option", jf, I(e.placeholder || (ae(q) ? "" : ae(o)("apexui.select"))), 1)),
+            (i(!0), d(Z, null, ue(y.value, (se) => (i(), d("option", {
+              key: String(se.value),
+              value: se.value,
+              disabled: se.disabled
+            }, I(se.label), 9, Uf))), 128))
           ], 42, qf),
-          oe ? (i(), ne(U, {
+          be ? (i(), ne(U, {
             key: 1,
-            name: oe,
+            name: be,
             class: "apex-ctl__status",
             size: 18
           }, null, 8, ["name"])) : k("", !0),
-          de(U, {
+          ce(U, {
             name: "keyboard_arrow_down",
-            class: p(["apex-ctl__icon", ce.icon]),
+            class: p(["apex-ctl__icon", xe.icon]),
             size: 19
           }, null, 8, ["class"])
         ], 10, Kf)) : (i(), d("div", {
@@ -1670,72 +1671,72 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
           C("div", {
             ref_key: "trigger",
             ref: c,
-            class: p(["apex-ctl apex-ctl--trigger", ce.control]),
+            class: p(["apex-ctl apex-ctl--trigger", xe.control]),
             role: "combobox",
-            id: H,
+            id: Q,
             "aria-expanded": r.value,
             "aria-haspopup": "listbox",
-            "aria-controls": D.value,
-            "aria-describedby": Q,
-            "aria-invalid": G || void 0,
+            "aria-controls": E.value,
+            "aria-describedby": G,
+            "aria-invalid": oe || void 0,
             "aria-label": e.labelPlacement === "hidden" ? e.label : void 0,
-            "aria-activedescendant": r.value && s.value >= 0 ? D.value + "-" + s.value : void 0,
+            "aria-activedescendant": r.value && s.value >= 0 ? E.value + "-" + s.value : void 0,
             tabindex: e.disabled ? -1 : 0,
             "data-focused": l.value || r.value ? "true" : "false",
             "data-disabled": e.disabled ? "true" : "false",
-            onClick: P[4] || (P[4] = (xe) => r.value ? r.value = !1 : E()),
+            onClick: R[4] || (R[4] = (se) => r.value ? r.value = !1 : z()),
             onKeydown: W,
-            onFocus: P[5] || (P[5] = (xe) => l.value = !0),
-            onBlur: P[6] || (P[6] = (xe) => l.value = !1)
+            onFocus: R[5] || (R[5] = (se) => l.value = !0),
+            onBlur: R[6] || (R[6] = (se) => l.value = !1)
           }, [
             A.value && A.value.image ? (i(), d("img", {
               key: 0,
-              class: p(["apex-ctl__img", ce.thumbnail]),
+              class: p(["apex-ctl__img", xe.thumbnail]),
               src: A.value.image,
               alt: ""
             }, null, 10, Gf)) : A.value && A.value.icon ? (i(), ne(U, {
               key: 1,
               name: A.value.icon,
-              class: p(["apex-ctl__icon", ce.icon])
+              class: p(["apex-ctl__icon", xe.icon])
             }, null, 8, ["name", "class"])) : e.leadingIcon ? (i(), ne(U, {
               key: 2,
               name: e.leadingIcon,
-              class: p(["apex-ctl__icon", ce.icon])
+              class: p(["apex-ctl__icon", xe.icon])
             }, null, 8, ["name", "class"])) : k("", !0),
             A.value ? (i(), d("span", {
               key: 3,
-              class: p(["apex-ctl__value", ce == null ? void 0 : ce.value])
+              class: p(["apex-ctl__value", xe == null ? void 0 : xe.value])
             }, I(A.value.label), 3)) : (i(), d("span", {
               key: 4,
-              class: p(["apex-ctl__ph", ce.placeholder])
+              class: p(["apex-ctl__ph", xe.placeholder])
             }, I(e.placeholder || (ae(q) ? "" : ae(o)("apexui.select"))), 3)),
             e.loading ? (i(), ne(U, {
               key: 5,
               name: "progress_activity",
               spin: "",
-              class: p(["apex-ctl__icon", ce.icon])
+              class: p(["apex-ctl__icon", xe.icon])
             }, null, 8, ["class"])) : k("", !0),
             e.clearable && $.value && !e.disabled ? (i(), d("button", {
               key: 6,
               type: "button",
-              class: p(["apex-ctl__btn", ce.button]),
+              class: p(["apex-ctl__btn", xe.button]),
               "aria-label": ae(o)("apexui.clear"),
-              onClick: P[3] || (P[3] = lt((xe) => t("update:modelValue", null), ["stop"]))
+              onClick: R[3] || (R[3] = lt((se) => t("update:modelValue", null), ["stop"]))
             }, [
-              de(U, {
+              ce(U, {
                 name: "close",
                 size: 17
               })
             ], 10, Xf)) : k("", !0),
-            oe ? (i(), ne(U, {
+            be ? (i(), ne(U, {
               key: 7,
-              name: oe,
+              name: be,
               class: "apex-ctl__status",
               size: 18
             }, null, 8, ["name"])) : k("", !0),
-            de(U, {
+            ce(U, {
               name: "keyboard_arrow_down",
-              class: p(["apex-ctl__icon apex-ctl__chev", ce.chevron]),
+              class: p(["apex-ctl__icon apex-ctl__chev", xe.chevron]),
               size: 19,
               "data-open": r.value
             }, null, 8, ["class", "data-open"])
@@ -1744,17 +1745,17 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
             key: 0,
             ref_key: "pop",
             ref: f,
-            class: p(["apex-pop", ce.popover]),
-            style: ge(ae(v)),
-            id: D.value,
+            class: p(["apex-pop", xe.popover]),
+            style: he(ae(v)),
+            id: E.value,
             role: "listbox",
-            "aria-activedescendant": s.value >= 0 ? D.value + "-" + s.value : void 0
+            "aria-activedescendant": s.value >= 0 ? E.value + "-" + s.value : void 0
           }, [
             g.value ? (i(), d("div", {
               key: 0,
-              class: p(["apex-pop__filter", ce == null ? void 0 : ce.filter])
+              class: p(["apex-pop__filter", xe == null ? void 0 : xe.filter])
             }, [
-              de(U, { name: "search" }),
+              ce(U, { name: "search" }),
               C("input", {
                 ref_key: "filterEl",
                 ref: S,
@@ -1763,74 +1764,74 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
                 placeholder: e.filterPlaceholder || ae(o)("apexui.search"),
                 "aria-label": ae(o)("apexui.search"),
                 autocomplete: "off",
-                onInput: P[7] || (P[7] = (xe) => {
-                  h.value = xe.target.value, s.value = 0;
+                onInput: R[7] || (R[7] = (se) => {
+                  h.value = se.target.value, s.value = 0;
                 }),
                 onKeydown: W
               }, null, 40, Jf),
               h.value ? (i(), d("button", {
                 key: 0,
                 type: "button",
-                class: p(["apex-ctl__btn", ce.button]),
+                class: p(["apex-ctl__btn", xe.button]),
                 "aria-label": ae(o)("apexui.clear"),
-                onClick: P[8] || (P[8] = (xe) => {
-                  var ve;
-                  h.value = "", (ve = S.value) == null || ve.focus();
+                onClick: R[8] || (R[8] = (se) => {
+                  var ge;
+                  h.value = "", (ge = S.value) == null || ge.focus();
                 })
               }, [
-                de(U, {
+                ce(U, {
                   name: "close",
                   size: 16
                 })
               ], 10, Qf)) : k("", !0)
             ], 2)) : k("", !0),
-            (i(!0), d(Z, null, se(y.value, (xe, ve) => (i(), d("button", {
-              key: String(xe.value),
-              id: D.value + "-" + ve,
+            (i(!0), d(Z, null, ue(y.value, (se, ge) => (i(), d("button", {
+              key: String(se.value),
+              id: E.value + "-" + ge,
               type: "button",
-              class: p(["apex-pop__opt", ce.option]),
+              class: p(["apex-pop__opt", xe.option]),
               role: "option",
-              "aria-selected": xe.value === e.modelValue,
-              "data-active": ve === s.value ? "true" : "false",
-              disabled: xe.disabled,
-              onMouseenter: (be) => s.value = ve,
-              onClick: (be) => T(xe)
+              "aria-selected": se.value === e.modelValue,
+              "data-active": ge === s.value ? "true" : "false",
+              disabled: se.disabled,
+              onMouseenter: (j) => s.value = ge,
+              onClick: (j) => T(se)
             }, [
-              xe.image ? (i(), d("img", {
+              se.image ? (i(), d("img", {
                 key: 0,
-                class: p(["apex-pop__img", ce.thumbnail]),
-                src: xe.image,
+                class: p(["apex-pop__img", xe.thumbnail]),
+                src: se.image,
                 alt: ""
-              }, null, 10, tv)) : xe.icon ? (i(), ne(U, {
+              }, null, 10, tv)) : se.icon ? (i(), ne(U, {
                 key: 1,
-                name: xe.icon,
+                name: se.icon,
                 size: 18
               }, null, 8, ["name"])) : k("", !0),
               C("span", null, [
-                Ye(I(xe.label) + " ", 1),
-                xe.help ? (i(), d("span", {
+                Ye(I(se.label) + " ", 1),
+                se.help ? (i(), d("span", {
                   key: 0,
-                  class: p(["apex-pop__help", ce.optionHelp])
-                }, I(xe.help), 3)) : k("", !0)
+                  class: p(["apex-pop__help", xe.optionHelp])
+                }, I(se.help), 3)) : k("", !0)
               ]),
-              xe.value === e.modelValue ? (i(), ne(U, {
+              se.value === e.modelValue ? (i(), ne(U, {
                 key: 2,
                 name: "check",
-                class: p(["apex-pop__tick", ce == null ? void 0 : ce.tick])
+                class: p(["apex-pop__tick", xe == null ? void 0 : xe.tick])
               }, null, 8, ["class"])) : k("", !0)
             ], 42, ev))), 128)),
             y.value.length ? k("", !0) : (i(), d("p", {
               key: 1,
-              class: p(["apex-pop__empty", ce.empty])
+              class: p(["apex-pop__empty", xe.empty])
             }, I(ae(o)("apexui.noResults")), 3)),
             w.value ? (i(), d("button", {
               key: 2,
               type: "button",
-              class: p(["apex-pop__add", ce.addNew]),
+              class: p(["apex-pop__add", xe.addNew]),
               "data-active": s.value === y.value.length ? "true" : "false",
               onClick: B
             }, [
-              de(U, {
+              ce(U, {
                 name: "add",
                 size: 18
               }),
@@ -1909,53 +1910,53 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
   },
   emits: ["update:modelValue", "change", "add-new"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = en(), l = _(!1), r = _(!1), s = _(-1), u = _(""), c = _(null), f = _(null), v = _(null), { style: m } = Zl({
+    const a = e, t = n, o = en(), l = P(!1), r = P(!1), s = P(-1), u = P(""), c = P(null), f = P(null), v = P(null), { style: m } = Zl({
       open: r,
       anchor: f,
       panel: v,
       matchWidth: !0,
       zIndex: 1150
-    }), h = _(null), g = b(() => $n(a.options)), x = b(() => a.filter || a.filterThreshold != null && g.value.length >= a.filterThreshold), w = Jl(), M = b(() => a.addNew && w(a.canAddNew, a.resource)), B = b(() => u.value.trim() ? `Add “${u.value.trim()}”` : a.addNewLabel || o("apexui.addNew"));
+    }), h = P(null), g = b(() => $n(a.options)), x = b(() => a.filter || a.filterThreshold != null && g.value.length >= a.filterThreshold), w = Jl(), M = b(() => a.addNew && w(a.canAddNew, a.resource)), B = b(() => u.value.trim() ? `Add “${u.value.trim()}”` : a.addNewLabel || o("apexui.addNew"));
     function y() {
       r.value = !1, t("add-new", { query: u.value.trim() });
     }
     const S = b(() => {
       const oe = u.value.toLowerCase().trim();
-      return oe ? g.value.filter((ce) => ce.label.toLowerCase().includes(oe)) : g.value;
-    }), $ = b(() => a.modelValue || []), A = b(() => g.value.filter((oe) => $.value.includes(oe.value))), D = b(() => a.maxChips != null && A.value.length > a.maxChips ? A.value.length - a.maxChips : 0), R = b(() => D.value ? A.value.slice(0, a.maxChips) : A.value), T = b(() => a.max != null && $.value.length >= a.max), E = b(() => g.value.length > 0 && g.value.every((oe) => $.value.includes(oe.value))), W = b(() => "apex-ms-" + (a.id || a.name || "list")), F = b(() => ra(a));
+      return oe ? g.value.filter((be) => be.label.toLowerCase().includes(oe)) : g.value;
+    }), $ = b(() => a.modelValue || []), A = b(() => g.value.filter((oe) => $.value.includes(oe.value))), E = b(() => a.maxChips != null && A.value.length > a.maxChips ? A.value.length - a.maxChips : 0), N = b(() => E.value ? A.value.slice(0, a.maxChips) : A.value), T = b(() => a.max != null && $.value.length >= a.max), z = b(() => g.value.length > 0 && g.value.every((oe) => $.value.includes(oe.value))), W = b(() => "apex-ms-" + (a.id || a.name || "list")), V = b(() => ra(a));
     function q(oe) {
       if (oe.disabled) return;
-      const ce = [...$.value], xe = ce.indexOf(oe.value);
-      if (xe >= 0) ce.splice(xe, 1);
+      const be = [...$.value], xe = be.indexOf(oe.value);
+      if (xe >= 0) be.splice(xe, 1);
       else {
         if (T.value) return;
-        ce.push(oe.value);
+        be.push(oe.value);
       }
-      t("update:modelValue", ce), t("change");
+      t("update:modelValue", be), t("change");
     }
-    function z() {
-      t("update:modelValue", E.value ? [] : g.value.filter((oe) => !oe.disabled).map((oe) => oe.value)), t("change");
+    function D() {
+      t("update:modelValue", z.value ? [] : g.value.filter((oe) => !oe.disabled).map((oe) => oe.value)), t("change");
     }
-    function P() {
+    function _() {
       a.disabled || a.readonly || (u.value = "", r.value = !0, s.value = 0, x.value && It(() => {
         var oe;
         return (oe = h.value) == null ? void 0 : oe.focus();
       }));
     }
-    function H(oe) {
+    function R(oe) {
       if (a.disabled) return;
       if (oe.key === "Escape" || oe.key === "Tab") {
         r.value = !1;
         return;
       }
       if (!r.value && (oe.key === "Enter" || oe.key === " " || oe.key === "ArrowDown")) {
-        oe.preventDefault(), P();
+        oe.preventDefault(), _();
         return;
       }
       if (!r.value) return;
-      const ce = S.value.length - 1 + (M.value ? 1 : 0);
-      if (oe.key === "ArrowDown" && (oe.preventDefault(), s.value = Math.min(s.value + 1, ce)), oe.key === "ArrowUp" && (oe.preventDefault(), s.value = Math.max(s.value - 1, 0)), oe.key === "Home" && (oe.preventDefault(), s.value = 0), oe.key === "End" && (oe.preventDefault(), s.value = ce), oe.key === "Enter" && (oe.preventDefault(), M.value && s.value === S.value.length ? y() : S.value[s.value] && q(S.value[s.value])), oe.key === "Backspace" && !u.value && $.value.length) {
-        const xe = g.value.find((ve) => ve.value === $.value[$.value.length - 1]);
+      const be = S.value.length - 1 + (M.value ? 1 : 0);
+      if (oe.key === "ArrowDown" && (oe.preventDefault(), s.value = Math.min(s.value + 1, be)), oe.key === "ArrowUp" && (oe.preventDefault(), s.value = Math.max(s.value - 1, 0)), oe.key === "Home" && (oe.preventDefault(), s.value = 0), oe.key === "End" && (oe.preventDefault(), s.value = be), oe.key === "Enter" && (oe.preventDefault(), M.value && s.value === S.value.length ? y() : S.value[s.value] && q(S.value[s.value])), oe.key === "Backspace" && !u.value && $.value.length) {
+        const xe = g.value.find((se) => se.value === $.value[$.value.length - 1]);
         xe && q(xe);
       }
     }
@@ -1968,12 +1969,12 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
       typeof document < "u" && document.removeEventListener("mousedown", Q);
     });
     const G = qn(a);
-    return (oe, ce) => (i(), ne(ia, Bt(F.value, {
+    return (oe, be) => (i(), ne(ia, Bt(V.value, {
       value: e.modelValue,
       filled: A.value.length > 0 || ae(G) && !!e.placeholder,
       focused: l.value || r.value
     }), {
-      default: tt(({ id: xe, describedBy: ve, invalid: be, statusGlyph: j, ui: K }) => [
+      default: tt(({ id: xe, describedBy: se, invalid: ge, statusGlyph: j, ui: K }) => [
         C("div", {
           ref_key: "root",
           ref: c,
@@ -1988,23 +1989,23 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
             "aria-expanded": r.value,
             "aria-haspopup": "listbox",
             "aria-controls": W.value,
-            "aria-describedby": ve,
-            "aria-invalid": be || void 0,
+            "aria-describedby": se,
+            "aria-invalid": ge || void 0,
             "aria-label": e.labelPlacement === "hidden" ? e.label : void 0,
             tabindex: e.disabled ? -1 : 0,
             "data-focused": l.value || r.value ? "true" : "false",
             "data-disabled": e.disabled ? "true" : "false",
-            onClick: ce[1] || (ce[1] = (re) => r.value ? r.value = !1 : P()),
-            onKeydown: H,
-            onFocus: ce[2] || (ce[2] = (re) => l.value = !0),
-            onBlur: ce[3] || (ce[3] = (re) => l.value = !1)
+            onClick: be[1] || (be[1] = (re) => r.value ? r.value = !1 : _()),
+            onKeydown: R,
+            onFocus: be[2] || (be[2] = (re) => l.value = !0),
+            onBlur: be[3] || (be[3] = (re) => l.value = !1)
           }, [
             e.leadingIcon ? (i(), ne(U, {
               key: 0,
               name: e.leadingIcon,
               class: p(["apex-ctl__icon", K.icon])
             }, null, 8, ["name", "class"])) : k("", !0),
-            (i(!0), d(Z, null, se(R.value, (re) => (i(), d("span", {
+            (i(!0), d(Z, null, ue(N.value, (re) => (i(), d("span", {
               key: String(re.value),
               class: p(["apex-chip", K.chip])
             }, [
@@ -2025,13 +2026,13 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
                 disabled: e.disabled,
                 onClick: lt((Se) => q(re), ["stop"])
               }, [
-                de(U, { name: "close" })
+                ce(U, { name: "close" })
               ], 8, ov)
             ], 2))), 128)),
-            D.value ? (i(), d("span", {
+            E.value ? (i(), d("span", {
               key: 1,
               class: p(["apex-chip apex-chip--more", K.chip])
-            }, "+" + I(D.value), 3)) : k("", !0),
+            }, "+" + I(E.value), 3)) : k("", !0),
             A.value.length ? k("", !0) : (i(), d("span", {
               key: 2,
               class: p(["apex-ctl__ph", K.placeholder])
@@ -2047,9 +2048,9 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
               type: "button",
               class: p(["apex-ctl__btn", K.button]),
               "aria-label": ae(o)("apexui.clear"),
-              onClick: ce[0] || (ce[0] = lt((re) => t("update:modelValue", []), ["stop"]))
+              onClick: be[0] || (be[0] = lt((re) => t("update:modelValue", []), ["stop"]))
             }, [
-              de(U, {
+              ce(U, {
                 name: "close",
                 size: 17
               })
@@ -2060,7 +2061,7 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
               class: "apex-ctl__status",
               size: 18
             }, null, 8, ["name"])) : k("", !0),
-            de(U, {
+            ce(U, {
               name: "keyboard_arrow_down",
               class: p(["apex-ctl__icon apex-ctl__chev", K.chevron]),
               size: 19,
@@ -2072,7 +2073,7 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
             ref_key: "pop",
             ref: v,
             class: p(["apex-pop", K.popover]),
-            style: ge(ae(m)),
+            style: he(ae(m)),
             id: W.value,
             role: "listbox",
             "aria-multiselectable": "true"
@@ -2081,7 +2082,7 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
               key: 0,
               class: p(["apex-pop__filter", K == null ? void 0 : K.filter])
             }, [
-              de(U, { name: "search" }),
+              ce(U, { name: "search" }),
               C("input", {
                 ref_key: "filterEl",
                 ref: h,
@@ -2090,22 +2091,22 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
                 placeholder: e.filterPlaceholder || ae(o)("apexui.search"),
                 "aria-label": ae(o)("apexui.search"),
                 autocomplete: "off",
-                onInput: ce[4] || (ce[4] = (re) => {
+                onInput: be[4] || (be[4] = (re) => {
                   u.value = re.target.value, s.value = 0;
                 }),
-                onKeydown: H
+                onKeydown: R
               }, null, 40, sv),
               u.value ? (i(), d("button", {
                 key: 0,
                 type: "button",
                 class: p(["apex-ctl__btn", K.button]),
                 "aria-label": ae(o)("apexui.clear"),
-                onClick: ce[5] || (ce[5] = (re) => {
+                onClick: be[5] || (be[5] = (re) => {
                   var Se;
                   u.value = "", (Se = h.value) == null || Se.focus();
                 })
               }, [
-                de(U, {
+                ce(U, {
                   name: "close",
                   size: 16
                 })
@@ -2115,12 +2116,12 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
               key: 1,
               type: "button",
               class: p(["apex-pop__all", K == null ? void 0 : K.selectAll]),
-              onClick: z
+              onClick: D
             }, [
-              Ye(I(E.value ? ae(o)("apexui.clear") : ae(o)("apexui.select")) + " ", 1),
+              Ye(I(z.value ? ae(o)("apexui.clear") : ae(o)("apexui.select")) + " ", 1),
               C("span", null, I($.value.length) + " / " + I(g.value.length), 1)
             ], 2)) : k("", !0),
-            (i(!0), d(Z, null, se(S.value, (re, Se) => (i(), d("button", {
+            (i(!0), d(Z, null, ue(S.value, (re, Se) => (i(), d("button", {
               key: String(re.value),
               id: W.value + "-" + Se,
               type: "button",
@@ -2172,7 +2173,7 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
               "data-active": s.value === S.value.length ? "true" : "false",
               onClick: y
             }, [
-              de(U, {
+              ce(U, {
                 name: "add",
                 size: 18
               }),
@@ -2249,95 +2250,95 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
   },
   emits: ["update:modelValue", "change", "action", "add-new"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = en(), l = _(!1), r = _(!1), s = _([]), u = _([0, -1]), c = _(null), f = _(null), v = b(() => ra(a)), m = (z) => !z.children || !z.children.length, h = Jl(), g = b(() => a.addNew && h(a.canAddNew, a.resource));
-    function x(z) {
-      var H;
-      const P = [];
-      for (let Q = 0; Q < z; Q += 1) {
-        const G = (H = M.value[Q]) == null ? void 0 : H[s.value[Q]];
+    const a = e, t = n, o = en(), l = P(!1), r = P(!1), s = P([]), u = P([0, -1]), c = P(null), f = P(null), v = b(() => ra(a)), m = (D) => !D.children || !D.children.length, h = Jl(), g = b(() => a.addNew && h(a.canAddNew, a.resource));
+    function x(D) {
+      var R;
+      const _ = [];
+      for (let Q = 0; Q < D; Q += 1) {
+        const G = (R = M.value[Q]) == null ? void 0 : R[s.value[Q]];
         if (!G) break;
-        P.push(G);
+        _.push(G);
       }
-      return P;
+      return _;
     }
-    function w(z) {
-      r.value = !1, t("add-new", { query: "", path: x(z) });
+    function w(D) {
+      r.value = !1, t("add-new", { query: "", path: x(D) });
     }
     const M = b(() => {
-      const z = [a.options || []];
-      return s.value.forEach((P, H) => {
+      const D = [a.options || []];
+      return s.value.forEach((_, R) => {
         var G, oe;
-        const Q = (G = z[H]) == null ? void 0 : G[P];
-        Q && ((oe = Q.children) != null && oe.length) && z.push(Q.children);
-      }), z;
+        const Q = (G = D[R]) == null ? void 0 : G[_];
+        Q && ((oe = Q.children) != null && oe.length) && D.push(Q.children);
+      }), D;
     });
-    function B(z, P, H = []) {
-      for (const Q of z || []) {
-        const G = [...H, Q];
-        if (m(Q) && Q.value === P) return G;
-        const oe = B(Q.children, P, G);
+    function B(D, _, R = []) {
+      for (const Q of D || []) {
+        const G = [...R, Q];
+        if (m(Q) && Q.value === _) return G;
+        const oe = B(Q.children, _, G);
         if (oe) return oe;
       }
       return null;
     }
     const y = b(() => a.modelValue == null ? null : B(a.options, a.modelValue)), S = b(() => {
-      var z;
-      return (z = y.value) == null ? void 0 : z[y.value.length - 1];
-    }), $ = b(() => y.value ? a.showPath ? y.value.map((z) => z.label).join(` ${a.pathSeparator} `) : S.value.label : ""), A = b(() => !!y.value), D = b(() => "apex-cs-" + (a.id || a.name || "list"));
-    function R(z, P) {
-      const H = M.value[z][P];
-      H.disabled || (u.value = [z, P], s.value = s.value.slice(0, z), m(H) || s.value.push(P));
+      var D;
+      return (D = y.value) == null ? void 0 : D[y.value.length - 1];
+    }), $ = b(() => y.value ? a.showPath ? y.value.map((D) => D.label).join(` ${a.pathSeparator} `) : S.value.label : ""), A = b(() => !!y.value), E = b(() => "apex-cs-" + (a.id || a.name || "list"));
+    function N(D, _) {
+      const R = M.value[D][_];
+      R.disabled || (u.value = [D, _], s.value = s.value.slice(0, D), m(R) || s.value.push(_));
     }
-    function T(z, P) {
-      const H = M.value[z][P];
-      if (!H.disabled) {
-        if (!m(H)) {
-          R(z, P);
+    function T(D, _) {
+      const R = M.value[D][_];
+      if (!R.disabled) {
+        if (!m(R)) {
+          N(D, _);
           return;
         }
-        t("update:modelValue", H.value), t("change"), r.value = !1, It(() => {
+        t("update:modelValue", R.value), t("change"), r.value = !1, It(() => {
           var Q;
           return (Q = f.value) == null ? void 0 : Q.focus();
         });
       }
     }
-    function E() {
+    function z() {
       a.disabled || a.readonly || (r.value = !0, s.value = [], u.value = [0, 0]);
     }
-    function W(z) {
+    function W(D) {
       if (a.disabled) return;
-      if (z.key === "Escape" || z.key === "Tab") {
+      if (D.key === "Escape" || D.key === "Tab") {
         r.value = !1;
         return;
       }
-      if (!r.value && (z.key === "Enter" || z.key === " " || z.key === "ArrowDown")) {
-        z.preventDefault(), E();
+      if (!r.value && (D.key === "Enter" || D.key === " " || D.key === "ArrowDown")) {
+        D.preventDefault(), z();
         return;
       }
       if (!r.value) return;
-      const [P, H] = u.value, Q = M.value[P] || [];
-      if (z.key === "ArrowDown" && (z.preventDefault(), u.value = [P, Math.min(H + 1, Q.length - 1)]), z.key === "ArrowUp" && (z.preventDefault(), u.value = [P, Math.max(H - 1, 0)]), z.key === "ArrowRight") {
-        z.preventDefault();
-        const G = Q[H];
-        G && !m(G) && (R(P, H), u.value = [P + 1, 0]);
+      const [_, R] = u.value, Q = M.value[_] || [];
+      if (D.key === "ArrowDown" && (D.preventDefault(), u.value = [_, Math.min(R + 1, Q.length - 1)]), D.key === "ArrowUp" && (D.preventDefault(), u.value = [_, Math.max(R - 1, 0)]), D.key === "ArrowRight") {
+        D.preventDefault();
+        const G = Q[R];
+        G && !m(G) && (N(_, R), u.value = [_ + 1, 0]);
       }
-      z.key === "ArrowLeft" && (z.preventDefault(), P > 0 && (u.value = [P - 1, s.value[P - 1] ?? 0], s.value = s.value.slice(0, P - 1))), (z.key === "Enter" || z.key === " ") && (z.preventDefault(), Q[H] && T(P, H));
+      D.key === "ArrowLeft" && (D.preventDefault(), _ > 0 && (u.value = [_ - 1, s.value[_ - 1] ?? 0], s.value = s.value.slice(0, _ - 1))), (D.key === "Enter" || D.key === " ") && (D.preventDefault(), Q[R] && T(_, R));
     }
-    function F(z) {
-      c.value && !c.value.contains(z.target) && (r.value = !1);
+    function V(D) {
+      c.value && !c.value.contains(D.target) && (r.value = !1);
     }
-    Ke(r, (z) => {
-      typeof document > "u" || (z ? document.addEventListener("mousedown", F) : document.removeEventListener("mousedown", F));
+    Ke(r, (D) => {
+      typeof document > "u" || (D ? document.addEventListener("mousedown", V) : document.removeEventListener("mousedown", V));
     }), Nt(() => {
-      typeof document < "u" && document.removeEventListener("mousedown", F);
+      typeof document < "u" && document.removeEventListener("mousedown", V);
     });
     const q = qn(a);
-    return (z, P) => (i(), ne(ia, Bt(v.value, {
+    return (D, _) => (i(), ne(ia, Bt(v.value, {
       value: e.modelValue,
       filled: A.value || ae(q) && !!e.placeholder,
       focused: l.value || r.value
     }), {
-      default: tt(({ id: H, describedBy: Q, invalid: G, statusGlyph: oe, ui: ce }) => [
+      default: tt(({ id: R, describedBy: Q, invalid: G, statusGlyph: oe, ui: be }) => [
         C("div", {
           ref_key: "root",
           ref: c,
@@ -2346,58 +2347,58 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
           C("div", {
             ref_key: "trigger",
             ref: f,
-            class: p(["apex-ctl apex-ctl--trigger", ce.control]),
+            class: p(["apex-ctl apex-ctl--trigger", be.control]),
             role: "combobox",
-            id: H,
+            id: R,
             "aria-expanded": r.value,
             "aria-haspopup": "tree",
-            "aria-controls": D.value,
+            "aria-controls": E.value,
             "aria-describedby": Q,
             "aria-invalid": G || void 0,
             "aria-label": e.labelPlacement === "hidden" ? e.label : void 0,
             tabindex: e.disabled ? -1 : 0,
             "data-focused": l.value || r.value ? "true" : "false",
             "data-disabled": e.disabled ? "true" : "false",
-            onClick: P[1] || (P[1] = (xe) => r.value ? r.value = !1 : E()),
+            onClick: _[1] || (_[1] = (xe) => r.value ? r.value = !1 : z()),
             onKeydown: W,
-            onFocus: P[2] || (P[2] = (xe) => l.value = !0),
-            onBlur: P[3] || (P[3] = (xe) => l.value = !1)
+            onFocus: _[2] || (_[2] = (xe) => l.value = !0),
+            onBlur: _[3] || (_[3] = (xe) => l.value = !1)
           }, [
             S.value && S.value.image ? (i(), d("img", {
               key: 0,
-              class: p(["apex-ctl__img", ce.thumbnail]),
+              class: p(["apex-ctl__img", be.thumbnail]),
               src: S.value.image,
               alt: ""
             }, null, 10, pv)) : S.value && S.value.icon ? (i(), ne(U, {
               key: 1,
               name: S.value.icon,
-              class: p(["apex-ctl__icon", ce.icon])
+              class: p(["apex-ctl__icon", be.icon])
             }, null, 8, ["name", "class"])) : e.leadingIcon ? (i(), ne(U, {
               key: 2,
               name: e.leadingIcon,
-              class: p(["apex-ctl__icon", ce.icon])
+              class: p(["apex-ctl__icon", be.icon])
             }, null, 8, ["name", "class"])) : k("", !0),
             A.value ? (i(), d("span", {
               key: 3,
-              class: p(["apex-ctl__value", ce.value])
+              class: p(["apex-ctl__value", be.value])
             }, I($.value), 3)) : (i(), d("span", {
               key: 4,
-              class: p(["apex-ctl__ph", ce.placeholder])
+              class: p(["apex-ctl__ph", be.placeholder])
             }, I(e.placeholder || (ae(q) ? "" : ae(o)("apexui.select"))), 3)),
             e.loading ? (i(), ne(U, {
               key: 5,
               name: "progress_activity",
               spin: "",
-              class: p(["apex-ctl__icon", ce.icon])
+              class: p(["apex-ctl__icon", be.icon])
             }, null, 8, ["class"])) : k("", !0),
             e.clearable && A.value && !e.disabled ? (i(), d("button", {
               key: 6,
               type: "button",
-              class: p(["apex-ctl__btn", ce.button]),
+              class: p(["apex-ctl__btn", be.button]),
               "aria-label": ae(o)("apexui.clear"),
-              onClick: P[0] || (P[0] = lt((xe) => t("update:modelValue", null), ["stop"]))
+              onClick: _[0] || (_[0] = lt((xe) => t("update:modelValue", null), ["stop"]))
             }, [
-              de(U, {
+              ce(U, {
                 name: "close",
                 size: 17
               })
@@ -2408,88 +2409,88 @@ const Kf = ["data-focused", "data-disabled"], qf = ["id", "name", "value", "disa
               class: "apex-ctl__status",
               size: 18
             }, null, 8, ["name"])) : k("", !0),
-            de(U, {
+            ce(U, {
               name: "keyboard_arrow_down",
-              class: p(["apex-ctl__icon apex-ctl__chev", ce.chevron]),
+              class: p(["apex-ctl__icon apex-ctl__chev", be.chevron]),
               size: 19,
               "data-open": r.value
             }, null, 8, ["class", "data-open"])
           ], 42, mv),
           r.value ? (i(), d("div", {
             key: 0,
-            class: p(["apex-cascade", ce.cascade]),
-            id: D.value,
+            class: p(["apex-cascade", be.cascade]),
+            id: E.value,
             role: "tree"
           }, [
-            (i(!0), d(Z, null, se(M.value, (xe, ve) => (i(), d("div", {
-              key: ve,
-              class: p(["apex-pop apex-cascade__panel", ce.column]),
+            (i(!0), d(Z, null, ue(M.value, (xe, se) => (i(), d("div", {
+              key: se,
+              class: p(["apex-pop apex-cascade__panel", be.column]),
               role: "group"
             }, [
-              ve === 0 && e.heading ? (i(), d("p", {
+              se === 0 && e.heading ? (i(), d("p", {
                 key: 0,
-                class: p(["apex-cascade__heading", ce.heading])
+                class: p(["apex-cascade__heading", be.heading])
               }, I(e.heading), 3)) : k("", !0),
-              (i(!0), d(Z, null, se(xe, (be, j) => (i(), d("button", {
-                key: String(be.value ?? be.label),
+              (i(!0), d(Z, null, ue(xe, (ge, j) => (i(), d("button", {
+                key: String(ge.value ?? ge.label),
                 type: "button",
-                class: p(["apex-pop__opt", ce.option]),
+                class: p(["apex-pop__opt", be.option]),
                 role: "treeitem",
-                "aria-expanded": m(be) ? void 0 : s.value[ve] === j,
-                "aria-selected": m(be) && be.value === e.modelValue,
-                "data-active": u.value[0] === ve && u.value[1] === j ? "true" : "false",
-                disabled: be.disabled,
-                onMouseenter: (K) => R(ve, j),
-                onClick: (K) => T(ve, j)
+                "aria-expanded": m(ge) ? void 0 : s.value[se] === j,
+                "aria-selected": m(ge) && ge.value === e.modelValue,
+                "data-active": u.value[0] === se && u.value[1] === j ? "true" : "false",
+                disabled: ge.disabled,
+                onMouseenter: (K) => N(se, j),
+                onClick: (K) => T(se, j)
               }, [
-                be.image ? (i(), d("img", {
+                ge.image ? (i(), d("img", {
                   key: 0,
-                  class: p(["apex-pop__img", ce.thumbnail]),
-                  src: be.image,
+                  class: p(["apex-pop__img", be.thumbnail]),
+                  src: ge.image,
                   alt: ""
-                }, null, 10, bv)) : be.icon ? (i(), ne(U, {
+                }, null, 10, bv)) : ge.icon ? (i(), ne(U, {
                   key: 1,
-                  name: be.icon,
+                  name: ge.icon,
                   size: 18
                 }, null, 8, ["name"])) : k("", !0),
                 C("span", null, [
-                  Ye(I(be.label) + " ", 1),
-                  be.help ? (i(), d("span", {
+                  Ye(I(ge.label) + " ", 1),
+                  ge.help ? (i(), d("span", {
                     key: 0,
-                    class: p(["apex-pop__help", ce.optionHelp])
-                  }, I(be.help), 3)) : k("", !0)
+                    class: p(["apex-pop__help", be.optionHelp])
+                  }, I(ge.help), 3)) : k("", !0)
                 ]),
-                m(be) ? be.value === e.modelValue ? (i(), ne(U, {
+                m(ge) ? ge.value === e.modelValue ? (i(), ne(U, {
                   key: 3,
                   name: "check",
-                  class: p(["apex-pop__tick", ce.tick])
+                  class: p(["apex-pop__tick", be.tick])
                 }, null, 8, ["class"])) : k("", !0) : (i(), ne(U, {
                   key: 2,
                   name: "chevron_right",
-                  class: p(["apex-pop__tick", ce.tick])
+                  class: p(["apex-pop__tick", be.tick])
                 }, null, 8, ["class"]))
               ], 42, yv))), 128)),
               xe.length ? k("", !0) : (i(), d("p", {
                 key: 1,
-                class: p(["apex-pop__empty", ce.empty])
+                class: p(["apex-pop__empty", be.empty])
               }, I(ae(o)("apexui.noResults")), 3)),
               g.value ? (i(), d("button", {
                 key: 2,
                 type: "button",
-                class: p(["apex-pop__add", ce.addNew]),
-                onClick: (be) => w(ve)
+                class: p(["apex-pop__add", be.addNew]),
+                onClick: (ge) => w(se)
               }, [
-                de(U, {
+                ce(U, {
                   name: "add",
                   size: 18
                 }),
                 C("span", null, I(e.addNewLabel || ae(o)("apexui.addNew")), 1)
               ], 10, xv)) : k("", !0),
-              ve === 0 && e.footerAction ? (i(), d("button", {
+              se === 0 && e.footerAction ? (i(), d("button", {
                 key: 3,
                 type: "button",
-                class: p(["apex-cascade__footer", ce.footer]),
-                onClick: P[4] || (P[4] = (be) => t("action"))
+                class: p(["apex-cascade__footer", be.footer]),
+                onClick: _[4] || (_[4] = (ge) => t("action"))
               }, [
                 e.footerAction.icon ? (i(), ne(U, {
                   key: 0,
@@ -2767,13 +2768,13 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
   },
   emits: ["update:modelValue", "change", "month-change"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = b(() => ({ ...gr, ...a.locale || {} })), l = _(!1), r = _(!1), s = _(null), u = _(null), { style: c } = Zl({
+    const a = e, t = n, o = b(() => ({ ...gr, ...a.locale || {} })), l = P(!1), r = P(!1), s = P(null), u = P(null), { style: c } = Zl({
       open: r,
       anchor: s,
       panel: u,
       minWidth: !0,
       zIndex: 1150
-    }), f = b(() => a.inline ? void 0 : c.value), v = _(null), m = _(null), h = _(null), g = _(a.view), x = b(() => ra(a)), w = b(() => {
+    }), f = b(() => a.inline ? void 0 : c.value), v = P(null), m = P(null), h = P(null), g = P(a.view), x = b(() => ra(a)), w = b(() => {
       const Ce = { position: "relative" };
       return [
         [a.calendarBackground, "--apex-dp-bg"],
@@ -2804,7 +2805,7 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
     const S = b(() => {
       const Ce = a.modelValue;
       return Ce == null ? [] : (Array.isArray(Ce) ? Ce : [Ce]).map(M).filter(Boolean);
-    }), $ = b(() => S.value[0] || null), A = b(() => a.selectionMode === "range" && S.value[0] || null), D = b(() => a.selectionMode === "range" && S.value[1] || null), R = b(() => {
+    }), $ = b(() => S.value[0] || null), A = b(() => a.selectionMode === "range" && S.value[0] || null), E = b(() => a.selectionMode === "range" && S.value[1] || null), N = b(() => {
       if (h.value !== null) return h.value;
       if (!S.value.length) return "";
       if (a.selectionMode === "range") {
@@ -2812,54 +2813,54 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
         return [Ce && y(Ce), ze && y(ze)].filter(Boolean).join(" – ");
       }
       return a.selectionMode === "multiple" ? S.value.map((Ce) => wr(Ce, a.dateFormat, o.value)).join(", ") : y(S.value[0]);
-    }), T = b(() => !!S.value.length), E = _(zn($.value || /* @__PURE__ */ new Date()));
+    }), T = b(() => !!S.value.length), z = P(zn($.value || /* @__PURE__ */ new Date()));
     Ke(() => a.modelValue, () => {
-      $.value && (E.value = zn($.value));
+      $.value && (z.value = zn($.value));
     });
-    const W = b(() => Array.from({ length: a.numberOfMonths }, (Ce, ze) => Fi(E.value, ze))), F = b(() => Sv(o.value)), q = b(() => {
-      const Ce = Math.floor(E.value.getFullYear() / 12) * 12;
+    const W = b(() => Array.from({ length: a.numberOfMonths }, (Ce, ze) => Fi(z.value, ze))), V = b(() => Sv(o.value)), q = b(() => {
+      const Ce = Math.floor(z.value.getFullYear() / 12) * 12;
       return Array.from({ length: 12 }, (ze, ut) => Ce + ut);
     });
-    function z(Ce) {
-      g.value === "year" ? E.value = new Date(E.value.getFullYear() + Ce * 12, E.value.getMonth(), 1) : g.value === "month" ? E.value = new Date(E.value.getFullYear() + Ce, E.value.getMonth(), 1) : E.value = Fi(E.value, Ce), t("month-change", { month: E.value.getMonth(), year: E.value.getFullYear() });
+    function D(Ce) {
+      g.value === "year" ? z.value = new Date(z.value.getFullYear() + Ce * 12, z.value.getMonth(), 1) : g.value === "month" ? z.value = new Date(z.value.getFullYear() + Ce, z.value.getMonth(), 1) : z.value = Fi(z.value, Ce), t("month-change", { month: z.value.getMonth(), year: z.value.getFullYear() });
     }
-    function P(Ce) {
+    function _(Ce) {
       var ze, ut;
       return !!(a.minDate && zn(Ce) < zn(a.minDate) || a.maxDate && zn(Ce) > zn(a.maxDate) || (ze = a.disabledDays) != null && ze.includes(Ce.getDay()) || (ut = a.disabledDates) != null && ut.some((gt) => Tl(gt, Ce)));
     }
-    function H(Ce) {
-      return a.selectionMode === "range" ? Tl(Ce, A.value) || Tl(Ce, D.value) : S.value.some((ze) => Tl(ze, Ce));
+    function R(Ce) {
+      return a.selectionMode === "range" ? Tl(Ce, A.value) || Tl(Ce, E.value) : S.value.some((ze) => Tl(ze, Ce));
     }
     function Q(Ce) {
-      if (a.selectionMode !== "range" || !A.value || !D.value) return !1;
+      if (a.selectionMode !== "range" || !A.value || !E.value) return !1;
       const ze = zn(Ce).getTime();
-      return ze > zn(A.value).getTime() && ze < zn(D.value).getTime();
+      return ze > zn(A.value).getTime() && ze < zn(E.value).getTime();
     }
     function G(Ce) {
       const ze = $.value;
       return (a.showTime || a.timeOnly) && ze && Ce.setHours(ze.getHours(), ze.getMinutes(), ze.getSeconds()), Ce;
     }
     function oe(Ce) {
-      if (P(Ce)) return;
+      if (_(Ce)) return;
       h.value = null;
       const ze = G(new Date(Ce.getFullYear(), Ce.getMonth(), Ce.getDate()));
       if (a.selectionMode === "multiple") {
         const ut = S.value.filter((gt) => !Tl(gt, ze));
         ut.length === S.value.length && ut.push(ze), t("update:modelValue", ut.map(B));
-      } else a.selectionMode === "range" ? !A.value || D.value ? t("update:modelValue", [B(ze), null]) : ze < A.value ? t("update:modelValue", [B(ze), B(A.value)]) : t("update:modelValue", [B(A.value), B(ze)]) : (t("update:modelValue", B(ze)), !a.showTime && !a.inline && (r.value = !1));
+      } else a.selectionMode === "range" ? !A.value || E.value ? t("update:modelValue", [B(ze), null]) : ze < A.value ? t("update:modelValue", [B(ze), B(A.value)]) : t("update:modelValue", [B(A.value), B(ze)]) : (t("update:modelValue", B(ze)), !a.showTime && !a.inline && (r.value = !1));
       t("change");
     }
-    function ce(Ce) {
-      E.value = new Date(E.value.getFullYear(), Ce, 1), a.view === "month" ? (t("update:modelValue", B(new Date(E.value))), t("change"), a.inline || (r.value = !1)) : g.value = "date";
+    function be(Ce) {
+      z.value = new Date(z.value.getFullYear(), Ce, 1), a.view === "month" ? (t("update:modelValue", B(new Date(z.value))), t("change"), a.inline || (r.value = !1)) : g.value = "date";
     }
     function xe(Ce) {
-      E.value = new Date(Ce, E.value.getMonth(), 1), a.view === "year" ? (t("update:modelValue", B(new Date(Ce, 0, 1))), t("change"), a.inline || (r.value = !1)) : g.value = (a.view === "month", "month");
+      z.value = new Date(Ce, z.value.getMonth(), 1), a.view === "year" ? (t("update:modelValue", B(new Date(Ce, 0, 1))), t("change"), a.inline || (r.value = !1)) : g.value = (a.view === "month", "month");
     }
-    function ve(Ce, ze) {
+    function se(Ce, ze) {
       const ut = $.value ? new Date($.value) : /* @__PURE__ */ new Date();
       Ce === "h" && ut.setHours(ut.getHours() + ze), Ce === "m" && ut.setMinutes(ut.getMinutes() + ze * a.stepMinute), Ce === "s" && ut.setSeconds(ut.getSeconds() + ze), t("update:modelValue", B(ut)), t("change");
     }
-    function be() {
+    function ge() {
       const Ce = $.value ? new Date($.value) : /* @__PURE__ */ new Date();
       Ce.setHours((Ce.getHours() + 12) % 24), t("update:modelValue", B(Ce));
     }
@@ -2873,12 +2874,12 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
       const ze = Ce.target.value;
       h.value = ze;
       const ut = Cr(ze, a.dateFormat, o.value);
-      ut && !P(ut) && (E.value = zn(ut), t("update:modelValue", B(ut)));
+      ut && !_(ut) && (z.value = zn(ut), t("update:modelValue", B(ut)));
     }
     function Se() {
       if (l.value = !1, h.value !== null) {
         const Ce = Cr(h.value, a.dateFormat, o.value);
-        (!Ce || P(Ce)) && t("update:modelValue", a.selectionMode === "single" ? null : []), h.value = null;
+        (!Ce || _(Ce)) && t("update:modelValue", a.selectionMode === "single" ? null : []), h.value = null;
       }
     }
     function Te() {
@@ -2912,7 +2913,7 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
         C("div", {
           ref_key: "root",
           ref: v,
-          style: ge(w.value)
+          style: he(w.value)
         }, [
           e.inline ? k("", !0) : (i(), d("div", {
             key: 0,
@@ -2934,7 +2935,7 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
               id: ut,
               name: e.name || ut,
               type: "text",
-              value: R.value,
+              value: N.value,
               placeholder: e.placeholder || e.dateFormat,
               disabled: e.disabled,
               readonly: e.readonly || e.readonlyInput,
@@ -2956,7 +2957,7 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
               "aria-label": "Clear",
               onClick: K
             }, [
-              de(U, {
+              ce(U, {
                 name: "close",
                 size: 17
               })
@@ -2976,7 +2977,7 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
               "aria-expanded": r.value,
               onClick: ze[2] || (ze[2] = (Ue) => r.value ? r.value = !1 : Te())
             }, [
-              de(U, {
+              ce(U, {
                 name: e.icon,
                 size: 19
               }, null, 8, ["name"])
@@ -2987,7 +2988,7 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
             ref_key: "cal",
             ref: u,
             class: p(["apex-cal", [{ "apex-cal--inline": e.inline }, Ze.calendar]]),
-            style: ge(f.value),
+            style: he(f.value),
             role: "dialog"
           }, [
             e.timeOnly ? k("", !0) : (i(), d(Z, { key: 0 }, [
@@ -2998,9 +2999,9 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                   type: "button",
                   class: "apex-ctl__btn",
                   "aria-label": "Previous",
-                  onClick: ze[3] || (ze[3] = (Ue) => z(-1))
+                  onClick: ze[3] || (ze[3] = (Ue) => D(-1))
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "chevron_left",
                     size: 20
                   })
@@ -3012,19 +3013,19 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                     key: 0,
                     type: "button",
                     onClick: ze[4] || (ze[4] = (Ue) => g.value = "month")
-                  }, I(o.value.monthNames[E.value.getMonth()]), 1)) : k("", !0),
+                  }, I(o.value.monthNames[z.value.getMonth()]), 1)) : k("", !0),
                   C("button", {
                     type: "button",
                     onClick: ze[5] || (ze[5] = (Ue) => g.value = "year")
-                  }, I(E.value.getFullYear()), 1)
+                  }, I(z.value.getFullYear()), 1)
                 ], 2),
                 C("button", {
                   type: "button",
                   class: "apex-ctl__btn",
                   "aria-label": "Next",
-                  onClick: ze[6] || (ze[6] = (Ue) => z(1))
+                  onClick: ze[6] || (ze[6] = (Ue) => D(1))
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "chevron_right",
                     size: 20
                   })
@@ -3034,7 +3035,7 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                 key: 0,
                 class: p(["apex-cal__months", Ze.months])
               }, [
-                (i(!0), d(Z, null, se(W.value, (Ue, Tt) => (i(), d("div", {
+                (i(!0), d(Z, null, ue(W.value, (Ue, Tt) => (i(), d("div", {
                   key: Tt,
                   class: p(["apex-cal__month", Ze.month])
                 }, [
@@ -3045,28 +3046,28 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                   C("div", {
                     class: p(["apex-cal__grid", Ze.grid])
                   }, [
-                    (i(!0), d(Z, null, se(F.value, (pe) => (i(), d("span", {
-                      key: pe,
+                    (i(!0), d(Z, null, ue(V.value, (me) => (i(), d("span", {
+                      key: me,
                       class: p(["apex-cal__wd", Ze.weekday])
-                    }, I(pe), 3))), 128)),
-                    (i(!0), d(Z, null, se(ae($v)(Ue.getFullYear(), Ue.getMonth(), o.value.firstDayOfWeek), (pe) => (i(), d("button", {
-                      key: pe.date.toISOString(),
+                    }, I(me), 3))), 128)),
+                    (i(!0), d(Z, null, ue(ae($v)(Ue.getFullYear(), Ue.getMonth(), o.value.firstDayOfWeek), (me) => (i(), d("button", {
+                      key: me.date.toISOString(),
                       type: "button",
                       class: p(["apex-cal__day", Ze.day]),
-                      "data-outside": pe.outside ? "true" : "false",
-                      "data-today": ae(Tl)(pe.date, /* @__PURE__ */ new Date()) ? "true" : "false",
-                      "data-selected": H(pe.date) ? "true" : "false",
-                      "data-inrange": Q(pe.date) ? "true" : "false",
-                      disabled: P(pe.date),
-                      "aria-label": ae(wr)(pe.date, "DD d MM yy", o.value),
-                      onClick: (Oe) => oe(pe.date)
+                      "data-outside": me.outside ? "true" : "false",
+                      "data-today": ae(Tl)(me.date, /* @__PURE__ */ new Date()) ? "true" : "false",
+                      "data-selected": R(me.date) ? "true" : "false",
+                      "data-inrange": Q(me.date) ? "true" : "false",
+                      disabled: _(me.date),
+                      "aria-label": ae(wr)(me.date, "DD d MM yy", o.value),
+                      onClick: (Oe) => oe(me.date)
                     }, [
-                      ue(Ce.$slots, "date", {
-                        date: pe.date,
-                        outside: pe.outside,
-                        selected: H(pe.date)
+                      de(Ce.$slots, "date", {
+                        date: me.date,
+                        outside: me.outside,
+                        selected: R(me.date)
                       }, () => [
-                        Ye(I(pe.date.getDate()), 1)
+                        Ye(I(me.date.getDate()), 1)
                       ])
                     ], 10, zv))), 128))
                   ], 2)
@@ -3075,17 +3076,17 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                 key: 1,
                 class: p(["apex-cal__pick", Ze.pick])
               }, [
-                (i(!0), d(Z, null, se(o.value.monthNamesShort, (Ue, Tt) => (i(), d("button", {
+                (i(!0), d(Z, null, ue(o.value.monthNamesShort, (Ue, Tt) => (i(), d("button", {
                   key: Ue,
                   type: "button",
-                  "data-selected": $.value && $.value.getMonth() === Tt && $.value.getFullYear() === E.value.getFullYear() ? "true" : "false",
-                  onClick: (pe) => ce(Tt)
+                  "data-selected": $.value && $.value.getMonth() === Tt && $.value.getFullYear() === z.value.getFullYear() ? "true" : "false",
+                  onClick: (me) => be(Tt)
                 }, I(Ue), 9, Ev))), 128))
               ], 2)) : (i(), d("div", {
                 key: 2,
                 class: p(["apex-cal__pick", Ze.pick])
               }, [
-                (i(!0), d(Z, null, se(q.value, (Ue) => (i(), d("button", {
+                (i(!0), d(Z, null, ue(q.value, (Ue) => (i(), d("button", {
                   key: Ue,
                   type: "button",
                   "data-selected": $.value && $.value.getFullYear() === Ue ? "true" : "false",
@@ -3103,9 +3104,9 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                 C("button", {
                   type: "button",
                   "aria-label": "Hour up",
-                  onClick: ze[7] || (ze[7] = (Ue) => ve("h", 1))
+                  onClick: ze[7] || (ze[7] = (Ue) => se("h", 1))
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "keyboard_arrow_up",
                     size: 18
                   })
@@ -3114,9 +3115,9 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                 C("button", {
                   type: "button",
                   "aria-label": "Hour down",
-                  onClick: ze[8] || (ze[8] = (Ue) => ve("h", -1))
+                  onClick: ze[8] || (ze[8] = (Ue) => se("h", -1))
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "keyboard_arrow_down",
                     size: 18
                   })
@@ -3129,9 +3130,9 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                 C("button", {
                   type: "button",
                   "aria-label": "Minute up",
-                  onClick: ze[9] || (ze[9] = (Ue) => ve("m", 1))
+                  onClick: ze[9] || (ze[9] = (Ue) => se("m", 1))
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "keyboard_arrow_up",
                     size: 18
                   })
@@ -3140,9 +3141,9 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                 C("button", {
                   type: "button",
                   "aria-label": "Minute down",
-                  onClick: ze[10] || (ze[10] = (Ue) => ve("m", -1))
+                  onClick: ze[10] || (ze[10] = (Ue) => se("m", -1))
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "keyboard_arrow_down",
                     size: 18
                   })
@@ -3156,9 +3157,9 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                   C("button", {
                     type: "button",
                     "aria-label": "Second up",
-                    onClick: ze[11] || (ze[11] = (Ue) => ve("s", 1))
+                    onClick: ze[11] || (ze[11] = (Ue) => se("s", 1))
                   }, [
-                    de(U, {
+                    ce(U, {
                       name: "keyboard_arrow_up",
                       size: 18
                     })
@@ -3167,9 +3168,9 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                   C("button", {
                     type: "button",
                     "aria-label": "Second down",
-                    onClick: ze[12] || (ze[12] = (Ue) => ve("s", -1))
+                    onClick: ze[12] || (ze[12] = (Ue) => se("s", -1))
                   }, [
-                    de(U, {
+                    ce(U, {
                       name: "keyboard_arrow_down",
                       size: 18
                     })
@@ -3180,7 +3181,7 @@ const Mv = ["data-focused", "data-disabled"], Bv = ["id", "name", "value", "plac
                 key: 1,
                 type: "button",
                 class: p(["apex-cal__mer", Ze.meridiem]),
-                onClick: be
+                onClick: ge
               }, I(De.value), 3)) : k("", !0)
             ], 2)) : k("", !0),
             e.showButtonBar ? (i(), d("div", {
@@ -3422,7 +3423,7 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
   },
   emits: ["update:modelValue", "change"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(!1), r = _(!1), s = _(null), u = _(null), c = _(t.format), f = b(() => ra(t)), v = b(() => {
+    const t = e, o = a, l = P(!1), r = P(!1), s = P(null), u = P(null), c = P(t.format), f = b(() => ra(t)), v = b(() => {
       const Q = { position: "relative" };
       return [
         [t.pickerBackground, "--apex-picker-bg"],
@@ -3438,8 +3439,8 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
         [t.sliderThumbColor, "--apex-picker-slider-thumb"],
         [t.swatchSize, "--apex-swatch-size"],
         [t.swatchBorderColor, "--apex-swatch-border"]
-      ].forEach(([oe, ce]) => {
-        oe && (Q[ce] = oe);
+      ].forEach(([oe, be]) => {
+        oe && (Q[be] = oe);
       }), Q;
     }), m = b(() => Ra.parse(t.modelValue || "#0B5FFF").toFormat(c.value)), h = b(() => m.value.getChannelValue("h")), g = b(() => Ra.parse(m.value.toString("hsb")).getChannelValue("s")), x = b(() => m.value.getChannelValue("v")), w = b(() => m.value.getChannelValue("a")), M = b(() => m.value.toString(c.value)), B = b(() => Ra.fromHsv(h.value, 100, 100).toString("hex")), y = b(() => m.value.getChannels()), S = b(() => !!t.modelValue);
     function $(Q) {
@@ -3449,20 +3450,20 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
     function A(Q, G) {
       $(m.value.setChannelValue(Q, G));
     }
-    function D(Q, G) {
+    function E(Q, G) {
       $(m.value.incChannelValue(Q, G));
     }
-    function R(Q) {
+    function N(Q) {
       const G = u.value;
       if (!G) return;
-      const oe = G.getBoundingClientRect(), ce = Math.min(1, Math.max(0, (Q.clientX - oe.left) / oe.width)), xe = Math.min(1, Math.max(0, (Q.clientY - oe.top) / oe.height));
-      $(Ra.fromHsv(h.value, ce * 100, (1 - xe) * 100, w.value, c.value));
+      const oe = G.getBoundingClientRect(), be = Math.min(1, Math.max(0, (Q.clientX - oe.left) / oe.width)), xe = Math.min(1, Math.max(0, (Q.clientY - oe.top) / oe.height));
+      $(Ra.fromHsv(h.value, be * 100, (1 - xe) * 100, w.value, c.value));
     }
     function T(Q) {
-      t.disabled || (Q.currentTarget.setPointerCapture(Q.pointerId), R(Q));
+      t.disabled || (Q.currentTarget.setPointerCapture(Q.pointerId), N(Q));
     }
-    function E(Q) {
-      Q.buttons === 1 && R(Q);
+    function z(Q) {
+      Q.buttons === 1 && N(Q);
     }
     function W(Q) {
       const oe = {
@@ -3471,59 +3472,59 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
         ArrowUp: ["v", 2],
         ArrowDown: ["v", -2]
       }[Q.key];
-      oe && (Q.preventDefault(), D(oe[0], oe[1]));
+      oe && (Q.preventDefault(), E(oe[0], oe[1]));
     }
-    function F(Q) {
+    function V(Q) {
       const G = Ra.parse(Q.target.value, M.value);
       $(G.toFormat(c.value));
     }
     function q(Q) {
       c.value = Q, o("update:modelValue", m.value.toString(Q));
     }
-    function z() {
+    function D() {
       t.disabled || t.readonly || (l.value = !0);
     }
-    function P(Q) {
+    function _(Q) {
       s.value && !s.value.contains(Q.target) && (l.value = !1);
     }
     Ke(l, (Q) => {
-      typeof document > "u" || (Q ? document.addEventListener("mousedown", P) : document.removeEventListener("mousedown", P));
+      typeof document > "u" || (Q ? document.addEventListener("mousedown", _) : document.removeEventListener("mousedown", _));
     }), Ke(() => t.format, (Q) => {
       c.value = Q;
     }), Nt(() => {
-      typeof document < "u" && document.removeEventListener("mousedown", P);
+      typeof document < "u" && document.removeEventListener("mousedown", _);
     });
-    const H = qn(t);
+    const R = qn(t);
     return n({ color: m }), (Q, G) => (i(), ne(ia, Bt(f.value, {
       value: e.modelValue,
-      filled: S.value || ae(H) && !!e.placeholder,
+      filled: S.value || ae(R) && !!e.placeholder,
       focused: r.value || l.value
     }), {
-      default: tt(({ id: oe, describedBy: ce, invalid: xe, statusGlyph: ve, ui: be }) => [
+      default: tt(({ id: oe, describedBy: be, invalid: xe, statusGlyph: se, ui: ge }) => [
         C("div", {
           ref_key: "root",
           ref: s,
-          style: ge(v.value)
+          style: he(v.value)
         }, [
           e.inline ? k("", !0) : (i(), d("div", {
             key: 0,
-            class: p(["apex-ctl", be.control]),
+            class: p(["apex-ctl", ge.control]),
             "data-focused": r.value || l.value ? "true" : "false",
             "data-disabled": e.disabled ? "true" : "false"
           }, [
             C("button", {
               type: "button",
-              class: p(["apex-swatch", be.swatch]),
-              style: ge({ "--sw": M.value }),
+              class: p(["apex-swatch", ge.swatch]),
+              style: he({ "--sw": M.value }),
               disabled: e.disabled,
               "aria-label": "Choose colour",
               "aria-expanded": l.value,
-              onClick: G[0] || (G[0] = (j) => l.value ? l.value = !1 : z())
+              onClick: G[0] || (G[0] = (j) => l.value ? l.value = !1 : D())
             }, [...G[5] || (G[5] = [
               C("i", null, null, -1)
             ])], 14, Lv),
             C("input", {
-              class: p(["apex-ctl__input apex-ctl--mono", be.input]),
+              class: p(["apex-ctl__input apex-ctl--mono", ge.input]),
               id: oe,
               name: e.name || oe,
               type: "text",
@@ -3531,24 +3532,24 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
               placeholder: e.placeholder || "#000000",
               disabled: e.disabled,
               readonly: e.readonly,
-              "aria-describedby": ce,
+              "aria-describedby": be,
               "aria-invalid": xe || void 0,
               "aria-label": e.labelPlacement === "hidden" ? e.label : void 0,
               spellcheck: "false",
-              onInput: F,
+              onInput: V,
               onFocus: G[1] || (G[1] = (j) => r.value = !0),
               onBlur: G[2] || (G[2] = (j) => r.value = !1)
             }, null, 42, _v),
-            ve ? (i(), ne(U, {
+            se ? (i(), ne(U, {
               key: 0,
-              name: ve,
+              name: se,
               class: "apex-ctl__status",
               size: 18
             }, null, 8, ["name"])) : k("", !0)
           ], 10, Iv)),
           e.inline || l.value ? (i(), d("div", {
             key: 1,
-            class: p(["apex-picker", [{ "apex-picker--inline": e.inline }, be.picker]]),
+            class: p(["apex-picker", [{ "apex-picker--inline": e.inline }, ge.picker]]),
             "data-orientation": e.orientation,
             role: "group",
             "aria-label": "Colour picker"
@@ -3557,25 +3558,25 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
               C("div", {
                 ref_key: "area",
                 ref: u,
-                class: p(["apex-picker__area", be.area]),
-                style: ge({ "--hue": B.value }),
+                class: p(["apex-picker__area", ge.area]),
+                style: he({ "--hue": B.value }),
                 tabindex: "0",
                 role: "application",
                 "aria-label": "Saturation and brightness",
                 onPointerdown: T,
-                onPointermove: E,
+                onPointermove: z,
                 onKeydown: W
               }, [
                 C("span", {
-                  class: p(["apex-picker__thumb", be.thumb]),
-                  style: ge({ left: g.value + "%", top: 100 - x.value + "%", "--sw": m.value.toString("hex") })
+                  class: p(["apex-picker__thumb", ge.thumb]),
+                  style: he({ left: g.value + "%", top: 100 - x.value + "%", "--sw": m.value.toString("hex") })
                 }, null, 6)
               ], 38),
               C("div", {
-                class: p(["apex-picker__sliders", be.sliders])
+                class: p(["apex-picker__sliders", ge.sliders])
               }, [
                 C("label", {
-                  class: p(["apex-picker__slider apex-picker__slider--hue", be.slider])
+                  class: p(["apex-picker__slider apex-picker__slider--hue", ge.slider])
                 }, [
                   G[6] || (G[6] = C("span", { class: "sr-only" }, "Hue", -1)),
                   C("input", {
@@ -3590,8 +3591,8 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
                 ], 2),
                 e.showAlpha ? (i(), d("label", {
                   key: 0,
-                  class: p(["apex-picker__slider apex-picker__slider--alpha", be.slider]),
-                  style: ge({ "--solid": ae(Ra).parse(M.value).toString("hex").slice(0, 7) })
+                  class: p(["apex-picker__slider apex-picker__slider--alpha", ge.slider]),
+                  style: he({ "--solid": ae(Ra).parse(M.value).toString("hex").slice(0, 7) })
                 }, [
                   G[7] || (G[7] = C("span", { class: "sr-only" }, "Opacity", -1)),
                   C("input", {
@@ -3608,23 +3609,23 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
             ]),
             e.showFormatToggle ? (i(), d("div", {
               key: 0,
-              class: p(["apex-picker__formats", be.formats])
+              class: p(["apex-picker__formats", ge.formats])
             }, [
-              (i(), d(Z, null, se(["hex", "rgb", "hsl", "hsb"], (j) => C("button", {
+              (i(), d(Z, null, ue(["hex", "rgb", "hsl", "hsb"], (j) => C("button", {
                 key: j,
                 type: "button",
-                class: p(be.format),
+                class: p(ge.format),
                 "aria-pressed": c.value === j,
                 onClick: (K) => q(j)
               }, I(j), 11, Fv)), 64))
             ], 2)) : k("", !0),
             e.showChannels ? (i(), d("div", {
               key: 1,
-              class: p(["apex-picker__channels", be.channels])
+              class: p(["apex-picker__channels", ge.channels])
             }, [
-              (i(!0), d(Z, null, se(y.value, (j, K) => (i(), d("label", {
+              (i(!0), d(Z, null, ue(y.value, (j, K) => (i(), d("label", {
                 key: K,
-                class: p(be.channel)
+                class: p(ge.channel)
               }, [
                 C("span", null, I(K), 1),
                 C("input", {
@@ -3639,11 +3640,11 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
             ], 2)) : k("", !0),
             e.showInput ? (i(), d("div", {
               key: 2,
-              class: p(["apex-picker__value", be.output])
+              class: p(["apex-picker__value", ge.output])
             }, [
               C("span", {
-                class: p(["apex-swatch apex-swatch--static", be.swatch]),
-                style: ge({ "--sw": M.value })
+                class: p(["apex-swatch apex-swatch--static", ge.swatch]),
+                style: he({ "--sw": M.value })
               }, [...G[8] || (G[8] = [
                 C("i", null, null, -1)
               ])], 6),
@@ -3651,18 +3652,18 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
                 type: "text",
                 value: M.value,
                 spellcheck: "false",
-                onInput: F
+                onInput: V
               }, null, 40, Hv)
             ], 2)) : k("", !0),
             e.presets && e.presets.length ? (i(), d("div", {
               key: 3,
-              class: p(["apex-picker__presets", be.presets])
+              class: p(["apex-picker__presets", ge.presets])
             }, [
-              (i(!0), d(Z, null, se(e.presets, (j) => (i(), d("button", {
+              (i(!0), d(Z, null, ue(e.presets, (j) => (i(), d("button", {
                 key: j,
                 type: "button",
-                class: p(["apex-swatch", be.swatch]),
-                style: ge({ "--sw": j }),
+                class: p(["apex-swatch", ge.swatch]),
+                style: he({ "--sw": j }),
                 "aria-label": j,
                 "data-on": j.toLowerCase() === M.value.toLowerCase(),
                 onClick: (K) => $(ae(Ra).parse(j).toFormat(c.value))
@@ -3733,7 +3734,7 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
   },
   emits: ["update:modelValue", "complete", "focus", "blur"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _([]), r = _(!1), s = b(() => ra(t)), u = b(() => {
+    const t = e, o = a, l = P([]), r = P(!1), s = b(() => ra(t)), u = b(() => {
       const g = String(t.modelValue ?? "");
       return Array.from({ length: t.length }, (x, w) => g[w] ?? "");
     });
@@ -3799,7 +3800,7 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
           "aria-label": e.label || "One-time password",
           "aria-describedby": M
         }, [
-          (i(!0), d(Z, null, se(u.value, (S, $) => {
+          (i(!0), d(Z, null, ue(u.value, (S, $) => {
             var A;
             return i(), d("input", {
               key: $,
@@ -3820,13 +3821,13 @@ const Iv = ["data-focused", "data-disabled"], Lv = ["disabled", "aria-expanded"]
               "aria-invalid": B || void 0,
               "aria-label": `Digit ${$ + 1} of ${e.length}`,
               "data-filled": S ? "true" : "false",
-              onInput: (D) => v($, D),
-              onKeydown: (D) => m($, D),
-              onPaste: (D) => h($, D),
-              onFocus: x[0] || (x[0] = (D) => {
-                r.value = !0, D.target.select(), o("focus");
+              onInput: (E) => v($, E),
+              onKeydown: (E) => m($, E),
+              onPaste: (E) => h($, E),
+              onFocus: x[0] || (x[0] = (E) => {
+                r.value = !0, E.target.select(), o("focus");
               }),
-              onBlur: x[1] || (x[1] = (D) => {
+              onBlur: x[1] || (x[1] = (E) => {
                 r.value = !1, o("blur");
               })
             }, null, 42, qv);
@@ -3979,11 +3980,11 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "enter", "function"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = b(() => t.randomise || t.secure), l = b(() => t.mask || t.secure), r = a, s = b(() => String(t.modelValue ?? "")), u = _(!1), c = b(() => ({
+    const t = e, o = b(() => t.randomise || t.secure), l = b(() => t.mask || t.secure), r = a, s = b(() => String(t.modelValue ?? "")), u = P(!1), c = b(() => ({
       decimals: t.dot ? t.decimals : 0,
       maxLength: t.maxLength,
       code: !t.dot && t.operators === !1
-    })), f = b(() => t.operators === !0 ? [...Wi] : Array.isArray(t.operators) ? Wi.filter((F) => t.operators.includes(F)) : []), v = _([]), m = b(() => o.value && v.value.length === 10 ? v.value : t.layout === "phone" ? ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"] : ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0"]);
+    })), f = b(() => t.operators === !0 ? [...Wi] : Array.isArray(t.operators) ? Wi.filter((V) => t.operators.includes(V)) : []), v = P([]), m = b(() => o.value && v.value.length === 10 ? v.value : t.layout === "phone" ? ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"] : ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0"]);
     function h() {
       o.value && (v.value = Zv());
     }
@@ -3996,41 +3997,41 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       t.del && { key: "del", label: "⌫", name: "Delete" },
       t.enter && { key: "enter", label: t.enterLabel, name: t.enterLabel }
     ].filter(Boolean)), B = b(() => u.value ? "Can't work that out" : s.value ? l.value ? "●".repeat(yo(s.value)) : Xv(s.value) : ""), y = b(() => {
-      const F = yo(s.value);
-      return F === 1 ? "1 digit entered" : `${F} digits entered`;
+      const V = yo(s.value);
+      return V === 1 ? "1 digit entered" : `${V} digits entered`;
     }), S = b(() => t.secure ? "PIN key" : void 0);
-    function $(F) {
-      t.secure && F.preventDefault();
+    function $(V) {
+      t.secure && V.preventDefault();
     }
-    function A(F) {
-      F !== s.value && r("update:modelValue", F);
+    function A(V) {
+      V !== s.value && r("update:modelValue", V);
     }
-    function D(F) {
-      if (F === "enter") return T();
+    function E(V) {
+      if (V === "enter") return T();
       const q = u.value ? "" : s.value;
       u.value = !1;
-      const z = Fu(q, F, c.value);
-      A(z), t.autoSubmit && t.maxLength !== void 0 && /^\d$|^00$/.test(F) && yo(z) === t.maxLength && z !== q && T(z);
+      const D = Fu(q, V, c.value);
+      A(D), t.autoSubmit && t.maxLength !== void 0 && /^\d$|^00$/.test(V) && yo(D) === t.maxLength && D !== q && T(D);
     }
-    function R(F = s.value) {
-      const q = Gv(F, c.value);
-      return q === null ? (F !== "" && (u.value = !0), null) : q;
+    function N(V = s.value) {
+      const q = Gv(V, c.value);
+      return q === null ? (V !== "" && (u.value = !0), null) : q;
     }
-    function T(F = s.value) {
-      const q = R(F);
+    function T(V = s.value) {
+      const q = N(V);
       q !== null && (r("enter", q), g());
     }
-    function E(F) {
-      const q = R();
-      q !== null && (r("function", F.id, q), g());
+    function z(V) {
+      const q = N();
+      q !== null && (r("function", V.id, q), g());
     }
-    function W(F) {
-      if (t.secure || t.disabled || F.ctrlKey || F.metaKey || F.altKey) return;
-      const q = F.key;
-      let z = null;
-      /^\d$/.test(q) ? z = q : (q === "." || q === ",") && t.dot ? z = "." : q === "x" || q === "X" ? z = f.value.includes("*") ? "*" : null : ["+", "-", "*", "/"].includes(q) ? z = f.value.includes(q) ? q : null : (q === "Enter" || q === "=") && t.enter ? z = "enter" : q === "Backspace" && t.del ? z = "del" : (q === "Escape" || q === "Delete") && t.clear && (z = "clear"), z !== null && (F.preventDefault(), D(z));
+    function W(V) {
+      if (t.secure || t.disabled || V.ctrlKey || V.metaKey || V.altKey) return;
+      const q = V.key;
+      let D = null;
+      /^\d$/.test(q) ? D = q : (q === "." || q === ",") && t.dot ? D = "." : q === "x" || q === "X" ? D = f.value.includes("*") ? "*" : null : ["+", "-", "*", "/"].includes(q) ? D = f.value.includes(q) ? q : null : (q === "Enter" || q === "=") && t.enter ? D = "enter" : q === "Backspace" && t.del ? D = "del" : (q === "Escape" || q === "Delete") && t.clear && (D = "clear"), D !== null && (V.preventDefault(), E(D));
     }
-    return n({ shuffle: h }), (F, q) => (i(), d("div", {
+    return n({ shuffle: h }), (V, q) => (i(), d("div", {
       class: "apex-keypad",
       "data-size": e.size,
       "data-layout": e.layout,
@@ -4056,16 +4057,16 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       ], 8, am)) : k("", !0),
       C("div", om, [
         C("div", rm, [
-          (i(!0), d(Z, null, se(m.value.slice(0, 9), (z, P) => (i(), d("button", {
-            key: "d" + P,
+          (i(!0), d(Z, null, ue(m.value.slice(0, 9), (D, _) => (i(), d("button", {
+            key: "d" + _,
             type: "button",
             class: "apex-keypad__key",
             disabled: e.disabled,
-            "data-key": z,
+            "data-key": D,
             "aria-label": S.value,
             tabindex: e.secure ? -1 : void 0,
-            onClick: (H) => D(z)
-          }, I(z), 9, im))), 128)),
+            onClick: (R) => E(D)
+          }, I(D), 9, im))), 128)),
           x.value ? (i(), d("button", {
             key: 0,
             type: "button",
@@ -4073,7 +4074,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             disabled: e.disabled,
             "data-key": x.value,
             "aria-label": x.value === "." ? "Decimal point" : "Double zero",
-            onClick: q[0] || (q[0] = (z) => D(x.value))
+            onClick: q[0] || (q[0] = (D) => E(x.value))
           }, I(x.value), 9, sm)) : (i(), d("span", um)),
           C("button", {
             type: "button",
@@ -4082,7 +4083,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             "data-key": m.value[9],
             "aria-label": S.value,
             tabindex: e.secure ? -1 : void 0,
-            onClick: q[1] || (q[1] = (z) => D(m.value[9]))
+            onClick: q[1] || (q[1] = (D) => E(m.value[9]))
           }, I(m.value[9]), 9, dm),
           w.value ? (i(), d("button", {
             key: 2,
@@ -4091,42 +4092,42 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             disabled: e.disabled,
             "data-key": ".",
             "aria-label": "Decimal point",
-            onClick: q[2] || (q[2] = (z) => D("."))
+            onClick: q[2] || (q[2] = (D) => E("."))
           }, ".", 8, cm)) : (i(), d("span", fm))
         ]),
         f.value.length ? (i(), d("div", vm, [
-          (i(!0), d(Z, null, se(f.value, (z) => (i(), d("button", {
-            key: z,
+          (i(!0), d(Z, null, ue(f.value, (D) => (i(), d("button", {
+            key: D,
             type: "button",
             class: "apex-keypad__key apex-keypad__key--op",
             disabled: e.disabled,
-            "data-key": z,
-            "aria-label": ae(jv)[z],
-            onClick: (P) => D(z)
-          }, I(ae(Nu)[z]), 9, mm))), 128))
+            "data-key": D,
+            "aria-label": ae(jv)[D],
+            onClick: (_) => E(D)
+          }, I(ae(Nu)[D]), 9, mm))), 128))
         ])) : k("", !0),
         e.functionKeys.length ? (i(), d("div", pm, [
-          (i(!0), d(Z, null, se(e.functionKeys, (z) => (i(), d("button", {
-            key: z.id,
+          (i(!0), d(Z, null, ue(e.functionKeys, (D) => (i(), d("button", {
+            key: D.id,
             type: "button",
             class: "apex-keypad__key apex-keypad__key--fn",
-            disabled: e.disabled || z.disabled,
-            "data-fn": z.id,
-            onClick: (P) => E(z)
-          }, I(z.label), 9, hm))), 128))
+            disabled: e.disabled || D.disabled,
+            "data-fn": D.id,
+            onClick: (_) => z(D)
+          }, I(D.label), 9, hm))), 128))
         ])) : k("", !0)
       ]),
       M.value.length ? (i(), d("div", gm, [
-        (i(!0), d(Z, null, se(M.value, (z) => (i(), d("button", {
-          key: z.key,
+        (i(!0), d(Z, null, ue(M.value, (D) => (i(), d("button", {
+          key: D.key,
           type: "button",
-          class: p(["apex-keypad__key", `apex-keypad__key--${z.key}`]),
+          class: p(["apex-keypad__key", `apex-keypad__key--${D.key}`]),
           disabled: e.disabled,
-          "data-key": z.key,
-          "aria-label": z.name,
+          "data-key": D.key,
+          "aria-label": D.name,
           tabindex: e.secure ? -1 : void 0,
-          onClick: (P) => D(z.key)
-        }, I(z.label), 11, ym))), 128))
+          onClick: (_) => E(D.key)
+        }, I(D.label), 11, ym))), 128))
       ])) : k("", !0)
     ], 40, tm));
   }
@@ -4162,7 +4163,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "enter", "hide"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = ["qwertyuiop", "asdfghjkl-", "zxcvbnm@."], l = _("off"), r = b(() => String(a.modelValue ?? "")), s = b(() => l.value !== "off"), u = (m) => s.value ? m.toLocaleUpperCase() : m;
+    const a = e, t = n, o = ["qwertyuiop", "asdfghjkl-", "zxcvbnm@."], l = P("off"), r = b(() => String(a.modelValue ?? "")), s = b(() => l.value !== "off"), u = (m) => s.value ? m.toLocaleUpperCase() : m;
     function c(m) {
       a.maxLength !== void 0 && r.value.length >= a.maxLength || (t("update:modelValue", r.value + u(m)), l.value === "once" && new RegExp("\\p{L}", "u").test(m) && (l.value = "off"));
     }
@@ -4207,7 +4208,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       }, ["prevent"]))
     }, [
       e.digits ? (i(), d("div", km, [
-        (i(), d(Z, null, se("1234567890", (g) => C("button", {
+        (i(), d(Z, null, ue("1234567890", (g) => C("button", {
           key: g,
           type: "button",
           class: "apex-keyboard__key",
@@ -4227,7 +4228,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
           onClick: h[0] || (h[0] = (g) => f("del"))
         }, "⌫", 8, Cm)) : k("", !0)
       ])) : k("", !0),
-      (i(), d(Z, null, se(o, (g, x) => C("div", {
+      (i(), d(Z, null, ue(o, (g, x) => C("div", {
         key: x,
         class: "apex-keyboard__row",
         "data-row": x
@@ -4244,7 +4245,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
           tabindex: "-1",
           onClick: h[1] || (h[1] = (w) => f("shift"))
         }, "⇧", 8, Sm)) : k("", !0),
-        (i(!0), d(Z, null, se(g, (w) => (i(), d("button", {
+        (i(!0), d(Z, null, ue(g, (w) => (i(), d("button", {
           key: w,
           type: "button",
           class: "apex-keyboard__key",
@@ -4274,7 +4275,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
         }, I(e.enterLabel), 9, Am)) : k("", !0)
       ], 8, $m)), 64)),
       e.extraLetters.length ? (i(), d("div", zm, [
-        (i(!0), d(Z, null, se(e.extraLetters, (g) => (i(), d("button", {
+        (i(!0), d(Z, null, ue(e.extraLetters, (g) => (i(), d("button", {
           key: g,
           type: "button",
           class: "apex-keyboard__key",
@@ -4378,7 +4379,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "focus", "blur", "strength"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(!1), l = b(() => String(a.modelValue ?? "")), r = [
+    const a = e, t = n, o = P(!1), l = b(() => String(a.modelValue ?? "")), r = [
       { label: `At least ${a.minLength} characters`, test: (x) => x.length >= a.minLength },
       { label: "One lowercase letter", test: /[a-z]/ },
       { label: "One uppercase letter", test: /[A-Z]/ },
@@ -4408,7 +4409,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
         class: "apex-pw",
         "data-popover": e.popover ? "true" : "false"
       }, [
-        de(Mo, Bt(h.value, {
+        ce(Mo, Bt(h.value, {
           type: "password",
           "model-value": e.modelValue,
           "trailing-action": void 0,
@@ -4443,7 +4444,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             "aria-valuenow": c.value,
             "aria-label": "Password strength: " + (v.value || "empty")
           }, [
-            (i(), d(Z, null, se(4, ($) => C("span", {
+            (i(), d(Z, null, ue(4, ($) => C("span", {
               key: $,
               "data-on": $ <= c.value
             }, null, 8, Nm)), 64))
@@ -4457,11 +4458,11 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             key: 2,
             class: p(["apex-pw__rules", (S = e.ui) == null ? void 0 : S.rules])
           }, [
-            (i(!0), d(Z, null, se(u.value, ($) => (i(), d("li", {
+            (i(!0), d(Z, null, ue(u.value, ($) => (i(), d("li", {
               key: $.label,
               "data-ok": $.ok
             }, [
-              de(U, {
+              ce(U, {
                 name: $.ok ? "check_circle" : "radio_button_unchecked",
                 size: 16
               }, null, 8, ["name"]),
@@ -4537,22 +4538,22 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "add", "remove", "focus", "blur"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = en(), l = _(""), r = _(!1), s = _(!1), u = _(0), c = _(null), f = _(null), v = _(null), { style: m } = Zl({
+    const a = e, t = n, o = en(), l = P(""), r = P(!1), s = P(!1), u = P(0), c = P(null), f = P(null), v = P(null), { style: m } = Zl({
       open: s,
       anchor: f,
       panel: v,
       matchWidth: !0,
       zIndex: 1150
-    }), h = _(null), g = b(() => a.modelValue || []), x = b(() => $n(a.options)), w = b(() => a.options !== void 0), M = b(() => a.max != null && g.value.length >= a.max), B = b(() => ra(a)), y = b(() => "apex-tags-" + (a.id || a.name || "list")), S = b(() => {
-      const F = l.value.toLowerCase().trim();
+    }), h = P(null), g = b(() => a.modelValue || []), x = b(() => $n(a.options)), w = b(() => a.options !== void 0), M = b(() => a.max != null && g.value.length >= a.max), B = b(() => ra(a)), y = b(() => "apex-tags-" + (a.id || a.name || "list")), S = b(() => {
+      const V = l.value.toLowerCase().trim();
       return x.value.filter((q) => {
-        const z = String(q.label);
-        return !a.allowDuplicate && g.value.includes(String(q.value)) ? !1 : !F || z.toLowerCase().includes(F);
+        const D = String(q.label);
+        return !a.allowDuplicate && g.value.includes(String(q.value)) ? !1 : !V || D.toLowerCase().includes(V);
       });
     }), $ = qn(a);
-    function A(F) {
-      let q = a.trim ? F.trim() : F;
-      if (!(!q || M.value) && !(a.restrict && !x.value.some((z) => String(z.value) === q || z.label === q))) {
+    function A(V) {
+      let q = a.trim ? V.trim() : V;
+      if (!(!q || M.value) && !(a.restrict && !x.value.some((D) => String(D.value) === q || D.label === q))) {
         if (!a.allowDuplicate && g.value.includes(q)) {
           l.value = "";
           return;
@@ -4560,55 +4561,55 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
         t("update:modelValue", [...g.value, q]), t("add", q), l.value = "", s.value = !1;
       }
     }
-    function D(F) {
-      const q = [...g.value], [z] = q.splice(F, 1);
-      t("update:modelValue", q), t("remove", z);
+    function E(V) {
+      const q = [...g.value], [D] = q.splice(V, 1);
+      t("update:modelValue", q), t("remove", D);
     }
-    function R(F) {
-      const q = F.target;
-      let z = q.value;
-      if (a.delimiter && z.includes(a.delimiter)) {
-        const P = z.split(a.delimiter), H = P.pop() ?? "";
-        P.forEach(A), l.value = H, q.value = H;
+    function N(V) {
+      const q = V.target;
+      let D = q.value;
+      if (a.delimiter && D.includes(a.delimiter)) {
+        const _ = D.split(a.delimiter), R = _.pop() ?? "";
+        _.forEach(A), l.value = R, q.value = R;
         return;
       }
-      l.value = z, w.value && (s.value = !0, u.value = 0);
+      l.value = D, w.value && (s.value = !0, u.value = 0);
     }
-    function T(F) {
-      if (F.key === "Escape") {
+    function T(V) {
+      if (V.key === "Escape") {
         s.value = !1;
         return;
       }
-      if (F.key === "ArrowDown" && w.value) {
-        F.preventDefault(), s.value = !0, u.value = Math.min(u.value + 1, S.value.length - 1);
+      if (V.key === "ArrowDown" && w.value) {
+        V.preventDefault(), s.value = !0, u.value = Math.min(u.value + 1, S.value.length - 1);
         return;
       }
-      if (F.key === "ArrowUp" && w.value) {
-        F.preventDefault(), u.value = Math.max(u.value - 1, 0);
+      if (V.key === "ArrowUp" && w.value) {
+        V.preventDefault(), u.value = Math.max(u.value - 1, 0);
         return;
       }
-      if (F.key === "Enter") {
-        F.preventDefault(), s.value && S.value[u.value] ? A(String(S.value[u.value].value)) : A(l.value);
+      if (V.key === "Enter") {
+        V.preventDefault(), s.value && S.value[u.value] ? A(String(S.value[u.value].value)) : A(l.value);
         return;
       }
-      F.key === "Backspace" && !l.value && g.value.length && (F.preventDefault(), D(g.value.length - 1));
+      V.key === "Backspace" && !l.value && g.value.length && (V.preventDefault(), E(g.value.length - 1));
     }
-    function E() {
+    function z() {
       r.value = !1, a.addOnBlur && l.value && A(l.value), t("blur");
     }
-    function W(F) {
-      c.value && !c.value.contains(F.target) && (s.value = !1);
+    function W(V) {
+      c.value && !c.value.contains(V.target) && (s.value = !1);
     }
-    return Ke(s, (F) => {
-      typeof document > "u" || (F ? document.addEventListener("mousedown", W) : document.removeEventListener("mousedown", W));
+    return Ke(s, (V) => {
+      typeof document > "u" || (V ? document.addEventListener("mousedown", W) : document.removeEventListener("mousedown", W));
     }), Nt(() => {
       typeof document < "u" && document.removeEventListener("mousedown", W);
-    }), (F, q) => (i(), ne(ia, Bt(B.value, {
+    }), (V, q) => (i(), ne(ia, Bt(B.value, {
       value: e.modelValue,
       filled: g.value.length > 0 || ae($) && !!e.placeholder,
       focused: r.value
     }), {
-      default: tt(({ id: z, describedBy: P, invalid: H, statusGlyph: Q }) => [
+      default: tt(({ id: D, describedBy: _, invalid: R, statusGlyph: Q }) => [
         C("div", {
           ref_key: "root",
           ref: c,
@@ -4630,20 +4631,20 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               name: e.leadingIcon,
               class: "apex-ctl__icon"
             }, null, 8, ["name"])) : k("", !0),
-            (i(!0), d(Z, null, se(g.value, (G, oe) => {
-              var ce;
+            (i(!0), d(Z, null, ue(g.value, (G, oe) => {
+              var be;
               return i(), d("span", {
                 key: G + oe,
-                class: p(["apex-chip", (ce = e.ui) == null ? void 0 : ce.chip])
+                class: p(["apex-chip", (be = e.ui) == null ? void 0 : be.chip])
               }, [
                 Ye(I(G) + " ", 1),
                 C("button", {
                   type: "button",
                   "aria-label": `${ae(o)("apexui.remove")} ${G}`,
                   disabled: e.disabled,
-                  onClick: lt((xe) => D(oe), ["stop"])
+                  onClick: lt((xe) => E(oe), ["stop"])
                 }, [
-                  de(U, { name: "close" })
+                  ce(U, { name: "close" })
                 ], 8, Wm)
               ], 2);
             }), 128)),
@@ -4652,24 +4653,24 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               ref: h,
               class: "apex-ctl__input",
               style: { height: "26px", flex: "1 1 80px" },
-              id: z,
+              id: D,
               value: l.value,
               placeholder: g.value.length ? "" : e.placeholder,
               disabled: e.disabled || M.value,
               readonly: e.readonly,
               autocomplete: "off",
-              "aria-describedby": P,
-              "aria-invalid": H || void 0,
+              "aria-describedby": _,
+              "aria-invalid": R || void 0,
               "aria-label": e.label || "Tags",
               role: w.value ? "combobox" : void 0,
               "aria-expanded": w.value ? s.value : void 0,
               "aria-controls": w.value ? y.value : void 0,
-              onInput: R,
+              onInput: N,
               onKeydown: T,
               onFocus: q[0] || (q[0] = (G) => {
                 r.value = !0, t("focus");
               }),
-              onBlur: E
+              onBlur: z
             }, null, 40, Km),
             e.clearable && g.value.length && !e.disabled ? (i(), d("button", {
               key: 1,
@@ -4678,7 +4679,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               "aria-label": ae(o)("apexui.clear"),
               onClick: q[1] || (q[1] = lt((G) => t("update:modelValue", []), ["stop"]))
             }, [
-              de(U, {
+              ce(U, {
                 name: "close",
                 size: 17
               })
@@ -4696,21 +4697,21 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             ref_key: "pop",
             ref: v,
             class: "apex-pop",
-            style: ge(ae(m)),
+            style: he(ae(m)),
             id: y.value,
             role: "listbox"
           }, [
-            (i(!0), d(Z, null, se(S.value, (G, oe) => (i(), d("button", {
+            (i(!0), d(Z, null, ue(S.value, (G, oe) => (i(), d("button", {
               key: String(G.value),
               type: "button",
               class: "apex-pop__opt",
               role: "option",
               "aria-selected": oe === u.value,
               "data-active": oe === u.value ? "true" : "false",
-              onMouseenter: (ce) => u.value = oe,
+              onMouseenter: (be) => u.value = oe,
               onMousedown: q[3] || (q[3] = lt(() => {
               }, ["prevent"])),
-              onClick: (ce) => A(String(G.value))
+              onClick: (be) => A(String(G.value))
             }, [
               G.icon ? (i(), ne(U, {
                 key: 0,
@@ -4789,76 +4790,76 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "change"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(null), l = _(!1), r = b(() => Math.min(360, Math.max(20, a.arc))), s = b(() => (360 - r.value / 2) % 360), u = b(() => (s.value + 270) % 360), c = b(() => {
-      const D = Number(a.modelValue ?? a.min);
-      return Math.min(a.max, Math.max(a.min, Number.isNaN(D) ? a.min : D));
+    const a = e, t = n, o = P(null), l = P(!1), r = b(() => Math.min(360, Math.max(20, a.arc))), s = b(() => (360 - r.value / 2) % 360), u = b(() => (s.value + 270) % 360), c = b(() => {
+      const E = Number(a.modelValue ?? a.min);
+      return Math.min(a.max, Math.max(a.min, Number.isNaN(E) ? a.min : E));
     }), f = b(() => a.max === a.min ? 0 : (c.value - a.min) / (a.max - a.min)), v = b(() => ra(a)), m = b(() => a.valueTemplate ? a.valueTemplate(c.value) : String(c.value)), h = b(() => 50 - a.strokeWidth / 2), g = b(() => {
-      const D = { "--apex-knob-size": a.diameter + "px" };
+      const E = { "--apex-knob-size": a.diameter + "px" };
       return [
         [a.valueColor, "--apex-knob-value"],
         [a.rangeColor, "--apex-knob-range"],
         [a.textColor, "--apex-knob-text"]
-      ].forEach(([T, E]) => {
-        T && (D[E] = T);
-      }), a.textSize && (D["--apex-knob-text-size"] = a.textSize + "px"), D;
+      ].forEach(([T, z]) => {
+        T && (E[z] = T);
+      }), a.textSize && (E["--apex-knob-text-size"] = a.textSize + "px"), E;
     }), x = b(() => 2 * Math.PI * h.value), w = b(() => x.value * r.value / 360);
-    function M(D) {
-      const R = Math.round((D - a.min) / a.step) * a.step + a.min, T = Number(Math.min(a.max, Math.max(a.min, R)).toFixed(6));
+    function M(E) {
+      const N = Math.round((E - a.min) / a.step) * a.step + a.min, T = Number(Math.min(a.max, Math.max(a.min, N)).toFixed(6));
       T !== c.value && (t("update:modelValue", T), t("change", T));
     }
-    function B(D) {
-      const R = o.value;
-      if (!R) return;
-      const T = R.getBoundingClientRect(), E = D.clientX - (T.left + T.width / 2), W = D.clientY - (T.top + T.height / 2);
-      let F = Math.atan2(E, -W) * 180 / Math.PI;
-      F < 0 && (F += 360);
-      const q = (F - s.value + 360) % 360;
+    function B(E) {
+      const N = o.value;
+      if (!N) return;
+      const T = N.getBoundingClientRect(), z = E.clientX - (T.left + T.width / 2), W = E.clientY - (T.top + T.height / 2);
+      let V = Math.atan2(z, -W) * 180 / Math.PI;
+      V < 0 && (V += 360);
+      const q = (V - s.value + 360) % 360;
       q > r.value || M(a.min + q / r.value * (a.max - a.min));
     }
-    function y(D) {
+    function y(E) {
       if (a.disabled || a.readonly) return;
-      D.preventDefault();
-      const R = D.currentTarget;
-      R.setPointerCapture(D.pointerId), R.focus(), B(D);
+      E.preventDefault();
+      const N = E.currentTarget;
+      N.setPointerCapture(E.pointerId), N.focus(), B(E);
     }
-    function S(D) {
-      D.buttons === 1 && B(D);
+    function S(E) {
+      E.buttons === 1 && B(E);
     }
-    function $(D) {
-      a.disabled || a.readonly || !l.value || (D.preventDefault(), M(c.value + (D.deltaY < 0 ? a.step : -a.step)));
+    function $(E) {
+      a.disabled || a.readonly || !l.value || (E.preventDefault(), M(c.value + (E.deltaY < 0 ? a.step : -a.step)));
     }
-    function A(D) {
+    function A(E) {
       if (a.disabled || a.readonly) return;
-      const R = (a.max - a.min) / 10, T = {
+      const N = (a.max - a.min) / 10, T = {
         ArrowRight: a.step,
         ArrowUp: a.step,
         ArrowLeft: -a.step,
         ArrowDown: -a.step,
-        PageUp: R,
-        PageDown: -R
+        PageUp: N,
+        PageDown: -N
       };
-      if (D.key === "Home") {
-        D.preventDefault(), M(a.min);
+      if (E.key === "Home") {
+        E.preventDefault(), M(a.min);
         return;
       }
-      if (D.key === "End") {
-        D.preventDefault(), M(a.max);
+      if (E.key === "End") {
+        E.preventDefault(), M(a.max);
         return;
       }
-      T[D.key] !== void 0 && (D.preventDefault(), M(c.value + T[D.key]));
+      T[E.key] !== void 0 && (E.preventDefault(), M(c.value + T[E.key]));
     }
-    return (D, R) => (i(), ne(ia, Bt(v.value, {
+    return (E, N) => (i(), ne(ia, Bt(v.value, {
       value: e.modelValue,
       filled: !0,
       focused: l.value
     }), {
-      default: tt(({ id: T, describedBy: E, invalid: W }) => {
-        var F, q, z, P;
+      default: tt(({ id: T, describedBy: z, invalid: W }) => {
+        var V, q, D, _;
         return [
           C("div", {
-            class: p(["apex-knob", (F = e.ui) == null ? void 0 : F.control]),
+            class: p(["apex-knob", (V = e.ui) == null ? void 0 : V.control]),
             "data-disabled": e.disabled ? "true" : "false",
-            style: ge(g.value)
+            style: he(g.value)
           }, [
             (i(), d("svg", {
               ref_key: "svg",
@@ -4872,15 +4873,15 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               "aria-valuenow": c.value,
               "aria-valuetext": m.value,
               "aria-label": e.label || "Value",
-              "aria-describedby": E,
+              "aria-describedby": z,
               "aria-invalid": W || void 0,
               "aria-disabled": e.disabled || void 0,
               onPointerdown: y,
               onPointermove: S,
               onWheel: $,
               onKeydown: A,
-              onFocus: R[0] || (R[0] = (H) => l.value = !0),
-              onBlur: R[1] || (R[1] = (H) => l.value = !1)
+              onFocus: N[0] || (N[0] = (R) => l.value = !0),
+              onBlur: N[1] || (N[1] = (R) => l.value = !1)
             }, [
               C("circle", {
                 class: p(["apex-knob__range", (q = e.ui) == null ? void 0 : q.range]),
@@ -4894,7 +4895,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                 transform: `rotate(${u.value} 50 50)`
               }, null, 10, Zm),
               C("circle", {
-                class: p(["apex-knob__value", (z = e.ui) == null ? void 0 : z.valueArc]),
+                class: p(["apex-knob__value", (D = e.ui) == null ? void 0 : D.valueArc]),
                 cx: "50",
                 cy: "50",
                 r: h.value,
@@ -4906,7 +4907,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               }, null, 10, Jm),
               e.hideValue ? k("", !0) : (i(), d("text", {
                 key: 0,
-                class: p(["apex-knob__text", (P = e.ui) == null ? void 0 : P.text]),
+                class: p(["apex-knob__text", (_ = e.ui) == null ? void 0 : _.text]),
                 x: "50",
                 y: "50",
                 "text-anchor": "middle",
@@ -4987,44 +4988,44 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "change", "add-new"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = en(), l = _(""), r = Jl(), s = b(() => a.addNew && r(a.canAddNew, a.resource)), u = b(() => l.value.trim() ? `Add “${l.value.trim()}”` : a.addNewLabel || o("apexui.addNew")), c = () => t("add-new", { query: l.value.trim() }), f = _(-1), v = b(() => a.multiple || a.checkbox), m = b(() => Array.isArray(a.options) && a.options.length > 0 && typeof a.options[0] == "object" && a.options[0] !== null && "items" in a.options[0]), h = b(() => m.value ? a.options.map((E) => ({ label: E.label, icon: E.icon, items: $n(E.items) })) : [{ items: $n(a.options) }]), g = b(() => {
-      const E = l.value.toLowerCase().trim();
-      return E ? h.value.map((W) => ({ ...W, items: W.items.filter((F) => F.label.toLowerCase().includes(E)) })).filter((W) => W.items.length) : h.value;
-    }), x = b(() => g.value.flatMap((E) => E.items)), w = b(() => v.value ? Array.isArray(a.modelValue) ? a.modelValue : [] : a.modelValue == null ? [] : [a.modelValue]), M = b(() => h.value.flatMap((E) => E.items)), B = b(() => M.value.length > 0 && M.value.every((E) => w.value.includes(E.value))), y = b(() => a.max != null && w.value.length >= a.max), S = b(() => ra(a)), $ = b(() => "apex-lb-" + (a.id || a.name || "list")), A = (E) => w.value.includes(E.value);
-    function D(E) {
-      if (!(a.disabled || a.readonly || E.disabled)) {
+    const a = e, t = n, o = en(), l = P(""), r = Jl(), s = b(() => a.addNew && r(a.canAddNew, a.resource)), u = b(() => l.value.trim() ? `Add “${l.value.trim()}”` : a.addNewLabel || o("apexui.addNew")), c = () => t("add-new", { query: l.value.trim() }), f = P(-1), v = b(() => a.multiple || a.checkbox), m = b(() => Array.isArray(a.options) && a.options.length > 0 && typeof a.options[0] == "object" && a.options[0] !== null && "items" in a.options[0]), h = b(() => m.value ? a.options.map((z) => ({ label: z.label, icon: z.icon, items: $n(z.items) })) : [{ items: $n(a.options) }]), g = b(() => {
+      const z = l.value.toLowerCase().trim();
+      return z ? h.value.map((W) => ({ ...W, items: W.items.filter((V) => V.label.toLowerCase().includes(z)) })).filter((W) => W.items.length) : h.value;
+    }), x = b(() => g.value.flatMap((z) => z.items)), w = b(() => v.value ? Array.isArray(a.modelValue) ? a.modelValue : [] : a.modelValue == null ? [] : [a.modelValue]), M = b(() => h.value.flatMap((z) => z.items)), B = b(() => M.value.length > 0 && M.value.every((z) => w.value.includes(z.value))), y = b(() => a.max != null && w.value.length >= a.max), S = b(() => ra(a)), $ = b(() => "apex-lb-" + (a.id || a.name || "list")), A = (z) => w.value.includes(z.value);
+    function E(z) {
+      if (!(a.disabled || a.readonly || z.disabled)) {
         if (!v.value)
-          t("update:modelValue", A(E) ? null : E.value);
+          t("update:modelValue", A(z) ? null : z.value);
         else {
-          const W = [...w.value], F = W.indexOf(E.value);
-          if (F >= 0) W.splice(F, 1);
+          const W = [...w.value], V = W.indexOf(z.value);
+          if (V >= 0) W.splice(V, 1);
           else {
             if (y.value) return;
-            W.push(E.value);
+            W.push(z.value);
           }
           t("update:modelValue", W);
         }
         t("change");
       }
     }
-    function R() {
-      t("update:modelValue", B.value ? [] : M.value.filter((E) => !E.disabled).map((E) => E.value)), t("change");
+    function N() {
+      t("update:modelValue", B.value ? [] : M.value.filter((z) => !z.disabled).map((z) => z.value)), t("change");
     }
-    function T(E) {
+    function T(z) {
       const W = x.value.length - 1 + (s.value ? 1 : 0);
-      E.key === "ArrowDown" && (E.preventDefault(), f.value = Math.min(f.value + 1, W)), E.key === "ArrowUp" && (E.preventDefault(), f.value = Math.max(f.value - 1, 0)), E.key === "Home" && (E.preventDefault(), f.value = 0), E.key === "End" && (E.preventDefault(), f.value = W), (E.key === "Enter" || E.key === " ") && (E.preventDefault(), s.value && f.value === x.value.length ? c() : x.value[f.value] && D(x.value[f.value]));
+      z.key === "ArrowDown" && (z.preventDefault(), f.value = Math.min(f.value + 1, W)), z.key === "ArrowUp" && (z.preventDefault(), f.value = Math.max(f.value - 1, 0)), z.key === "Home" && (z.preventDefault(), f.value = 0), z.key === "End" && (z.preventDefault(), f.value = W), (z.key === "Enter" || z.key === " ") && (z.preventDefault(), s.value && f.value === x.value.length ? c() : x.value[f.value] && E(x.value[f.value]));
     }
-    return (E, W) => (i(), ne(ia, Bt(S.value, { value: e.modelValue }), {
-      default: tt(({ id: F, describedBy: q, invalid: z, ui: P }) => [
+    return (z, W) => (i(), ne(ia, Bt(S.value, { value: e.modelValue }), {
+      default: tt(({ id: V, describedBy: q, invalid: D, ui: _ }) => [
         C("div", {
-          class: p(["apex-listbox", P.control]),
+          class: p(["apex-listbox", _.control]),
           "data-disabled": e.disabled ? "true" : "false"
         }, [
           e.filter ? (i(), d("div", {
             key: 0,
-            class: p(["apex-pop__filter", P.filter])
+            class: p(["apex-pop__filter", _.filter])
           }, [
-            de(U, { name: "search" }),
+            ce(U, { name: "search" }),
             C("input", {
               type: "text",
               value: l.value,
@@ -5032,19 +5033,19 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               "aria-label": ae(o)("apexui.search"),
               autocomplete: "off",
               disabled: e.disabled,
-              onInput: W[0] || (W[0] = (H) => {
-                l.value = H.target.value, f.value = 0;
+              onInput: W[0] || (W[0] = (R) => {
+                l.value = R.target.value, f.value = 0;
               }),
               onKeydown: T
             }, null, 40, ep),
             l.value ? (i(), d("button", {
               key: 0,
               type: "button",
-              class: p(["apex-ctl__btn", P.button]),
+              class: p(["apex-ctl__btn", _.button]),
               "aria-label": ae(o)("apexui.clear"),
-              onClick: W[1] || (W[1] = (H) => l.value = "")
+              onClick: W[1] || (W[1] = (R) => l.value = "")
             }, [
-              de(U, {
+              ce(U, {
                 name: "close",
                 size: 16
               })
@@ -5053,53 +5054,53 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
           e.toggleAll && v.value && !l.value ? (i(), d("button", {
             key: 1,
             type: "button",
-            class: p(["apex-pop__all", P.selectAll]),
+            class: p(["apex-pop__all", _.selectAll]),
             disabled: e.disabled,
-            onClick: R
+            onClick: N
           }, [
             Ye(I(B.value ? ae(o)("apexui.clear") : ae(o)("apexui.select")) + " ", 1),
             C("span", null, I(w.value.length) + " / " + I(M.value.length), 1)
           ], 10, ap)) : k("", !0),
           C("ul", {
-            class: p(["apex-listbox__list", P.list]),
+            class: p(["apex-listbox__list", _.list]),
             id: $.value,
             role: "listbox",
             tabindex: e.disabled ? -1 : 0,
             "aria-multiselectable": v.value || void 0,
             "aria-describedby": q,
-            "aria-invalid": z || void 0,
+            "aria-invalid": D || void 0,
             "aria-label": e.labelPlacement === "hidden" ? e.label : void 0,
-            style: ge({ maxHeight: e.scrollHeight + "px" }),
+            style: he({ maxHeight: e.scrollHeight + "px" }),
             onKeydown: T
           }, [
-            (i(!0), d(Z, null, se(g.value, (H, Q) => (i(), d(Z, { key: Q }, [
-              H.label ? (i(), d("li", {
+            (i(!0), d(Z, null, ue(g.value, (R, Q) => (i(), d(Z, { key: Q }, [
+              R.label ? (i(), d("li", {
                 key: 0,
-                class: p(["apex-listbox__group", P.group]),
+                class: p(["apex-listbox__group", _.group]),
                 role: "presentation"
               }, [
-                H.icon ? (i(), ne(U, {
+                R.icon ? (i(), ne(U, {
                   key: 0,
-                  name: H.icon,
+                  name: R.icon,
                   size: 16
                 }, null, 8, ["name"])) : k("", !0),
-                Ye(I(H.label), 1)
+                Ye(I(R.label), 1)
               ], 2)) : k("", !0),
-              (i(!0), d(Z, null, se(H.items, (G) => (i(), d("li", {
+              (i(!0), d(Z, null, ue(R.items, (G) => (i(), d("li", {
                 key: String(G.value),
-                class: p(["apex-listbox__opt", P.option]),
+                class: p(["apex-listbox__opt", _.option]),
                 role: "option",
                 "aria-selected": A(G),
                 "aria-disabled": G.disabled || void 0,
                 "data-selected": A(G) ? "true" : "false",
                 "data-active": x.value.indexOf(G) === f.value ? "true" : "false",
                 "data-disabled": G.disabled || y.value && !A(G) ? "true" : "false",
-                onClick: (oe) => D(G),
+                onClick: (oe) => E(G),
                 onMouseenter: (oe) => f.value = x.value.indexOf(G)
               }, [
                 e.checkbox ? (i(), d("span", {
                   key: 0,
-                  class: p(["apex-cb__box", P.checkbox]),
+                  class: p(["apex-cb__box", _.checkbox]),
                   "data-on": A(G),
                   "aria-hidden": "true"
                 }, [
@@ -5111,7 +5112,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                 ], 10, op)) : k("", !0),
                 G.image ? (i(), d("img", {
                   key: 1,
-                  class: p(["apex-pop__img", P.thumbnail]),
+                  class: p(["apex-pop__img", _.thumbnail]),
                   src: G.image,
                   alt: ""
                 }, null, 10, rp)) : G.icon ? (i(), ne(U, {
@@ -5120,34 +5121,34 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                   size: 18
                 }, null, 8, ["name"])) : k("", !0),
                 C("span", ip, [
-                  ue(E.$slots, "option", { option: G }, () => [
+                  de(z.$slots, "option", { option: G }, () => [
                     Ye(I(G.label), 1)
                   ]),
                   G.help ? (i(), d("span", {
                     key: 0,
-                    class: p(["apex-pop__help", P.optionHelp])
+                    class: p(["apex-pop__help", _.optionHelp])
                   }, I(G.help), 3)) : k("", !0)
                 ]),
                 !e.checkbox && A(G) ? (i(), ne(U, {
                   key: 3,
                   name: "check",
-                  class: p(["apex-pop__tick", P.tick])
+                  class: p(["apex-pop__tick", _.tick])
                 }, null, 8, ["class"])) : k("", !0)
               ], 42, lp))), 128))
             ], 64))), 128)),
             x.value.length ? k("", !0) : (i(), d("li", {
               key: 0,
-              class: p(["apex-pop__empty", P.empty]),
+              class: p(["apex-pop__empty", _.empty]),
               role: "presentation"
             }, I(e.emptyMessage || ae(o)("apexui.noResults")), 3)),
             s.value ? (i(), d("li", sp, [
               C("button", {
                 type: "button",
-                class: p(["apex-pop__add", P.addNew]),
+                class: p(["apex-pop__add", _.addNew]),
                 "data-active": f.value === x.value.length ? "true" : "false",
                 onClick: c
               }, [
-                de(U, {
+                ce(U, {
                   name: "add",
                   size: 18
                 }),
@@ -5240,7 +5241,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "update:selection", "reorder", "change", "add-new"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = en(), l = _(""), r = _(null), s = _(null), u = _(null), c = b(() => $n(a.modelValue)), f = b(() => a.checkbox || a.multiple), v = b(() => a.selection || []), m = b(() => !!l.value.trim()), h = b(() => !a.noDrag && !m.value && !a.disabled && !a.readonly), g = b(() => ra(a)), x = b(() => {
+    const a = e, t = n, o = en(), l = P(""), r = P(null), s = P(null), u = P(null), c = b(() => $n(a.modelValue)), f = b(() => a.checkbox || a.multiple), v = b(() => a.selection || []), m = b(() => !!l.value.trim()), h = b(() => !a.noDrag && !m.value && !a.disabled && !a.readonly), g = b(() => ra(a)), x = b(() => {
       const j = l.value.toLowerCase().trim();
       return j ? c.value.filter((K) => K.label.toLowerCase().includes(j)) : c.value;
     }), w = b(() => c.value.reduce((j, K, re) => v.value.includes(K.value) ? [...j, re] : j, [])), M = (j) => v.value.includes(j.value), B = Jl(), y = b(() => !!a.addNew && B(a.canAddNew, a.resource)), S = b(() => l.value.trim() ? `Add “${l.value.trim()}”` : a.addNewLabel || o("apexui.addNew")), $ = () => t("add-new", { query: l.value.trim() }), A = b(() => {
@@ -5260,7 +5261,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       ].forEach(([re, Se]) => {
         re && (j[Se] = re);
       }), Object.keys(j).length ? j : void 0;
-    }), D = b(() => w.value.length > 0 && w.value[0] > 0), R = b(() => {
+    }), E = b(() => w.value.length > 0 && w.value[0] > 0), N = b(() => {
       const j = w.value;
       return j.length > 0 && j[j.length - 1] < c.value.length - 1;
     });
@@ -5269,11 +5270,11 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       const K = j.target, re = (Se = K == null ? void 0 : K.closest) == null ? void 0 : Se.call(K, Cp);
       return !!re && re !== j.currentTarget && ((Te = j.currentTarget) == null ? void 0 : Te.contains(re));
     }
-    const E = _(null), W = () => {
-      E.value = null;
+    const z = P(null), W = () => {
+      z.value = null;
     };
     typeof window < "u" && (window.addEventListener("pointerup", W), Nt(() => window.removeEventListener("pointerup", W)));
-    const F = (j, K) => h.value && !K.disabled && (!a.handle || E.value === j);
+    const V = (j, K) => h.value && !K.disabled && (!a.handle || z.value === j);
     function q(j, K) {
       if (T(K) || a.disabled || a.readonly || j.disabled) return;
       if (!f.value) {
@@ -5287,33 +5288,33 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       }
       Se >= 0 ? re.splice(Se, 1) : re.push(j.value), t("update:selection", re);
     }
-    function z(j, K, re, Se) {
+    function D(j, K, re, Se) {
       const Te = a.modelValue || [];
       t("update:modelValue", j.map((qe) => Te[qe])), t("reorder", { from: K, to: re }), t("change"), Se != null && It(() => {
         var qe, Ve;
         (Ve = (qe = r.value) == null ? void 0 : qe.querySelector(`[data-index="${Se}"]`)) == null || Ve.focus();
       });
     }
-    const P = () => c.value.map((j, K) => K), H = (j, K) => {
+    const _ = () => c.value.map((j, K) => K), R = (j, K) => {
       var re;
       return v.value.includes((re = c.value[j[K]]) == null ? void 0 : re.value);
     };
     function Q(j) {
       const K = w.value;
       if (!K.length) return;
-      const re = P(), Se = j < 0 ? re.map((qe, Ve) => Ve) : re.map((qe, Ve) => re.length - 1 - Ve);
+      const re = _(), Se = j < 0 ? re.map((qe, Ve) => Ve) : re.map((qe, Ve) => re.length - 1 - Ve);
       let Te = !1;
       Se.forEach((qe) => {
-        if (!H(re, qe)) return;
+        if (!R(re, qe)) return;
         const Ve = qe + j;
-        Ve < 0 || Ve >= re.length || H(re, Ve) || ([re[qe], re[Ve]] = [re[Ve], re[qe]], Te = !0);
-      }), Te && z(re, K[0], K[0] + j);
+        Ve < 0 || Ve >= re.length || R(re, Ve) || ([re[qe], re[Ve]] = [re[Ve], re[qe]], Te = !0);
+      }), Te && D(re, K[0], K[0] + j);
     }
     function G(j) {
       const K = w.value;
       if (!K.length) return;
-      const re = P().filter((Te) => !K.includes(Te)), Se = j ? [...re, ...K] : [...K, ...re];
-      z(Se, K[0], j ? Se.length - 1 : 0);
+      const re = _().filter((Te) => !K.includes(Te)), Se = j ? [...re, ...K] : [...K, ...re];
+      D(Se, K[0], j ? Se.length - 1 : 0);
     }
     function oe(j, K) {
       var re;
@@ -5323,19 +5324,19 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       }
       s.value = j, (re = K.dataTransfer) == null || re.setData("text/plain", String(j)), K.dataTransfer && (K.dataTransfer.effectAllowed = "move");
     }
-    function ce(j, K) {
+    function be(j, K) {
       s.value !== null && (K.preventDefault(), u.value = j);
     }
     function xe(j) {
       const K = s.value;
       if (s.value = null, u.value = null, K === null || K === j) return;
-      const re = P();
-      re.splice(j, 0, ...re.splice(K, 1)), z(re, K, j);
+      const re = _();
+      re.splice(j, 0, ...re.splice(K, 1)), D(re, K, j);
     }
-    function ve() {
+    function se() {
       s.value = null, u.value = null, W();
     }
-    function be(j, K, re) {
+    function ge(j, K, re) {
       if (T(re)) return;
       if (re.key === "Enter" || re.key === " ") {
         re.preventDefault(), q(K, re);
@@ -5347,14 +5348,14 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       re.preventDefault();
       const Te = j + Se;
       if (Te < 0 || Te >= c.value.length) return;
-      const qe = P();
-      [qe[j], qe[Te]] = [qe[Te], qe[j]], z(qe, j, Te, Te);
+      const qe = _();
+      [qe[j], qe[Te]] = [qe[Te], qe[j]], D(qe, j, Te, Te);
     }
     return (j, K) => (i(), ne(ia, Bt(g.value, { value: e.modelValue }), {
       default: tt(({ id: re, describedBy: Se, invalid: Te, ui: qe }) => [
         C("div", {
           class: p(["apex-order", qe.control]),
-          style: ge(A.value),
+          style: he(A.value),
           "data-controls": e.controls,
           "data-controls-align": e.controlsAlign,
           "data-disabled": e.disabled ? "true" : "false"
@@ -5366,11 +5367,11 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             C("button", {
               type: "button",
               class: p(["apex-order__btn", qe.moveButton]),
-              disabled: e.disabled || !D.value || m.value,
+              disabled: e.disabled || !E.value || m.value,
               "aria-label": "Move up",
               onClick: K[0] || (K[0] = (Ve) => Q(-1))
             }, [
-              de(U, {
+              ce(U, {
                 name: "keyboard_arrow_up",
                 size: 19
               })
@@ -5379,11 +5380,11 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               key: 0,
               type: "button",
               class: p(["apex-order__btn", qe.moveButton]),
-              disabled: e.disabled || !D.value || m.value,
+              disabled: e.disabled || !E.value || m.value,
               "aria-label": "Move to top",
               onClick: K[1] || (K[1] = (Ve) => G(!1))
             }, [
-              de(U, {
+              ce(U, {
                 name: "keyboard_double_arrow_up",
                 size: 19
               })
@@ -5392,11 +5393,11 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               key: 1,
               type: "button",
               class: p(["apex-order__btn", qe.moveButton]),
-              disabled: e.disabled || !R.value || m.value,
+              disabled: e.disabled || !N.value || m.value,
               "aria-label": "Move to bottom",
               onClick: K[2] || (K[2] = (Ve) => G(!0))
             }, [
-              de(U, {
+              ce(U, {
                 name: "keyboard_double_arrow_down",
                 size: 19
               })
@@ -5404,11 +5405,11 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             C("button", {
               type: "button",
               class: p(["apex-order__btn", qe.moveButton]),
-              disabled: e.disabled || !R.value || m.value,
+              disabled: e.disabled || !N.value || m.value,
               "aria-label": "Move down",
               onClick: K[3] || (K[3] = (Ve) => Q(1))
             }, [
-              de(U, {
+              ce(U, {
                 name: "keyboard_arrow_down",
                 size: 19
               })
@@ -5421,7 +5422,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               key: 0,
               class: p(["apex-pop__filter", qe.filter])
             }, [
-              de(U, { name: "search" }),
+              ce(U, { name: "search" }),
               C("input", {
                 type: "text",
                 value: l.value,
@@ -5438,7 +5439,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                 "aria-label": ae(o)("apexui.clear"),
                 onClick: K[5] || (K[5] = (Ve) => l.value = "")
               }, [
-                de(U, {
+                ce(U, {
                   name: "close",
                   size: 16
                 })
@@ -5454,9 +5455,9 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               "aria-describedby": Se,
               "aria-invalid": Te || void 0,
               "aria-label": e.labelPlacement === "hidden" ? e.label : void 0,
-              style: ge({ maxHeight: e.scrollHeight + "px" })
+              style: he({ maxHeight: e.scrollHeight + "px" })
             }, [
-              (i(!0), d(Z, null, se(x.value, (Ve) => (i(), d("li", {
+              (i(!0), d(Z, null, ue(x.value, (Ve) => (i(), d("li", {
                 key: String(Ve.value),
                 class: p(["apex-order__row", qe.option]),
                 role: "option",
@@ -5468,13 +5469,13 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                 "data-disabled": Ve.disabled ? "true" : "false",
                 "data-dragging": s.value === c.value.indexOf(Ve) ? "true" : "false",
                 "data-dragover": u.value === c.value.indexOf(Ve) ? "true" : "false",
-                draggable: F(c.value.indexOf(Ve), Ve) ? "true" : "false",
+                draggable: V(c.value.indexOf(Ve), Ve) ? "true" : "false",
                 onClick: (at) => q(Ve, at),
-                onKeydown: (at) => be(c.value.indexOf(Ve), Ve, at),
+                onKeydown: (at) => ge(c.value.indexOf(Ve), Ve, at),
                 onDragstart: (at) => oe(c.value.indexOf(Ve), at),
-                onDragover: (at) => ce(c.value.indexOf(Ve), at),
+                onDragover: (at) => be(c.value.indexOf(Ve), at),
                 onDrop: lt((at) => xe(c.value.indexOf(Ve)), ["prevent"]),
-                onDragend: ve
+                onDragend: se
               }, [
                 h.value ? (i(), ne(U, {
                   key: 0,
@@ -5482,7 +5483,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                   class: p(["apex-order__grip", qe.grip]),
                   size: 18,
                   "data-handle": e.handle ? "true" : void 0,
-                  onPointerdown: (at) => E.value = c.value.indexOf(Ve)
+                  onPointerdown: (at) => z.value = c.value.indexOf(Ve)
                 }, null, 8, ["class", "data-handle", "onPointerdown"])) : k("", !0),
                 e.checkbox ? (i(), d("span", {
                   key: 1,
@@ -5507,7 +5508,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                   size: 18
                 }, null, 8, ["name"])) : k("", !0),
                 C("span", kp, [
-                  ue(j.$slots, "item", {
+                  de(j.$slots, "item", {
                     item: Ve,
                     index: c.value.indexOf(Ve)
                   }, () => [
@@ -5536,7 +5537,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               disabled: e.disabled,
               onClick: $
             }, [
-              de(U, {
+              ce(U, {
                 name: "add",
                 size: 18
               }),
@@ -5621,7 +5622,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       triangle: "change_history",
       dot: "circle",
       square: "square"
-    }, o = b(() => a.icon || t[a.shape] || "star"), l = b(() => a.emptyIcon || o.value), r = b(() => a.variant === "filled"), s = n, u = _(null), c = _(!1), f = b(() => Number(a.modelValue ?? 0)), v = b(() => u.value ?? f.value), m = b(() => ra(a)), h = b(() => a.disabled || a.readonly), g = b(() => {
+    }, o = b(() => a.icon || t[a.shape] || "star"), l = b(() => a.emptyIcon || o.value), r = b(() => a.variant === "filled"), s = n, u = P(null), c = P(!1), f = b(() => Number(a.modelValue ?? 0)), v = b(() => u.value ?? f.value), m = b(() => ra(a)), h = b(() => a.disabled || a.readonly), g = b(() => {
       const y = {};
       return [
         [a.starSize ? a.starSize + "px" : void 0, "--apex-rating-size"],
@@ -5675,15 +5676,15 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       filled: !0,
       focused: c.value
     }), {
-      default: tt(({ id: $, describedBy: A, invalid: D, size: R, ui: T }) => [
+      default: tt(({ id: $, describedBy: A, invalid: E, size: N, ui: T }) => [
         C("div", {
           class: p(["apex-rating", T.control]),
           id: $,
-          "data-size": R,
+          "data-size": N,
           "data-orientation": e.orientation,
           "data-disabled": e.disabled ? "true" : "false",
           "data-readonly": e.readonly ? "true" : "false",
-          style: ge(g.value),
+          style: he(g.value),
           role: "slider",
           tabindex: h.value ? -1 : 0,
           "aria-valuemin": 0,
@@ -5692,41 +5693,41 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
           "aria-valuetext": `${f.value} of ${e.stars}`,
           "aria-label": e.label || "Rating",
           "aria-describedby": A,
-          "aria-invalid": D || void 0,
+          "aria-invalid": E || void 0,
           "aria-readonly": e.readonly || void 0,
           onKeydown: B,
-          onFocus: S[1] || (S[1] = (E) => c.value = !0),
-          onBlur: S[2] || (S[2] = (E) => c.value = !1),
-          onPointerleave: S[3] || (S[3] = (E) => u.value = null)
+          onFocus: S[1] || (S[1] = (z) => c.value = !0),
+          onBlur: S[2] || (S[2] = (z) => c.value = !1),
+          onPointerleave: S[3] || (S[3] = (z) => u.value = null)
         }, [
           e.cancel && !h.value ? (i(), d("button", {
             key: 0,
             type: "button",
             class: p(["apex-rating__cancel", T.button]),
             "aria-label": "Clear rating",
-            onClick: S[0] || (S[0] = (E) => w(null))
+            onClick: S[0] || (S[0] = (z) => w(null))
           }, [
-            de(U, {
+            ce(U, {
               name: "close",
               size: 16
             })
           ], 2)) : k("", !0),
-          (i(!0), d(Z, null, se(e.stars, (E) => (i(), d("span", {
-            key: E,
+          (i(!0), d(Z, null, ue(e.stars, (z) => (i(), d("span", {
+            key: z,
             class: p(["apex-rating__star", T.option]),
-            "data-state": x(E),
+            "data-state": x(z),
             "aria-hidden": !0,
-            onPointermove: (W) => u.value = M(E, W),
-            onClick: (W) => w(M(E, W))
+            onPointermove: (W) => u.value = M(z, W),
+            onClick: (W) => w(M(z, W))
           }, [
-            de(U, {
+            ce(U, {
               class: p(["apex-rating__bg", T.range]),
               name: l.value
             }, null, 8, ["class", "name"]),
             C("span", {
               class: p(["apex-rating__fill", T.fill])
             }, [
-              de(U, {
+              ce(U, {
                 name: o.value,
                 fill: r.value
               }, null, 8, ["name", "fill"])
@@ -5813,7 +5814,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "change"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = b(() => $n(a.options)), l = _([]), r = b(() => ra(a)), s = b(() => a.multiple ? Array.isArray(a.modelValue) ? a.modelValue : [] : a.modelValue == null ? [] : [a.modelValue]), u = (m) => s.value.includes(m.value), c = b(() => {
+    const a = e, t = n, o = b(() => $n(a.options)), l = P([]), r = b(() => ra(a)), s = b(() => a.multiple ? Array.isArray(a.modelValue) ? a.modelValue : [] : a.modelValue == null ? [] : [a.modelValue]), u = (m) => s.value.includes(m.value), c = b(() => {
       const m = {};
       return [
         [a.color, "--apex-sb-color"],
@@ -5849,7 +5850,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
         C("div", {
           class: p(["apex-sb", M.control]),
           id: g,
-          style: ge(c.value),
+          style: he(c.value),
           "data-size": w,
           "data-block": e.block ? "true" : "false",
           "data-vertical": e.vertical ? "true" : "false",
@@ -5859,7 +5860,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
           "aria-describedby": x,
           "aria-label": e.labelPlacement === "hidden" ? e.label : void 0
         }, [
-          (i(!0), d(Z, null, se(o.value, (B, y) => (i(), d("button", {
+          (i(!0), d(Z, null, ue(o.value, (B, y) => (i(), d("button", {
             key: String(B.value),
             ref_for: !0,
             ref_key: "btns",
@@ -5893,7 +5894,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               size: 18
             }, null, 8, ["name"])) : k("", !0),
             e.iconOnly ? k("", !0) : (i(), d("span", zp, [
-              ue(m.$slots, "option", { option: B }, () => [
+              de(m.$slots, "option", { option: B }, () => [
                 Ye(I(B.label), 1)
               ]),
               B.help ? (i(), d("span", Ep, I(B.help), 1)) : k("", !0)
@@ -5971,11 +5972,11 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "change", "slideend"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(null), l = _(null), r = _(!1), s = b(() => a.orientation === "vertical"), u = b(() => ra(a)), c = b(() => a.disabled || a.readonly), f = b(() => {
+    const a = e, t = n, o = P(null), l = P(null), r = P(!1), s = b(() => a.orientation === "vertical"), u = b(() => ra(a)), c = b(() => a.disabled || a.readonly), f = b(() => {
       const T = a.modelValue;
       if (a.range) {
-        const E = Array.isArray(T) ? T : [a.min, a.max];
-        return [v(Number(E[0] ?? a.min)), v(Number(E[1] ?? a.max))];
+        const z = Array.isArray(T) ? T : [a.min, a.max];
+        return [v(Number(z[0] ?? a.min)), v(Number(z[1] ?? a.max))];
       }
       return [v(Number((Array.isArray(T) ? T[0] : T) ?? a.min))];
     });
@@ -5983,8 +5984,8 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       return Number.isNaN(T) ? a.min : Math.min(a.max, Math.max(a.min, T));
     }
     const m = b(() => a.max - a.min || 1), h = b(() => f.value.map((T) => (T - a.min) / m.value * 100)), g = b(() => {
-      const [T, E] = a.range ? h.value : [0, h.value[0]], W = Math.abs(E - T) + "%", F = Math.min(T, E) + "%";
-      return s.value ? { bottom: F, height: W } : { insetInlineStart: F, width: W };
+      const [T, z] = a.range ? h.value : [0, h.value[0]], W = Math.abs(z - T) + "%", V = Math.min(T, z) + "%";
+      return s.value ? { bottom: V, height: W } : { insetInlineStart: V, width: W };
     }), x = b(() => {
       const T = {
         "--apex-slider-size": a.trackSize + "px",
@@ -5996,32 +5997,32 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
         [a.handleColor, "--apex-slider-handle"],
         [a.tooltipBackground, "--apex-slider-tip-bg"],
         [a.tooltipColor, "--apex-slider-tip-fg"]
-      ].forEach(([W, F]) => {
-        W && (T[F] = W);
+      ].forEach(([W, V]) => {
+        W && (T[V] = W);
       }), a.handleSize && (T["--apex-slider-handle-size"] = a.handleSize + "px"), T;
     });
     function w(T) {
-      const E = Math.round((T - a.min) / a.step) * a.step + a.min;
-      return Number(v(E).toFixed(6));
+      const z = Math.round((T - a.min) / a.step) * a.step + a.min;
+      return Number(v(z).toFixed(6));
     }
-    function M(T, E = !1) {
+    function M(T, z = !1) {
       const W = a.range ? T : T[0];
-      t("update:modelValue", W), t("change", W), E && t("slideend", W);
+      t("update:modelValue", W), t("change", W), z && t("slideend", W);
     }
-    function B(T, E, W = !1) {
-      const F = [...f.value];
-      let q = w(E);
+    function B(T, z, W = !1) {
+      const V = [...f.value];
+      let q = w(z);
       if (a.range) {
-        const z = a.minStepsBetweenHandles * a.step;
-        T === 0 ? q = Math.min(q, F[1] - z) : q = Math.max(q, F[0] + z), q = v(q);
+        const D = a.minStepsBetweenHandles * a.step;
+        T === 0 ? q = Math.min(q, V[1] - D) : q = Math.max(q, V[0] + D), q = v(q);
       }
-      F[T] = q, M(F, W);
+      V[T] = q, M(V, W);
     }
     function y(T) {
-      const E = o.value;
-      if (!E) return a.min;
-      const W = E.getBoundingClientRect(), F = s.value ? 1 - (T.clientY - W.top) / W.height : (T.clientX - W.left) / W.width;
-      return a.min + Math.min(1, Math.max(0, F)) * m.value;
+      const z = o.value;
+      if (!z) return a.min;
+      const W = z.getBoundingClientRect(), V = s.value ? 1 - (T.clientY - W.top) / W.height : (T.clientX - W.left) / W.width;
+      return a.min + Math.min(1, Math.max(0, V)) * m.value;
     }
     function S(T) {
       return a.range ? Math.abs(T - f.value[0]) <= Math.abs(T - f.value[1]) ? 0 : 1 : 0;
@@ -6029,18 +6030,18 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
     function $(T) {
       if (c.value) return;
       T.preventDefault(), T.currentTarget.setPointerCapture(T.pointerId);
-      const W = y(T), F = S(W);
-      l.value = F, B(F, W);
+      const W = y(T), V = S(W);
+      l.value = V, B(V, W);
     }
     function A(T) {
       l.value === null || T.buttons !== 1 || B(l.value, y(T));
     }
-    function D() {
+    function E() {
       l.value !== null && (l.value = null, M(f.value, !0));
     }
-    function R(T, E) {
+    function N(T, z) {
       if (c.value) return;
-      const W = Math.max(a.step, m.value / 10), F = {
+      const W = Math.max(a.step, m.value / 10), V = {
         ArrowRight: a.step,
         ArrowUp: a.step,
         ArrowLeft: -a.step,
@@ -6048,50 +6049,50 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
         PageUp: W,
         PageDown: -W
       };
-      if (E.key === "Home") {
-        E.preventDefault(), B(T, a.min, !0);
+      if (z.key === "Home") {
+        z.preventDefault(), B(T, a.min, !0);
         return;
       }
-      if (E.key === "End") {
-        E.preventDefault(), B(T, a.max, !0);
+      if (z.key === "End") {
+        z.preventDefault(), B(T, a.max, !0);
         return;
       }
-      F[E.key] !== void 0 && (E.preventDefault(), B(T, f.value[T] + F[E.key], !0));
+      V[z.key] !== void 0 && (z.preventDefault(), B(T, f.value[T] + V[z.key], !0));
     }
-    return (T, E) => (i(), ne(ia, Bt(u.value, {
+    return (T, z) => (i(), ne(ia, Bt(u.value, {
       value: e.modelValue,
       filled: !0,
       focused: r.value
     }), {
-      default: tt(({ id: W, describedBy: F, invalid: q }) => {
-        var z, P;
+      default: tt(({ id: W, describedBy: V, invalid: q }) => {
+        var D, _;
         return [
           C("div", {
             class: "apex-slider",
             id: W,
-            style: ge(x.value),
+            style: he(x.value),
             "data-orientation": e.orientation,
             "data-disabled": e.disabled ? "true" : "false"
           }, [
             C("div", {
               ref_key: "track",
               ref: o,
-              class: p(["apex-slider__track", (z = e.ui) == null ? void 0 : z.track]),
+              class: p(["apex-slider__track", (D = e.ui) == null ? void 0 : D.track]),
               onPointerdown: $,
               onPointermove: A,
-              onPointerup: D,
-              onPointercancel: D
+              onPointerup: E,
+              onPointercancel: E
             }, [
               C("span", {
-                class: p(["apex-slider__fill", (P = e.ui) == null ? void 0 : P.fill]),
-                style: ge(g.value)
+                class: p(["apex-slider__fill", (_ = e.ui) == null ? void 0 : _.fill]),
+                style: he(g.value)
               }, null, 6),
-              (i(!0), d(Z, null, se(h.value, (H, Q) => {
+              (i(!0), d(Z, null, ue(h.value, (R, Q) => {
                 var G, oe;
                 return i(), d("span", {
                   key: Q,
                   class: p(["apex-slider__handle", (G = e.ui) == null ? void 0 : G.handle]),
-                  style: ge(s.value ? { bottom: H + "%" } : { insetInlineStart: H + "%" }),
+                  style: he(s.value ? { bottom: R + "%" } : { insetInlineStart: R + "%" }),
                   role: "slider",
                   tabindex: c.value ? -1 : 0,
                   "aria-valuemin": e.range && Q === 1 ? f.value[0] : e.min,
@@ -6099,12 +6100,12 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                   "aria-valuenow": f.value[Q],
                   "aria-orientation": e.orientation,
                   "aria-label": e.range ? `${e.label || "Range"} ${Q === 0 ? "start" : "end"}` : e.label || "Value",
-                  "aria-describedby": F,
+                  "aria-describedby": V,
                   "aria-invalid": q || void 0,
                   "aria-disabled": e.disabled || void 0,
-                  onKeydown: (ce) => R(Q, ce),
-                  onFocus: E[0] || (E[0] = (ce) => r.value = !0),
-                  onBlur: E[1] || (E[1] = (ce) => r.value = !1)
+                  onKeydown: (be) => N(Q, be),
+                  onFocus: z[0] || (z[0] = (be) => r.value = !0),
+                  onBlur: z[1] || (z[1] = (be) => r.value = !1)
                 }, [
                   e.showTooltip ? (i(), d("em", {
                     key: 0,
@@ -6209,7 +6210,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
           type: "button",
           class: p(["apex-tb", x.control]),
           id: m,
-          style: ge(u.value),
+          style: he(u.value),
           "data-size": g,
           "data-on": o.value ? "true" : "false",
           "data-variant": e.variant,
@@ -6226,7 +6227,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             size: 18
           }, null, 8, ["name"])) : k("", !0),
           l.value ? (i(), d("span", _p, [
-            ue(f.$slots, "default", { on: o.value }, () => [
+            de(f.$slots, "default", { on: o.value }, () => [
               Ye(I(l.value), 1)
             ])
           ])) : k("", !0)
@@ -6391,7 +6392,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "change", "node-expand", "node-collapse", "add-new"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = en(), l = _(!1), r = _(!1), s = _(""), u = _(/* @__PURE__ */ new Set()), c = _(null), f = b(() => a.multiple || a.checkbox), v = b(() => ra(a)), m = b(() => "apex-tree-" + (a.id || a.name || "list")), h = (j) => !j.children || !j.children.length, g = Jl(), x = b(() => !!a.addNew && g(a.canAddNew, a.resource)), w = b(() => s.value.trim() ? `Add “${s.value.trim()}”` : a.addNewLabel || o("apexui.addNew"));
+    const a = e, t = n, o = en(), l = P(!1), r = P(!1), s = P(""), u = P(/* @__PURE__ */ new Set()), c = P(null), f = b(() => a.multiple || a.checkbox), v = b(() => ra(a)), m = b(() => "apex-tree-" + (a.id || a.name || "list")), h = (j) => !j.children || !j.children.length, g = Jl(), x = b(() => !!a.addNew && g(a.canAddNew, a.resource)), w = b(() => s.value.trim() ? `Add “${s.value.trim()}”` : a.addNewLabel || o("apexui.addNew"));
     function M(j) {
       l.value = !1, t("add-new", { query: s.value.trim(), path: j });
     }
@@ -6418,25 +6419,25 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
     const $ = b(() => {
       const j = /* @__PURE__ */ new Map();
       return S(a.nodes, (K, re) => j.set(K.key, re)), j;
-    }), A = b(() => y.value.map((j) => $.value.get(j)).filter(Boolean).map((j) => j[j.length - 1])), D = b(() => a.maxChips != null && A.value.length > a.maxChips ? A.value.length - a.maxChips : 0), R = b(() => D.value ? A.value.slice(0, a.maxChips) : A.value), T = b(() => A.value[0]), E = b(() => {
+    }), A = b(() => y.value.map((j) => $.value.get(j)).filter(Boolean).map((j) => j[j.length - 1])), E = b(() => a.maxChips != null && A.value.length > a.maxChips ? A.value.length - a.maxChips : 0), N = b(() => E.value ? A.value.slice(0, a.maxChips) : A.value), T = b(() => A.value[0]), z = b(() => {
       const j = y.value.length ? $.value.get(y.value[0]) : void 0;
       return j ? a.showPath ? j.map((K) => K.label).join(` ${a.pathSeparator} `) : j[j.length - 1].label : "";
     }), W = b(() => y.value.length > 0);
-    function F(j, K) {
+    function V(j, K) {
       return (j || []).reduce((re, Se) => {
-        const Te = F(Se.children, K), qe = Se.label.toLowerCase().includes(K);
+        const Te = V(Se.children, K), qe = Se.label.toLowerCase().includes(K);
         return (qe || Te.length) && re.push({ ...Se, children: Te.length ? Te : qe ? Se.children : [] }), re;
       }, []);
     }
     const q = b(() => {
       const j = s.value.toLowerCase().trim();
-      return j ? F(a.nodes, j) : a.nodes || [];
-    }), z = (j) => !!s.value || a.expandAll || u.value.has(j.key);
-    function P(j) {
+      return j ? V(a.nodes, j) : a.nodes || [];
+    }), D = (j) => !!s.value || a.expandAll || u.value.has(j.key);
+    function _(j) {
       const K = new Set(u.value);
       K.has(j.key) ? (K.delete(j.key), t("node-collapse", j)) : (K.add(j.key), t("node-expand", j)), u.value = K;
     }
-    function H(j) {
+    function R(j) {
       const K = [];
       return S(j.children, (re) => {
         re.disabled || K.push(re.key);
@@ -6445,19 +6446,19 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
     function Q(j) {
       if (y.value.includes(j.key)) return "on";
       if (!a.checkbox || h(j)) return "off";
-      const K = H(j), re = K.filter((Se) => y.value.includes(Se)).length;
+      const K = R(j), re = K.filter((Se) => y.value.includes(Se)).length;
       return re ? re === K.length ? "on" : "partial" : "off";
     }
     function G(j) {
       if (!(a.disabled || a.readonly || j.disabled)) {
         if (a.leafOnly && !h(j)) {
-          P(j);
+          _(j);
           return;
         }
         if (!f.value)
           t("update:modelValue", y.value[0] === j.key ? null : j.key), l.value = !1;
         else {
-          const K = new Set(y.value), re = a.checkbox && !h(j) ? [j.key, ...H(j)] : [j.key], Se = K.has(j.key) || a.checkbox && Q(j) === "on";
+          const K = new Set(y.value), re = a.checkbox && !h(j) ? [j.key, ...R(j)] : [j.key], Se = K.has(j.key) || a.checkbox && Q(j) === "on";
           re.forEach((Te) => Se ? K.delete(Te) : K.add(Te)), t("update:modelValue", [...K]);
         }
         t("change");
@@ -6466,7 +6467,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
     function oe() {
       t("update:modelValue", f.value ? [] : null), t("change");
     }
-    function ce() {
+    function be() {
       if (a.disabled || a.readonly) return;
       s.value = "", l.value = !0;
       const j = new Set(u.value);
@@ -6477,27 +6478,27 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
         l.value = !1;
         return;
       }
-      !l.value && (j.key === "Enter" || j.key === " " || j.key === "ArrowDown") && (j.preventDefault(), ce());
+      !l.value && (j.key === "Enter" || j.key === " " || j.key === "ArrowDown") && (j.preventDefault(), be());
     }
-    function ve(j) {
+    function se(j) {
       c.value && !c.value.contains(j.target) && (l.value = !1);
     }
     Ke(l, (j) => {
-      typeof document > "u" || (j ? document.addEventListener("mousedown", ve) : document.removeEventListener("mousedown", ve));
+      typeof document > "u" || (j ? document.addEventListener("mousedown", se) : document.removeEventListener("mousedown", se));
     }), Nt(() => {
-      typeof document < "u" && document.removeEventListener("mousedown", ve);
+      typeof document < "u" && document.removeEventListener("mousedown", se);
     });
-    const be = qn(a);
+    const ge = qn(a);
     return (j, K) => (i(), ne(ia, Bt(v.value, {
       value: e.modelValue,
-      filled: W.value || ae(be) && !!e.placeholder,
+      filled: W.value || ae(ge) && !!e.placeholder,
       focused: r.value || l.value
     }), {
       default: tt(({ id: re, describedBy: Se, invalid: Te, statusGlyph: qe, ui: Ve }) => [
         C("div", {
           ref_key: "root",
           ref: c,
-          style: ge(B.value)
+          style: he(B.value)
         }, [
           C("div", {
             class: p(["apex-ctl apex-ctl--trigger", [{ "apex-ctl--multi": f.value }, Ve.control]]),
@@ -6512,7 +6513,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             tabindex: e.disabled ? -1 : 0,
             "data-focused": r.value || l.value ? "true" : "false",
             "data-disabled": e.disabled ? "true" : "false",
-            onClick: K[0] || (K[0] = (at) => l.value ? l.value = !1 : ce()),
+            onClick: K[0] || (K[0] = (at) => l.value ? l.value = !1 : be()),
             onKeydown: xe,
             onFocus: K[1] || (K[1] = (at) => r.value = !0),
             onBlur: K[2] || (K[2] = (at) => r.value = !1)
@@ -6532,7 +6533,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               class: p(["apex-ctl__icon", Ve.icon])
             }, null, 8, ["name", "class"])) : k("", !0),
             f.value ? (i(), d(Z, { key: 3 }, [
-              (i(!0), d(Z, null, se(R.value, (at) => (i(), d("span", {
+              (i(!0), d(Z, null, ue(N.value, (at) => (i(), d("span", {
                 key: at.key,
                 class: p(["apex-chip", Ve.chip])
               }, [
@@ -6548,21 +6549,21 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                   disabled: e.disabled,
                   onClick: lt((Ot) => G(at), ["stop"])
                 }, [
-                  de(U, { name: "close" })
+                  ce(U, { name: "close" })
                 ], 8, Rp)
               ], 2))), 128)),
-              D.value ? (i(), d("span", {
+              E.value ? (i(), d("span", {
                 key: 0,
                 class: p(["apex-chip apex-chip--more", Ve.chip])
-              }, "+" + I(D.value), 3)) : k("", !0)
+              }, "+" + I(E.value), 3)) : k("", !0)
             ], 64)) : W.value ? (i(), d("span", {
               key: 4,
               class: p(["apex-ctl__value", Ve.value])
-            }, I(E.value), 3)) : k("", !0),
+            }, I(z.value), 3)) : k("", !0),
             W.value ? k("", !0) : (i(), d("span", {
               key: 5,
               class: p(["apex-ctl__ph", Ve.placeholder])
-            }, I(e.placeholder || (ae(be) ? "" : ae(o)("apexui.select"))), 3)),
+            }, I(e.placeholder || (ae(ge) ? "" : ae(o)("apexui.select"))), 3)),
             e.clearable && W.value && !e.disabled ? (i(), d("button", {
               key: 6,
               type: "button",
@@ -6570,7 +6571,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               "aria-label": ae(o)("apexui.clear"),
               onClick: lt(oe, ["stop"])
             }, [
-              de(U, {
+              ce(U, {
                 name: "close",
                 size: 17
               })
@@ -6581,7 +6582,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               class: "apex-ctl__status",
               size: 18
             }, null, 8, ["name"])) : k("", !0),
-            de(U, {
+            ce(U, {
               name: "keyboard_arrow_down",
               class: p(["apex-ctl__icon apex-ctl__chev", Ve.chevron]),
               size: 19,
@@ -6593,13 +6594,13 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             class: p(["apex-pop apex-tree", Ve.popover]),
             id: m.value,
             role: "tree",
-            style: ge({ maxHeight: e.scrollHeight + "px" })
+            style: he({ maxHeight: e.scrollHeight + "px" })
           }, [
             e.filter ? (i(), d("div", {
               key: 0,
               class: p(["apex-pop__filter", Ve.filter])
             }, [
-              de(U, { name: "search" }),
+              ce(U, { name: "search" }),
               C("input", {
                 type: "text",
                 value: s.value,
@@ -6615,25 +6616,25 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                 "aria-label": ae(o)("apexui.clear"),
                 onClick: K[4] || (K[4] = (at) => s.value = "")
               }, [
-                de(U, {
+                ce(U, {
                   name: "close",
                   size: 16
                 })
               ], 10, Hp)) : k("", !0)
             ], 2)) : k("", !0),
-            (i(!0), d(Z, null, se(q.value, (at) => (i(), ne(ae(Gu), {
+            (i(!0), d(Z, null, ue(q.value, (at) => (i(), ne(ae(Gu), {
               key: at.key,
               node: at,
               depth: 0,
               checkbox: !!e.checkbox,
               "state-of": Q,
-              "is-expanded": z,
+              "is-expanded": D,
               ui: Ve,
               trail: [],
               "add-new": x.value,
               "add-new-text": w.value,
               onPick: G,
-              onToggle: P,
+              onToggle: _,
               onAddNew: M
             }, null, 8, ["node", "checkbox", "ui", "add-new", "add-new-text"]))), 128)),
             q.value.length ? k("", !0) : (i(), d("p", {
@@ -6646,7 +6647,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               class: p(["apex-pop__add", Ve.addNew]),
               onClick: K[5] || (K[5] = (at) => M([]))
             }, [
-              de(U, {
+              ce(U, {
                 name: "add",
                 size: 18
               }),
@@ -6779,7 +6780,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               name: e.icon,
               size: 18
             }, null, 8, ["name"])) : k("", !0),
-            ue(u.$slots, "default", {}, () => [
+            de(u.$slots, "default", {}, () => [
               Ye(I(e.label), 1)
             ])
           ], 2),
@@ -6841,7 +6842,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                   name: e.icon,
                   size: 18
                 }, null, 8, ["name"])) : k("", !0),
-                ue(u.$slots, "default", {}, () => [
+                de(u.$slots, "default", {}, () => [
                   Ye(I(e.label), 1)
                 ]),
                 e.required ? (i(), d("span", Gp, "*")) : k("", !0)
@@ -6930,7 +6931,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
           class: p(["apex-checks", B.group]),
           id: x,
           role: "group",
-          style: ge(f.value),
+          style: he(f.value),
           "data-inline": e.inline ? "true" : "false",
           "data-cols": e.columns || void 0,
           "aria-describedby": w,
@@ -6943,13 +6944,13 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             disabled: e.disabled,
             onClick: m
           }, [
-            de(U, {
+            ce(U, {
               name: u.value ? "remove_done" : "done_all",
               size: 16
             }, null, 8, ["name"]),
             Ye(" " + I(u.value ? ae(o)("apexui.clear") : ae(o)("apexui.select")), 1)
           ], 10, Zp)) : k("", !0),
-          (i(!0), d(Z, null, se(l.value, (y) => (i(), ne(yi, {
+          (i(!0), d(Z, null, ue(l.value, (y) => (i(), ne(yi, {
             key: String(y.value),
             bare: "",
             "model-value": r.value,
@@ -6966,7 +6967,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             "onUpdate:modelValue": v
           }, {
             default: tt(() => [
-              ue(h.$slots, "option", { option: y }, () => [
+              de(h.$slots, "option", { option: y }, () => [
                 Ye(I(y.label), 1)
               ])
             ]),
@@ -7136,7 +7137,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
   },
   emits: ["update:modelValue", "change"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = b(() => $n(a.options)), l = _([]), r = b(() => ra(a)), s = b(() => {
+    const a = e, t = n, o = b(() => $n(a.options)), l = P([]), r = b(() => ra(a)), s = b(() => {
       const f = {};
       return [
         [a.barBackground, "--apex-seg-bg"],
@@ -7163,14 +7164,14 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       default: tt(({ id: m, describedBy: h, ui: g }) => [
         C("div", {
           class: p(["apex-seg", g.control]),
-          style: ge(s.value),
+          style: he(s.value),
           role: "radiogroup",
           id: m,
           "data-block": e.block ? "true" : "false",
           "aria-describedby": h,
           "aria-label": e.labelPlacement === "hidden" ? e.label : void 0
         }, [
-          (i(!0), d(Z, null, se(o.value, (x, w) => (i(), d("button", {
+          (i(!0), d(Z, null, ue(o.value, (x, w) => (i(), d("button", {
             key: String(x.value),
             ref_for: !0,
             ref_key: "btns",
@@ -7194,7 +7195,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               name: x.icon,
               size: 17
             }, null, 8, ["name"])) : k("", !0),
-            ue(f.$slots, "option", { option: x }, () => [
+            de(f.$slots, "option", { option: x }, () => [
               Ye(I(x.label), 1)
             ])
           ], 42, ah))), 128))
@@ -7305,7 +7306,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               name: e.icon,
               size: 18
             }, null, 8, ["name"])) : k("", !0),
-            ue(u.$slots, "default", {}, () => [
+            de(u.$slots, "default", {}, () => [
               Ye(I(e.label), 1)
             ])
           ], 2),
@@ -7355,7 +7356,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
                   name: e.icon,
                   size: 18
                 }, null, 8, ["name"])) : k("", !0),
-                ue(u.$slots, "default", {}, () => [
+                de(u.$slots, "default", {}, () => [
                   Ye(I(e.label), 1)
                 ]),
                 e.required ? (i(), d("span", uh, "*")) : k("", !0)
@@ -7437,13 +7438,13 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
           class: p(["apex-radios", h.group]),
           id: v,
           role: "radiogroup",
-          style: ge(s.value),
+          style: he(s.value),
           "data-inline": e.inline ? "true" : "false",
           "data-cols": e.columns || void 0,
           "aria-describedby": m,
           "aria-label": e.labelPlacement === "hidden" ? e.label : void 0
         }, [
-          (i(!0), d(Z, null, se(o.value, (g) => (i(), ne(Qu, {
+          (i(!0), d(Z, null, ue(o.value, (g) => (i(), ne(Qu, {
             key: String(g.value),
             bare: "",
             "model-value": e.modelValue,
@@ -7460,7 +7461,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
             "onUpdate:modelValue": u
           }, {
             default: tt(() => [
-              ue(c.$slots, "option", { option: g }, () => [
+              de(c.$slots, "option", { option: g }, () => [
                 Ye(I(g.label), 1)
               ])
             ]),
@@ -7535,7 +7536,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       var f;
       return i(), ne(ya(e.href ? "a" : "button"), {
         class: p(["apex-btn", (f = e.ui) == null ? void 0 : f.root]),
-        style: ge(t.value),
+        style: he(t.value),
         href: e.href,
         target: e.target,
         type: e.href ? void 0 : e.type,
@@ -7565,7 +7566,7 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
               key: 1,
               class: p(["apex-btn__txt", (v = e.ui) == null ? void 0 : v.label])
             }, [
-              ue(u.$slots, "default", {}, () => [
+              de(u.$slots, "default", {}, () => [
                 Ye(I(e.label), 1)
               ])
             ], 2)),
@@ -7634,12 +7635,12 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
         C("legend", null, I(e.label), 1),
         C("div", {
           class: p(["apex-btngroup", (r = e.ui) == null ? void 0 : r.frame]),
-          style: ge(a.value),
+          style: he(a.value),
           "data-orientation": e.orientation,
           "data-size": e.size,
           "data-block": e.block ? "true" : "false"
         }, [
-          ue(o.$slots, "default")
+          de(o.$slots, "default")
         ], 14, vh),
         e.help ? (i(), d("p", {
           key: 0,
@@ -7648,14 +7649,14 @@ const tm = ["data-size", "data-layout", "data-disabled", "data-operators", "data
       ], 8, fh)) : (i(), d("div", {
         key: 1,
         class: p(["apex-btngroup", (u = e.ui) == null ? void 0 : u.root]),
-        style: ge(a.value),
+        style: he(a.value),
         role: "group",
         "aria-label": e.label,
         "data-size": e.size,
         "data-orientation": e.orientation,
         "data-block": e.block ? "true" : "false"
       }, [
-        ue(o.$slots, "default")
+        de(o.$slots, "default")
       ], 14, mh));
     };
   }
@@ -7834,7 +7835,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
       ].forEach(([S, $]) => {
         S && (B[$] = S);
       }), B;
-    }), l = a, r = _(!1), s = _(null), u = Tn(), c = b(() => Gr(t.items, u)), f = b(() => yh(t.type, t.direction)), v = b(() => c.value.map((B, y) => gh(y, c.value.length, t.type, t.direction, t.radius, t.gap)));
+    }), l = a, r = P(!1), s = P(null), u = Tn(), c = b(() => Gr(t.items, u)), f = b(() => yh(t.type, t.direction)), v = b(() => c.value.map((B, y) => gh(y, c.value.length, t.type, t.direction, t.radius, t.gap)));
     function m(B) {
       const y = v.value[B];
       return {
@@ -7864,26 +7865,26 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
     }), Nt(() => {
       typeof document > "u" || (document.removeEventListener("mousedown", M), document.removeEventListener("keydown", w));
     }), n({ open: r, setOpen: g }), (B, y) => {
-      var S, $, A, D;
+      var S, $, A, E;
       return i(), d("div", {
         ref_key: "root",
         ref: s,
         class: p(["apex-dial", (S = e.ui) == null ? void 0 : S.root]),
-        style: ge(o.value),
+        style: he(o.value),
         "data-type": e.type,
         "data-direction": e.direction,
         "data-position": e.position,
         "data-open": r.value ? "true" : "false",
         "data-size": e.size,
-        onMouseenter: y[1] || (y[1] = (R) => e.hover && g(!0)),
-        onMouseleave: y[2] || (y[2] = (R) => e.hover && g(!1))
+        onMouseenter: y[1] || (y[1] = (N) => e.hover && g(!0)),
+        onMouseleave: y[2] || (y[2] = (N) => e.hover && g(!1))
       }, [
         e.mask ? (i(), d("div", {
           key: 0,
           class: p(["apex-dial__mask", ($ = e.ui) == null ? void 0 : $.mask]),
           "data-on": r.value ? "true" : "false",
-          style: ge({ background: e.maskColor, opacity: r.value ? e.maskOpacity : 0 }),
-          onClick: y[0] || (y[0] = (R) => g(!1))
+          style: he({ background: e.maskColor, opacity: r.value ? e.maskOpacity : 0 }),
+          onClick: y[0] || (y[0] = (N) => g(!1))
         }, null, 14, $h)) : k("", !0),
         C("ul", {
           class: p(["apex-dial__items", (A = e.ui) == null ? void 0 : A.items]),
@@ -7891,44 +7892,44 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
           role: "menu",
           "aria-hidden": !r.value
         }, [
-          (i(!0), d(Z, null, se(c.value, (R, T) => {
-            var E, W, F;
+          (i(!0), d(Z, null, ue(c.value, (N, T) => {
+            var z, W, V;
             return i(), d("li", {
               key: T,
-              class: p(["apex-dial__item", (E = e.ui) == null ? void 0 : E.item]),
-              style: ge(m(T)),
+              class: p(["apex-dial__item", (z = e.ui) == null ? void 0 : z.item]),
+              style: he(m(T)),
               role: "none"
             }, [
-              (i(), ne(ya(R.href ? "a" : "button"), {
+              (i(), ne(ya(N.href ? "a" : "button"), {
                 class: p(["apex-dial__btn", (W = e.ui) == null ? void 0 : W.action]),
                 role: "menuitem",
-                href: R.href,
-                target: R.target,
-                type: R.href ? void 0 : "button",
-                disabled: R.href ? void 0 : R.disabled,
+                href: N.href,
+                target: N.target,
+                type: N.href ? void 0 : "button",
+                disabled: N.href ? void 0 : N.disabled,
                 tabindex: r.value ? 0 : -1,
-                "aria-label": R.label || R.tooltip,
-                onClick: (q) => x(R, T, q)
+                "aria-label": N.label || N.tooltip,
+                onClick: (q) => x(N, T, q)
               }, {
                 default: tt(() => [
-                  R.icon ? (i(), ne(U, {
+                  N.icon ? (i(), ne(U, {
                     key: 0,
-                    name: R.icon
+                    name: N.icon
                   }, null, 8, ["name"])) : k("", !0)
                 ]),
                 _: 2
               }, 1032, ["class", "href", "target", "type", "disabled", "tabindex", "aria-label", "onClick"])),
-              e.tooltip && (R.tooltip || R.label) ? (i(), d("span", {
+              e.tooltip && (N.tooltip || N.label) ? (i(), d("span", {
                 key: 0,
-                class: p(["apex-dial__tip", (F = e.ui) == null ? void 0 : F.tooltip]),
+                class: p(["apex-dial__tip", (V = e.ui) == null ? void 0 : V.tooltip]),
                 "data-side": f.value
-              }, I(R.tooltip || R.label), 11, Mh)) : k("", !0)
+              }, I(N.tooltip || N.label), 11, Mh)) : k("", !0)
             ], 6);
           }), 128))
         ], 10, Sh),
         C("button", {
           type: "button",
-          class: p(["apex-btn apex-dial__trigger", (D = e.ui) == null ? void 0 : D.trigger]),
+          class: p(["apex-btn apex-dial__trigger", (E = e.ui) == null ? void 0 : E.trigger]),
           "data-severity": e.severity,
           "data-variant": "solid",
           "data-size": e.size,
@@ -7940,7 +7941,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
           "aria-label": e.label || "Actions",
           onClick: h
         }, [
-          de(U, {
+          ce(U, {
             name: r.value ? e.activeIcon : e.icon
           }, null, 8, ["name"])
         ], 10, Bh)
@@ -7969,7 +7970,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
   },
   emits: ["pick"],
   setup(e, { emit: n }) {
-    const a = _(!1), t = _(null), o = _(null), l = _("end"), r = _(0);
+    const a = P(!1), t = P(null), o = P(null), l = P("end"), r = P(0);
     function s() {
       var h, g;
       const c = (h = t.value) == null ? void 0 : h.getBoundingClientRect(), f = (g = o.value) == null ? void 0 : g.getBoundingClientRect();
@@ -8111,7 +8112,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
       ].forEach(([w, M]) => {
         w && (g[M] = w);
       }), g;
-    }), o = n, l = _(!1), r = _(null), s = Tn(), u = b(() => Ml(a.model, s));
+    }), o = n, l = P(!1), r = P(null), s = Tn(), u = b(() => Ml(a.model, s));
     function c() {
       a.disabled || f(!l.value);
     }
@@ -8137,7 +8138,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
         ref_key: "root",
         ref: r,
         class: p(["apex-split", (w = e.ui) == null ? void 0 : w.root]),
-        style: ge(t.value),
+        style: he(t.value),
         "data-size": e.size
       }, [
         C("button", {
@@ -8162,7 +8163,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
             name: e.icon
           }, null, 8, ["name"])) : k("", !0),
           C("span", Eh, [
-            ue(g.$slots, "default", {}, () => [
+            de(g.$slots, "default", {}, () => [
               Ye(I(e.label), 1)
             ])
           ])
@@ -8182,7 +8183,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
           "aria-label": e.menuLabel,
           onClick: c
         }, [
-          de(U, {
+          ce(U, {
             name: e.menuIcon,
             "data-open": l.value
           }, null, 8, ["name", "data-open"])
@@ -8193,7 +8194,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
           role: "menu",
           "data-align": e.menuAlign
         }, [
-          (i(!0), d(Z, null, se(u.value, (S, $) => (i(), ne(ae(Ao), {
+          (i(!0), d(Z, null, ue(u.value, (S, $) => (i(), ne(ae(Ao), {
             key: $,
             item: S,
             ui: e.ui,
@@ -8250,9 +8251,9 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
             class: p(["apex-pager__btn", (B = e.ui) == null ? void 0 : B.button]),
             disabled: e.disabled || r.value === 0,
             "aria-label": "First page",
-            onClick: g[0] || (g[0] = (D) => v(0))
+            onClick: g[0] || (g[0] = (E) => v(0))
           }, [
-            de(U, {
+            ce(U, {
               name: "first_page",
               size: 19
             })
@@ -8262,34 +8263,34 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
             class: p(["apex-pager__btn", (y = e.ui) == null ? void 0 : y.button]),
             disabled: e.disabled || r.value === 0,
             "aria-label": "Previous page",
-            onClick: g[1] || (g[1] = (D) => v(r.value - 1))
+            onClick: g[1] || (g[1] = (E) => v(r.value - 1))
           }, [
-            de(U, {
+            ce(U, {
               name: "chevron_left",
               size: 19
             })
           ], 10, _h),
-          (i(!0), d(Z, null, se(c.value, (D) => {
-            var R, T;
+          (i(!0), d(Z, null, ue(c.value, (E) => {
+            var N, T;
             return i(), d("button", {
-              key: D,
+              key: E,
               type: "button",
-              class: p(["apex-pager__btn apex-pager__btn--page", [(R = e.ui) == null ? void 0 : R.button, (T = e.ui) == null ? void 0 : T.page]]),
-              "data-current": D === r.value ? "true" : "false",
+              class: p(["apex-pager__btn apex-pager__btn--page", [(N = e.ui) == null ? void 0 : N.button, (T = e.ui) == null ? void 0 : T.page]]),
+              "data-current": E === r.value ? "true" : "false",
               disabled: e.disabled,
-              "aria-current": D === r.value ? "page" : void 0,
-              "aria-label": `Page ${D + 1}`,
-              onClick: (E) => v(D)
-            }, I(D + 1), 11, Ph);
+              "aria-current": E === r.value ? "page" : void 0,
+              "aria-label": `Page ${E + 1}`,
+              onClick: (z) => v(E)
+            }, I(E + 1), 11, Ph);
           }), 128)),
           C("button", {
             type: "button",
             class: p(["apex-pager__btn", (S = e.ui) == null ? void 0 : S.button]),
             disabled: e.disabled || r.value >= l.value - 1,
             "aria-label": "Next page",
-            onClick: g[2] || (g[2] = (D) => v(r.value + 1))
+            onClick: g[2] || (g[2] = (E) => v(r.value + 1))
           }, [
-            de(U, {
+            ce(U, {
               name: "chevron_right",
               size: 19
             })
@@ -8299,9 +8300,9 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
             class: p(["apex-pager__btn", ($ = e.ui) == null ? void 0 : $.button]),
             disabled: e.disabled || r.value >= l.value - 1,
             "aria-label": "Last page",
-            onClick: g[3] || (g[3] = (D) => v(l.value - 1))
+            onClick: g[3] || (g[3] = (E) => v(l.value - 1))
           }, [
-            de(U, {
+            ce(U, {
               name: "last_page",
               size: 19
             })
@@ -8316,12 +8317,12 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
             value: e.rows,
             disabled: e.disabled,
             "aria-label": "Rows per page",
-            onChange: g[4] || (g[4] = (D) => m(Number(D.target.value)))
+            onChange: g[4] || (g[4] = (E) => m(Number(E.target.value)))
           }, [
-            (i(!0), d(Z, null, se(e.rowsPerPageOptions, (D) => (i(), d("option", {
-              key: D,
-              value: D
-            }, I(D === 0 ? "All" : D), 9, Fh))), 128))
+            (i(!0), d(Z, null, ue(e.rowsPerPageOptions, (E) => (i(), d("option", {
+              key: E,
+              value: E
+            }, I(E === 0 ? "All" : E), 9, Fh))), 128))
           ], 40, Nh)
         ], 2)) : k("", !0)
       ], 10, Ih);
@@ -8357,18 +8358,18 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
       dateBefore: "Before",
       dateAfter: "After"
     }, u = b(() => a.column.filterType || "text"), c = b(() => u.value === "number" ? l : u.value === "date" ? r : u.value === "select" || u.value === "multiselect" ? ["in", "equals", "notEquals"] : u.value === "boolean" ? ["equals"] : o), f = b(() => a.column.filterMatchMode || c.value[0]), v = b(() => {
-      var ve;
-      return ((ve = a.meta) == null ? void 0 : ve.value) ?? (u.value === "multiselect" ? [] : "");
+      var se;
+      return ((se = a.meta) == null ? void 0 : se.value) ?? (u.value === "multiselect" ? [] : "");
     });
-    function m(ve, be) {
+    function m(se, ge) {
       var j;
-      t("update", { value: ve, matchMode: be || ((j = a.meta) == null ? void 0 : j.matchMode) || f.value });
+      t("update", { value: se, matchMode: ge || ((j = a.meta) == null ? void 0 : j.matchMode) || f.value });
     }
-    function h(ve) {
-      const be = ve.target;
-      m(Array.from(be.selectedOptions).map((j) => j.value));
+    function h(se) {
+      const ge = se.target;
+      m(Array.from(ge.selectedOptions).map((j) => j.value));
     }
-    const g = _(!1), x = _(null), w = _(null), { style: M } = Zl({
+    const g = P(!1), x = P(null), w = P(null), { style: M } = Zl({
       open: g,
       anchor: x,
       panel: w,
@@ -8376,23 +8377,23 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
       align: "end",
       gap: 6,
       zIndex: 1150
-    }), B = _({
+    }), B = P({
       operator: "and",
       constraints: [{ value: null, matchMode: f.value }]
     });
     function y() {
-      var be;
-      const ve = a.meta;
+      var ge;
+      const se = a.meta;
       B.value = {
-        operator: (ve == null ? void 0 : ve.operator) || "and",
-        constraints: (be = ve == null ? void 0 : ve.constraints) != null && be.length ? ve.constraints.map((j) => ({ value: j.value, matchMode: j.matchMode })) : [{ value: (ve == null ? void 0 : ve.value) ?? null, matchMode: (ve == null ? void 0 : ve.matchMode) || f.value }]
+        operator: (se == null ? void 0 : se.operator) || "and",
+        constraints: (ge = se == null ? void 0 : se.constraints) != null && ge.length ? se.constraints.map((j) => ({ value: j.value, matchMode: j.matchMode })) : [{ value: (se == null ? void 0 : se.value) ?? null, matchMode: (se == null ? void 0 : se.matchMode) || f.value }]
       };
     }
-    Ke(g, (ve) => {
-      ve && y(), !(typeof document > "u") && (ve ? document.addEventListener("mousedown", S) : document.removeEventListener("mousedown", S));
+    Ke(g, (se) => {
+      se && y(), !(typeof document > "u") && (se ? document.addEventListener("mousedown", S) : document.removeEventListener("mousedown", S));
     });
-    function S(ve) {
-      x.value && !x.value.contains(ve.target) && (g.value = !1);
+    function S(se) {
+      x.value && !x.value.contains(se.target) && (g.value = !1);
     }
     Nt(() => {
       typeof document < "u" && document.removeEventListener("mousedown", S);
@@ -8401,49 +8402,49 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
     function A() {
       B.value.constraints.length >= a.maxConstraints || B.value.constraints.push({ value: null, matchMode: f.value });
     }
-    function D(ve) {
-      B.value.constraints.splice(ve, 1), B.value.constraints.length || A();
+    function E(se) {
+      B.value.constraints.splice(se, 1), B.value.constraints.length || A();
     }
-    function R(ve, be) {
-      ve.matchMode = be, be === "in" ? ve.value = Array.isArray(ve.value) ? ve.value : ve.value === null || ve.value === void 0 || ve.value === "" ? [] : [ve.value] : Array.isArray(ve.value) && (ve.value = ve.value.length ? ve.value[0] : null);
+    function N(se, ge) {
+      se.matchMode = ge, ge === "in" ? se.value = Array.isArray(se.value) ? se.value : se.value === null || se.value === void 0 || se.value === "" ? [] : [se.value] : Array.isArray(se.value) && (se.value = se.value.length ? se.value[0] : null);
     }
-    function T(ve, be, j) {
-      const K = Array.isArray(ve.value) ? [...ve.value] : [], re = K.findIndex((Se) => String(Se) === String(be));
-      j && re === -1 && K.push(be), !j && re !== -1 && K.splice(re, 1), ve.value = K;
+    function T(se, ge, j) {
+      const K = Array.isArray(se.value) ? [...se.value] : [], re = K.findIndex((Se) => String(Se) === String(ge));
+      j && re === -1 && K.push(ge), !j && re !== -1 && K.splice(re, 1), se.value = K;
     }
-    const E = (ve, be) => Array.isArray(ve.value) && ve.value.some((j) => String(j) === String(be));
+    const z = (se, ge) => Array.isArray(se.value) && se.value.some((j) => String(j) === String(ge));
     function W() {
       t("update", {
         operator: B.value.operator,
-        constraints: B.value.constraints.map((ve) => ({ value: ve.value, matchMode: ve.matchMode }))
+        constraints: B.value.constraints.map((se) => ({ value: se.value, matchMode: se.matchMode }))
       }), g.value = !1;
     }
-    function F() {
+    function V() {
       t("clear"), g.value = !1;
     }
-    const q = (ve) => Array.isArray(ve) ? ve.length > 0 : ve != null && ve !== "", z = b(() => {
-      const ve = a.meta;
-      return ve ? ve.constraints ? ve.constraints.some((be) => q(be.value)) : q(ve.value) : !1;
-    }), P = b(() => {
-      var ve, be;
-      return ((be = (ve = a.meta) == null ? void 0 : ve.constraints) == null ? void 0 : be.filter((j) => q(j.value)).length) || 0;
-    }), H = b(() => u.value === "number" ? "number" : u.value === "date" ? "date" : "text"), Q = b(() => {
-      var ve;
-      return ((ve = a.meta) == null ? void 0 : ve.matchMode) || f.value;
+    const q = (se) => Array.isArray(se) ? se.length > 0 : se != null && se !== "", D = b(() => {
+      const se = a.meta;
+      return se ? se.constraints ? se.constraints.some((ge) => q(ge.value)) : q(se.value) : !1;
+    }), _ = b(() => {
+      var se, ge;
+      return ((ge = (se = a.meta) == null ? void 0 : se.constraints) == null ? void 0 : ge.filter((j) => q(j.value)).length) || 0;
+    }), R = b(() => u.value === "number" ? "number" : u.value === "date" ? "date" : "text"), Q = b(() => {
+      var se;
+      return ((se = a.meta) == null ? void 0 : se.matchMode) || f.value;
     }), G = b(() => {
-      var be;
-      const ve = (be = a.meta) == null ? void 0 : be.value;
-      return Array.isArray(ve) ? [String(ve[0] ?? ""), String(ve[1] ?? "")] : ["", ""];
-    }), oe = b(() => G.value.map((ve) => ve ? new Date(ve) : null).filter((ve) => ve instanceof Date && !Number.isNaN(ve.getTime()))), ce = (ve) => {
-      if (!(ve instanceof Date) || Number.isNaN(ve.getTime())) return "";
-      const be = (j) => String(j).padStart(2, "0");
-      return `${ve.getFullYear()}-${be(ve.getMonth() + 1)}-${be(ve.getDate())}`;
+      var ge;
+      const se = (ge = a.meta) == null ? void 0 : ge.value;
+      return Array.isArray(se) ? [String(se[0] ?? ""), String(se[1] ?? "")] : ["", ""];
+    }), oe = b(() => G.value.map((se) => se ? new Date(se) : null).filter((se) => se instanceof Date && !Number.isNaN(se.getTime()))), be = (se) => {
+      if (!(se instanceof Date) || Number.isNaN(se.getTime())) return "";
+      const ge = (j) => String(j).padStart(2, "0");
+      return `${se.getFullYear()}-${ge(se.getMonth() + 1)}-${ge(se.getDate())}`;
     };
-    function xe(ve) {
-      const be = Array.isArray(ve) ? ve : [], j = [ce(be[0]), ce(be[1])];
+    function xe(se) {
+      const ge = Array.isArray(se) ? se : [], j = [be(ge[0]), be(ge[1])];
       t("update", { value: j[0] || j[1] ? j : "", matchMode: "between" });
     }
-    return (ve, be) => {
+    return (se, ge) => {
       var j, K, re, Se, Te, qe, Ve, at, Ot, Ie, De, Ae, Ce, ze, ut, gt, Ct, Ht;
       return e.mode === "row" ? (i(), d("div", {
         key: 0,
@@ -8454,10 +8455,10 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
           class: p(["apex-dtf__ctl", (K = e.ui) == null ? void 0 : K.filterControl]),
           value: v.value,
           "aria-label": `Filter by ${e.column.header}`,
-          onChange: be[0] || (be[0] = (Ze) => m(Ze.target.value, "equals"))
+          onChange: ge[0] || (ge[0] = (Ze) => m(Ze.target.value, "equals"))
         }, [
-          be[11] || (be[11] = C("option", { value: "" }, "All", -1)),
-          (i(!0), d(Z, null, se(e.column.filterOptions, (Ze) => (i(), d("option", {
+          ge[11] || (ge[11] = C("option", { value: "" }, "All", -1)),
+          (i(!0), d(Z, null, ue(e.column.filterOptions, (Ze) => (i(), d("option", {
             key: String(Ze.value),
             value: Ze.value
           }, I(Ze.label), 9, Hh))), 128))
@@ -8468,7 +8469,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
           "aria-label": `Filter by ${e.column.header}`,
           onChange: h
         }, [
-          (i(!0), d(Z, null, se(e.column.filterOptions, (Ze) => (i(), d("option", {
+          (i(!0), d(Z, null, ue(e.column.filterOptions, (Ze) => (i(), d("option", {
             key: String(Ze.value),
             value: Ze.value,
             selected: Array.isArray(v.value) && v.value.map(String).includes(String(Ze.value))
@@ -8478,13 +8479,13 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
           class: p(["apex-dtf__ctl", (Se = e.ui) == null ? void 0 : Se.filterControl]),
           value: v.value === "" ? "" : String(v.value),
           "aria-label": `Filter by ${e.column.header}`,
-          onChange: be[1] || (be[1] = (Ze) => m(Ze.target.value === "" ? "" : Ze.target.value === "true", "equals"))
-        }, [...be[12] || (be[12] = [
+          onChange: ge[1] || (ge[1] = (Ze) => m(Ze.target.value === "" ? "" : Ze.target.value === "true", "equals"))
+        }, [...ge[12] || (ge[12] = [
           C("option", { value: "" }, "All", -1),
           C("option", { value: "true" }, "Yes", -1),
           C("option", { value: "false" }, "No", -1)
         ])], 42, qh)) : Q.value === "between" && u.value === "date" ? (i(), d(Z, { key: 3 }, [
-          de(Bo, {
+          ce(Bo, {
             class: "apex-dtf__range",
             "model-value": oe.value,
             "selection-mode": "range",
@@ -8495,14 +8496,14 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
             "readonly-input": "",
             "onUpdate:modelValue": xe
           }, null, 8, ["model-value", "placeholder"]),
-          z.value ? (i(), d("button", {
+          D.value ? (i(), d("button", {
             key: 0,
             type: "button",
             class: p(["apex-dtf__x", (Te = e.ui) == null ? void 0 : Te.filterRemove]),
             "aria-label": "Clear filter",
-            onClick: be[2] || (be[2] = (Ze) => t("clear"))
+            onClick: ge[2] || (ge[2] = (Ze) => t("clear"))
           }, [
-            de(U, {
+            ce(U, {
               name: "close",
               size: 14
             })
@@ -8513,29 +8514,29 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
           }, [
             C("input", {
               class: p(["apex-dtf__ctl", (Ve = e.ui) == null ? void 0 : Ve.filterControl]),
-              type: H.value,
+              type: R.value,
               placeholder: "From",
               value: G.value[0],
               "aria-label": `Filter ${e.column.header} from`,
-              onInput: be[3] || (be[3] = (Ze) => m([Ze.target.value, G.value[1]], "between"))
+              onInput: ge[3] || (ge[3] = (Ze) => m([Ze.target.value, G.value[1]], "between"))
             }, null, 42, jh),
             C("input", {
               class: p(["apex-dtf__ctl", (at = e.ui) == null ? void 0 : at.filterControl]),
-              type: H.value,
+              type: R.value,
               placeholder: "To",
               value: G.value[1],
               "aria-label": `Filter ${e.column.header} to`,
-              onInput: be[4] || (be[4] = (Ze) => m([G.value[0], Ze.target.value], "between"))
+              onInput: ge[4] || (ge[4] = (Ze) => m([G.value[0], Ze.target.value], "between"))
             }, null, 42, Uh)
           ], 2),
-          z.value ? (i(), d("button", {
+          D.value ? (i(), d("button", {
             key: 0,
             type: "button",
             class: p(["apex-dtf__x", (Ot = e.ui) == null ? void 0 : Ot.filterRemove]),
             "aria-label": "Clear filter",
-            onClick: be[5] || (be[5] = (Ze) => t("clear"))
+            onClick: ge[5] || (ge[5] = (Ze) => t("clear"))
           }, [
-            de(U, {
+            ce(U, {
               name: "close",
               size: 14
             })
@@ -8543,20 +8544,20 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
         ], 64)) : (i(), d(Z, { key: 5 }, [
           C("input", {
             class: p(["apex-dtf__ctl", (Ie = e.ui) == null ? void 0 : Ie.filterControl]),
-            type: H.value,
+            type: R.value,
             value: v.value,
             placeholder: s[((De = e.meta) == null ? void 0 : De.matchMode) || f.value],
             "aria-label": `Filter by ${e.column.header}`,
-            onInput: be[6] || (be[6] = (Ze) => m(Ze.target.value))
+            onInput: ge[6] || (ge[6] = (Ze) => m(Ze.target.value))
           }, null, 42, Yh),
-          z.value ? (i(), d("button", {
+          D.value ? (i(), d("button", {
             key: 0,
             type: "button",
             class: p(["apex-dtf__x", (Ae = e.ui) == null ? void 0 : Ae.filterRemove]),
             "aria-label": "Clear filter",
-            onClick: be[7] || (be[7] = (Ze) => t("clear"))
+            onClick: ge[7] || (ge[7] = (Ze) => t("clear"))
           }, [
-            de(U, {
+            ce(U, {
               name: "close",
               size: 14
             })
@@ -8571,55 +8572,55 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
         C("button", {
           type: "button",
           class: p(["apex-dtf__trigger", (ze = e.ui) == null ? void 0 : ze.filterTrigger]),
-          "data-on": z.value,
+          "data-on": D.value,
           "aria-expanded": g.value,
           "aria-label": `Filter ${e.column.header}`,
-          onClick: be[8] || (be[8] = lt((Ze) => g.value = !g.value, ["stop"]))
+          onClick: ge[8] || (ge[8] = lt((Ze) => g.value = !g.value, ["stop"]))
         }, [
-          de(U, {
-            name: z.value ? "filter_alt" : "filter_list",
+          ce(U, {
+            name: D.value ? "filter_alt" : "filter_list",
             size: 16,
-            fill: z.value
+            fill: D.value
           }, null, 8, ["name", "fill"]),
-          P.value > 1 ? (i(), d("span", {
+          _.value > 1 ? (i(), d("span", {
             key: 0,
             class: p(["apex-dtf__badge", (ut = e.ui) == null ? void 0 : ut.filterBadge])
-          }, I(P.value), 3)) : k("", !0)
+          }, I(_.value), 3)) : k("", !0)
         ], 10, Gh),
         g.value ? (i(), d("div", {
           key: 0,
           ref_key: "pop",
           ref: w,
           class: p(["apex-dtf__pop", (gt = e.ui) == null ? void 0 : gt.filterPop]),
-          style: ge(ae(M)),
+          style: he(ae(M)),
           role: "dialog",
           "aria-label": `Filter ${e.column.header}`,
-          onClick: be[10] || (be[10] = lt(() => {
+          onClick: ge[10] || (ge[10] = lt(() => {
           }, ["stop"]))
         }, [
-          (i(!0), d(Z, null, se(B.value.constraints, (Ze, Ue) => {
-            var Tt, pe, Oe, ee, ye, J, he, Be, Pe, Re, Je;
+          (i(!0), d(Z, null, ue(B.value.constraints, (Ze, Ue) => {
+            var Tt, me, Oe, ee, ye, J, pe, Be, Pe, Re, Je;
             return i(), d(Z, { key: Ue }, [
               Ue > 0 ? (i(), d("select", {
                 key: 0,
                 class: p(["apex-dtf__op", (Tt = e.ui) == null ? void 0 : Tt.filterOp]),
                 value: B.value.operator,
                 "aria-label": "Join rules with",
-                onChange: be[9] || (be[9] = (Xe) => B.value.operator = Xe.target.value)
-              }, [...be[13] || (be[13] = [
+                onChange: ge[9] || (ge[9] = (Xe) => B.value.operator = Xe.target.value)
+              }, [...ge[13] || (ge[13] = [
                 C("option", { value: "and" }, "AND", -1),
                 C("option", { value: "or" }, "OR", -1)
               ])], 42, Zh)) : k("", !0),
               C("div", {
-                class: p(["apex-dtf__rule", (pe = e.ui) == null ? void 0 : pe.filterRule])
+                class: p(["apex-dtf__rule", (me = e.ui) == null ? void 0 : me.filterRule])
               }, [
                 C("select", {
                   class: p(["apex-dtf__ctl", (Oe = e.ui) == null ? void 0 : Oe.filterControl]),
                   value: Ze.matchMode,
                   "aria-label": "Match mode",
-                  onChange: (Xe) => R(Ze, Xe.target.value)
+                  onChange: (Xe) => N(Ze, Xe.target.value)
                 }, [
-                  (i(!0), d(Z, null, se(c.value, (Xe) => (i(), d("option", {
+                  (i(!0), d(Z, null, ue(c.value, (Xe) => (i(), d("option", {
                     key: Xe,
                     value: Xe
                   }, I(s[Xe]), 9, Qh))), 128))
@@ -8630,7 +8631,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
                   role: "group",
                   "aria-label": `Filter ${e.column.header}`
                 }, [
-                  (i(!0), d(Z, null, se(e.column.filterOptions, (Xe) => {
+                  (i(!0), d(Z, null, ue(e.column.filterOptions, (Xe) => {
                     var St;
                     return i(), d("label", {
                       key: String(Xe.value),
@@ -8638,7 +8639,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
                     }, [
                       C("input", {
                         type: "checkbox",
-                        checked: E(Ze, Xe.value),
+                        checked: z(Ze, Xe.value),
                         onChange: (Rt) => T(Ze, Xe.value, Rt.target.checked)
                       }, null, 40, tg),
                       C("span", null, I(Xe.label), 1)
@@ -8651,8 +8652,8 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
                   "aria-label": "Value",
                   onChange: (Xe) => Ze.value = Xe.target.value
                 }, [
-                  be[14] || (be[14] = C("option", { value: "" }, "—", -1)),
-                  (i(!0), d(Z, null, se(e.column.filterOptions, (Xe) => (i(), d("option", {
+                  ge[14] || (ge[14] = C("option", { value: "" }, "—", -1)),
+                  (i(!0), d(Z, null, ue(e.column.filterOptions, (Xe) => (i(), d("option", {
                     key: String(Xe.value),
                     value: Xe.value
                   }, I(Xe.label), 9, ng))), 128))
@@ -8662,16 +8663,16 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
                   value: String(Ze.value),
                   "aria-label": "Value",
                   onChange: (Xe) => Ze.value = Xe.target.value === "true"
-                }, [...be[15] || (be[15] = [
+                }, [...ge[15] || (ge[15] = [
                   C("option", { value: "true" }, "Yes", -1),
                   C("option", { value: "false" }, "No", -1)
                 ])], 42, lg)) : Ze.matchMode === "between" ? (i(), d("div", {
                   key: 3,
-                  class: p(["apex-dtf__pair", (he = e.ui) == null ? void 0 : he.filterPair])
+                  class: p(["apex-dtf__pair", (pe = e.ui) == null ? void 0 : pe.filterPair])
                 }, [
                   C("input", {
                     class: p(["apex-dtf__ctl", (Be = e.ui) == null ? void 0 : Be.filterControl]),
-                    type: H.value,
+                    type: R.value,
                     placeholder: "From",
                     value: Array.isArray(Ze.value) ? Ze.value[0] : "",
                     "aria-label": "From",
@@ -8679,7 +8680,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
                   }, null, 42, og),
                   C("input", {
                     class: p(["apex-dtf__ctl", (Pe = e.ui) == null ? void 0 : Pe.filterControl]),
-                    type: H.value,
+                    type: R.value,
                     placeholder: "To",
                     value: Array.isArray(Ze.value) ? Ze.value[1] : "",
                     "aria-label": "To",
@@ -8688,7 +8689,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
                 ], 2)) : (i(), d("input", {
                   key: 4,
                   class: p(["apex-dtf__ctl", (Re = e.ui) == null ? void 0 : Re.filterControl]),
-                  type: H.value,
+                  type: R.value,
                   value: Ze.value ?? "",
                   placeholder: "Value",
                   "aria-label": "Value",
@@ -8699,9 +8700,9 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
                   type: "button",
                   class: p(["apex-dtf__x", (Je = e.ui) == null ? void 0 : Je.filterRemove]),
                   "aria-label": "Remove rule",
-                  onClick: (Xe) => D(Ue)
+                  onClick: (Xe) => E(Ue)
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "close",
                     size: 15
                   })
@@ -8715,11 +8716,11 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
             class: p(["apex-dtf__add", (Ct = e.ui) == null ? void 0 : Ct.filterAdd]),
             onClick: A
           }, [
-            de(U, {
+            ce(U, {
               name: "add",
               size: 16
             }),
-            be[16] || (be[16] = Ye("Add rule ", -1))
+            ge[16] || (ge[16] = Ye("Add rule ", -1))
           ], 2)) : k("", !0),
           C("div", {
             class: p(["apex-dtf__actions", (Ht = e.ui) == null ? void 0 : Ht.filterActions])
@@ -8730,7 +8731,7 @@ const Ch = ["data-type", "data-direction", "data-position", "data-open", "data-s
               "data-variant": "text",
               "data-severity": "secondary",
               "data-size": "sm",
-              onClick: F
+              onClick: V
             }, "Clear"),
             C("button", {
               type: "button",
@@ -9088,7 +9089,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
   },
   emits: ["update:columnState", "column-resize", "column-reorder", "column-toggle", "update:selection", "update:first", "update:rows", "update:sortField", "update:sortOrder", "update:multiSortMeta", "row-select", "row-unselect", "row-click", "sort", "page", "update:frozenValue", "row-freeze", "row-unfreeze", "update:expandedRows", "row-expand", "row-collapse", "update:filters", "filter", "update:expandedRowGroups", "rowgroup-expand", "rowgroup-collapse", "update:editingRows", "cell-edit-init", "cell-edit-complete", "cell-edit-cancel", "row-edit-init", "row-edit-cancel", "row-edit-save"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _({}), r = b(() => t.columnState ?? l.value), s = b(() => (t.columns || []).map((O, le) => ({ ...O, __key: O.field || "col-" + le }))), u = b(() => {
+    const t = e, o = a, l = P({}), r = b(() => t.columnState ?? l.value), s = b(() => (t.columns || []).map((O, le) => ({ ...O, __key: O.field || "col-" + le }))), u = b(() => {
       const O = new Set(r.value.hidden ?? []), le = s.value.filter((yt) => !yt.hidden && !O.has(yt.__key)), ke = r.value.order ?? [];
       if (!ke.length) return le;
       const Fe = ke.map((yt) => le.find((_t) => _t.__key === yt)).filter(Boolean), nt = le.filter((yt) => !ke.includes(yt.__key));
@@ -9109,7 +9110,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
         le.push({ key: nt.header + "-" + ke, span: yt, header: nt.header, align: nt.align }), ke += Math.max(1, yt);
       }
       return le;
-    }), f = _(null), v = _(null), m = _(-1), h = _(!1);
+    }), f = P(null), v = P(null), m = P(-1), h = P(!1);
     function g(O) {
       return O ? { textAlign: O } : void 0;
     }
@@ -9156,7 +9157,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
         startW: Fe ? Fe.getBoundingClientRect().width : 120,
         nextW: null
       }, t.columnResizeMode === "fit" && nt) {
-        const _t = (yt = ce.value) == null ? void 0 : yt.querySelectorAll("thead tr:last-child th"), va = _t == null ? void 0 : _t[ke + 1 + G.value];
+        const _t = (yt = be.value) == null ? void 0 : yt.querySelectorAll("thead tr:last-child th"), va = _t == null ? void 0 : _t[ke + 1 + G.value];
         f.value.nextW = va ? va.getBoundingClientRect().width : null;
       }
       window.addEventListener("pointermove", $), window.addEventListener("pointerup", A);
@@ -9172,10 +9173,10 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
       const O = f.value;
       f.value = null, window.removeEventListener("pointermove", $), window.removeEventListener("pointerup", A), O && o("column-resize", { field: O.key, width: (le = r.value.widths) == null ? void 0 : le[O.key] });
     }
-    function D(O, le, ke) {
-      t.reorderableColumns && (O.target.closest("button,.apex-dt__resizer,.apex-dtf") || (v.value = { key: le.__key, from: ke }, m.value = -1, window.addEventListener("pointermove", R), window.addEventListener("pointerup", T)));
+    function E(O, le, ke) {
+      t.reorderableColumns && (O.target.closest("button,.apex-dt__resizer,.apex-dtf") || (v.value = { key: le.__key, from: ke }, m.value = -1, window.addEventListener("pointermove", N), window.addEventListener("pointerup", T)));
     }
-    function R(O) {
+    function N(O) {
       var Fe;
       const le = ((Fe = document.elementsFromPoint) == null ? void 0 : Fe.call(document, O.clientX, O.clientY)) ?? [], ke = Array.from(le).find((nt) => {
         var yt;
@@ -9185,25 +9186,25 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
     }
     function T() {
       const O = v.value, le = m.value;
-      if (v.value = null, m.value = -1, window.removeEventListener("pointermove", R), window.removeEventListener("pointerup", T), !O || le < 0 || le === O.from) return;
+      if (v.value = null, m.value = -1, window.removeEventListener("pointermove", N), window.removeEventListener("pointerup", T), !O || le < 0 || le === O.from) return;
       const ke = u.value.map((Fe) => Fe.__key);
       ke.splice(le, 0, ke.splice(O.from, 1)[0]), w({ order: ke }), o("column-reorder", { field: O.key, fromIndex: O.from, toIndex: le });
     }
-    function E(O) {
+    function z(O) {
       return (r.value.hidden ?? []).includes(O.__key);
     }
     function W(O) {
       const le = (r.value.hidden ?? []).slice(), ke = le.indexOf(O.__key);
       ke > -1 ? le.splice(ke, 1) : le.push(O.__key), w({ hidden: le }), o("column-toggle", { field: O.__key, hidden: ke === -1 });
     }
-    function F() {
+    function V() {
       w({ order: [], widths: {}, hidden: [] });
     }
     b(() => u.value.filter((O) => (O.type ?? "data") === "data"));
-    const q = b(() => t.selectionMode === "checkbox"), z = b(() => t.selectionMode === "radio"), P = b(() => q.value || z.value ? 1 : 0), H = b(() => t.rowFreeze ? 1 : 0), Q = b(() => t.rowExpansion ? 1 : 0), G = b(() => P.value + H.value + Q.value + He.value), oe = b(() => u.value.length + G.value), ce = _(null), xe = _(null), ve = _({}), be = _({}), j = _([]);
+    const q = b(() => t.selectionMode === "checkbox"), D = b(() => t.selectionMode === "radio"), _ = b(() => q.value || D.value ? 1 : 0), R = b(() => t.rowFreeze ? 1 : 0), Q = b(() => t.rowExpansion ? 1 : 0), G = b(() => _.value + R.value + Q.value + He.value), oe = b(() => u.value.length + G.value), be = P(null), xe = P(null), se = P({}), ge = P({}), j = P([]);
     function K() {
       var ha, $t, Ba, Ca, an;
-      const O = ce.value;
+      const O = be.value;
       if (!O) return;
       const le = ($t = (ha = O.tHead) == null ? void 0 : ha.rows) == null ? void 0 : $t[0], ke = le ? Array.from(le.cells) : [], Fe = {}, nt = {};
       let yt = 0;
@@ -9218,7 +9219,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
         const mn = u.value[Ta], Un = ((Ca = ke[Ta + G.value]) == null ? void 0 : Ca.offsetWidth) ?? (parseFloat(mn.width || mn.minWidth || "160") || 160);
         mn.frozen && mn.alignFrozen === "right" && (nt[Ta] = _t + "px", _t += Un);
       }
-      ve.value = Fe, be.value = nt;
+      se.value = Fe, ge.value = nt;
       const va = (le == null ? void 0 : le.offsetHeight) ?? 38, bt = [];
       let xt = va;
       Array.from(((an = xe.value) == null ? void 0 : an.rows) || []).forEach((Ta) => {
@@ -9231,7 +9232,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
     }), Nt(() => {
       typeof window < "u" && window.removeEventListener("resize", re);
     });
-    const Se = _([]), Te = b(() => t.sortMode === "multiple" ? t.multiSortMeta ?? Se.value : t.sortField !== void 0 ? [{ field: t.sortField, order: t.sortOrder ?? 1 }] : Se.value.slice(0, 1));
+    const Se = P([]), Te = b(() => t.sortMode === "multiple" ? t.multiSortMeta ?? Se.value : t.sortField !== void 0 ? [{ field: t.sortField, order: t.sortOrder ?? 1 }] : Se.value.slice(0, 1));
     Ke(() => [t.sortField, t.sortOrder, t.multiSortMeta], () => {
       t.sortMode === "multiple" && t.multiSortMeta ? Se.value = t.multiSortMeta : t.sortField && (Se.value = [{ field: t.sortField, order: t.sortOrder ?? 1 }]);
     }, { immediate: !0 });
@@ -9250,7 +9251,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
       let yt;
       t.sortMode === "multiple" && nt ? (yt = Te.value.filter((ha) => ha.field !== ke), Fe && yt.push({ field: ke, order: Fe })) : t.sortMode === "multiple" ? yt = Fe ? [{ field: ke, order: Fe }] : [] : yt = Fe ? [{ field: ke, order: Fe }] : [], Se.value = yt, o("update:multiSortMeta", yt), o("update:sortField", (_t = yt[0]) == null ? void 0 : _t.field), o("update:sortOrder", ((va = yt[0]) == null ? void 0 : va.order) ?? 0), o("sort", { sortField: (bt = yt[0]) == null ? void 0 : bt.field, sortOrder: ((xt = yt[0]) == null ? void 0 : xt.order) ?? 0, multiSortMeta: yt });
     }
-    const Ot = b(() => t.value || []), Ie = _({}), De = b(() => t.filters ?? Ie.value), Ae = b(() => t.lazy ? Ot.value : Ui(Ot.value, De.value, u.value, t.globalFilterFields));
+    const Ot = b(() => t.value || []), Ie = P({}), De = b(() => t.filters ?? Ie.value), Ae = b(() => t.lazy ? Ot.value : Ui(Ot.value, De.value, u.value, t.globalFilterFields));
     function Ce(O) {
       Ie.value = O, o("update:filters", O), o("filter", { filters: O, filteredValue: t.lazy ? Ot.value : Ui(Ot.value, O, u.value, t.globalFilterFields) });
     }
@@ -9267,7 +9268,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
     const Ct = b(() => {
       var O;
       return String(((O = De.value.global) == null ? void 0 : O.value) ?? "");
-    }), Ht = b(() => Object.values(De.value).some((O) => O ? O.constraints ? O.constraints.some((le) => le.value != null && le.value !== "") : O.value != null && O.value !== "" && !(Array.isArray(O.value) && !O.value.length) : !1)), Ze = b(() => u.value.filter((O) => O.filter)), Ue = (O) => t.dataKey ? String(Ja(O, t.dataKey)) : "", Tt = b(() => t.frozenValue || []), pe = b(() => new Set(Tt.value.map(Ue))), Oe = (O) => t.dataKey ? pe.value.has(Ue(O)) : Tt.value.includes(O), ee = b(() => {
+    }), Ht = b(() => Object.values(De.value).some((O) => O ? O.constraints ? O.constraints.some((le) => le.value != null && le.value !== "") : O.value != null && O.value !== "" && !(Array.isArray(O.value) && !O.value.length) : !1)), Ze = b(() => u.value.filter((O) => O.filter)), Ue = (O) => t.dataKey ? String(Ja(O, t.dataKey)) : "", Tt = b(() => t.frozenValue || []), me = b(() => new Set(Tt.value.map(Ue))), Oe = (O) => t.dataKey ? me.value.has(Ue(O)) : Tt.value.includes(O), ee = b(() => {
       let O = Te.value;
       if (t.groupRowsBy && !t.lazy) {
         const ke = O.filter((nt) => nt.field !== t.groupRowsBy), Fe = O.find((nt) => nt.field === t.groupRowsBy);
@@ -9275,15 +9276,15 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
       }
       const le = t.lazy ? Ae.value : ld(Ae.value, O, u.value);
       return !t.rowFreeze || !Tt.value.length ? le : le.filter((ke) => !Oe(ke));
-    }), ye = b(() => t.lazy ? t.totalRecords ?? ee.value.length : ee.value.length), J = _(t.first);
+    }), ye = b(() => t.lazy ? t.totalRecords ?? ee.value.length : ee.value.length), J = P(t.first);
     Ke(() => t.first, (O) => {
       J.value = O;
     });
-    const he = _(t.rows);
+    const pe = P(t.rows);
     Ke(() => t.rows, (O) => {
-      he.value = O;
+      pe.value = O;
     });
-    const Be = b(() => !t.paginator || t.lazy || he.value <= 0 ? ee.value : ee.value.slice(J.value, J.value + he.value)), Pe = _(null), Re = b(() => t.expandedRowGroups ?? Pe.value), Je = b(() => t.groupRowsBy ? pg(Be.value, t.groupRowsBy) : []), Xe = (O) => !t.expandableRowGroups || Re.value === null || Re.value.includes(O);
+    const Be = b(() => !t.paginator || t.lazy || pe.value <= 0 ? ee.value : ee.value.slice(J.value, J.value + pe.value)), Pe = P(null), Re = b(() => t.expandedRowGroups ?? Pe.value), Je = b(() => t.groupRowsBy ? pg(Be.value, t.groupRowsBy) : []), Xe = (O) => !t.expandableRowGroups || Re.value === null || Re.value.includes(O);
     function St(O) {
       const le = Re.value ?? Je.value.map((Fe) => Fe.key), ke = le.includes(O) ? le.filter((Fe) => Fe !== O) : [...le, O];
       Pe.value = ke, o("update:expandedRowGroups", ke), o(le.includes(O) ? "rowgroup-collapse" : "rowgroup-expand", { key: O });
@@ -9305,31 +9306,31 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
       }), O;
     });
     function Dt(O) {
-      J.value = O.first, he.value = O.rows, o("update:first", O.first), o("update:rows", O.rows), o("page", O);
+      J.value = O.first, pe.value = O.rows, o("update:first", O.first), o("update:rows", O.rows), o("page", O);
     }
     Ke(ye, (O) => {
       if (!(!t.paginator || t.lazy)) {
-        if (he.value <= 0) {
+        if (pe.value <= 0) {
           J.value !== 0 && (J.value = 0, o("update:first", 0));
           return;
         }
         if (J.value >= O) {
-          const le = Math.max(0, (Math.ceil(O / he.value) - 1) * he.value);
+          const le = Math.max(0, (Math.ceil(O / pe.value) - 1) * pe.value);
           J.value = le, o("update:first", le);
         }
       }
     });
-    const me = b(() => t.selectionMode === "multiple" || t.selectionMode === "checkbox"), Le = b(() => {
+    const ve = b(() => t.selectionMode === "multiple" || t.selectionMode === "checkbox"), Le = b(() => {
       const O = t.selection;
       return O ? Array.isArray(O) ? O : [O] : [];
     }), Ne = b(() => new Set(Le.value.map(Ue))), dt = (O) => t.dataKey ? Ne.value.has(Ue(O)) : Le.value.includes(O), pt = b(() => Be.value.length > 0 && Be.value.every((O) => dt(O))), wt = b(() => Be.value.some((O) => dt(O)) && !pt.value);
     function te(O, le, ke, Fe) {
-      o("update:selection", me.value ? O : O[0] ?? null), o(Fe ? "row-select" : "row-unselect", { data: le, index: ke });
+      o("update:selection", ve.value ? O : O[0] ?? null), o(Fe ? "row-select" : "row-unselect", { data: le, index: ke });
     }
-    function V(O, le, ke) {
+    function H(O, le, ke) {
       if (!t.selectionMode) return;
       const Fe = dt(O);
-      if (!me.value) {
+      if (!ve.value) {
         te(Fe ? [] : [O], O, le, !Fe);
         return;
       }
@@ -9357,7 +9358,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
     }
     const He = b(() => t.editMode === "row" ? 1 : 0);
     let At = 0;
-    const Lt = _(null), Vt = _({}), Ft = b(() => t.editingRows || []), Wt = b(() => new Set(Ft.value.map(Ue))), ba = (O) => t.dataKey ? Wt.value.has(Ue(O)) : Ft.value.includes(O), ca = (O, le) => !!Lt.value && Lt.value.key === Ue(O) && Lt.value.col.field === le.field, pa = (O) => !!O.editable && !O.formula && !!O.field;
+    const Lt = P(null), Vt = P({}), Ft = b(() => t.editingRows || []), Wt = b(() => new Set(Ft.value.map(Ue))), ba = (O) => t.dataKey ? Wt.value.has(Ue(O)) : Ft.value.includes(O), ca = (O, le) => !!Lt.value && Lt.value.key === Ue(O) && Lt.value.col.field === le.field, pa = (O) => !!O.editable && !O.formula && !!O.field;
     function xa(O, le) {
       if (t.editMode !== "cell" || !pa(le) || t.disabled || ca(O, le)) return;
       Ma();
@@ -9417,7 +9418,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
       let ke;
       le ? ke = Mt.value.filter((Fe) => t.dataKey ? Ue(Fe) !== Ue(O) : Fe !== O) : ke = t.singleExpand ? [O] : [...Mt.value, O], o("update:expandedRows", ke), o(le ? "row-collapse" : "row-expand", { data: O });
     }
-    const Ge = _(-1), zt = _(null), Gt = _(-1);
+    const Ge = P(-1), zt = P(null), Gt = P(-1);
     function qa(O) {
       var ke, Fe;
       const le = Be.value.length;
@@ -9430,18 +9431,18 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
         dg(ke, {}, O.clientX, O.clientY, le);
     }
     function ta(O, le, ke) {
-      o("row-click", { data: O, index: le, event: ke }), t.rowExpansion && t.expandOnRowClick && sa(O), t.selectionMode && t.selectionMode !== "checkbox" && t.selectionMode !== "radio" && V(O, le, ke);
+      o("row-click", { data: O, index: le, event: ke }), t.rowExpansion && t.expandOnRowClick && sa(O), t.selectionMode && t.selectionMode !== "checkbox" && t.selectionMode !== "radio" && H(O, le, ke);
     }
     function In(O, le, ke) {
       if (ke.key === "ArrowDown" || ke.key === "ArrowUp") {
         ke.preventDefault();
         const Fe = O + (ke.key === "ArrowDown" ? 1 : -1);
-        if (qa(Fe), ke.shiftKey && me.value) {
+        if (qa(Fe), ke.shiftKey && ve.value) {
           Gt.value < 0 && (Gt.value = O);
           const nt = Math.min(Gt.value, Ge.value), yt = Math.max(Gt.value, Ge.value), _t = Be.value.slice(nt, yt + 1), va = [...Le.value];
           _t.forEach((bt) => {
             dt(bt) || va.push(bt);
-          }), o("update:selection", me.value ? va : va[0] ?? null);
+          }), o("update:selection", ve.value ? va : va[0] ?? null);
         } else
           Gt.value = Ge.value;
         return;
@@ -9454,7 +9455,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
         ke.preventDefault(), qa(Be.value.length - 1);
         return;
       }
-      (ke.key === " " || ke.key === "Enter") && (ke.preventDefault(), t.rowExpansion && (t.expandOnRowClick || !t.selectionMode) && sa(le), Gt.value = O, V(le, O, ke));
+      (ke.key === " " || ke.key === "Enter") && (ke.preventDefault(), t.rowExpansion && (t.expandOnRowClick || !t.selectionMode) && sa(le), Gt.value = O, H(le, O, ke));
     }
     Ke([u, Tt, Be, () => t.size, () => t.gridLines], re);
     const Ln = b(() => {
@@ -9469,7 +9470,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
       nt ? (Fe.width = nt, Fe.minWidth = nt) : O.minWidth && (Fe.minWidth = O.minWidth), O.align && (Fe.textAlign = O.align === "start" ? "start" : O.align === "end" ? "end" : "center"), O.color && !ke && (Fe.color = O.color);
       const yt = ke && O.headerBackground || O.background;
       if (yt && (Fe.background = yt), O.frozen) {
-        const _t = ve.value[le], va = be.value[le];
+        const _t = se.value[le], va = ge.value[le];
         _t !== void 0 && (Fe.insetInlineStart = _t), va !== void 0 && (Fe.insetInlineEnd = va);
       }
       return Fe;
@@ -9487,11 +9488,11 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
       const ke = String(Sa(O, le) ?? "");
       return ((Fe = le.badgeTones) == null ? void 0 : Fe[ke]) || "neutral";
     };
-    return n({ focusRow: qa, selectRow: V, toggleAllOnPage: we, setFilter: ze, clearFilter: ut, clearAllFilters: gt, toggleGroup: St, toggleExpand: sa, toggleFreeze: je }), (O, le) => {
+    return n({ focusRow: qa, selectRow: H, toggleAllOnPage: we, setFilter: ze, clearFilter: ut, clearAllFilters: gt, toggleGroup: St, toggleExpand: sa, toggleFreeze: je }), (O, le) => {
       var ke, Fe, nt, yt, _t, va, bt, xt, ha, $t, Ba, Ca, an, Ta, mn, Un, nl, ll, eo, Io, Lo, _o;
       return i(), d("div", {
         class: p(["apex-dt", (ke = e.ui) == null ? void 0 : ke.root]),
-        style: ge(Kt.value),
+        style: he(Kt.value),
         "data-size": e.size,
         "data-grid": e.gridLines,
         "data-striped": e.striped ? "true" : "false",
@@ -9505,7 +9506,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
           key: 0,
           class: p(["apex-dt__bar", (Fe = e.ui) == null ? void 0 : Fe.bar])
         }, [
-          ue(O.$slots, "header", {}, () => {
+          de(O.$slots, "header", {}, () => {
             var $e, qt, ka, Pa, Aa, $a, ua, Ia, aa;
             return [
               e.caption ? (i(), d("p", {
@@ -9522,7 +9523,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                   "data-open": h.value ? "true" : "false",
                   onClick: le[0] || (le[0] = (wa) => h.value = !h.value)
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "view_column",
                     size: 17
                   }),
@@ -9535,7 +9536,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                   key: 0,
                   class: p(["apex-dt__colmenu", (Aa = e.ui) == null ? void 0 : Aa.columnMenu])
                 }, [
-                  (i(!0), d(Z, null, se(s.value, (wa) => {
+                  (i(!0), d(Z, null, ue(s.value, (wa) => {
                     var Sn;
                     return i(), d("label", {
                       key: wa.__key,
@@ -9543,7 +9544,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                     }, [
                       C("input", {
                         type: "checkbox",
-                        checked: !E(wa),
+                        checked: !z(wa),
                         onChange: (_n) => W(wa)
                       }, null, 40, yg),
                       C("span", null, I(wa.header || wa.__key), 1)
@@ -9553,7 +9554,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                     type: "button",
                     class: p(["apex-dt__colreset", ($a = e.ui) == null ? void 0 : $a.columnReset]),
                     onClick: le[1] || (le[1] = (wa) => {
-                      F(), h.value = !1;
+                      V(), h.value = !1;
                     })
                   }, " Reset columns ", 2)
                 ], 2)) : k("", !0)
@@ -9562,7 +9563,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 key: 2,
                 class: p(["apex-dt__search", (ua = e.ui) == null ? void 0 : ua.search])
               }, [
-                de(U, {
+                ce(U, {
                   name: "search",
                   size: 17
                 }),
@@ -9579,7 +9580,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                   "aria-label": "Clear search",
                   onClick: le[3] || (le[3] = (wa) => ut("global"))
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "close",
                     size: 16
                   })
@@ -9591,7 +9592,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 class: p(["apex-dt__clearall", (Ia = e.ui) == null ? void 0 : Ia.clearAll]),
                 onClick: gt
               }, [
-                de(U, {
+                ce(U, {
                   name: "filter_alt_off",
                   size: 16
                 }),
@@ -9613,7 +9614,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
           }, [
             C("table", {
               ref_key: "tableEl",
-              ref: ce,
+              ref: be,
               class: p(["apex-dt__table", (_t = e.ui) == null ? void 0 : _t.table]),
               "data-frozen-head": e.scrollable ? "true" : "false"
             }, [
@@ -9622,19 +9623,19 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                   key: 0,
                   class: p(["apex-dt__grouprow", (va = e.ui) == null ? void 0 : va.groupRow])
                 }, [
-                  (i(!0), d(Z, null, se(G.value, ($e) => {
+                  (i(!0), d(Z, null, ue(G.value, ($e) => {
                     var qt;
                     return i(), d("th", {
                       key: "gg" + $e,
                       class: p(["apex-dt__gutter", (qt = e.ui) == null ? void 0 : qt.gutter])
                     }, null, 2);
                   }), 128)),
-                  (i(!0), d(Z, null, se(c.value, ($e) => (i(), d("th", {
+                  (i(!0), d(Z, null, ue(c.value, ($e) => (i(), d("th", {
                     key: $e.key,
                     colspan: $e.span,
                     scope: "colgroup",
                     "data-blank": $e.blank ? "true" : "false",
-                    style: ge(g($e.align))
+                    style: he(g($e.align))
                   }, I($e.header), 13, wg))), 128))
                 ], 2)) : k("", !0),
                 C("tr", null, [
@@ -9652,18 +9653,18 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                   }, [...le[10] || (le[10] = [
                     C("span", { class: "sr-only" }, "Expand", -1)
                   ])], 2)) : k("", !0),
-                  H.value ? (i(), d("th", {
+                  R.value ? (i(), d("th", {
                     key: 2,
                     class: p(["apex-dt__gutter apex-dt__lockcol", [(Ba = e.ui) == null ? void 0 : Ba.gutter, (Ca = e.ui) == null ? void 0 : Ca.lockCol]]),
                     scope: "col"
                   }, [
-                    de(U, {
+                    ce(U, {
                       name: "lock",
                       size: 16,
                       label: "Freeze row"
                     })
                   ], 2)) : k("", !0),
-                  P.value ? (i(), d("th", {
+                  _.value ? (i(), d("th", {
                     key: 3,
                     class: p(["apex-dt__gutter", (an = e.ui) == null ? void 0 : an.gutter]),
                     scope: "col"
@@ -9691,19 +9692,19 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                       })) : k("", !0)
                     ], 40, Cg)) : k("", !0)
                   ], 2)) : k("", !0),
-                  (i(!0), d(Z, null, se(u.value, ($e, qt) => {
+                  (i(!0), d(Z, null, ue(u.value, ($e, qt) => {
                     var ka, Pa, Aa, $a;
                     return i(), d("th", {
                       key: $e.__key,
                       scope: "col",
-                      style: ge(Ea($e, qt, !0)),
+                      style: he(Ea($e, qt, !0)),
                       "data-dt-head": qt,
                       "data-frozen": $e.frozen ? $e.alignFrozen === "right" ? "end" : "start" : void 0,
                       "data-sortable": $e.sortable ? "true" : "false",
                       "data-reorderable": e.reorderableColumns ? "true" : "false",
                       "data-dragging": v.value && v.value.key === $e.__key ? "true" : "false",
                       "data-dropping": m.value === qt && v.value && v.value.from !== qt ? "true" : "false",
-                      onPointerdown: (ua) => D(ua, $e, qt),
+                      onPointerdown: (ua) => E(ua, $e, qt),
                       "aria-sort": qe($e.field) === 1 ? "ascending" : qe($e.field) === -1 ? "descending" : void 0
                     }, [
                       $e.sortable ? (i(), d("button", {
@@ -9712,10 +9713,10 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                         class: p(["apex-dt__sort", (ka = e.ui) == null ? void 0 : ka.sort]),
                         onClick: (ua) => at($e, ua)
                       }, [
-                        ue(O.$slots, `header:${$e.field}`, { column: $e }, () => [
+                        de(O.$slots, `header:${$e.field}`, { column: $e }, () => [
                           Ye(I($e.header), 1)
                         ]),
-                        de(U, {
+                        ce(U, {
                           class: p(["apex-dt__arrow", (Pa = e.ui) == null ? void 0 : Pa.arrow]),
                           name: qe($e.field) === 1 ? "arrow_upward" : qe($e.field) === -1 ? "arrow_downward" : "unfold_more",
                           size: 15,
@@ -9725,7 +9726,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                           key: 0,
                           class: p(["apex-dt__rank", (Aa = e.ui) == null ? void 0 : Aa.rank])
                         }, I(Ve($e.field)), 3)) : k("", !0)
-                      ], 10, Sg)) : ue(O.$slots, `header:${$e.field}`, { column: $e }, () => [
+                      ], 10, Sg)) : de(O.$slots, `header:${$e.field}`, { column: $e }, () => [
                         Ye(I($e.header), 1)
                       ], void 0, 1),
                       e.filterDisplay === "menu" && $e.filter && $e.field ? (i(), ne(Xr, {
@@ -9751,16 +9752,16 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                   key: 1,
                   class: p(["apex-dt__filterrow", (Ta = e.ui) == null ? void 0 : Ta.filterRow])
                 }, [
-                  (i(!0), d(Z, null, se(G.value, ($e) => {
+                  (i(!0), d(Z, null, ue(G.value, ($e) => {
                     var qt;
                     return i(), d("th", {
                       key: "fg" + $e,
                       class: p(["apex-dt__gutter", (qt = e.ui) == null ? void 0 : qt.gutter])
                     }, null, 2);
                   }), 128)),
-                  (i(!0), d(Z, null, se(u.value, ($e, qt) => (i(), d("th", {
+                  (i(!0), d(Z, null, ue(u.value, ($e, qt) => (i(), d("th", {
                     key: qt,
-                    style: ge(Ea($e, qt, !0)),
+                    style: he(Ea($e, qt, !0)),
                     "data-frozen": $e.frozen ? $e.alignFrozen === "right" ? "end" : "start" : void 0
                   }, [
                     $e.filter && $e.field ? (i(), ne(Xr, {
@@ -9775,7 +9776,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                     }, null, 8, ["ui", "column", "meta", "size", "onUpdate", "onClear"])) : k("", !0)
                   ], 12, Bg))), 128))
                 ], 2)) : k("", !0),
-                ue(O.$slots, "filterRow")
+                de(O.$slots, "filterRow")
               ]),
               Tt.value.length ? (i(), d("tbody", {
                 key: 0,
@@ -9783,7 +9784,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 ref: xe,
                 class: p(["apex-dt__frozen-rows", (mn = e.ui) == null ? void 0 : mn.frozenRows])
               }, [
-                (i(!0), d(Z, null, se(Tt.value, ($e, qt) => {
+                (i(!0), d(Z, null, ue(Tt.value, ($e, qt) => {
                   var ka, Pa, Aa, $a, ua, Ia;
                   return i(), d("tr", {
                     key: "f" + (e.dataKey ? Ue($e) : qt)
@@ -9791,17 +9792,17 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                     He.value ? (i(), d("td", {
                       key: 0,
                       class: p(["apex-dt__gutter", (ka = e.ui) == null ? void 0 : ka.gutter]),
-                      style: ge({ insetBlockStart: j.value[qt] })
+                      style: he({ insetBlockStart: j.value[qt] })
                     }, null, 6)) : k("", !0),
                     Q.value ? (i(), d("td", {
                       key: 1,
                       class: p(["apex-dt__gutter", (Pa = e.ui) == null ? void 0 : Pa.gutter]),
-                      style: ge({ insetBlockStart: j.value[qt] })
+                      style: he({ insetBlockStart: j.value[qt] })
                     }, null, 6)) : k("", !0),
-                    H.value ? (i(), d("td", {
+                    R.value ? (i(), d("td", {
                       key: 2,
                       class: p(["apex-dt__gutter apex-dt__lockcol", [(Aa = e.ui) == null ? void 0 : Aa.gutter, ($a = e.ui) == null ? void 0 : $a.lockCol]]),
-                      style: ge({ insetBlockStart: j.value[qt] })
+                      style: he({ insetBlockStart: j.value[qt] })
                     }, [
                       C("button", {
                         type: "button",
@@ -9811,25 +9812,25 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                         "aria-label": "Unfreeze this row",
                         onClick: lt((aa) => je($e), ["stop"])
                       }, [
-                        de(U, {
+                        ce(U, {
                           name: e.unfreezeIcon,
                           size: 17
                         }, null, 8, ["name"])
                       ], 10, Ag)
                     ], 6)) : k("", !0),
-                    P.value ? (i(), d("td", {
+                    _.value ? (i(), d("td", {
                       key: 3,
                       class: p(["apex-dt__gutter", (Ia = e.ui) == null ? void 0 : Ia.gutter]),
-                      style: ge({ insetBlockStart: j.value[qt] })
+                      style: he({ insetBlockStart: j.value[qt] })
                     }, null, 6)) : k("", !0),
-                    (i(!0), d(Z, null, se(u.value, (aa, wa) => (i(), d("td", {
+                    (i(!0), d(Z, null, ue(u.value, (aa, wa) => (i(), d("td", {
                       key: wa,
-                      style: ge({ ...Ea(aa, wa), insetBlockStart: j.value[qt] }),
+                      style: he({ ...Ea(aa, wa), insetBlockStart: j.value[qt] }),
                       class: p(fa(aa, $e)),
                       "data-frozen": aa.frozen ? aa.alignFrozen === "right" ? "end" : "start" : void 0,
                       "data-numeric": aa.format === "number" || aa.format === "currency" || aa.format === "percent" || !!aa.formula
                     }, [
-                      ue(O.$slots, `cell:${aa.field}`, {
+                      de(O.$slots, `cell:${aa.field}`, {
                         row: $e,
                         column: aa,
                         value: ae(Sa)($e, aa)
@@ -9844,7 +9845,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                             key: 1,
                             name: ae(Sa)($e, aa) ? "check_circle" : "remove",
                             size: 18,
-                            style: ge({ color: ae(Sa)($e, aa) ? "var(--accent-success)" : "var(--fg-subtle)" })
+                            style: he({ color: ae(Sa)($e, aa) ? "var(--accent-success)" : "var(--fg-subtle)" })
                           }, null, 8, ["name", "style"])) : (i(), d(Z, { key: 2 }, [
                             Ye(I(Xt($e, aa)), 1)
                           ], 64))
@@ -9858,7 +9859,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 ref_key: "bodyEl",
                 ref: zt
               }, [
-                e.loading && e.loadingMode === "skeleton" ? (i(!0), d(Z, { key: 0 }, se(e.skeletonRows, ($e) => {
+                e.loading && e.loadingMode === "skeleton" ? (i(!0), d(Z, { key: 0 }, ue(e.skeletonRows, ($e) => {
                   var qt, ka, Pa, Aa, $a;
                   return i(), d("tr", {
                     key: "s" + $e,
@@ -9882,7 +9883,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                         style: { width: "14px" }
                       }, null, -1)
                     ])], 2)) : k("", !0),
-                    H.value ? (i(), d("td", {
+                    R.value ? (i(), d("td", {
                       key: 2,
                       class: p(["apex-dt__gutter", (Aa = e.ui) == null ? void 0 : Aa.gutter])
                     }, [...le[13] || (le[13] = [
@@ -9891,7 +9892,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                         style: { width: "16px" }
                       }, null, -1)
                     ])], 2)) : k("", !0),
-                    P.value ? (i(), d("td", {
+                    _.value ? (i(), d("td", {
                       key: 3,
                       class: p(["apex-dt__gutter", ($a = e.ui) == null ? void 0 : $a.gutter])
                     }, [...le[14] || (le[14] = [
@@ -9900,17 +9901,17 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                         style: { width: "18px" }
                       }, null, -1)
                     ])], 2)) : k("", !0),
-                    (i(!0), d(Z, null, se(u.value, (ua, Ia) => (i(), d("td", {
+                    (i(!0), d(Z, null, ue(u.value, (ua, Ia) => (i(), d("td", {
                       key: Ia,
-                      style: ge(Ea(ua, Ia))
+                      style: he(Ea(ua, Ia))
                     }, [
                       C("span", {
                         class: "apex-skel",
-                        style: ge({ width: 45 + Ia * 17 % 45 + "%" })
+                        style: he({ width: 45 + Ia * 17 % 45 + "%" })
                       }, null, 4)
                     ], 4))), 128))
                   ], 2);
-                }), 128)) : Pt.value.length ? (i(!0), d(Z, { key: 1 }, se(Pt.value, ($e, qt) => {
+                }), 128)) : Pt.value.length ? (i(!0), d(Z, { key: 1 }, ue(Pt.value, ($e, qt) => {
                   var ka, Pa, Aa, $a, ua, Ia, aa, wa, Sn, _n, Bl, Al, Po, Oo, kn, Ro;
                   return i(), d(Z, { key: qt }, [
                     $e.kind === "group" ? (i(), d("tr", {
@@ -9927,12 +9928,12 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                           "aria-label": Xe($e.group.key) ? "Collapse group" : "Expand group",
                           onClick: (it) => St($e.group.key)
                         }, [
-                          de(U, {
+                          ce(U, {
                             name: Xe($e.group.key) ? e.collapseIcon : e.expandIcon,
                             size: 19
                           }, null, 8, ["name"])
                         ], 10, Tg)) : k("", !0),
-                        ue(O.$slots, "groupheader", {
+                        de(O.$slots, "groupheader", {
                           value: $e.group.value,
                           rows: $e.group.rows,
                           key: $e.group.key
@@ -9952,20 +9953,20 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                       key: 1,
                       class: p(["apex-dt__groupfoot", (Aa = e.ui) == null ? void 0 : Aa.groupFoot])
                     }, [
-                      (i(!0), d(Z, null, se(G.value, (it) => {
+                      (i(!0), d(Z, null, ue(G.value, (it) => {
                         var L;
                         return i(), d("td", {
                           key: "ggf" + it,
                           class: p(["apex-dt__gutter", (L = e.ui) == null ? void 0 : L.gutter])
                         }, null, 2);
                       }), 128)),
-                      (i(!0), d(Z, null, se(u.value, (it, L) => (i(), d("td", {
+                      (i(!0), d(Z, null, ue(u.value, (it, L) => (i(), d("td", {
                         key: L,
-                        style: ge(Ea(it, L)),
+                        style: he(Ea(it, L)),
                         "data-frozen": it.frozen ? it.alignFrozen === "right" ? "end" : "start" : void 0,
                         "data-numeric": it.format === "number" || it.format === "currency" || it.format === "percent" || !!it.formula
                       }, [
-                        ue(O.$slots, "groupfooter", {
+                        de(O.$slots, "groupfooter", {
                           value: $e.group.value,
                           rows: $e.group.rows,
                           column: it
@@ -9986,7 +9987,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                       "data-row": $e.index,
                       "data-selected": dt($e.row) ? "true" : "false",
                       class: p(e.rowClass ? e.rowClass($e.row, $e.index) : void 0),
-                      style: ge(e.rowStyle ? e.rowStyle($e.row, $e.index) : void 0),
+                      style: he(e.rowStyle ? e.rowStyle($e.row, $e.index) : void 0),
                       tabindex: e.selectionMode ? 0 : -1,
                       "aria-selected": e.selectionMode ? dt($e.row) : void 0,
                       "data-expanded": e.rowExpansion && ct($e.row) ? "true" : void 0,
@@ -10006,7 +10007,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                             "aria-label": "Save row",
                             onClick: lt((it) => vn($e.row, $e.index), ["stop"])
                           }, [
-                            de(U, {
+                            ce(U, {
                               name: "check",
                               size: 18
                             })
@@ -10018,7 +10019,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                             "aria-label": "Cancel edit",
                             onClick: lt((it) => vt($e.row, $e.index), ["stop"])
                           }, [
-                            de(U, {
+                            ce(U, {
                               name: "close",
                               size: 18
                             })
@@ -10030,7 +10031,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                           "aria-label": "Edit row",
                           onClick: lt((it) => za($e.row, $e.index), ["stop"])
                         }, [
-                          de(U, {
+                          ce(U, {
                             name: "edit",
                             size: 17
                           })
@@ -10048,13 +10049,13 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                           "aria-label": ct($e.row) ? "Collapse row" : "Expand row",
                           onClick: lt((it) => sa($e.row), ["stop"])
                         }, [
-                          de(U, {
+                          ce(U, {
                             name: ct($e.row) ? e.collapseIcon : e.expandIcon,
                             size: 19
                           }, null, 8, ["name"])
                         ], 10, Rg)
                       ], 2)) : k("", !0),
-                      H.value ? (i(), d("td", {
+                      R.value ? (i(), d("td", {
                         key: 2,
                         class: p(["apex-dt__gutter apex-dt__lockcol", [(Al = e.ui) == null ? void 0 : Al.gutter, (Po = e.ui) == null ? void 0 : Po.lockCol]])
                       }, [
@@ -10066,13 +10067,13 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                           "aria-label": Oe($e.row) ? "Unfreeze this row" : "Freeze this row",
                           onClick: lt((it) => je($e.row), ["stop"])
                         }, [
-                          de(U, {
+                          ce(U, {
                             name: Oe($e.row) ? e.unfreezeIcon : e.freezeIcon,
                             size: 17
                           }, null, 8, ["name"])
                         ], 10, Ng)
                       ], 2)) : k("", !0),
-                      P.value ? (i(), d("td", {
+                      _.value ? (i(), d("td", {
                         key: 3,
                         class: p(["apex-dt__gutter", (kn = e.ui) == null ? void 0 : kn.gutter])
                       }, [
@@ -10083,7 +10084,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                           role: "checkbox",
                           "aria-checked": dt($e.row),
                           "aria-label": `Select row ${$e.index + 1}`,
-                          onClick: lt((it) => V($e.row, $e.index), ["stop"])
+                          onClick: lt((it) => H($e.row, $e.index), ["stop"])
                         }, [
                           dt($e.row) ? (i(), ne(U, {
                             key: 0,
@@ -10097,13 +10098,13 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                           "aria-checked": dt($e.row),
                           "data-on": dt($e.row),
                           "aria-label": `Select row ${$e.index + 1}`,
-                          onClick: lt((it) => V($e.row, $e.index), ["stop"])
+                          onClick: lt((it) => H($e.row, $e.index), ["stop"])
                         }, null, 8, Vg))
                       ], 2)) : k("", !0),
-                      (i(!0), d(Z, null, se(u.value, (it, L) => Da((i(), d("td", {
+                      (i(!0), d(Z, null, ue(u.value, (it, L) => Da((i(), d("td", {
                         key: L,
                         rowspan: Ee($e.row, L),
-                        style: ge(Ea(it, L)),
+                        style: he(Ea(it, L)),
                         class: p(fa(it, $e.row)),
                         "data-span": Ee($e.row, L) ? "true" : void 0,
                         "data-frozen": it.frozen ? it.alignFrozen === "right" ? "end" : "start" : void 0,
@@ -10112,7 +10113,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                         onClick: (X) => e.editMode === "cell" && pa(it) ? xa($e.row, it) : void 0
                       }, [
                         pa(it) && (ba($e.row) || ca($e.row, it)) ? (i(), d("div", Wg, [
-                          ue(O.$slots, `editor:${it.field}`, {
+                          de(O.$slots, `editor:${it.field}`, {
                             row: $e.row,
                             column: it,
                             value: Y($e.row, it),
@@ -10127,7 +10128,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                               }, ["stop"])),
                               onChange: (X) => Qe($e.row, it, X.target.value, $e.index)
                             }, [
-                              (i(!0), d(Z, null, se(it.editorOptions, (X) => (i(), d("option", {
+                              (i(!0), d(Z, null, ue(it.editorOptions, (X) => (i(), d("option", {
                                 key: String(X.value),
                                 value: X.value
                               }, I(X.label), 9, qg))), 128))
@@ -10158,7 +10159,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                               [_a, e.editMode === "cell"]
                             ])
                           ])
-                        ])) : ue(O.$slots, `cell:${it.field}`, {
+                        ])) : de(O.$slots, `cell:${it.field}`, {
                           row: $e.row,
                           column: it,
                           value: ae(Sa)($e.row, it),
@@ -10174,7 +10175,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                               key: 1,
                               name: ae(Sa)($e.row, it) ? "check_circle" : "remove",
                               size: 18,
-                              style: ge({ color: ae(Sa)($e.row, it) ? "var(--accent-success)" : "var(--fg-subtle)" })
+                              style: he({ color: ae(Sa)($e.row, it) ? "var(--accent-success)" : "var(--fg-subtle)" })
                             }, null, 8, ["name", "style"])) : it.format === "image" ? (i(), d("span", {
                               key: 2,
                               class: p(["apex-dt__media", (fe = e.ui) == null ? void 0 : fe.media])
@@ -10182,7 +10183,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                               C("img", {
                                 src: String(ae(Sa)($e.row, it) ?? ""),
                                 alt: Ga($e.row, it),
-                                style: ge({ width: (it.imageSize || 40) + "px", height: (it.imageSize || 40) + "px", borderRadius: it.imageRadius || "var(--r-sm)" })
+                                style: he({ width: (it.imageSize || 40) + "px", height: (it.imageSize || 40) + "px", borderRadius: it.imageRadius || "var(--r-sm)" })
                               }, null, 12, Gg),
                               it.subField ? (i(), d("span", {
                                 key: 0,
@@ -10210,7 +10211,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                       class: p(["apex-dt__detail", (Ro = e.ui) == null ? void 0 : Ro.detail])
                     }, [
                       C("td", { colspan: oe.value }, [
-                        ue(O.$slots, "expansion", {
+                        de(O.$slots, "expansion", {
                           row: $e.row,
                           index: $e.index
                         }, () => {
@@ -10219,7 +10220,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                             C("dl", {
                               class: p(["apex-dt__detailgrid", (it = e.ui) == null ? void 0 : it.detailGrid])
                             }, [
-                              (i(!0), d(Z, null, se(u.value, (L) => (i(), d(Z, {
+                              (i(!0), d(Z, null, ue(u.value, (L) => (i(), d(Z, {
                                 key: L.field || L.header
                               }, [
                                 C("dt", null, I(L.header), 1),
@@ -10236,8 +10237,8 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                   class: p(["apex-dt__empty", (Un = e.ui) == null ? void 0 : Un.empty])
                 }, [
                   C("td", { colspan: oe.value }, [
-                    ue(O.$slots, "empty", {}, () => [
-                      de(U, {
+                    de(O.$slots, "empty", {}, () => [
+                      ce(U, {
                         name: "inbox",
                         size: 26
                       }),
@@ -10259,19 +10260,19 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                     key: 1,
                     class: p(["apex-dt__gutter", (eo = e.ui) == null ? void 0 : eo.gutter])
                   }, null, 2)) : k("", !0),
-                  H.value ? (i(), d("td", {
+                  R.value ? (i(), d("td", {
                     key: 2,
                     class: p(["apex-dt__gutter", (Io = e.ui) == null ? void 0 : Io.gutter])
                   }, null, 2)) : k("", !0),
-                  P.value ? (i(), d("td", {
+                  _.value ? (i(), d("td", {
                     key: 3,
                     class: p(["apex-dt__gutter", (Lo = e.ui) == null ? void 0 : Lo.gutter])
                   }, null, 2)) : k("", !0),
-                  (i(!0), d(Z, null, se(u.value, ($e, qt) => {
+                  (i(!0), d(Z, null, ue(u.value, ($e, qt) => {
                     var ka;
                     return i(), d("td", {
                       key: qt,
-                      style: ge(Ea($e, qt)),
+                      style: he(Ea($e, qt)),
                       "data-frozen": $e.frozen ? $e.alignFrozen === "right" ? "end" : "start" : void 0
                     }, [
                       qt === 0 && $e.field && e.footerValues[$e.field] === void 0 ? (i(), d("span", {
@@ -10283,7 +10284,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                     ], 12, Qg);
                   }), 128))
                 ], 2)) : k("", !0),
-                (i(!0), d(Z, null, se(Ln.value, ($e) => {
+                (i(!0), d(Z, null, ue(Ln.value, ($e) => {
                   var qt, ka, Pa, Aa;
                   return i(), d("tr", {
                     key: $e.label
@@ -10296,19 +10297,19 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                       key: 1,
                       class: p(["apex-dt__gutter", (ka = e.ui) == null ? void 0 : ka.gutter])
                     }, null, 2)) : k("", !0),
-                    H.value ? (i(), d("td", {
+                    R.value ? (i(), d("td", {
                       key: 2,
                       class: p(["apex-dt__gutter", (Pa = e.ui) == null ? void 0 : Pa.gutter])
                     }, null, 2)) : k("", !0),
-                    P.value ? (i(), d("td", {
+                    _.value ? (i(), d("td", {
                       key: 3,
                       class: p(["apex-dt__gutter", (Aa = e.ui) == null ? void 0 : Aa.gutter])
                     }, null, 2)) : k("", !0),
-                    (i(!0), d(Z, null, se(u.value, ($a, ua) => {
+                    (i(!0), d(Z, null, ue(u.value, ($a, ua) => {
                       var Ia;
                       return i(), d("td", {
                         key: ua,
-                        style: ge(Ea($a, ua)),
+                        style: he(Ea($a, ua)),
                         "data-frozen": $a.frozen ? $a.alignFrozen === "right" ? "end" : "start" : void 0
                       }, [
                         ua === 0 && !$a.aggregate ? (i(), d("span", {
@@ -10328,8 +10329,8 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             key: 0,
             class: p(["apex-dt__overlay", (_o = e.ui) == null ? void 0 : _o.overlay])
           }, [
-            ue(O.$slots, "loading", {}, () => [
-              de(U, {
+            de(O.$slots, "loading", {}, () => [
+              ce(U, {
                 name: "progress_activity",
                 spin: "",
                 size: 30
@@ -10340,14 +10341,14 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
         e.paginator ? (i(), ne(zo, {
           key: 1,
           first: J.value,
-          rows: he.value,
+          rows: pe.value,
           "total-records": ye.value,
           "rows-per-page-options": e.rowsPerPageOptions,
           template: e.paginatorTemplate,
           disabled: e.loading,
           onPage: Dt
         }, null, 8, ["first", "rows", "total-records", "rows-per-page-options", "template", "disabled"])) : k("", !0),
-        ue(O.$slots, "footer")
+        de(O.$slots, "footer")
       ], 14, hg);
     };
   }
@@ -10384,11 +10385,11 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
   },
   emits: ["update:layout", "update:first", "update:rows", "update:sortField", "update:sortOrder", "page", "sort"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = b(() => a.value || []), l = b(() => a.lazy || !a.sortField ? o.value : ld(o.value, [{ field: a.sortField, order: a.sortOrder ?? 1 }], [])), r = b(() => a.lazy ? a.totalRecords ?? l.value.length : l.value.length), s = _(a.first);
+    const a = e, t = n, o = b(() => a.value || []), l = b(() => a.lazy || !a.sortField ? o.value : ld(o.value, [{ field: a.sortField, order: a.sortOrder ?? 1 }], [])), r = b(() => a.lazy ? a.totalRecords ?? l.value.length : l.value.length), s = P(a.first);
     Ke(() => a.first, (w) => {
       s.value = w;
     });
-    const u = _(a.rows);
+    const u = P(a.rows);
     Ke(() => a.rows, (w) => {
       u.value = w;
     });
@@ -10414,10 +10415,10 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
     }
     const h = (w, M) => a.dataKey ? String(Ja(w, a.dataKey)) : String(M), g = b(() => ({ "--apex-dv-min": a.gridMinWidth, "--apex-dv-gap": a.gap })), x = b(() => Array.from({ length: a.skeletonCount }, (w, M) => M));
     return (w, M) => {
-      var B, y, S, $, A, D, R;
+      var B, y, S, $, A, E, N;
       return i(), d("div", {
         class: p(["apex-dv", (B = e.ui) == null ? void 0 : B.root]),
-        style: ge(g.value),
+        style: he(g.value),
         "data-layout": e.layout,
         "data-bordered": e.bordered ? "true" : "false",
         "data-loading": e.loading ? "true" : "false"
@@ -10426,8 +10427,8 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
           key: 0,
           class: p(["apex-dv__bar", (y = e.ui) == null ? void 0 : y.bar])
         }, [
-          ue(w.$slots, "header", {}, () => {
-            var T, E, W;
+          de(w.$slots, "header", {}, () => {
+            var T, z, W;
             return [
               e.caption ? (i(), d("p", {
                 key: 0,
@@ -10435,21 +10436,21 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
               }, I(e.caption), 3)) : k("", !0),
               e.sortOptions && e.sortOptions.length ? (i(), d("label", {
                 key: 1,
-                class: p(["apex-dv__sort", (E = e.ui) == null ? void 0 : E.sort])
+                class: p(["apex-dv__sort", (z = e.ui) == null ? void 0 : z.sort])
               }, [
                 C("span", ay, I(e.sortPlaceholder), 1),
                 C("select", {
                   value: v.value,
                   "aria-label": e.sortPlaceholder,
-                  onChange: M[0] || (M[0] = (F) => m(F.target.value))
+                  onChange: M[0] || (M[0] = (V) => m(V.target.value))
                 }, [
                   C("option", ly, I(e.sortPlaceholder), 1),
-                  (i(!0), d(Z, null, se(e.sortOptions, (F, q) => (i(), d("option", {
-                    key: F.label,
+                  (i(!0), d(Z, null, ue(e.sortOptions, (V, q) => (i(), d("option", {
+                    key: V.label,
                     value: String(q)
-                  }, I(F.label), 9, oy))), 128))
+                  }, I(V.label), 9, oy))), 128))
                 ], 40, ny),
-                de(U, {
+                ce(U, {
                   name: "expand_more",
                   size: 18
                 })
@@ -10460,17 +10461,17 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 role: "radiogroup",
                 "aria-label": "Layout"
               }, [
-                (i(), d(Z, null, se(["list", "grid"], (F) => C("button", {
-                  key: F,
+                (i(), d(Z, null, ue(["list", "grid"], (V) => C("button", {
+                  key: V,
                   type: "button",
                   role: "radio",
-                  "aria-checked": e.layout === F,
-                  "aria-label": F === "list" ? "List layout" : "Grid layout",
-                  "data-on": e.layout === F,
-                  onClick: (q) => t("update:layout", F)
+                  "aria-checked": e.layout === V,
+                  "aria-label": V === "list" ? "List layout" : "Grid layout",
+                  "data-on": e.layout === V,
+                  onClick: (q) => t("update:layout", V)
                 }, [
-                  de(U, {
-                    name: F === "list" ? "view_list" : "grid_view",
+                  ce(U, {
+                    name: V === "list" ? "view_list" : "grid_view",
                     size: 18
                   }, null, 8, ["name"])
                 ], 8, ry)), 64))
@@ -10485,13 +10486,13 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             key: 0,
             class: p(["apex-dv__items", ($ = e.ui) == null ? void 0 : $.items])
           }, [
-            (i(!0), d(Z, null, se(x.value, (T) => {
-              var E;
+            (i(!0), d(Z, null, ue(x.value, (T) => {
+              var z;
               return i(), d("div", {
                 key: "sk" + T,
-                class: p(["apex-dv__item apex-dv__item--skel", (E = e.ui) == null ? void 0 : E.item])
+                class: p(["apex-dv__item apex-dv__item--skel", (z = e.ui) == null ? void 0 : z.item])
               }, [
-                ue(w.$slots, "skeleton", {}, () => [
+                de(w.$slots, "skeleton", {}, () => [
                   M[1] || (M[1] = Hc('<span class="apex-skel apex-dv__skelmedia"></span><span class="apex-dv__skellines"><span class="apex-skel" style="width:38%;"></span><span class="apex-skel" style="width:70%;height:15px;"></span><span class="apex-skel" style="width:52%;"></span></span>', 2))
                 ])
               ], 2);
@@ -10500,30 +10501,30 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             key: 1,
             class: p(["apex-dv__items", (A = e.ui) == null ? void 0 : A.items])
           }, [
-            (i(!0), d(Z, null, se(c.value, (T, E) => {
+            (i(!0), d(Z, null, ue(c.value, (T, z) => {
               var W;
               return i(), d("div", {
-                key: h(T, E),
+                key: h(T, z),
                 class: p(["apex-dv__item", (W = e.ui) == null ? void 0 : W.item])
               }, [
-                e.layout === "grid" ? ue(w.$slots, "grid", {
+                e.layout === "grid" ? de(w.$slots, "grid", {
                   item: T,
-                  index: E,
+                  index: z,
                   layout: e.layout
                 }, () => [
-                  ue(w.$slots, "item", {
+                  de(w.$slots, "item", {
                     item: T,
-                    index: E,
+                    index: z,
                     layout: e.layout
                   })
-                ], void 0, 0) : ue(w.$slots, "list", {
+                ], void 0, 0) : de(w.$slots, "list", {
                   item: T,
-                  index: E,
+                  index: z,
                   layout: e.layout
                 }, () => [
-                  ue(w.$slots, "item", {
+                  de(w.$slots, "item", {
                     item: T,
-                    index: E,
+                    index: z,
                     layout: e.layout
                   })
                 ], void 0, 1)
@@ -10531,10 +10532,10 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             }), 128))
           ], 2)) : (i(), d("div", {
             key: 2,
-            class: p(["apex-dv__empty", (D = e.ui) == null ? void 0 : D.empty])
+            class: p(["apex-dv__empty", (E = e.ui) == null ? void 0 : E.empty])
           }, [
-            ue(w.$slots, "empty", {}, () => [
-              de(U, {
+            de(w.$slots, "empty", {}, () => [
+              ce(U, {
                 name: "inbox",
                 size: 26
               }),
@@ -10543,10 +10544,10 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
           ], 2)),
           e.loading && e.loadingMode === "overlay" ? (i(), d("div", {
             key: 3,
-            class: p(["apex-dv__overlay", (R = e.ui) == null ? void 0 : R.overlay])
+            class: p(["apex-dv__overlay", (N = e.ui) == null ? void 0 : N.overlay])
           }, [
-            ue(w.$slots, "loading", {}, () => [
-              de(U, {
+            de(w.$slots, "loading", {}, () => [
+              ce(U, {
                 name: "progress_activity",
                 spin: "",
                 size: 30
@@ -10564,7 +10565,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
           disabled: e.loading,
           onPage: f
         }, null, 8, ["first", "rows", "total-records", "rows-per-page-options", "template", "disabled"])) : k("", !0),
-        ue(w.$slots, "footer")
+        de(w.$slots, "footer")
       ], 14, ty);
     };
   }
@@ -10585,7 +10586,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
       const u = {};
       return s.background && (u["--apex-oc-node-bg"] = s.background), s.color && (u["--apex-oc-node-fg"] = s.color), s.borderColor && (u["--apex-oc-node-border"] = s.borderColor), u;
     }
-    const l = _(null);
+    const l = P(null);
     function r() {
       const s = l.value;
       if (!s) return;
@@ -10606,7 +10607,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
         }, [
           C("div", {
             class: p(["apex-oc__node", [e.node.styleClass, (m = e.ui) == null ? void 0 : m.node]]),
-            style: ge(o(e.node)),
+            style: he(o(e.node)),
             "data-type": e.node.type,
             "data-state": e.selectState(e.node),
             "data-selectable": e.selectionMode && e.node.selectable !== !1 ? "true" : void 0,
@@ -10619,7 +10620,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
               u[2] || (u[2] = oa(lt((x) => e.selectionMode && a("select", e.node), ["prevent"]), ["space"]))
             ]
           }, [
-            ue(s.$slots, "node", {
+            de(s.$slots, "node", {
               node: e.node,
               selected: e.selectState(e.node) === "on",
               partialSelected: e.selectState(e.node) === "partial",
@@ -10677,10 +10678,10 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             "aria-label": e.isCollapsed(e.node.key) ? "Expand" : "Collapse",
             onClick: u[3] || (u[3] = lt((x) => a("toggle", e.node), ["stop"]))
           }, [
-            ue(s.$slots, "toggleicon", {
+            de(s.$slots, "toggleicon", {
               collapsed: e.isCollapsed(e.node.key)
             }, () => [
-              de(U, {
+              ce(U, {
                 name: e.isCollapsed(e.node.key) ? "expand_more" : "expand_less",
                 size: 16
               }, null, 8, ["name"])
@@ -10694,7 +10695,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
           class: p(["apex-oc__children", (g = e.ui) == null ? void 0 : g.children]),
           "data-single": e.node.children.length === 1 ? "true" : "false"
         }, [
-          (i(!0), d(Z, null, se(e.node.children, (x) => (i(), ne(c, {
+          (i(!0), d(Z, null, ue(e.node.children, (x) => (i(), ne(c, {
             key: x.key,
             node: x,
             ui: e.ui,
@@ -10706,10 +10707,10 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             onSelect: u[5] || (u[5] = (w) => a("select", w))
           }, {
             node: tt((w) => [
-              ue(s.$slots, "node", Bt({ ref_for: !0 }, w))
+              de(s.$slots, "node", Bt({ ref_for: !0 }, w))
             ]),
             toggleicon: tt((w) => [
-              ue(s.$slots, "toggleicon", Bt({ ref_for: !0 }, w))
+              de(s.$slots, "toggleicon", Bt({ ref_for: !0 }, w))
             ]),
             _: 3
           }, 8, ["node", "ui", "collapsible", "is-collapsed", "selection-mode", "select-state"]))), 128))
@@ -10746,12 +10747,12 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
     const a = e, t = n, o = b(() => {
       const x = a.value;
       return x ? Array.isArray(x) ? x : [x] : [];
-    }), l = _({}), r = b(() => a.collapsedKeys ?? l.value), s = (x) => !!r.value[x];
+    }), l = P({}), r = b(() => a.collapsedKeys ?? l.value), s = (x) => !!r.value[x];
     function u(x) {
       const w = { ...r.value };
       w[x.key] ? delete w[x.key] : w[x.key] = !0, l.value = w, t("update:collapsedKeys", w), t(w[x.key] ? "node-collapse" : "node-expand", x);
     }
-    const c = _({}), f = b(() => a.selectionKeys ?? c.value);
+    const c = P({}), f = b(() => a.selectionKeys ?? c.value);
     function v(x) {
       const w = [], M = (B) => (B.children || []).forEach((y) => {
         w.push(y), M(y);
@@ -10782,13 +10783,13 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
       var M, B;
       return i(), d("div", {
         class: p(["apex-oc", (M = e.ui) == null ? void 0 : M.root]),
-        style: ge(g.value),
+        style: he(g.value),
         "data-orientation": e.orientation
       }, [
         C("ul", {
           class: p(["apex-oc__root", (B = e.ui) == null ? void 0 : B.top])
         }, [
-          (i(!0), d(Z, null, se(o.value, (y) => (i(), ne(vy, {
+          (i(!0), d(Z, null, ue(o.value, (y) => (i(), ne(vy, {
             key: y.key,
             node: y,
             ui: e.ui,
@@ -10802,14 +10803,14 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             x.$slots.default ? {
               name: "node",
               fn: tt((S) => [
-                ue(x.$slots, "default", Bt({ ref_for: !0 }, S))
+                de(x.$slots, "default", Bt({ ref_for: !0 }, S))
               ]),
               key: "0"
             } : void 0,
             x.$slots.toggleicon ? {
               name: "toggleicon",
               fn: tt((S) => [
-                ue(x.$slots, "toggleicon", Bt({ ref_for: !0 }, S))
+                de(x.$slots, "toggleicon", Bt({ ref_for: !0 }, S))
               ]),
               key: "1"
             } : void 0
@@ -10852,104 +10853,104 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
   },
   emits: ["update:modelValue", "reorder", "move-to-target", "move-to-source", "move-all-to-target", "move-all-to-source", "selection-change"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(null), l = b(() => {
-      const z = o.value ?? a.modelValue;
-      return [z && z[0] || [], z && z[1] || []];
+    const a = e, t = n, o = P(null), l = b(() => {
+      const D = o.value ?? a.modelValue;
+      return [D && D[0] || [], D && D[1] || []];
     });
     Ke(() => a.modelValue, () => {
       o.value = null;
     });
-    const r = (z, P) => a.dataKey ? String(Ja(z, a.dataKey)) : String(P), s = _([[], []]), u = (z, P) => s.value[z].includes(P);
-    function c(z, P) {
-      const H = [s.value[0], s.value[1]];
-      H[z] = P, H[z === 0 ? 1 : 0] = [], s.value = H, t("selection-change", { side: z, items: P });
+    const r = (D, _) => a.dataKey ? String(Ja(D, a.dataKey)) : String(_), s = P([[], []]), u = (D, _) => s.value[D].includes(_);
+    function c(D, _) {
+      const R = [s.value[0], s.value[1]];
+      R[D] = _, R[D === 0 ? 1 : 0] = [], s.value = R, t("selection-change", { side: D, items: _ });
     }
-    function f(z, P, H) {
+    function f(D, _, R) {
       if (a.disabled) return;
-      const Q = s.value[z], G = Q.includes(P);
-      if (!(a.checkbox || !!(H && (H.metaKey || H.ctrlKey || H.shiftKey)))) {
-        c(z, G && Q.length === 1 ? [] : [P]);
+      const Q = s.value[D], G = Q.includes(_);
+      if (!(a.checkbox || !!(R && (R.metaKey || R.ctrlKey || R.shiftKey)))) {
+        c(D, G && Q.length === 1 ? [] : [_]);
         return;
       }
-      c(z, G ? Q.filter((ce) => ce !== P) : [...Q, P]);
+      c(D, G ? Q.filter((be) => be !== _) : [...Q, _]);
     }
-    const v = _(["", ""]), m = (z) => {
-      const P = v.value[z].toLowerCase().trim();
-      return P ? l.value[z].filter((H) => JSON.stringify(Object.values(H)).toLowerCase().includes(P)) : l.value[z];
-    }, h = (z) => {
-      const P = m(z);
-      return P.length > 0 && P.every((H) => u(z, H));
+    const v = P(["", ""]), m = (D) => {
+      const _ = v.value[D].toLowerCase().trim();
+      return _ ? l.value[D].filter((R) => JSON.stringify(Object.values(R)).toLowerCase().includes(_)) : l.value[D];
+    }, h = (D) => {
+      const _ = m(D);
+      return _.length > 0 && _.every((R) => u(D, R));
     };
-    function g(z) {
-      c(z, h(z) ? [] : m(z).slice());
+    function g(D) {
+      c(D, h(D) ? [] : m(D).slice());
     }
-    function x(z) {
-      o.value = z, t("update:modelValue", z);
+    function x(D) {
+      o.value = D, t("update:modelValue", D);
     }
-    function w(z, P = !1) {
+    function w(D, _ = !1) {
       if (a.disabled) return;
-      const H = z === 0 ? 1 : 0, Q = P ? l.value[z].slice() : s.value[z].slice();
+      const R = D === 0 ? 1 : 0, Q = _ ? l.value[D].slice() : s.value[D].slice();
       if (!Q.length) return;
       const G = [l.value[0].slice(), l.value[1].slice()];
-      G[z] = G[z].filter((ce) => !Q.includes(ce)), G[H] = [...G[H], ...Q], x(G), c(z, []), t(P ? z === 0 ? "move-all-to-target" : "move-all-to-source" : z === 0 ? "move-to-target" : "move-to-source", { items: Q });
+      G[D] = G[D].filter((be) => !Q.includes(be)), G[R] = [...G[R], ...Q], x(G), c(D, []), t(_ ? D === 0 ? "move-all-to-target" : "move-all-to-source" : D === 0 ? "move-to-target" : "move-to-source", { items: Q });
     }
-    function M(z, P, H = !1) {
+    function M(D, _, R = !1) {
       if (a.disabled) return;
-      const Q = l.value[z], G = s.value[z];
+      const Q = l.value[D], G = s.value[D];
       if (!G.length) return;
-      const oe = Q.slice(), ce = G.map((be) => oe.indexOf(be)).sort((be, j) => P > 0 ? j - be : be - j);
-      if (H) {
-        const be = oe.filter((re) => !G.includes(re)), j = oe.filter((re) => G.includes(re)), K = [l.value[0].slice(), l.value[1].slice()];
-        K[z] = P > 0 ? [...be, ...j] : [...j, ...be], x(K), t("reorder", { side: z, from: ce[0], to: P > 0 ? K[z].length - 1 : 0 });
+      const oe = Q.slice(), be = G.map((ge) => oe.indexOf(ge)).sort((ge, j) => _ > 0 ? j - ge : ge - j);
+      if (R) {
+        const ge = oe.filter((re) => !G.includes(re)), j = oe.filter((re) => G.includes(re)), K = [l.value[0].slice(), l.value[1].slice()];
+        K[D] = _ > 0 ? [...ge, ...j] : [...j, ...ge], x(K), t("reorder", { side: D, from: be[0], to: _ > 0 ? K[D].length - 1 : 0 });
         return;
       }
       let xe = !1;
-      if (ce.forEach((be) => {
-        const j = be + P;
-        j < 0 || j >= oe.length || G.includes(oe[j]) || ([oe[be], oe[j]] = [oe[j], oe[be]], xe = !0);
+      if (be.forEach((ge) => {
+        const j = ge + _;
+        j < 0 || j >= oe.length || G.includes(oe[j]) || ([oe[ge], oe[j]] = [oe[j], oe[ge]], xe = !0);
       }), !xe) return;
-      const ve = [l.value[0].slice(), l.value[1].slice()];
-      ve[z] = oe, x(ve), t("reorder", { side: z, from: ce[0], to: ce[0] + P });
+      const se = [l.value[0].slice(), l.value[1].slice()];
+      se[D] = oe, x(se), t("reorder", { side: D, from: be[0], to: be[0] + _ });
     }
-    const B = _(null), y = _(null);
-    function S(z, P, H) {
+    const B = P(null), y = P(null);
+    function S(D, _, R) {
       var Q;
-      a.noDrag || a.disabled || (B.value = { side: z, index: P }, (Q = H.dataTransfer) == null || Q.setData("text/plain", String(P)), H.dataTransfer && (H.dataTransfer.effectAllowed = "move"));
+      a.noDrag || a.disabled || (B.value = { side: D, index: _ }, (Q = R.dataTransfer) == null || Q.setData("text/plain", String(_)), R.dataTransfer && (R.dataTransfer.effectAllowed = "move"));
     }
-    function $(z, P, H) {
-      B.value && (H.preventDefault(), y.value = { side: z, index: P });
+    function $(D, _, R) {
+      B.value && (R.preventDefault(), y.value = { side: D, index: _ });
     }
-    function A(z, P) {
-      const H = B.value;
-      if (B.value = null, y.value = null, !H) return;
-      const Q = [l.value[0].slice(), l.value[1].slice()], [G] = Q[H.side].splice(H.index, 1);
+    function A(D, _) {
+      const R = B.value;
+      if (B.value = null, y.value = null, !R) return;
+      const Q = [l.value[0].slice(), l.value[1].slice()], [G] = Q[R.side].splice(R.index, 1);
       if (!G) return;
-      const oe = H.side === z && H.index < P ? P - 1 : P;
-      Q[z].splice(Math.max(0, oe), 0, G), x(Q), H.side === z ? t("reorder", { side: z, from: H.index, to: oe }) : t(z === 1 ? "move-to-target" : "move-to-source", { items: [G] });
+      const oe = R.side === D && R.index < _ ? _ - 1 : _;
+      Q[D].splice(Math.max(0, oe), 0, G), x(Q), R.side === D ? t("reorder", { side: D, from: R.index, to: oe }) : t(D === 1 ? "move-to-target" : "move-to-source", { items: [G] });
     }
-    const D = b(() => {
-      const z = {};
-      return a.borderColor && (z["--apex-pl-border"] = a.borderColor), a.borderWidth != null && (z["--apex-pl-border-w"] = a.borderWidth + "px"), a.radius && (z["--apex-pl-radius"] = a.radius), a.headerBackground && (z["--apex-pl-head-bg"] = a.headerBackground), a.headerColor && (z["--apex-pl-head-fg"] = a.headerColor), a.listBackground && (z["--apex-pl-list-bg"] = a.listBackground), a.itemColor && (z["--apex-pl-item-fg"] = a.itemColor), a.selectedBackground && (z["--apex-pl-sel-bg"] = a.selectedBackground), a.selectedColor && (z["--apex-pl-sel-fg"] = a.selectedColor), a.selectedBorderColor && (z["--apex-pl-sel-border"] = a.selectedBorderColor), a.gap && (z["--apex-pl-gap"] = a.gap), z;
-    }), R = (z) => z === 0 ? a.showSourceControls : a.showTargetControls, T = (z) => a.controlsPosition === "outside" ? z === 0 : a.controlsPosition !== "end", E = (z) => z * 3 + (T(z) ? 1 : 2), W = (z) => z * 3 + (T(z) ? 2 : 1), F = (z) => z === 0 ? a.sourceHeader : a.targetHeader, q = [0, 1];
-    return (z, P) => {
-      var H, Q;
+    const E = b(() => {
+      const D = {};
+      return a.borderColor && (D["--apex-pl-border"] = a.borderColor), a.borderWidth != null && (D["--apex-pl-border-w"] = a.borderWidth + "px"), a.radius && (D["--apex-pl-radius"] = a.radius), a.headerBackground && (D["--apex-pl-head-bg"] = a.headerBackground), a.headerColor && (D["--apex-pl-head-fg"] = a.headerColor), a.listBackground && (D["--apex-pl-list-bg"] = a.listBackground), a.itemColor && (D["--apex-pl-item-fg"] = a.itemColor), a.selectedBackground && (D["--apex-pl-sel-bg"] = a.selectedBackground), a.selectedColor && (D["--apex-pl-sel-fg"] = a.selectedColor), a.selectedBorderColor && (D["--apex-pl-sel-border"] = a.selectedBorderColor), a.gap && (D["--apex-pl-gap"] = a.gap), D;
+    }), N = (D) => D === 0 ? a.showSourceControls : a.showTargetControls, T = (D) => a.controlsPosition === "outside" ? D === 0 : a.controlsPosition !== "end", z = (D) => D * 3 + (T(D) ? 1 : 2), W = (D) => D * 3 + (T(D) ? 2 : 1), V = (D) => D === 0 ? a.sourceHeader : a.targetHeader, q = [0, 1];
+    return (D, _) => {
+      var R, Q;
       return i(), d("div", {
-        class: p(["apex-pl", (H = e.ui) == null ? void 0 : H.root]),
-        style: ge(D.value),
+        class: p(["apex-pl", (R = e.ui) == null ? void 0 : R.root]),
+        style: he(E.value),
         "data-stacked": e.stacked ? "true" : "false",
         "data-transfer": e.transferPosition,
         "data-controls": e.controlsPosition,
         "data-disabled": e.disabled ? "true" : "false"
       }, [
-        (i(), d(Z, null, se(q, (G) => {
-          var oe, ce, xe, ve, be, j, K;
+        (i(), d(Z, null, ue(q, (G) => {
+          var oe, be, xe, se, ge, j, K;
           return i(), d(Z, { key: G }, [
-            R(G) ? (i(), d("div", {
+            N(G) ? (i(), d("div", {
               key: 0,
               class: p(["apex-pl__ctrls", (oe = e.ui) == null ? void 0 : oe.controls]),
-              style: ge({ order: E(G) }),
+              style: he({ order: z(G) }),
               role: "group",
-              "aria-label": `Reorder ${F(G)}`
+              "aria-label": `Reorder ${V(G)}`
             }, [
               C("button", {
                 type: "button",
@@ -10957,7 +10958,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 "aria-label": "Move to top",
                 onClick: (re) => M(G, -1, !0)
               }, [
-                de(U, {
+                ce(U, {
                   name: "keyboard_double_arrow_up",
                   size: 18
                 })
@@ -10968,7 +10969,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 "aria-label": "Move up",
                 onClick: (re) => M(G, -1)
               }, [
-                de(U, {
+                ce(U, {
                   name: "keyboard_arrow_up",
                   size: 18
                 })
@@ -10979,7 +10980,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 "aria-label": "Move down",
                 onClick: (re) => M(G, 1)
               }, [
-                de(U, {
+                ce(U, {
                   name: "keyboard_arrow_down",
                   size: 18
                 })
@@ -10990,26 +10991,26 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 "aria-label": "Move to bottom",
                 onClick: (re) => M(G, 1, !0)
               }, [
-                de(U, {
+                ce(U, {
                   name: "keyboard_double_arrow_down",
                   size: 18
                 })
               ], 8, xy)
             ], 14, hy)) : k("", !0),
             C("div", {
-              class: p(["apex-pl__panel", (ce = e.ui) == null ? void 0 : ce.panel]),
-              style: ge({ order: W(G) }),
+              class: p(["apex-pl__panel", (be = e.ui) == null ? void 0 : be.panel]),
+              style: he({ order: W(G) }),
               "data-side": G
             }, [
               C("div", {
                 class: p(["apex-pl__head", (xe = e.ui) == null ? void 0 : xe.head])
               }, [
-                ue(z.$slots, G === 0 ? "sourceheader" : "targetheader", {}, () => {
+                de(D.$slots, G === 0 ? "sourceheader" : "targetheader", {}, () => {
                   var re, Se;
                   return [
                     C("span", {
                       class: p(["apex-pl__title", (re = e.ui) == null ? void 0 : re.title])
-                    }, I(F(G)), 3),
+                    }, I(V(G)), 3),
                     C("span", {
                       class: p(["apex-pl__count", (Se = e.ui) == null ? void 0 : Se.count])
                     }, I(l.value[G].length), 3)
@@ -11018,11 +11019,11 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 e.checkbox ? (i(), d("button", {
                   key: 0,
                   type: "button",
-                  class: p(["apex-cb__box apex-pl__all", (ve = e.ui) == null ? void 0 : ve.all]),
+                  class: p(["apex-cb__box apex-pl__all", (se = e.ui) == null ? void 0 : se.all]),
                   "data-on": h(G),
                   role: "checkbox",
                   "aria-checked": h(G),
-                  "aria-label": `Select all in ${F(G)}`,
+                  "aria-label": `Select all in ${V(G)}`,
                   disabled: e.disabled,
                   onClick: (re) => g(G)
                 }, [
@@ -11035,14 +11036,14 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
               ], 2),
               e.filter ? (i(), d("div", {
                 key: 0,
-                class: p(["apex-pop__filter apex-pl__filter", (be = e.ui) == null ? void 0 : be.filter])
+                class: p(["apex-pop__filter apex-pl__filter", (ge = e.ui) == null ? void 0 : ge.filter])
               }, [
-                de(U, { name: "search" }),
+                ce(U, { name: "search" }),
                 C("input", {
                   type: "text",
                   value: v.value[G],
                   placeholder: e.filterPlaceholder || "Search",
-                  "aria-label": `Search ${F(G)}`,
+                  "aria-label": `Search ${V(G)}`,
                   autocomplete: "off",
                   disabled: e.disabled,
                   onInput: (re) => v.value[G] = re.target.value
@@ -11054,7 +11055,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                   "aria-label": "Clear",
                   onClick: (re) => v.value[G] = ""
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "close",
                     size: 16
                   })
@@ -11062,15 +11063,15 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
               ], 2)) : k("", !0),
               C("ul", {
                 class: p(["apex-pl__list", (j = e.ui) == null ? void 0 : j.list]),
-                style: ge({ maxHeight: e.scrollHeight + "px" }),
+                style: he({ maxHeight: e.scrollHeight + "px" }),
                 role: "listbox",
                 "aria-multiselectable": e.checkbox || void 0,
-                "aria-label": F(G),
-                onDragover: P[1] || (P[1] = lt(() => {
+                "aria-label": V(G),
+                onDragover: _[1] || (_[1] = lt(() => {
                 }, ["prevent"])),
                 onDrop: (re) => A(G, l.value[G].length)
               }, [
-                (i(!0), d(Z, null, se(m(G), (re, Se) => {
+                (i(!0), d(Z, null, ue(m(G), (re, Se) => {
                   var Te, qe, Ve;
                   return i(), d("li", {
                     key: r(re, Se),
@@ -11089,7 +11090,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                     onDragstart: (at) => S(G, l.value[G].indexOf(re), at),
                     onDragover: (at) => $(G, Se, at),
                     onDrop: lt((at) => A(G, Se), ["stop"]),
-                    onDragend: P[0] || (P[0] = (at) => {
+                    onDragend: _[0] || (_[0] = (at) => {
                       B.value = null, y.value = null;
                     })
                   }, [
@@ -11114,7 +11115,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                     C("span", {
                       class: p(["apex-pl__body", (Ve = e.ui) == null ? void 0 : Ve.body])
                     }, [
-                      ue(z.$slots, "option", {
+                      de(D.$slots, "option", {
                         item: re,
                         index: Se,
                         side: G
@@ -11134,7 +11135,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
         }), 64)),
         C("div", {
           class: p(["apex-pl__transfer", (Q = e.ui) == null ? void 0 : Q.transfer]),
-          style: ge({ order: e.transferPosition === "end" ? 9 : 3 }),
+          style: he({ order: e.transferPosition === "end" ? 9 : 3 }),
           role: "group",
           "aria-label": "Move items between lists"
         }, [
@@ -11142,9 +11143,9 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             type: "button",
             disabled: e.disabled || !l.value[0].length,
             "aria-label": "Move all to target",
-            onClick: P[2] || (P[2] = (G) => w(0, !0))
+            onClick: _[2] || (_[2] = (G) => w(0, !0))
           }, [
-            de(U, {
+            ce(U, {
               name: "keyboard_double_arrow_right",
               size: 19
             })
@@ -11153,9 +11154,9 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             type: "button",
             disabled: e.disabled || !s.value[0].length,
             "aria-label": "Move selected to target",
-            onClick: P[3] || (P[3] = (G) => w(0))
+            onClick: _[3] || (_[3] = (G) => w(0))
           }, [
-            de(U, {
+            ce(U, {
               name: "chevron_right",
               size: 19
             })
@@ -11164,9 +11165,9 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             type: "button",
             disabled: e.disabled || !s.value[1].length,
             "aria-label": "Move selected to source",
-            onClick: P[4] || (P[4] = (G) => w(1))
+            onClick: _[4] || (_[4] = (G) => w(1))
           }, [
-            de(U, {
+            ce(U, {
               name: "chevron_left",
               size: 19
             })
@@ -11175,9 +11176,9 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             type: "button",
             disabled: e.disabled || !l.value[1].length,
             "aria-label": "Move all to source",
-            onClick: P[5] || (P[5] = (G) => w(1, !0))
+            onClick: _[5] || (_[5] = (G) => w(1, !0))
           }, [
-            de(U, {
+            ce(U, {
               name: "keyboard_double_arrow_left",
               size: 19
             })
@@ -11224,12 +11225,12 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
       var m;
       return i(), d("div", {
         class: p(["apex-tl", (m = e.ui) == null ? void 0 : m.root]),
-        style: ge(s.value),
+        style: he(s.value),
         "data-layout": e.layout,
         "data-align": e.align,
         "data-opposite": o.value ? "true" : "false"
       }, [
-        (i(!0), d(Z, null, se(t.value, (h, g) => {
+        (i(!0), d(Z, null, ue(t.value, (h, g) => {
           var x, w, M, B, y, S;
           return i(), d("div", {
             key: l(h, g),
@@ -11242,7 +11243,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
               key: 0,
               class: p(["apex-tl__opposite", (w = e.ui) == null ? void 0 : w.opposite])
             }, [
-              ue(f.$slots, "opposite", {
+              de(f.$slots, "opposite", {
                 item: h,
                 index: g
               })
@@ -11252,9 +11253,9 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             }, [
               C("span", {
                 class: p(["apex-tl__marker", (B = e.ui) == null ? void 0 : B.marker]),
-                style: ge(u(h))
+                style: he(u(h))
               }, [
-                ue(f.$slots, "marker", {
+                de(f.$slots, "marker", {
                   item: h,
                   index: g
                 }, () => [
@@ -11269,7 +11270,7 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
                 key: 0,
                 class: p(["apex-tl__conn", (y = e.ui) == null ? void 0 : y.connector])
               }, [
-                ue(f.$slots, "connector", {
+                de(f.$slots, "connector", {
                   item: h,
                   index: g
                 })
@@ -11278,11 +11279,11 @@ const hg = ["data-size", "data-grid", "data-striped", "data-hover", "data-row-ri
             C("div", {
               class: p(["apex-tl__content", (S = e.ui) == null ? void 0 : S.content])
             }, [
-              ue(f.$slots, "content", {
+              de(f.$slots, "content", {
                 item: h,
                 index: g
               }, () => [
-                ue(f.$slots, "default", {
+                de(f.$slots, "default", {
                   item: h,
                   index: g
                 })
@@ -11479,7 +11480,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
   },
   emits: ["update:value", "update:expandedKeys", "update:selectionKeys", "node-expand", "node-collapse", "node-select", "node-unselect", "node-drop", "filter"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = en(), r = b(() => t.value || []), s = _(""), u = _({}), c = b(() => s.value.trim() ? { ...t.expandedKeys ?? u.value, ...Py(h.value) } : t.expandedKeys ?? u.value);
+    const t = e, o = a, l = en(), r = b(() => t.value || []), s = P(""), u = P({}), c = b(() => s.value.trim() ? { ...t.expandedKeys ?? u.value, ...Py(h.value) } : t.expandedKeys ?? u.value);
     function f(j) {
       u.value = j, o("update:expandedKeys", j);
     }
@@ -11493,7 +11494,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
     }
     const m = b(() => t.filterBy.split(",").map((j) => j.trim()).filter(Boolean)), h = b(() => s.value.trim() ? cd(r.value, s.value, m.value, t.filterMode) : r.value), g = b(() => xi(h.value, c.value, t.lazy));
     Ke(s, (j) => o("filter", { value: j }));
-    const x = _({}), w = b(() => t.selectionKeys ?? x.value), M = b(() => t.selectionMode === "checkbox");
+    const x = P({}), w = b(() => t.selectionKeys ?? x.value), M = b(() => t.selectionMode === "checkbox");
     function B(j) {
       x.value = j, o("update:selectionKeys", j);
     }
@@ -11519,8 +11520,8 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
       }
       o(re ? "node-unselect" : "node-select", j);
     }
-    const $ = b(() => Oy(h.value)), A = b(() => $.value.length > 0 && $.value.every((j) => M.value ? (w.value[j] || {}).checked : w.value[j])), D = b(() => !A.value && $.value.some((j) => M.value ? (w.value[j] || {}).checked : w.value[j]));
-    function R() {
+    const $ = b(() => Oy(h.value)), A = b(() => $.value.length > 0 && $.value.every((j) => M.value ? (w.value[j] || {}).checked : w.value[j])), E = b(() => !A.value && $.value.some((j) => M.value ? (w.value[j] || {}).checked : w.value[j]));
+    function N() {
       if (A.value) {
         B({});
         return;
@@ -11537,13 +11538,13 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
         }), B(j);
       }
     }
-    const T = _(-1), E = _(null);
+    const T = P(-1), z = P(null);
     function W(j) {
       var re, Se;
       const K = g.value.length;
-      K && (T.value = Math.min(Math.max(0, j), K - 1), (Se = (re = E.value) == null ? void 0 : re.querySelector(`[data-row="${T.value}"]`)) == null || Se.focus());
+      K && (T.value = Math.min(Math.max(0, j), K - 1), (Se = (re = z.value) == null ? void 0 : re.querySelector(`[data-row="${T.value}"]`)) == null || Se.focus());
     }
-    function F(j, K, re) {
+    function V(j, K, re) {
       const { node: Se, hasChildren: Te } = K;
       switch (re.key) {
         case "ArrowDown":
@@ -11574,9 +11575,9 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
           break;
       }
     }
-    const q = _(null), z = _(null), P = _(!1);
-    function H(j, K) {
-      t.draggableNodes && (P.value = !1, q.value = { row: j, scope: t.draggableScope }, K.dataTransfer && (K.dataTransfer.effectAllowed = "move", K.dataTransfer.setData("application/x-apex-tree", JSON.stringify({
+    const q = P(null), D = P(null), _ = P(!1);
+    function R(j, K) {
+      t.draggableNodes && (_.value = !1, q.value = { row: j, scope: t.draggableScope }, K.dataTransfer && (K.dataTransfer.effectAllowed = "move", K.dataTransfer.setData("application/x-apex-tree", JSON.stringify({
         scope: t.draggableScope,
         path: j.path,
         node: j.node
@@ -11591,14 +11592,14 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
       return t.droppableNodes ? t.droppableScope ? ((re = j.dataTransfer) == null ? void 0 : re.types.includes("application/x-apex-tree")) ? q.value ? (q.value.scope || "") === t.droppableScope : !0 : !1 : !0 : !1;
     }
     function oe(j, K) {
-      G(K) && (K.preventDefault(), z.value = { index: j, position: Q(K, K.currentTarget) });
+      G(K) && (K.preventDefault(), D.value = { index: j, position: Q(K, K.currentTarget) });
     }
-    function ce(j, K) {
+    function be(j, K) {
       var Ve;
       if (!t.droppableNodes) return;
       K.preventDefault();
-      const re = z.value;
-      z.value = null;
+      const re = D.value;
+      D.value = null;
       const Se = g.value[j];
       let Te = null;
       try {
@@ -11609,7 +11610,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
       const qe = q.value;
       if (q.value = null, !(!re || !Se) && !(t.droppableScope && Te && (Te.scope || "") !== t.droppableScope)) {
         if (qe) {
-          P.value = !0;
+          _.value = !0;
           const at = Ar(r.value, qe.row.path, { path: Se.path, position: re.position });
           o("update:value", at), o("node-drop", { dragNode: qe.row.node, dropNode: Se.node, position: re.position, value: at });
           return;
@@ -11631,9 +11632,9 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
         K = null;
       }
       const re = q.value;
-      if (q.value = null, z.value = null, !(t.droppableScope && K && (K.scope || "") !== t.droppableScope)) {
+      if (q.value = null, D.value = null, !(t.droppableScope && K && (K.scope || "") !== t.droppableScope)) {
         if (re) {
-          P.value = !0;
+          _.value = !0;
           const Te = Ar(r.value, re.row.path, { path: [r.value.length - 1], position: "after" });
           o("update:value", Te), o("node-drop", { dragNode: re.row.node, position: "after", value: Te });
         } else if (K) {
@@ -11642,12 +11643,12 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
         }
       }
     }
-    function ve(j, K) {
+    function se(j, K) {
       var Se;
-      const re = P.value;
-      q.value = null, z.value = null, P.value = !1, !(re || !t.draggableNodes) && ((Se = K.dataTransfer) == null ? void 0 : Se.dropEffect) === "move" && o("update:value", Ry(r.value, j.path));
+      const re = _.value;
+      q.value = null, D.value = null, _.value = !1, !(re || !t.draggableNodes) && ((Se = K.dataTransfer) == null ? void 0 : Se.dropEffect) === "move" && o("update:value", Ry(r.value, j.path));
     }
-    const be = b(() => {
+    const ge = b(() => {
       const j = { "--apex-tree-indent": t.indent + "px" };
       return t.scrollHeight && (j["--apex-tree-h"] = t.scrollHeight + "px"), t.hoverBackground && (j["--apex-tree-hover"] = t.hoverBackground), t.selectedBackground && (j["--apex-tree-sel-bg"] = t.selectedBackground), t.selectedColor && (j["--apex-tree-sel-fg"] = t.selectedColor), t.iconColor && (j["--apex-tree-icon"] = t.iconColor), t.rowRadius && (j["--apex-tree-radius"] = t.rowRadius), j;
     });
@@ -11655,7 +11656,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
       var re, Se, Te, qe, Ve, at, Ot;
       return i(), d("div", {
         class: p(["apex-tr", (re = e.ui) == null ? void 0 : re.root]),
-        style: ge(be.value),
+        style: he(ge.value),
         "data-bordered": e.bordered ? "true" : "false",
         "data-loading": e.loading ? "true" : "false"
       }, [
@@ -11663,7 +11664,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
           key: 0,
           class: p(["apex-tr__head", (Se = e.ui) == null ? void 0 : Se.head])
         }, [
-          ue(j.$slots, "header", {}, () => {
+          de(j.$slots, "header", {}, () => {
             var Ie;
             return [
               e.showSelectAll && e.selectionMode ? (i(), d("button", {
@@ -11671,17 +11672,17 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                 type: "button",
                 class: "apex-cb__box",
                 "data-on": A.value,
-                "data-partial": D.value,
+                "data-partial": E.value,
                 role: "checkbox",
-                "aria-checked": A.value ? "true" : D.value ? "mixed" : "false",
+                "aria-checked": A.value ? "true" : E.value ? "mixed" : "false",
                 "aria-label": "Select all nodes",
-                onClick: R
+                onClick: N
               }, [
                 A.value ? (i(), ne(U, {
                   key: 0,
                   name: "check",
                   size: 14
-                })) : D.value ? (i(), ne(U, {
+                })) : E.value ? (i(), ne(U, {
                   key: 1,
                   name: "remove",
                   size: 14
@@ -11691,7 +11692,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                 key: 1,
                 class: p(["apex-pop__filter apex-tr__filter", (Ie = e.ui) == null ? void 0 : Ie.filter])
               }, [
-                de(U, { name: "search" }),
+                ce(U, { name: "search" }),
                 C("input", {
                   type: "text",
                   value: s.value,
@@ -11707,7 +11708,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                   "aria-label": ae(l)("apexui.clear"),
                   onClick: K[1] || (K[1] = (De) => s.value = "")
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "close",
                     size: 16
                   })
@@ -11722,14 +11723,14 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
           e.loading && e.loadingMode === "skeleton" ? (i(), d("ul", {
             key: 0,
             class: p(["apex-tr__list", (qe = e.ui) == null ? void 0 : qe.list]),
-            style: ge({ maxHeight: e.scrollHeight ? e.scrollHeight + "px" : void 0 })
+            style: he({ maxHeight: e.scrollHeight ? e.scrollHeight + "px" : void 0 })
           }, [
-            (i(!0), d(Z, null, se(e.skeletonRows, (Ie) => {
+            (i(!0), d(Z, null, ue(e.skeletonRows, (Ie) => {
               var De;
               return i(), d("li", {
                 key: "sk" + Ie,
                 class: p(["apex-tr__row apex-tr__row--skel", (De = e.ui) == null ? void 0 : De.row]),
-                style: ge({ paddingInlineStart: 8 + Ie % 3 * e.indent + "px" })
+                style: he({ paddingInlineStart: 8 + Ie % 3 * e.indent + "px" })
               }, [
                 K[4] || (K[4] = C("span", {
                   class: "apex-skel",
@@ -11737,23 +11738,23 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                 }, null, -1)),
                 C("span", {
                   class: "apex-skel",
-                  style: ge({ width: 40 + Ie * 13 % 40 + "%" })
+                  style: he({ width: 40 + Ie * 13 % 40 + "%" })
                 }, null, 4)
               ], 6);
             }), 128))
           ], 6)) : g.value.length ? (i(), d("ul", {
             key: 1,
             ref_key: "listEl",
-            ref: E,
+            ref: z,
             class: p(["apex-tr__list", (Ve = e.ui) == null ? void 0 : Ve.list]),
             role: "tree",
             "aria-multiselectable": e.selectionMode === "multiple" || M.value || void 0,
-            style: ge({ maxHeight: e.scrollHeight ? e.scrollHeight + "px" : void 0 }),
+            style: he({ maxHeight: e.scrollHeight ? e.scrollHeight + "px" : void 0 }),
             onDragover: K[2] || (K[2] = lt(() => {
             }, ["prevent"])),
             onDrop: xe
           }, [
-            (i(!0), d(Z, null, se(g.value, (Ie, De) => {
+            (i(!0), d(Z, null, ue(g.value, (Ie, De) => {
               var Ae, Ce, ze, ut, gt;
               return i(), d("li", {
                 key: Ie.node.key,
@@ -11762,20 +11763,20 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                 "data-row": De,
                 "data-depth": Ie.depth,
                 "data-state": y(Ie.node),
-                "data-drop": z.value && z.value.index === De ? z.value.position : void 0,
+                "data-drop": D.value && D.value.index === De ? D.value.position : void 0,
                 "aria-expanded": Ie.hasChildren ? !!c.value[Ie.node.key] : void 0,
                 "aria-selected": e.selectionMode ? y(Ie.node) === "on" : void 0,
                 "aria-level": Ie.depth + 1,
-                style: ge({ paddingInlineStart: 8 + Ie.depth * e.indent + "px" }),
+                style: he({ paddingInlineStart: 8 + Ie.depth * e.indent + "px" }),
                 tabindex: De === (T.value < 0 ? 0 : T.value) ? 0 : -1,
                 draggable: e.draggableNodes || void 0,
                 onClick: (Ct) => S(Ie.node, Ct),
-                onKeydown: (Ct) => F(De, Ie, Ct),
+                onKeydown: (Ct) => V(De, Ie, Ct),
                 onFocus: (Ct) => T.value = De,
-                onDragstart: (Ct) => H(Ie, Ct),
+                onDragstart: (Ct) => R(Ie, Ct),
                 onDragover: (Ct) => oe(De, Ct),
-                onDrop: lt((Ct) => ce(De, Ct), ["stop"]),
-                onDragend: (Ct) => ve(Ie, Ct)
+                onDrop: lt((Ct) => be(De, Ct), ["stop"]),
+                onDragend: (Ct) => se(Ie, Ct)
               }, [
                 Ie.hasChildren ? (i(), d("button", {
                   key: 0,
@@ -11784,7 +11785,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                   "aria-label": c.value[Ie.node.key] ? "Collapse" : "Expand",
                   onClick: lt((Ct) => v(Ie.node), ["stop"])
                 }, [
-                  ue(j.$slots, "nodetoggleicon", {
+                  de(j.$slots, "nodetoggleicon", {
                     node: Ie.node,
                     expanded: !!c.value[Ie.node.key]
                   }, () => [
@@ -11820,7 +11821,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                     size: 14
                   })) : k("", !0)
                 ], 10, Gy)) : k("", !0),
-                ue(j.$slots, "nodeicon", {
+                de(j.$slots, "nodeicon", {
                   node: Ie.node,
                   expanded: !!c.value[Ie.node.key],
                   hasChildren: Ie.hasChildren
@@ -11838,12 +11839,12 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                 C("span", {
                   class: p(["apex-tr__label", (gt = e.ui) == null ? void 0 : gt.label])
                 }, [
-                  ue(j.$slots, "node", {
+                  de(j.$slots, "node", {
                     node: Ie.node,
                     expanded: !!c.value[Ie.node.key],
                     index: De
                   }, () => [
-                    ue(j.$slots, "default", {
+                    de(j.$slots, "default", {
                       node: Ie.node,
                       index: De
                     }, () => [
@@ -11860,8 +11861,8 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
             }, ["prevent"])),
             onDrop: xe
           }, [
-            ue(j.$slots, "empty", {}, () => [
-              de(U, {
+            de(j.$slots, "empty", {}, () => [
+              ce(U, {
                 name: "folder_open",
                 size: 24
               }),
@@ -11872,8 +11873,8 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
             key: 3,
             class: p(["apex-tr__overlay", (Ot = e.ui) == null ? void 0 : Ot.overlay])
           }, [
-            ue(j.$slots, "loading", {}, () => [
-              de(U, {
+            de(j.$slots, "loading", {}, () => [
+              ce(U, {
                 name: "progress_activity",
                 spin: "",
                 size: 28
@@ -11881,7 +11882,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
             ])
           ], 2)) : k("", !0)
         ], 2),
-        ue(j.$slots, "footer")
+        de(j.$slots, "footer")
       ], 14, Hy);
     };
   }
@@ -11958,7 +11959,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
     const t = e, o = a, l = en(), r = b(() => t.value || []), s = b(() => (t.columns || []).filter((Ae) => !Ae.hidden)), u = b(() => {
       const Ae = s.value.findIndex((Ce) => Ce.expander);
       return Ae < 0 ? 0 : Ae;
-    }), c = _({}), f = b(() => t.expandedKeys ?? c.value);
+    }), c = P({}), f = b(() => t.expandedKeys ?? c.value);
     function v(Ae) {
       c.value = Ae, o("update:expandedKeys", Ae);
     }
@@ -11970,7 +11971,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
       }
       Ce[Ae.key] = !0, v(Ce), o("node-expand", Ae);
     }
-    const h = _({}), g = b(() => t.filters ?? h.value);
+    const h = P({}), g = b(() => t.filters ?? h.value);
     function x(Ae, Ce, ze) {
       var gt;
       const ut = { ...g.value, [Ae]: { value: Ce, matchMode: ze ?? ((gt = g.value[Ae]) == null ? void 0 : gt.matchMode) } };
@@ -11980,7 +11981,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
     function M() {
       h.value = {}, o("update:filters", {}), o("filter", { filters: {} });
     }
-    const B = _([]), y = b(() => t.sortMode === "multiple" ? t.multiSortMeta ?? B.value : t.sortField ? [{ field: t.sortField, order: t.sortOrder ?? 1 }] : B.value.slice(0, 1));
+    const B = P([]), y = b(() => t.sortMode === "multiple" ? t.multiSortMeta ?? B.value : t.sortField ? [{ field: t.sortField, order: t.sortOrder ?? 1 }] : B.value.slice(0, 1));
     Ke(() => [t.sortField, t.multiSortMeta], () => {
       t.sortMode === "multiple" && t.multiSortMeta ? B.value = t.multiSortMeta : t.sortField && (B.value = [{ field: t.sortField, order: t.sortOrder ?? 1 }]);
     }, { immediate: !0 });
@@ -11999,46 +12000,46 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
       let gt;
       ut ? (gt = y.value.filter((Tt) => Tt.field !== Ae.field), ze && gt.push({ field: Ae.field, order: ze })) : gt = ze ? [{ field: Ae.field, order: ze }] : [], B.value = gt, o("update:multiSortMeta", gt), o("update:sortField", (Ct = gt[0]) == null ? void 0 : Ct.field), o("update:sortOrder", ((Ht = gt[0]) == null ? void 0 : Ht.order) ?? 0), o("sort", { sortField: (Ze = gt[0]) == null ? void 0 : Ze.field, sortOrder: ((Ue = gt[0]) == null ? void 0 : Ue.order) ?? 0, multiSortMeta: gt });
     }
-    const D = b(() => t.lazy ? r.value : Vy(r.value, g.value, s.value, t.filterMode)), R = b(() => t.lazy ? D.value : Fy(D.value, y.value, s.value)), T = _(t.first);
+    const E = b(() => t.lazy ? r.value : Vy(r.value, g.value, s.value, t.filterMode)), N = b(() => t.lazy ? E.value : Fy(E.value, y.value, s.value)), T = P(t.first);
     Ke(() => t.first, (Ae) => {
       T.value = Ae;
     });
-    const E = _(t.rows);
+    const z = P(t.rows);
     Ke(() => t.rows, (Ae) => {
-      E.value = Ae;
+      z.value = Ae;
     });
-    const W = b(() => t.lazy ? t.totalRecords ?? R.value.length : R.value.length), F = b(() => !t.paginator || t.lazy ? R.value : R.value.slice(T.value, T.value + E.value));
+    const W = b(() => t.lazy ? t.totalRecords ?? N.value.length : N.value.length), V = b(() => !t.paginator || t.lazy ? N.value : N.value.slice(T.value, T.value + z.value));
     Ke(W, (Ae) => {
       if (!(!t.paginator || t.lazy) && T.value >= Ae) {
-        const Ce = Math.max(0, (Math.ceil(Ae / E.value) - 1) * E.value);
+        const Ce = Math.max(0, (Math.ceil(Ae / z.value) - 1) * z.value);
         T.value = Ce, o("update:first", Ce);
       }
     });
     function q(Ae) {
-      T.value = Ae.first, E.value = Ae.rows, o("update:first", Ae.first), o("update:rows", Ae.rows), o("page", Ae);
+      T.value = Ae.first, z.value = Ae.rows, o("update:first", Ae.first), o("update:rows", Ae.rows), o("page", Ae);
     }
-    const z = b(() => xi(F.value, f.value, t.lazy)), P = _({}), H = b(() => t.selectionKeys ?? P.value), Q = b(() => t.selectionMode === "checkbox");
+    const D = b(() => xi(V.value, f.value, t.lazy)), _ = P({}), R = b(() => t.selectionKeys ?? _.value), Q = b(() => t.selectionMode === "checkbox");
     function G(Ae) {
-      P.value = Ae, o("update:selectionKeys", Ae);
+      _.value = Ae, o("update:selectionKeys", Ae);
     }
     const oe = (Ae) => {
-      const Ce = H.value[Ae.key];
+      const Ce = R.value[Ae.key];
       if (Q.value) {
         const ze = Ce || {};
         return ze.checked ? "on" : ze.partialChecked ? "partial" : "off";
       }
       return Ce ? "on" : "off";
     };
-    function ce(Ae, Ce) {
+    function be(Ae, Ce) {
       if (!t.selectionMode || Ae.selectable === !1) return;
       const ze = oe(Ae) === "on";
       if (Q.value)
-        G(fd(r.value, Ae, !ze, H.value));
+        G(fd(r.value, Ae, !ze, R.value));
       else if (t.selectionMode === "single")
         G(ze ? {} : { [Ae.key]: !0 });
-      else if (!(!t.metaKeySelection || !!(Ce && (Ce.metaKey || Ce.ctrlKey || Ce.shiftKey)))) G(ze && Object.keys(H.value).length === 1 ? {} : { [Ae.key]: !0 });
+      else if (!(!t.metaKeySelection || !!(Ce && (Ce.metaKey || Ce.ctrlKey || Ce.shiftKey)))) G(ze && Object.keys(R.value).length === 1 ? {} : { [Ae.key]: !0 });
       else {
-        const gt = { ...H.value };
+        const gt = { ...R.value };
         ze ? delete gt[Ae.key] : gt[Ae.key] = !0, G(gt);
       }
       o(ze ? "node-unselect" : "node-select", Ae);
@@ -12046,15 +12047,15 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
     function xe() {
       if (!Q.value) return;
       const Ae = {};
-      z.value.forEach((Ce) => {
+      D.value.forEach((Ce) => {
         Ce.hasChildren || (Ae[Ce.node.key] = { checked: !0, partialChecked: !1 });
       }), G(sr(r.value, Ae));
     }
-    const ve = _(-1), be = _(-1), j = _(null);
+    const se = P(-1), ge = P(-1), j = P(null);
     function K(Ae) {
       var ze, ut;
-      const Ce = z.value.length;
-      Ce && (ve.value = Math.min(Math.max(0, Ae), Ce - 1), (ut = (ze = j.value) == null ? void 0 : ze.querySelector(`[data-row="${ve.value}"]`)) == null || ut.focus());
+      const Ce = D.value.length;
+      Ce && (se.value = Math.min(Math.max(0, Ae), Ce - 1), (ut = (ze = j.value) == null ? void 0 : ze.querySelector(`[data-row="${se.value}"]`)) == null || ut.focus());
     }
     function re(Ae, Ce, ze) {
       const ut = t.selectionMode === "multiple" || Q.value;
@@ -12064,27 +12065,27 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
           ze.preventDefault();
           const gt = Ae + (ze.key === "ArrowDown" ? 1 : -1);
           if (K(gt), ze.shiftKey && ut) {
-            be.value < 0 && (be.value = Ae);
-            const Ct = Math.min(be.value, ve.value), Ht = Math.max(be.value, ve.value);
+            ge.value < 0 && (ge.value = Ae);
+            const Ct = Math.min(ge.value, se.value), Ht = Math.max(ge.value, se.value);
             if (Q.value) {
-              const Ze = { ...H.value };
-              z.value.slice(Ct, Ht + 1).forEach((Ue) => {
+              const Ze = { ...R.value };
+              D.value.slice(Ct, Ht + 1).forEach((Ue) => {
                 Ze[Ue.node.key] = { checked: !0, partialChecked: !1 };
               }), G(sr(r.value, Ze));
             } else {
-              const Ze = { ...H.value };
-              z.value.slice(Ct, Ht + 1).forEach((Ue) => {
+              const Ze = { ...R.value };
+              D.value.slice(Ct, Ht + 1).forEach((Ue) => {
                 Ze[Ue.node.key] = !0;
               }), G(Ze);
             }
-          } else be.value = ve.value;
+          } else ge.value = se.value;
           break;
         }
         case "Home":
           ze.preventDefault(), K(0);
           break;
         case "End":
-          ze.preventDefault(), K(z.value.length - 1);
+          ze.preventDefault(), K(D.value.length - 1);
           break;
         case "ArrowRight":
           ze.preventDefault(), Ce.hasChildren && !f.value[Ce.node.key] ? m(Ce.node) : K(Ae + 1);
@@ -12092,13 +12093,13 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
         case "ArrowLeft":
           if (ze.preventDefault(), Ce.hasChildren && f.value[Ce.node.key]) m(Ce.node);
           else {
-            const gt = z.value.slice(0, Ae).reverse().findIndex((Ct) => Ct.depth < Ce.depth);
+            const gt = D.value.slice(0, Ae).reverse().findIndex((Ct) => Ct.depth < Ce.depth);
             gt >= 0 && K(Ae - 1 - gt);
           }
           break;
         case " ":
         case "Enter":
-          ze.preventDefault(), be.value = Ae, ce(Ce.node, ze);
+          ze.preventDefault(), ge.value = Ae, be(Ce.node, ze);
           break;
       }
     }
@@ -12115,11 +12116,11 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
       const ze = String(Sa(Nn(Ae), Ce) ?? "");
       return ((ut = Ce.badgeTones) == null ? void 0 : ut[ze]) || "neutral";
     }, at = (Ae) => Ae.format === "number" || Ae.format === "currency" || Ae.format === "percent" || !!Ae.formula, Ot = b(() => t.showFooter ?? s.value.some((Ae) => Ae.aggregate)), Ie = b(() => Q.value ? 1 : 0), De = b(() => s.value.length + Ie.value);
-    return n({ focusRow: K, toggle: m, select: ce, selectAllVisible: xe }), (Ae, Ce) => {
+    return n({ focusRow: K, toggle: m, select: be, selectAllVisible: xe }), (Ae, Ce) => {
       var ze, ut, gt, Ct, Ht, Ze, Ue, Tt;
       return i(), d("div", {
         class: p(["apex-dt apex-tt", (ze = e.ui) == null ? void 0 : ze.root]),
-        style: ge(Se.value),
+        style: he(Se.value),
         "data-size": e.size,
         "data-grid": e.gridLines,
         "data-striped": e.striped ? "true" : "false",
@@ -12131,15 +12132,15 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
           key: 0,
           class: p(["apex-dt__bar", (ut = e.ui) == null ? void 0 : ut.bar])
         }, [
-          ue(Ae.$slots, "header", {}, () => {
-            var pe;
+          de(Ae.$slots, "header", {}, () => {
+            var me;
             return [
               e.caption ? (i(), d("p", {
                 key: 0,
-                class: p(["apex-dt__caption", (pe = e.ui) == null ? void 0 : pe.caption])
+                class: p(["apex-dt__caption", (me = e.ui) == null ? void 0 : me.caption])
               }, I(e.caption), 3)) : k("", !0),
               e.showGlobalFilter ? (i(), d("div", Zy, [
-                de(U, { name: "search" }),
+                ce(U, { name: "search" }),
                 C("input", {
                   type: "text",
                   value: g.value.global && g.value.global.value || "",
@@ -12154,7 +12155,7 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                 class: "apex-dt__clear",
                 onClick: M
               }, [
-                de(U, {
+                ce(U, {
                   name: "filter_alt_off",
                   size: 16
                 }),
@@ -12177,31 +12178,31 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
               C("thead", null, [
                 C("tr", null, [
                   Ie.value ? (i(), d("th", tb)) : k("", !0),
-                  (i(!0), d(Z, null, se(s.value, (pe, Oe) => (i(), d("th", {
+                  (i(!0), d(Z, null, ue(s.value, (me, Oe) => (i(), d("th", {
                     key: Oe,
                     scope: "col",
-                    style: ge(Te(pe)),
-                    "data-sortable": pe.sortable ? "true" : "false",
-                    "aria-sort": S(pe.field) === 1 ? "ascending" : S(pe.field) === -1 ? "descending" : void 0
+                    style: he(Te(me)),
+                    "data-sortable": me.sortable ? "true" : "false",
+                    "aria-sort": S(me.field) === 1 ? "ascending" : S(me.field) === -1 ? "descending" : void 0
                   }, [
-                    pe.sortable ? (i(), d("button", {
+                    me.sortable ? (i(), d("button", {
                       key: 0,
                       type: "button",
                       class: "apex-dt__sort",
-                      onClick: (ee) => A(pe, ee)
+                      onClick: (ee) => A(me, ee)
                     }, [
-                      ue(Ae.$slots, `header:${pe.field}`, { column: pe }, () => [
-                        Ye(I(pe.header), 1)
+                      de(Ae.$slots, `header:${me.field}`, { column: me }, () => [
+                        Ye(I(me.header), 1)
                       ]),
-                      de(U, {
+                      ce(U, {
                         class: "apex-dt__arrow",
-                        name: S(pe.field) === 1 ? "arrow_upward" : S(pe.field) === -1 ? "arrow_downward" : "unfold_more",
+                        name: S(me.field) === 1 ? "arrow_upward" : S(me.field) === -1 ? "arrow_downward" : "unfold_more",
                         size: 15,
-                        "data-active": !!S(pe.field)
+                        "data-active": !!S(me.field)
                       }, null, 8, ["name", "data-active"]),
-                      $(pe.field) ? (i(), d("span", lb, I($(pe.field)), 1)) : k("", !0)
-                    ], 8, nb)) : ue(Ae.$slots, `header:${pe.field}`, { column: pe }, () => [
-                      Ye(I(pe.header), 1)
+                      $(me.field) ? (i(), d("span", lb, I($(me.field)), 1)) : k("", !0)
+                    ], 8, nb)) : de(Ae.$slots, `header:${me.field}`, { column: me }, () => [
+                      Ye(I(me.header), 1)
                     ], void 0, 1)
                   ], 12, ab))), 128))
                 ]),
@@ -12210,31 +12211,31 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                   class: p(["apex-dt__filterrow", (Ze = e.ui) == null ? void 0 : Ze.filterRow])
                 }, [
                   Ie.value ? (i(), d("th", ob)) : k("", !0),
-                  (i(!0), d(Z, null, se(s.value, (pe, Oe) => (i(), d("th", {
+                  (i(!0), d(Z, null, ue(s.value, (me, Oe) => (i(), d("th", {
                     key: Oe,
-                    style: ge(Te(pe))
+                    style: he(Te(me))
                   }, [
-                    pe.filter ? ue(Ae.$slots, `filter:${pe.field}`, { column: pe }, () => [
-                      pe.filterType === "select" ? (i(), d("select", {
+                    me.filter ? de(Ae.$slots, `filter:${me.field}`, { column: me }, () => [
+                      me.filterType === "select" ? (i(), d("select", {
                         key: 0,
                         class: "apex-dtf__ctl",
-                        value: g.value[pe.field] && g.value[pe.field].value || "",
-                        "aria-label": `Filter ${pe.header}`,
-                        onChange: (ee) => x(pe.field, ee.target.value, "equals")
+                        value: g.value[me.field] && g.value[me.field].value || "",
+                        "aria-label": `Filter ${me.header}`,
+                        onChange: (ee) => x(me.field, ee.target.value, "equals")
                       }, [
                         C("option", ib, I(ae(l)("apexui.select")), 1),
-                        (i(!0), d(Z, null, se(pe.filterOptions, (ee) => (i(), d("option", {
+                        (i(!0), d(Z, null, ue(me.filterOptions, (ee) => (i(), d("option", {
                           key: String(ee.value),
                           value: ee.value
                         }, I(ee.label), 9, sb))), 128))
                       ], 40, rb)) : (i(), d("input", {
                         key: 1,
                         class: "apex-dtf__ctl",
-                        type: pe.filterType === "number" ? "number" : "text",
-                        value: g.value[pe.field] && g.value[pe.field].value || "",
+                        type: me.filterType === "number" ? "number" : "text",
+                        value: g.value[me.field] && g.value[me.field].value || "",
                         placeholder: ae(l)("apexui.search"),
-                        "aria-label": `Filter ${pe.header}`,
-                        onInput: (ee) => x(pe.field, ee.target.value, pe.filterMatchMode || "contains")
+                        "aria-label": `Filter ${me.header}`,
+                        onInput: (ee) => x(me.field, ee.target.value, me.filterMatchMode || "contains")
                       }, null, 40, ub))
                     ], void 0, 0) : k("", !0)
                   ], 4))), 128))
@@ -12244,8 +12245,8 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                 ref_key: "bodyEl",
                 ref: j
               }, [
-                e.loading && e.loadingMode === "skeleton" ? (i(!0), d(Z, { key: 0 }, se(e.skeletonRows, (pe) => (i(), d("tr", {
-                  key: "sk" + pe,
+                e.loading && e.loadingMode === "skeleton" ? (i(!0), d(Z, { key: 0 }, ue(e.skeletonRows, (me) => (i(), d("tr", {
+                  key: "sk" + me,
                   class: "apex-dt__skeleton"
                 }, [
                   Ie.value ? (i(), d("td", db, [...Ce[1] || (Ce[1] = [
@@ -12254,119 +12255,119 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                       style: { width: "18px" }
                     }, null, -1)
                   ])])) : k("", !0),
-                  (i(!0), d(Z, null, se(s.value, (Oe, ee) => (i(), d("td", {
+                  (i(!0), d(Z, null, ue(s.value, (Oe, ee) => (i(), d("td", {
                     key: ee,
-                    style: ge(Te(Oe))
+                    style: he(Te(Oe))
                   }, [
                     C("span", {
                       class: "apex-skel",
-                      style: ge({
+                      style: he({
                         width: 40 + ee * 17 % 45 + "%",
-                        marginInlineStart: ee === u.value ? pe % 3 * e.indent + "px" : void 0
+                        marginInlineStart: ee === u.value ? me % 3 * e.indent + "px" : void 0
                       })
                     }, null, 4)
                   ], 4))), 128))
-                ]))), 128)) : z.value.length ? (i(!0), d(Z, { key: 1 }, se(z.value, (pe, Oe) => {
+                ]))), 128)) : D.value.length ? (i(!0), d(Z, { key: 1 }, ue(D.value, (me, Oe) => {
                   var ee;
                   return i(), d("tr", {
-                    key: pe.node.key,
+                    key: me.node.key,
                     "data-row": Oe,
-                    class: p([pe.node.styleClass, (ee = e.ui) == null ? void 0 : ee.row]),
-                    "data-selected": oe(pe.node) === "on" ? "true" : "false",
-                    "data-depth": pe.depth,
-                    "aria-expanded": pe.hasChildren ? !!f.value[pe.node.key] : void 0,
-                    "aria-selected": e.selectionMode ? oe(pe.node) === "on" : void 0,
+                    class: p([me.node.styleClass, (ee = e.ui) == null ? void 0 : ee.row]),
+                    "data-selected": oe(me.node) === "on" ? "true" : "false",
+                    "data-depth": me.depth,
+                    "aria-expanded": me.hasChildren ? !!f.value[me.node.key] : void 0,
+                    "aria-selected": e.selectionMode ? oe(me.node) === "on" : void 0,
                     tabindex: (e.selectionMode, 0),
-                    onClick: (ye) => ce(pe.node, ye),
-                    onKeydown: (ye) => re(Oe, pe, ye),
-                    onFocus: (ye) => ve.value = Oe
+                    onClick: (ye) => be(me.node, ye),
+                    onKeydown: (ye) => re(Oe, me, ye),
+                    onFocus: (ye) => se.value = Oe
                   }, [
                     Ie.value ? (i(), d("td", fb, [
                       C("span", {
                         class: "apex-cb__box",
-                        "data-on": oe(pe.node) === "on",
-                        "data-partial": oe(pe.node) === "partial",
+                        "data-on": oe(me.node) === "on",
+                        "data-partial": oe(me.node) === "partial",
                         role: "checkbox",
-                        "aria-checked": oe(pe.node) === "on",
-                        onClick: lt((ye) => ce(pe.node), ["stop"])
+                        "aria-checked": oe(me.node) === "on",
+                        onClick: lt((ye) => be(me.node), ["stop"])
                       }, [
-                        oe(pe.node) === "on" ? (i(), ne(U, {
+                        oe(me.node) === "on" ? (i(), ne(U, {
                           key: 0,
                           name: "check",
                           size: 14
-                        })) : oe(pe.node) === "partial" ? (i(), ne(U, {
+                        })) : oe(me.node) === "partial" ? (i(), ne(U, {
                           key: 1,
                           name: "remove",
                           size: 14
                         })) : k("", !0)
                       ], 8, vb)
                     ])) : k("", !0),
-                    (i(!0), d(Z, null, se(s.value, (ye, J) => {
-                      var he, Be;
+                    (i(!0), d(Z, null, ue(s.value, (ye, J) => {
+                      var pe, Be;
                       return i(), d("td", {
                         key: J,
-                        style: ge(Te(ye)),
+                        style: he(Te(ye)),
                         "data-numeric": at(ye)
                       }, [
                         J === u.value ? (i(), d("span", {
                           key: 0,
-                          class: p(["apex-tt__cell", (he = e.ui) == null ? void 0 : he.cell]),
-                          style: ge({ paddingInlineStart: pe.depth * e.indent + "px" })
+                          class: p(["apex-tt__cell", (pe = e.ui) == null ? void 0 : pe.cell]),
+                          style: he({ paddingInlineStart: me.depth * e.indent + "px" })
                         }, [
-                          pe.hasChildren ? (i(), d("button", {
+                          me.hasChildren ? (i(), d("button", {
                             key: 0,
                             type: "button",
                             class: p(["apex-tr__toggle", (Be = e.ui) == null ? void 0 : Be.toggle]),
-                            "aria-label": f.value[pe.node.key] ? "Collapse" : "Expand",
-                            onClick: lt((Pe) => m(pe.node), ["stop"])
+                            "aria-label": f.value[me.node.key] ? "Collapse" : "Expand",
+                            onClick: lt((Pe) => m(me.node), ["stop"])
                           }, [
-                            pe.node.loading ? (i(), ne(U, {
+                            me.node.loading ? (i(), ne(U, {
                               key: 0,
                               name: "progress_activity",
                               spin: "",
                               size: 17
                             })) : (i(), ne(U, {
                               key: 1,
-                              name: f.value[pe.node.key] ? "keyboard_arrow_down" : "chevron_right",
+                              name: f.value[me.node.key] ? "keyboard_arrow_down" : "chevron_right",
                               size: 18
                             }, null, 8, ["name"]))
                           ], 10, pb)) : (i(), d("span", hb)),
-                          pe.node.icon ? (i(), ne(U, {
+                          me.node.icon ? (i(), ne(U, {
                             key: 2,
-                            name: pe.node.icon,
+                            name: me.node.icon,
                             class: "apex-tr__icon",
                             size: 18
                           }, null, 8, ["name"])) : k("", !0),
-                          ue(Ae.$slots, `cell:${ye.field}`, {
-                            node: pe.node,
+                          de(Ae.$slots, `cell:${ye.field}`, {
+                            node: me.node,
                             column: ye,
-                            value: ae(Sa)(ae(Nn)(pe.node), ye),
+                            value: ae(Sa)(ae(Nn)(me.node), ye),
                             index: Oe
                           }, () => {
                             var Pe;
                             return [
                               C("span", {
                                 class: p(["apex-tt__label", (Pe = e.ui) == null ? void 0 : Pe.label])
-                              }, I(qe(pe.node, ye) || pe.node.label), 3)
+                              }, I(qe(me.node, ye) || me.node.label), 3)
                             ];
                           })
-                        ], 6)) : ue(Ae.$slots, `cell:${ye.field}`, {
-                          node: pe.node,
+                        ], 6)) : de(Ae.$slots, `cell:${ye.field}`, {
+                          node: me.node,
                           column: ye,
-                          value: ae(Sa)(ae(Nn)(pe.node), ye),
+                          value: ae(Sa)(ae(Nn)(me.node), ye),
                           index: Oe
                         }, () => [
                           ye.format === "badge" ? (i(), d("span", {
                             key: 0,
                             class: "apex-dt__badge",
-                            "data-tone": Ve(pe.node, ye)
-                          }, I(qe(pe.node, ye)), 9, gb)) : ye.format === "boolean" ? (i(), ne(U, {
+                            "data-tone": Ve(me.node, ye)
+                          }, I(qe(me.node, ye)), 9, gb)) : ye.format === "boolean" ? (i(), ne(U, {
                             key: 1,
-                            name: ae(Sa)(ae(Nn)(pe.node), ye) ? "check_circle" : "remove",
+                            name: ae(Sa)(ae(Nn)(me.node), ye) ? "check_circle" : "remove",
                             size: 18,
-                            style: ge({ color: ae(Sa)(ae(Nn)(pe.node), ye) ? "var(--accent-success)" : "var(--fg-subtle)" })
+                            style: he({ color: ae(Sa)(ae(Nn)(me.node), ye) ? "var(--accent-success)" : "var(--fg-subtle)" })
                           }, null, 8, ["name", "style"])) : (i(), d(Z, { key: 2 }, [
-                            Ye(I(qe(pe.node, ye)), 1)
+                            Ye(I(qe(me.node, ye)), 1)
                           ], 64))
                         ], void 0, 1)
                       ], 12, mb);
@@ -12377,8 +12378,8 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                   class: p(["apex-dt__empty", (Ue = e.ui) == null ? void 0 : Ue.empty])
                 }, [
                   C("td", { colspan: De.value }, [
-                    ue(Ae.$slots, "empty", {}, () => [
-                      de(U, {
+                    de(Ae.$slots, "empty", {}, () => [
+                      ce(U, {
                         name: "folder_open",
                         size: 26
                       }),
@@ -12387,21 +12388,21 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
                   ], 8, yb)
                 ], 2))
               ], 512),
-              Ot.value && z.value.length ? (i(), d("tfoot", bb, [
+              Ot.value && D.value.length ? (i(), d("tfoot", bb, [
                 C("tr", null, [
                   Ie.value ? (i(), d("td", xb)) : k("", !0),
-                  (i(!0), d(Z, null, se(s.value, (pe, Oe) => (i(), d("td", {
+                  (i(!0), d(Z, null, ue(s.value, (me, Oe) => (i(), d("td", {
                     key: Oe,
-                    style: ge(Te(pe)),
-                    "data-numeric": at(pe)
+                    style: he(Te(me)),
+                    "data-numeric": at(me)
                   }, [
-                    ue(Ae.$slots, `footer:${pe.field}`, {
-                      column: pe,
-                      nodes: R.value,
-                      value: pe.aggregate ? ae(Gi)(R.value, pe, pe.aggregate) : null
+                    de(Ae.$slots, `footer:${me.field}`, {
+                      column: me,
+                      nodes: N.value,
+                      value: me.aggregate ? ae(Gi)(N.value, me, me.aggregate) : null
                     }, () => [
-                      Oe === 0 && !pe.aggregate ? (i(), d("span", wb, "Total")) : pe.aggregate ? (i(), d(Z, { key: 1 }, [
-                        Ye(I(ae(bo)(ae(Gi)(R.value, pe, pe.aggregate), pe)), 1)
+                      Oe === 0 && !me.aggregate ? (i(), d("span", wb, "Total")) : me.aggregate ? (i(), d(Z, { key: 1 }, [
+                        Ye(I(ae(bo)(ae(Gi)(N.value, me, me.aggregate), me)), 1)
                       ], 64)) : k("", !0)
                     ])
                   ], 12, kb))), 128))
@@ -12413,8 +12414,8 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
             key: 0,
             class: p(["apex-dt__overlay", (Tt = e.ui) == null ? void 0 : Tt.overlay])
           }, [
-            ue(Ae.$slots, "loading", {}, () => [
-              de(U, {
+            de(Ae.$slots, "loading", {}, () => [
+              ce(U, {
                 name: "progress_activity",
                 spin: "",
                 size: 30
@@ -12425,13 +12426,13 @@ const Hy = ["data-bordered", "data-loading"], Wy = ["data-on", "data-partial", "
         e.paginator ? (i(), ne(zo, {
           key: 1,
           first: T.value,
-          rows: E.value,
+          rows: z.value,
           "total-records": W.value,
           "rows-per-page-options": e.rowsPerPageOptions,
           disabled: e.loading,
           onPage: q
         }, null, 8, ["first", "rows", "total-records", "rows-per-page-options", "disabled"])) : k("", !0),
-        ue(Ae.$slots, "footer")
+        de(Ae.$slots, "footer")
       ], 14, Xy);
     };
   }
@@ -12857,7 +12858,7 @@ async function Cd(e, n, a, t, o) {
   o() && (t(), await It(), o() && (u.cancel(), e.style.overflow = ""));
 }
 function $d(e, n) {
-  const a = _(!1);
+  const a = P(!1);
   let t = 0;
   return Ke(e, (o) => {
     const l = n.value;
@@ -12920,7 +12921,7 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
   },
   emits: ["update:collapsed", "toggle"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(!1), l = b(() => a.collapsed !== void 0 ? a.collapsed : o.value), r = _(null), { animating: s } = $d(l, r);
+    const a = e, t = n, o = P(!1), l = b(() => a.collapsed !== void 0 ? a.collapsed : o.value), r = P(null), { animating: s } = $d(l, r);
     function u() {
       if (!a.toggleable || a.disabled) return;
       const f = !l.value;
@@ -12934,7 +12935,7 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
       var m, h, g, x;
       return i(), d("fieldset", {
         class: p(["apex-fs", (m = e.ui) == null ? void 0 : m.root]),
-        style: ge(c.value),
+        style: he(c.value),
         "data-size": e.size,
         "data-align": e.legendAlign,
         "data-bordered": e.bordered ? "true" : "false",
@@ -12958,8 +12959,8 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
                   key: 0,
                   class: p(["apex-fs__toggle", (w = e.ui) == null ? void 0 : w.toggle])
                 }, [
-                  ue(f.$slots, "toggleicon", { collapsed: l.value }, () => [
-                    de(U, {
+                  de(f.$slots, "toggleicon", { collapsed: l.value }, () => [
+                    ce(U, {
                       name: l.value ? e.expandIcon : e.collapseIcon,
                       size: 17
                     }, null, 8, ["name"])
@@ -12971,7 +12972,7 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
                   class: p(["apex-fs__icon", (M = e.ui) == null ? void 0 : M.icon]),
                   size: 17
                 }, null, 8, ["name", "class"])) : k("", !0),
-                ue(f.$slots, "legend", {}, () => [
+                de(f.$slots, "legend", {}, () => [
                   Ye(I(e.legend), 1)
                 ])
               ];
@@ -12985,7 +12986,7 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
           class: p(["apex-fs__body", (x = e.ui) == null ? void 0 : x.body]),
           hidden: l.value && !ae(s)
         }, [
-          ue(f.$slots, "default")
+          de(f.$slots, "default")
         ], 10, Hb)
       ], 14, Vb);
     };
@@ -13033,7 +13034,7 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
       var h, g, x, w, M, B, y;
       return i(), d("div", {
         class: p(["apex-pb", (h = e.ui) == null ? void 0 : h.root]),
-        style: ge(r.value),
+        style: he(r.value),
         "data-tone": l.value,
         "data-value-pos": e.showValue ? e.valuePosition : void 0,
         "data-striped": e.striped ? "true" : "false",
@@ -13044,7 +13045,7 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
           key: 0,
           class: p(["apex-pb__label", (g = e.ui) == null ? void 0 : g.label])
         }, [
-          ue(v.$slots, "label", {
+          de(v.$slots, "label", {
             value: e.value,
             percent: o.value,
             formatted: s.value,
@@ -13068,13 +13069,13 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
             C("div", {
               class: p(["apex-pb__fill", (M = e.ui) == null ? void 0 : M.fill]),
               "data-indeterminate": a.value ? "true" : "false",
-              style: ge(a.value ? void 0 : { inlineSize: o.value + "%" })
+              style: he(a.value ? void 0 : { inlineSize: o.value + "%" })
             }, [
               c.value ? (i(), d("span", {
                 key: 0,
                 class: p(["apex-pb__inside", (B = e.ui) == null ? void 0 : B.inside])
               }, [
-                ue(v.$slots, "value", {
+                de(v.$slots, "value", {
                   value: e.value,
                   percent: o.value,
                   formatted: s.value
@@ -13088,7 +13089,7 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
             key: 0,
             class: p(["apex-pb__readout", (y = e.ui) == null ? void 0 : y.readout])
           }, [
-            ue(v.$slots, "value", {
+            de(v.$slots, "value", {
               value: e.value,
               percent: o.value,
               formatted: s.value
@@ -13160,32 +13161,32 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
   },
   emits: ["update:modelValue", "select", "remove", "clear", "before-upload", "progress", "upload", "error", "uploader"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(null), r = _([]), s = _([]), u = _([]), c = _(!1), f = _(0), v = ["B", "KB", "MB", "GB"];
-    function m(P) {
-      let H = P, Q = 0;
-      for (; H >= 1024 && Q < v.length - 1; )
-        H /= 1024, Q += 1;
-      return (Q === 0 ? H : H.toFixed(H < 10 ? 1 : 0)) + " " + v[Q];
+    const t = e, o = a, l = P(null), r = P([]), s = P([]), u = P([]), c = P(!1), f = P(0), v = ["B", "KB", "MB", "GB"];
+    function m(_) {
+      let R = _, Q = 0;
+      for (; R >= 1024 && Q < v.length - 1; )
+        R /= 1024, Q += 1;
+      return (Q === 0 ? R : R.toFixed(R < 10 ? 1 : 0)) + " " + v[Q];
     }
-    const h = b(() => t.hint ?? (t.maxFileSize ? `Up to ${m(t.maxFileSize)} each` : "")), g = (P) => P.type.startsWith("image/");
-    function x(P) {
-      return t.accept ? t.accept.split(",").map((H) => H.trim().toLowerCase()).some((H) => H ? H.startsWith(".") ? P.name.toLowerCase().endsWith(H) : H.endsWith("/*") ? P.type.toLowerCase().startsWith(H.slice(0, -1)) : P.type.toLowerCase() === H : !1) : !0;
+    const h = b(() => t.hint ?? (t.maxFileSize ? `Up to ${m(t.maxFileSize)} each` : "")), g = (_) => _.type.startsWith("image/");
+    function x(_) {
+      return t.accept ? t.accept.split(",").map((R) => R.trim().toLowerCase()).some((R) => R ? R.startsWith(".") ? _.name.toLowerCase().endsWith(R) : R.endsWith("/*") ? _.type.toLowerCase().startsWith(R.slice(0, -1)) : _.type.toLowerCase() === R : !1) : !0;
     }
-    const w = (P, H) => P.replace(/\{(\w+)\}/g, (Q, G) => H[G] ?? "");
-    function M(P) {
-      const H = [...P], Q = [], G = [];
-      let oe = r.value.reduce((ce, xe) => ce + xe.file.size, 0);
-      H.forEach((ce) => {
-        if (!x(ce)) {
-          Q.push(w(t.invalidTypeMessage, { name: ce.name }));
+    const w = (_, R) => _.replace(/\{(\w+)\}/g, (Q, G) => R[G] ?? "");
+    function M(_) {
+      const R = [..._], Q = [], G = [];
+      let oe = r.value.reduce((be, xe) => be + xe.file.size, 0);
+      R.forEach((be) => {
+        if (!x(be)) {
+          Q.push(w(t.invalidTypeMessage, { name: be.name }));
           return;
         }
-        if (t.maxFileSize && ce.size > t.maxFileSize) {
-          Q.push(w(t.invalidSizeMessage, { name: ce.name, limit: m(t.maxFileSize) }));
+        if (t.maxFileSize && be.size > t.maxFileSize) {
+          Q.push(w(t.invalidSizeMessage, { name: be.name, limit: m(t.maxFileSize) }));
           return;
         }
-        if (t.maxTotalSize && oe + ce.size > t.maxTotalSize) {
-          Q.push(w(t.invalidSizeMessage, { name: ce.name, limit: m(t.maxTotalSize) }));
+        if (t.maxTotalSize && oe + be.size > t.maxTotalSize) {
+          Q.push(w(t.invalidSizeMessage, { name: be.name, limit: m(t.maxTotalSize) }));
           return;
         }
         const xe = t.multiple ? r.value.length + G.length : 0;
@@ -13193,101 +13194,101 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
           Q.push(w(t.invalidLimitMessage, { max: String(t.maxFiles) }));
           return;
         }
-        oe += ce.size, G.push({
-          file: ce,
-          preview: g(ce) ? URL.createObjectURL(ce) : void 0,
+        oe += be.size, G.push({
+          file: be,
+          preview: g(be) ? URL.createObjectURL(be) : void 0,
           progress: 0,
           status: "pending"
         });
-      }), u.value = [...new Set(Q)], Q.length && o("error", { message: Q[0] }), G.length && (t.multiple ? r.value = r.value.concat(G) : (B(r.value), r.value = G.slice(0, 1)), y(), o("select", { files: r.value.map((ce) => ce.file) }), t.auto && E());
+      }), u.value = [...new Set(Q)], Q.length && o("error", { message: Q[0] }), G.length && (t.multiple ? r.value = r.value.concat(G) : (B(r.value), r.value = G.slice(0, 1)), y(), o("select", { files: r.value.map((be) => be.file) }), t.auto && z());
     }
-    function B(P) {
-      P.forEach((H) => {
-        H.preview && URL.revokeObjectURL(H.preview);
+    function B(_) {
+      _.forEach((R) => {
+        R.preview && URL.revokeObjectURL(R.preview);
       });
     }
-    const y = () => o("update:modelValue", r.value.map((P) => P.file));
-    function S(P) {
+    const y = () => o("update:modelValue", r.value.map((_) => _.file));
+    function S(_) {
       var Q;
-      const H = P.target;
-      (Q = H.files) != null && Q.length && M(H.files), H.value = "";
+      const R = _.target;
+      (Q = R.files) != null && Q.length && M(R.files), R.value = "";
     }
     function $() {
-      var P;
-      t.disabled || (P = l.value) == null || P.click();
+      var _;
+      t.disabled || (_ = l.value) == null || _.click();
     }
-    function A(P) {
-      const [H] = r.value.splice(P, 1);
-      H != null && H.preview && URL.revokeObjectURL(H.preview), y(), o("remove", { file: H == null ? void 0 : H.file, files: r.value.map((Q) => Q.file) });
+    function A(_) {
+      const [R] = r.value.splice(_, 1);
+      R != null && R.preview && URL.revokeObjectURL(R.preview), y(), o("remove", { file: R == null ? void 0 : R.file, files: r.value.map((Q) => Q.file) });
     }
-    function D(P) {
-      const [H] = s.value.splice(P, 1);
-      H != null && H.preview && URL.revokeObjectURL(H.preview);
+    function E(_) {
+      const [R] = s.value.splice(_, 1);
+      R != null && R.preview && URL.revokeObjectURL(R.preview);
     }
-    function R() {
+    function N() {
       B(r.value), r.value = [], u.value = [], f.value = 0, y(), o("clear");
     }
-    function T(P) {
-      f.value = P, r.value.forEach((H) => {
-        H.progress = P;
+    function T(_) {
+      f.value = _, r.value.forEach((R) => {
+        R.progress = _;
       });
     }
-    function E() {
+    function z() {
       if (!r.value.length) return;
-      const P = r.value.map((G) => G.file);
+      const _ = r.value.map((G) => G.file);
       if (t.customUpload) {
         r.value.forEach((G) => {
           G.status = "uploading";
-        }), o("uploader", { files: P, clear: R, setProgress: T });
+        }), o("uploader", { files: _, clear: N, setProgress: T });
         return;
       }
       if (!t.url) {
         r.value.forEach((G) => {
           G.status = "complete", G.progress = 100;
-        }), s.value = s.value.concat(r.value), r.value = [], f.value = 100, y(), o("upload", { files: P });
+        }), s.value = s.value.concat(r.value), r.value = [], f.value = 100, y(), o("upload", { files: _ });
         return;
       }
-      const H = new XMLHttpRequest(), Q = new FormData();
-      P.forEach((G) => Q.append(t.name + (t.multiple ? "[]" : ""), G, G.name)), r.value.forEach((G) => {
+      const R = new XMLHttpRequest(), Q = new FormData();
+      _.forEach((G) => Q.append(t.name + (t.multiple ? "[]" : ""), G, G.name)), r.value.forEach((G) => {
         G.status = "uploading", G.progress = 0;
-      }), o("before-upload", { formData: Q, xhr: H }), H.upload.addEventListener("progress", (G) => {
+      }), o("before-upload", { formData: Q, xhr: R }), R.upload.addEventListener("progress", (G) => {
         if (!G.lengthComputable) return;
         const oe = Math.round(G.loaded * 100 / G.total);
         T(oe), o("progress", { progress: oe });
-      }), H.addEventListener("load", () => {
-        if (H.status >= 200 && H.status < 300)
+      }), R.addEventListener("load", () => {
+        if (R.status >= 200 && R.status < 300)
           r.value.forEach((G) => {
             G.status = "complete", G.progress = 100;
-          }), s.value = s.value.concat(r.value), r.value = [], y(), o("upload", { files: P, response: H.response });
+          }), s.value = s.value.concat(r.value), r.value = [], y(), o("upload", { files: _, response: R.response });
         else {
           r.value.forEach((oe) => {
             oe.status = "error";
           });
-          const G = "Upload failed (" + H.status + ")";
-          u.value = [G], o("error", { files: P, message: G, xhr: H });
+          const G = "Upload failed (" + R.status + ")";
+          u.value = [G], o("error", { files: _, message: G, xhr: R });
         }
-      }), H.addEventListener("error", () => {
+      }), R.addEventListener("error", () => {
         r.value.forEach((oe) => {
           oe.status = "error";
         });
         const G = "Upload failed";
-        u.value = [G], o("error", { files: P, message: G, xhr: H });
-      }), H.open(t.method, t.url, !0), H.withCredentials = !!t.withCredentials, Object.entries(t.headers || {}).forEach(([G, oe]) => H.setRequestHeader(G, oe)), H.send(Q);
+        u.value = [G], o("error", { files: _, message: G, xhr: R });
+      }), R.open(t.method, t.url, !0), R.withCredentials = !!t.withCredentials, Object.entries(t.headers || {}).forEach(([G, oe]) => R.setRequestHeader(G, oe)), R.send(Q);
     }
-    function W(P) {
+    function W(_) {
       var Q;
       if (c.value = !1, t.disabled) return;
-      const H = (Q = P.dataTransfer) == null ? void 0 : Q.files;
-      H != null && H.length && M(H);
+      const R = (Q = _.dataTransfer) == null ? void 0 : Q.files;
+      R != null && R.length && M(R);
     }
-    function F(P) {
-      t.disabled || (P.preventDefault(), c.value = !0);
+    function V(_) {
+      t.disabled || (_.preventDefault(), c.value = !0);
     }
-    Ke(() => t.modelValue, (P) => {
-      !P || P.length === r.value.length && P.every((Q, G) => {
+    Ke(() => t.modelValue, (_) => {
+      !_ || _.length === r.value.length && _.every((Q, G) => {
         var oe;
         return ((oe = r.value[G]) == null ? void 0 : oe.file) === Q;
-      }) || (B(r.value), r.value = P.map((Q) => ({
+      }) || (B(r.value), r.value = _.map((Q) => ({
         file: Q,
         preview: g(Q) ? URL.createObjectURL(Q) : void 0,
         progress: 0,
@@ -13295,28 +13296,28 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
       })));
     });
     const q = b(() => {
-      const P = {};
-      return t.width && (P["--fu-w"] = t.width), t.background && (P["--fu-bg"] = t.background), t.borderColor && (P["--fu-border"] = t.borderColor), t.radius && (P["--fu-radius"] = t.radius), P["--fu-thumb"] = t.previewSize + "px", P;
-    }), z = b(() => ({
+      const _ = {};
+      return t.width && (_["--fu-w"] = t.width), t.background && (_["--fu-bg"] = t.background), t.borderColor && (_["--fu-border"] = t.borderColor), t.radius && (_["--fu-radius"] = t.radius), _["--fu-thumb"] = t.previewSize + "px", _;
+    }), D = b(() => ({
       files: r.value,
       uploadedFiles: s.value,
       chooseCallback: $,
-      uploadCallback: E,
-      clearCallback: R,
+      uploadCallback: z,
+      clearCallback: N,
       removeFileCallback: A,
-      removeUploadedFileCallback: D,
+      removeUploadedFileCallback: E,
       progress: f.value,
       messages: u.value,
       formatSize: m
     }));
-    return n({ choose: $, upload: E, clear: R, removeFile: A, files: r, uploadedFiles: s, formatSize: m }), (P, H) => (i(), d("div", {
+    return n({ choose: $, upload: z, clear: N, removeFile: A, files: r, uploadedFiles: s, formatSize: m }), (_, R) => (i(), d("div", {
       class: "apex-fu",
-      style: ge(q.value),
+      style: he(q.value),
       "data-mode": e.mode,
       "data-disabled": e.disabled ? "true" : "false",
       "data-drag": c.value ? "true" : "false",
-      onDragover: F,
-      onDragleave: H[1] || (H[1] = (Q) => c.value = !1),
+      onDragover: V,
+      onDragleave: R[1] || (R[1] = (Q) => c.value = !1),
       onDrop: lt(W, ["prevent"])
     }, [
       C("input", {
@@ -13331,14 +13332,14 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
         onChange: S
       }, null, 40, Ub),
       e.mode === "basic" ? (i(), d("div", Yb, [
-        de(Qt, {
+        ce(Qt, {
           icon: r.value.length ? e.uploadIcon : e.chooseIcon,
           disabled: e.disabled,
           severity: r.value.length && !e.auto ? e.uploadSeverity : e.chooseSeverity,
           variant: r.value.length && !e.auto ? e.uploadVariant : e.chooseVariant,
           size: e.buttonSize,
           rounded: e.buttonsRounded,
-          onClick: H[0] || (H[0] = (Q) => r.value.length && !e.auto ? E() : $())
+          onClick: R[0] || (R[0] = (Q) => r.value.length && !e.auto ? z() : $())
         }, {
           default: tt(() => [
             Ye(I(r.value.length && !e.auto ? e.uploadLabel : e.chooseLabel), 1)
@@ -13350,9 +13351,9 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
           C("em", null, I(m(r.value[0].file.size)), 1)
         ])) : h.value ? (i(), d("span", Xb, I(h.value), 1)) : k("", !0)
       ])) : (i(), d(Z, { key: 1 }, [
-        ue(P.$slots, "header", ul(dl(z.value)), () => [
+        de(_.$slots, "header", ul(dl(D.value)), () => [
           e.showButtons ? (i(), d("div", Zb, [
-            de(Qt, {
+            ce(Qt, {
               icon: e.chooseIcon,
               severity: e.chooseSeverity,
               variant: e.chooseVariant,
@@ -13366,28 +13367,28 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
               ]),
               _: 1
             }, 8, ["icon", "severity", "variant", "size", "rounded", "disabled"]),
-            de(Qt, {
+            ce(Qt, {
               icon: e.uploadIcon,
               severity: e.uploadSeverity,
               variant: e.uploadVariant,
               size: e.buttonSize,
               rounded: e.buttonsRounded,
               disabled: e.disabled || !r.value.length,
-              onClick: E
+              onClick: z
             }, {
               default: tt(() => [
                 Ye(I(e.uploadLabel), 1)
               ]),
               _: 1
             }, 8, ["icon", "severity", "variant", "size", "rounded", "disabled"]),
-            de(Qt, {
+            ce(Qt, {
               icon: e.cancelIcon,
               severity: e.cancelSeverity,
               variant: e.cancelVariant,
               size: e.buttonSize,
               rounded: e.buttonsRounded,
               disabled: e.disabled || !r.value.length,
-              onClick: R
+              onClick: N
             }, {
               default: tt(() => [
                 Ye(I(e.cancelLabel), 1)
@@ -13401,28 +13402,28 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
           value: f.value,
           class: "apex-fu__progress"
         }, null, 8, ["value"])) : k("", !0),
-        (i(!0), d(Z, null, se(u.value, (Q, G) => (i(), d("p", {
+        (i(!0), d(Z, null, ue(u.value, (Q, G) => (i(), d("p", {
           key: G,
           class: "apex-fu__error"
         }, [
-          de(U, {
+          ce(U, {
             name: "error",
             size: 16
           }),
           Ye(I(Q), 1)
         ]))), 128)),
-        ue(P.$slots, "content", ul(dl(z.value)), () => [
+        de(_.$slots, "content", ul(dl(D.value)), () => [
           r.value.length || s.value.length ? (i(), d("div", {
             key: 0,
             class: "apex-fu__list",
             "data-layout": e.layout
           }, [
-            (i(!0), d(Z, null, se(r.value, (Q, G) => (i(), d("div", {
+            (i(!0), d(Z, null, ue(r.value, (Q, G) => (i(), d("div", {
               key: Q.file.name + G,
               class: "apex-fu__file",
               "data-status": Q.status
             }, [
-              ue(P.$slots, "file", {
+              de(_.$slots, "file", {
                 file: Q,
                 index: G,
                 removeFileCallback: A,
@@ -13458,14 +13459,14 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
                   "aria-label": "Remove",
                   onClick: (oe) => A(G)
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: "close",
                     size: 17
                   })
                 ], 8, lx)
               ])
             ], 8, Qb))), 128)),
-            (i(!0), d(Z, null, se(s.value, (Q, G) => (i(), d("div", {
+            (i(!0), d(Z, null, ue(s.value, (Q, G) => (i(), d("div", {
               key: "up" + G,
               class: "apex-fu__file",
               "data-status": "complete"
@@ -13485,7 +13486,7 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
                 C("strong", null, I(Q.file.name), 1),
                 C("em", null, I(m(Q.file.size)), 1)
               ]),
-              H[2] || (H[2] = C("span", {
+              R[2] || (R[2] = C("span", {
                 class: "apex-fu__status",
                 "data-status": "complete"
               }, "Complete", -1)),
@@ -13493,9 +13494,9 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
                 type: "button",
                 class: "apex-fu__x",
                 "aria-label": "Remove",
-                onClick: (oe) => D(G)
+                onClick: (oe) => E(G)
               }, [
-                de(U, {
+                ce(U, {
                   name: "close",
                   size: 17
                 })
@@ -13512,8 +13513,8 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
               oa(lt($, ["prevent"]), ["space"])
             ]
           }, [
-            ue(P.$slots, "empty", {}, () => [
-              de(U, {
+            de(_.$slots, "empty", {}, () => [
+              ce(U, {
                 name: "cloud_upload",
                 size: 34,
                 class: "apex-fu__dropicon"
@@ -13523,7 +13524,7 @@ const Vb = ["data-size", "data-align", "data-bordered", "data-collapsed", "disab
             ])
           ], 40, ux)) : k("", !0)
         ]),
-        ue(P.$slots, "footer", ul(dl(z.value)))
+        de(_.$slots, "footer", ul(dl(D.value)))
       ], 64))
     ], 44, jb));
   }
@@ -13586,7 +13587,7 @@ const px = ["aria-selected", "data-on", "onPointerenter", "onPointerdown"], Bd =
   },
   emits: ["choose", "close"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(0), r = b(() => {
+    const t = e, o = a, l = P(0), r = b(() => {
       var m;
       return vx(t.items || cx, ((m = t.state) == null ? void 0 : m.query) || "");
     });
@@ -13627,11 +13628,11 @@ const px = ["aria-selected", "data-on", "onPointerenter", "onPointerdown"], Bd =
       return (g = e.state) != null && g.active && r.value.length ? (i(), d("div", {
         key: 0,
         class: p(["apex-edslash", (x = e.ui) == null ? void 0 : x.slash]),
-        style: ge(v.value),
+        style: he(v.value),
         role: "listbox",
         "aria-label": "Insert block"
       }, [
-        (i(!0), d(Z, null, se(s.value, (w) => {
+        (i(!0), d(Z, null, ue(s.value, (w) => {
           var M, B;
           return i(), d("div", {
             key: w.name,
@@ -13641,7 +13642,7 @@ const px = ["aria-selected", "data-on", "onPointerenter", "onPointerdown"], Bd =
               key: 0,
               class: p(["apex-edslash__label", (B = e.ui) == null ? void 0 : B.slashLabel])
             }, I(w.name), 3)) : k("", !0),
-            (i(!0), d(Z, null, se(w.items, (y) => {
+            (i(!0), d(Z, null, ue(w.items, (y) => {
               var S;
               return i(), d("button", {
                 key: y.item.command,
@@ -13653,7 +13654,7 @@ const px = ["aria-selected", "data-on", "onPointerenter", "onPointerdown"], Bd =
                 onPointerenter: ($) => l.value = y.flat,
                 onPointerdown: lt(($) => c(y.item), ["prevent"])
               }, [
-                ue(m.$slots, "item", {
+                de(m.$slots, "item", {
                   item: y.item,
                   selected: y.flat === l.value,
                   group: w.name,
@@ -14703,8 +14704,8 @@ function lk(e) {
       h.doc.nodesBetween(x, w, (S, $) => {
         S.isText && S.marks.forEach((A) => {
           if (A.type !== n) return;
-          const D = A.attrs.attrs, R = String(D && D.style || "");
-          new RegExp(`(^|;)\\s*${v}\\s*:`).test(R) && y.removeMark(Math.max(x, $), Math.min(w, $ + S.nodeSize), A);
+          const E = A.attrs.attrs, N = String(E && E.style || "");
+          new RegExp(`(^|;)\\s*${v}\\s*:`).test(N) && y.removeMark(Math.max(x, $), Math.min(w, $ + S.nodeSize), A);
         });
       }), m && y.addMark(x, w, n.create({ tag: "span", attrs: { style: `${v}: ${m}` } })), g(y);
     }
@@ -14723,9 +14724,9 @@ function lk(e) {
     if (h) {
       const M = m.tr;
       w.forEach(({ pos: B, node: y }) => {
-        const S = { ...y.attrs.attrs || {} }, $ = String(S.style || ""), A = /margin-left\s*:\s*(-?[\d.]+)px/.exec($), D = Math.max(0, (A ? Number(A[1]) : 0) + v * l), R = $.split(";").map((E) => E.trim()).filter((E) => E && !/^margin-left\s*:/.test(E));
-        D > 0 && R.push(`margin-left: ${D}px`);
-        const T = R.join("; ");
+        const S = { ...y.attrs.attrs || {} }, $ = String(S.style || ""), A = /margin-left\s*:\s*(-?[\d.]+)px/.exec($), E = Math.max(0, (A ? Number(A[1]) : 0) + v * l), N = $.split(";").map((z) => z.trim()).filter((z) => z && !/^margin-left\s*:/.test(z));
+        E > 0 && N.push(`margin-left: ${E}px`);
+        const T = N.join("; ");
         T ? S.style = T : delete S.style, M.setNodeMarkup(M.mapping.map(B), void 0, { ...y.attrs, attrs: S });
       }), h(M);
     }
@@ -15618,15 +15619,15 @@ function gs(e, n, a, t) {
   function M(y, S) {
     if (!n.editable) return;
     y.preventDefault(), y.stopPropagation();
-    const $ = r.getBoundingClientRect().width, A = h(), D = hs($, 0, A);
+    const $ = r.getBoundingClientRect().width, A = h(), E = hs($, 0, A);
     m = {
       startX: y.clientX,
       startPx: $,
       columnPx: A,
       /* A west handle grows the image as the pointer moves LEFT. */
       dir: S.charAt(1) === "w" ? -1 : 1,
-      startPct: D,
-      pct: D
+      startPct: E,
+      pct: E
     }, window.addEventListener("mousemove", g), window.addEventListener("mouseup", w), window.addEventListener("pointermove", g), window.addEventListener("pointerup", w);
   }
   function B(y) {
@@ -15832,29 +15833,29 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
   },
   emits: ["update:doc", "paste", "upload-error", "anchors-change", "thread-click", "suggestions-change", "assist-request", "assist-error", "source-error", "clipboard-error", "change", "selection-change", "focus", "blur", "ready"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(null), r = _(null), s = _(!1), u = _(null), c = _(!0), f = Nl(null);
+    const t = e, o = a, l = P(null), r = P(null), s = P(!1), u = P(null), c = P(!0), f = Nl(null);
     let v = null, m = null, h = null, g = null, x = {}, w = null, M = null;
     const B = b(() => !t.readonly && !t.disabled);
     function y() {
       return v;
     }
-    const S = b(() => typeof t.paste == "object" ? t.paste : t.paste === !1 ? { plainTextOnly: !0 } : {}), $ = _(null), A = _(null), D = _(null), R = b(() => {
+    const S = b(() => typeof t.paste == "object" ? t.paste : t.paste === !1 ? { plainTextOnly: !0 } : {}), $ = P(null), A = P(null), E = P(null), N = b(() => {
       if (f.value, !v || !(m != null && m.marks.link)) return { href: null, target: null };
-      const { $from: J } = v.state.selection, he = m.marks.link.isInSet(J.marks()) || m.marks.link.isInSet(v.state.storedMarks || []);
-      return he ? { href: he.attrs.href, target: he.attrs.target || null } : { href: null, target: null };
+      const { $from: J } = v.state.selection, pe = m.marks.link.isInSet(J.marks()) || m.marks.link.isInSet(v.state.storedMarks || []);
+      return pe ? { href: pe.attrs.href, target: pe.attrs.target || null } : { href: null, target: null };
     });
     function T() {
       v && (c.value = v.state.doc.textContent.length === 0 && v.state.doc.childCount <= 1);
     }
-    function E() {
+    function z() {
       if (!v) return;
       const J = v.state.doc.toJSON();
       g = J, T(), o("update:doc", J), o("change", { doc: J, text: v.state.doc.textContent });
     }
-    function W(J, he) {
+    function W(J, pe) {
       if (!v || !(m != null && m.nodes.image) || !w) return;
       const Be = t.onUpload, Pe = {}, Re = w.uploadKey;
-      v.dispatch(v.state.tr.setMeta(Re, { add: { id: Pe, pos: he } }));
+      v.dispatch(v.state.tr.setMeta(Re, { add: { id: Pe, pos: pe } }));
       const Je = (Xe, St) => {
         if (!v) return;
         const Rt = Ak(Re, v.state, Pe), Ee = v.state.tr.setMeta(Re, { remove: { id: Pe } });
@@ -15888,81 +15889,81 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       }
       Be({ file: J, resolve: (Xe) => Je(Xe), reject: (Xe) => Je(null, Xe) });
     }
-    function F(J) {
-      const he = J.type.name;
-      return he === "image_inline" ? "image" : he === "table" || he === "image" || he === "embed" ? he : null;
+    function V(J) {
+      const pe = J.type.name;
+      return pe === "image_inline" ? "image" : pe === "table" || pe === "image" || pe === "embed" ? pe : null;
     }
     function q(J) {
-      const he = J;
-      if (!he || typeof he.getBoundingClientRect != "function") return null;
-      const Be = he.getBoundingClientRect();
+      const pe = J;
+      if (!pe || typeof pe.getBoundingClientRect != "function") return null;
+      const Be = pe.getBoundingClientRect();
       return Be.width || Be.height ? Be : null;
     }
-    let z = null;
-    function P() {
+    let D = null;
+    function _() {
       if (!v) return null;
       const J = v.state.selection;
       if (J.node) {
-        const he = F(J.node);
-        if (he) {
+        const pe = V(J.node);
+        if (pe) {
           const Be = v.nodeDOM(J.from), Pe = q(Be);
           if (Pe)
-            return z = Be, { kind: he, rect: Pe };
+            return D = Be, { kind: pe, rect: Pe };
         }
       }
-      for (let he = J.$from.depth; he > 0; he -= 1) {
-        const Be = F(J.$from.node(he));
+      for (let pe = J.$from.depth; pe > 0; pe -= 1) {
+        const Be = V(J.$from.node(pe));
         if (!Be) continue;
-        const Pe = v.nodeDOM(J.$from.before(he)), Re = q(Pe);
+        const Pe = v.nodeDOM(J.$from.before(pe)), Re = q(Pe);
         if (Re)
-          return z = Pe, { kind: Be, rect: Re };
+          return D = Pe, { kind: Be, rect: Re };
       }
-      return z = null, null;
+      return D = null, null;
     }
-    function H() {
-      return q(z);
+    function R() {
+      return q(D);
     }
     function Q() {
       return q(r.value);
     }
-    function G(J, he) {
-      return J !== "text-align" ? !1 : Oe(`table_align_${he || "left"}`);
+    function G(J, pe) {
+      return J !== "text-align" ? !1 : Oe(`table_align_${pe || "left"}`);
     }
-    function oe(J, he) {
+    function oe(J, pe) {
       if (!v || !m) return !1;
-      const Be = Ci(m, Math.max(1, J || 1), Math.max(1, he || 1), !0);
+      const Be = Ci(m, Math.max(1, J || 1), Math.max(1, pe || 1), !0);
       return Be ? (v.dispatch(v.state.tr.replaceSelectionWith(Be).scrollIntoView()), v.focus(), !0) : !1;
     }
-    function ce(J) {
-      return (he, Be) => he.selection.empty || typeof document.execCommand != "function" ? !1 : Be ? (v == null || v.focus(), document.execCommand(J)) : !0;
+    function be(J) {
+      return (pe, Be) => pe.selection.empty || typeof document.execCommand != "function" ? !1 : Be ? (v == null || v.focus(), document.execCommand(J)) : !0;
     }
     async function xe() {
       const J = navigator.clipboard;
       if (!v || !J) return !1;
       try {
-        const he = new DataTransfer();
+        const pe = new DataTransfer();
         if (J.read)
           for (const Be of await J.read())
             for (const Pe of Be.types)
-              Pe !== "text/html" && Pe !== "text/plain" || he.setData(Pe, await (await Be.getType(Pe)).text());
+              Pe !== "text/html" && Pe !== "text/plain" || pe.setData(Pe, await (await Be.getType(Pe)).text());
         else
-          he.setData("text/plain", await J.readText());
-        return he.types.length ? (v.focus(), v.dom.dispatchEvent(new ClipboardEvent("paste", {
-          clipboardData: he,
+          pe.setData("text/plain", await J.readText());
+        return pe.types.length ? (v.focus(), v.dom.dispatchEvent(new ClipboardEvent("paste", {
+          clipboardData: pe,
           bubbles: !0,
           cancelable: !0
         })), !0) : !1;
-      } catch (he) {
-        return o("clipboard-error", { action: "paste", reason: he }), !1;
+      } catch (pe) {
+        return o("clipboard-error", { action: "paste", reason: pe }), !1;
       }
     }
-    function ve(J) {
+    function se(J) {
       return m != null && m.marks.link ? Oe(ar(m.marks.link, J)) : !1;
     }
-    function be() {
+    function ge() {
       return m != null && m.marks.link ? Oe(ai(m.marks.link)) : !1;
     }
-    const j = _([]);
+    const j = P([]);
     function K() {
       !t.comments || !v || window.setTimeout(() => {
         if (!v) return;
@@ -15970,10 +15971,10 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         j.value = J, o("anchors-change", J);
       }, 0);
     }
-    const re = _([]), Se = _(!1), Te = _(""), qe = _("");
+    const re = P([]), Se = P(!1), Te = P(""), qe = P("");
     function Ve(J) {
       if (!v || !m) return !1;
-      const he = Ax(J, m, (Pe) => cs(Pe, { keepEmptyParagraphs: !0 })), Be = v.state.tr.replaceWith(0, v.state.doc.content.size, he.content);
+      const pe = Ax(J, m, (Pe) => cs(Pe, { keepEmptyParagraphs: !0 })), Be = v.state.tr.replaceWith(0, v.state.doc.content.size, pe.content);
       return Be.setMeta("addToHistory", !1), Be.setMeta("apexSuggestionApply", !0), Be.setMeta("apexLoad", !0), v.dispatch(Be), !0;
     }
     function at() {
@@ -15987,9 +15988,9 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       }
       return !0;
     }
-    const Ot = _(!1);
+    const Ot = P(!1);
     let Ie = 0;
-    function De(J, he) {
+    function De(J, pe) {
       var Rt;
       if (!t.assist || !v || !m) return !1;
       const Be = Nx(v.state.doc, v.state.selection);
@@ -16016,7 +16017,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         text: Be.text,
         doc: v.state.doc.toJSON(),
         range: Be.range,
-        options: he || {},
+        options: pe || {},
         resolve: Xe,
         reject: (Ee) => {
           Re || (Re = !0, Je(), o("assist-error", { action: J, reason: Ee }));
@@ -16029,11 +16030,11 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       const J = Dd(v.state.doc);
       re.value = J, o("suggestions-change", J);
     }
-    const Ce = _(null), ze = _(null), ut = _(null);
+    const Ce = P(null), ze = P(null), ut = P(null);
     function gt() {
       var Be, Pe;
       if (!v || !m) return;
-      Ce.value = P(), ze.value = Pd(v.state);
+      Ce.value = _(), ze.value = Pd(v.state);
       const J = v.state.selection.node;
       if ((J == null ? void 0 : J.type.name) === "image" || (J == null ? void 0 : J.type.name) === "image_inline") {
         const Re = (Pe = (Be = v.nodeDOM(v.state.selection.from)) == null ? void 0 : Be.querySelector) == null ? void 0 : Pe.call(Be, "img"), Je = Re == null ? void 0 : Re.getBoundingClientRect();
@@ -16048,8 +16049,8 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         };
       } else
         ut.value = null;
-      const he = Ld(v.state, m);
-      he.inTable = kk(v.state, m), f.value = he, o("selection-change", he);
+      const pe = Ld(v.state, m);
+      pe.inTable = kk(v.state, m), f.value = pe, o("selection-change", pe);
     }
     function Ct(J) {
       if (!h || !m) return null;
@@ -16105,11 +16106,11 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         },
         isOpen: () => {
           var Pe;
-          return !!$.value && !!((Pe = D.value) != null && Pe.hasItems());
+          return !!$.value && !!((Pe = E.value) != null && Pe.hasItems());
         },
         onKey: (Pe) => {
           var Re;
-          return !!((Re = D.value) != null && Re.handleKey(Pe));
+          return !!((Re = E.value) != null && Re.handleKey(Pe));
         }
       })), t.inputRules !== !1 && J.unshift(Od(
         m,
@@ -16122,11 +16123,11 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         /* undo and redo are registry commands, not just keybindings: the toolbar
            names them and run() looks them up here. */
         history: h.history
-      }), x.cut = ce("cut"), x.copy = ce("copy"), x.paste = ((Pe, Re) => navigator.clipboard ? (Re && xe(), !0) : !1), t.tables && (Object.assign(x, Fd(m, { tables: h.tables, state: h.state })), pe = { ...pe, ...bk(m) }), t.media && (Object.assign(x, zk(m, { state: h.state })), pe = { ...pe, ...Dk(m) }, x.insert_image = ((Pe, Re) => {
+      }), x.cut = be("cut"), x.copy = be("copy"), x.paste = ((Pe, Re) => navigator.clipboard ? (Re && xe(), !0) : !1), t.tables && (Object.assign(x, Fd(m, { tables: h.tables, state: h.state })), me = { ...me, ...bk(m) }), t.media && (Object.assign(x, zk(m, { state: h.state })), me = { ...me, ...Dk(m) }, x.insert_image = ((Pe, Re) => {
         var Je;
         return m != null && m.nodes.image ? (Re && ((Je = l.value) == null || Je.click()), !0) : !1;
       }));
-      const he = h, Be = h.state.EditorState.create({ doc: Ct(t.doc) || void 0, plugins: J });
+      const pe = h, Be = h.state.EditorState.create({ doc: Ct(t.doc) || void 0, plugins: J });
       v = new h.view.EditorView(r.value, {
         state: Be,
         editable: () => B.value,
@@ -16139,7 +16140,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             Pe,
             Re,
             Je,
-            { state: he.state }
+            { state: pe.state }
           ),
           /* The same view: an inline picture has the same grips, the same
              drag and the same sizing - only its element differs. */
@@ -16147,7 +16148,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             Pe,
             Re,
             Je,
-            { state: he.state }
+            { state: pe.state }
           )
         } : {},
         attributes: {
@@ -16165,7 +16166,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             const Je = $x(v.state, Pe, m, t.author || { id: "you" });
             Je && (Re = Je);
           }
-          v.updateState(v.state.apply(Re)), Re.docChanged && !Re.getMeta("apexLoad") ? E() : Re.docChanged && T(), gt(), Ae(), K();
+          v.updateState(v.state.apply(Re)), Re.docChanged && !Re.getMeta("apexLoad") ? z() : Re.docChanged && T(), gt(), Ae(), K();
         },
         /**
          * Paste.
@@ -16189,13 +16190,13 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           if (t.media && m.nodes.image) {
             const Dt = Array.from(((Pt = Re.clipboardData) == null ? void 0 : Pt.files) || []).filter(Ir);
             if (Dt.length)
-              return Dt.forEach((me, Le) => W(me, v.state.selection.from + Le)), o("paste", { kind: "file", length: Dt.length }), !0;
+              return Dt.forEach((ve, Le) => W(ve, v.state.selection.from + Le)), o("paste", { kind: "file", length: Dt.length }), !0;
           }
           if (t.media && t.embedOnPaste !== !1 && m.nodes.embed && v.state.selection.empty) {
             const Dt = $k(Xe.trim());
             if (Dt) {
-              const me = m.nodes.embed.create(Dt);
-              return v.dispatch(v.state.tr.replaceSelectionWith(me).scrollIntoView()), o("paste", { kind: "embed", length: Xe.length }), !0;
+              const ve = m.nodes.embed.create(Dt);
+              return v.dispatch(v.state.tr.replaceSelectionWith(ve).scrollIntoView()), o("paste", { kind: "embed", length: Xe.length }), !0;
             }
           }
           if (S.value.linkOnPaste !== !1 && !v.state.selection.empty) {
@@ -16205,8 +16206,8 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           }
           if (S.value.parseMarkdown !== !1 && !St && mk(Xe))
             try {
-              const Dt = h.model.Node.fromJSON(m, pk(Xe)), me = v.state.tr.replaceSelectionWith(Dt, !1);
-              return v.dispatch(me.scrollIntoView()), o("paste", { kind: "markdown", length: Xe.length }), !0;
+              const Dt = h.model.Node.fromJSON(m, pk(Xe)), ve = v.state.tr.replaceSelectionWith(Dt, !1);
+              return v.dispatch(ve.scrollIntoView()), o("paste", { kind: "markdown", length: Xe.length }), !0;
             } catch {
             }
           return o("paste", { kind: St ? "html" : "text", length: (St || Xe).length }), !1;
@@ -16259,9 +16260,9 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     }
     Ke(() => t.doc, (J) => {
       if (!v || !h || hx(J, g)) return;
-      const he = Ct(J);
-      if (!he) return;
-      const Be = v.state.tr.replaceWith(0, v.state.doc.content.size, he.content);
+      const pe = Ct(J);
+      if (!pe) return;
+      const Be = v.state.tr.replaceWith(0, v.state.doc.content.size, pe.content);
       Be.setMeta("addToHistory", !1), v.updateState(v.state.apply(Be)), c.value = v.state.doc.textContent.length === 0;
     }, { deep: !0 }), Ke(B, () => v == null ? void 0 : v.updateState(v.state)), Ke(() => [t.activeThread, t.resolvedThreads], () => {
       v && v.updateState(v.state);
@@ -16269,7 +16270,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       M == null || M.disconnect(), M = null, v == null || v.destroy(), v = null;
     });
     const Ze = b(() => {
-      const J = (he) => he === void 0 ? void 0 : typeof he == "number" ? `${he}px` : he;
+      const J = (pe) => pe === void 0 ? void 0 : typeof pe == "number" ? `${pe}px` : pe;
       return {
         "--apex-ed-min-h": J(t.minHeight),
         "--apex-ed-max-h": J(t.maxHeight)
@@ -16278,33 +16279,33 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     function Ue(J) {
       if (!v) return;
       $.value = null;
-      const he = x[J.item.command], Be = v.state.tr.delete(J.state.from, J.state.to);
-      if (!he) {
+      const pe = x[J.item.command], Be = v.state.tr.delete(J.state.from, J.state.to);
+      if (!pe) {
         v.dispatch(Be);
         return;
       }
       const Pe = v.state.apply(Be);
       let Re = null;
-      he(Pe, (Je) => {
+      pe(Pe, (Je) => {
         Re = Je;
       }, v), Re && Re.steps.forEach((Je) => Be.step(Je)), v.dispatch(Be.scrollIntoView()), v.focus();
     }
     function Tt(J) {
-      const he = J.target, Be = Array.from(he.files || []).find(Ir);
-      he.value = "", Be && v && W(Be, v.state.selection.from);
+      const pe = J.target, Be = Array.from(pe.files || []).find(Ir);
+      pe.value = "", Be && v && W(Be, v.state.selection.from);
     }
-    let pe = {};
-    function Oe(J, he = !0) {
+    let me = {};
+    function Oe(J, pe = !0) {
       if (!v) return !1;
-      const Be = he === !1, Pe = typeof he == "string" || he === null ? he : void 0, Re = typeof J == "string" ? pe[J] : void 0, Je = Re && Pe !== void 0 ? Re(Pe) : typeof J == "string" ? x[J] : J;
+      const Be = pe === !1, Pe = typeof pe == "string" || pe === null ? pe : void 0, Re = typeof J == "string" ? me[J] : void 0, Je = Re && Pe !== void 0 ? Re(Pe) : typeof J == "string" ? x[J] : J;
       if (!Je) return !1;
       const Xe = !Be, St = Je(v.state, Xe ? v.dispatch.bind(v) : void 0, v);
       return St && Xe && v.focus(), St;
     }
     const ee = b(() => {
       const J = {};
-      return v && Object.keys(x).forEach((he) => {
-        J[he] = x[he](v.state, void 0, v);
+      return v && Object.keys(x).forEach((pe) => {
+        J[pe] = x[pe](v.state, void 0, v);
       }), J;
     });
     n({
@@ -16320,7 +16321,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       getText: () => v ? v.state.doc.textContent : "",
       isEmpty: () => c.value,
       getActive: () => f.value,
-      getLinkContext: () => R.value,
+      getLinkContext: () => N.value,
       getAnchors: () => j.value,
       /* The id comes from the CALLER: the thread has to exist in the application's
          store before the document points at it, or a saved document would reference
@@ -16348,8 +16349,8 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       /* Accept and reject share one implementation, because they differ only in
          which side keeps the text — and a track-changes feature whose two verbs are
          not exact inverses corrupts documents quietly. */
-      resolveSuggestion: (J, he) => m ? Oe(Sx(m, J, he)) : !1,
-      resolveAll: (J, he) => m ? Oe(Mx(m, J, he)) : !1,
+      resolveSuggestion: (J, pe) => m ? Oe(Sx(m, J, pe)) : !1,
+      resolveAll: (J, pe) => m ? Oe(Mx(m, J, pe)) : !1,
       /* The command surface, so a toolbar built by a caller runs exactly the code the
          keyboard runs rather than reimplementing any of it. */
       run: Oe,
@@ -16362,7 +16363,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       redo: () => h ? Oe(h.history.redo) : !1
     });
     const ye = b(() => ra(t));
-    return (J, he) => (i(), ne(ia, Bt(ye.value, {
+    return (J, pe) => (i(), ne(ia, Bt(ye.value, {
       value: e.doc,
       "label-for": !1
     }), {
@@ -16377,7 +16378,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             "aria-describedby": Pe,
             "aria-invalid": Re || void 0,
             "aria-required": e.required || void 0,
-            style: ge(Ze.value),
+            style: he(Ze.value),
             "data-size": e.size,
             "data-bordered": e.bordered ? "true" : "false",
             "data-readonly": e.readonly ? "true" : "false",
@@ -16394,20 +16395,20 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
               hidden: "",
               onChange: Tt
             }, null, 544)) : k("", !0),
-            ue(J.$slots, "toolbar", {
+            de(J.$slots, "toolbar", {
               active: f.value,
               run: Oe,
               can: ee.value,
-              link: R.value,
-              setLink: ve,
-              unsetLink: be,
+              link: N.value,
+              setLink: se,
+              unsetLink: ge,
               insertTable: oe,
               view: y()
             }),
             C("div", {
               class: p(["apex-ed__frame", (St = e.ui) == null ? void 0 : St.frame])
             }, [
-              !s.value && !u.value ? ue(J.$slots, "loading", {}, () => {
+              !s.value && !u.value ? de(J.$slots, "loading", {}, () => {
                 var Dt;
                 return [
                   C("p", {
@@ -16415,7 +16416,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                     "aria-live": "polite"
                   }, "Loading the editor…", 2)
                 ];
-              }, void 0, 0) : c.value && !u.value ? ue(J.$slots, "empty", { placeholder: e.placeholder }, () => {
+              }, void 0, 0) : c.value && !u.value ? de(J.$slots, "empty", { placeholder: e.placeholder }, () => {
                 var Dt;
                 return [
                   C("p", {
@@ -16430,7 +16431,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 value: Te.value,
                 spellcheck: "false",
                 "aria-label": "HTML source",
-                onInput: he[0] || (he[0] = (Dt) => Te.value = Dt.target.value)
+                onInput: pe[0] || (pe[0] = (Dt) => Te.value = Dt.target.value)
               }, null, 42, Ik)) : k("", !0),
               qe.value ? (i(), d("p", {
                 key: 3,
@@ -16444,20 +16445,20 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
               }, null, 2), [
                 [ko, !Se.value]
               ]),
-              ue(J.$slots, "gutter", {
+              de(J.$slots, "gutter", {
                 anchors: j.value,
                 activeThread: e.activeThread
               }),
-              ue(J.$slots, "overlay", {
+              de(J.$slots, "overlay", {
                 active: f.value,
                 run: Oe,
                 can: ee.value,
-                link: R.value,
-                setLink: ve,
-                unsetLink: be,
+                link: N.value,
+                setLink: se,
+                unsetLink: ge,
                 view: y(),
                 object: Ce.value,
-                measure: H,
+                measure: R,
                 bounds: Q,
                 cell: ze.value,
                 image: ut.value,
@@ -16466,24 +16467,24 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
               e.slashMenu ? (i(), ne(Bd, {
                 key: 4,
                 ref_key: "slashList",
-                ref: D,
+                ref: E,
                 state: $.value,
                 items: e.slashItems,
                 ui: e.ui,
                 coords: A.value,
                 onChoose: Ue,
-                onClose: he[1] || (he[1] = (Dt) => $.value = null)
+                onClose: pe[1] || (pe[1] = (Dt) => $.value = null)
               }, Xl({ _: 2 }, [
                 J.$slots["slash-item"] ? {
                   name: "item",
                   fn: tt((Dt) => [
-                    ue(J.$slots, "slash-item", ul(dl(Dt)))
+                    de(J.$slots, "slash-item", ul(dl(Dt)))
                   ]),
                   key: "0"
                 } : void 0
               ]), 1032, ["state", "items", "ui", "coords"])) : k("", !0)
             ], 2),
-            u.value ? ue(J.$slots, "error", { message: u.value }, () => {
+            u.value ? de(J.$slots, "error", { message: u.value }, () => {
               var Dt;
               return [
                 C("p", {
@@ -16492,7 +16493,7 @@ const Tk = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 }, I(u.value), 3)
               ];
             }, void 0, 1) : k("", !0),
-            ue(J.$slots, "footer", {
+            de(J.$slots, "footer", {
               active: f.value,
               run: Oe,
               can: ee.value
@@ -17258,7 +17259,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
   },
   emits: ["update:html", "selection-change", "ready", "error", "source-error"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(null), r = _(!1), s = _(""), c = _({ ...{
+    const t = e, o = a, l = P(null), r = P(!1), s = P(""), c = P({ ...{
       blockStyle: null,
       characterStyle: null,
       path: [],
@@ -17270,40 +17271,40 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       blockType: "paragraph",
       blockAttrs: {},
       blockMixed: !1
-    } }), f = _(!1), v = _(!1), m = _(!0), h = _(0), g = _(0), x = _(0), w = _(0), M = _(!1), B = _(0), y = _(""), S = _("");
-    let $ = null, A = null, D = null, R = "", T = {};
-    const E = _({}), W = b(() => (t.styles || []).filter((me) => (me.scope || "block") === "block")), F = b(() => (t.styles || []).filter((me) => me.scope === "character")), q = b(() => ({ "--apex-hed-min-h": t.minHeight })), z = {};
-    function P() {
+    } }), f = P(!1), v = P(!1), m = P(!0), h = P(0), g = P(0), x = P(0), w = P(0), M = P(!1), B = P(0), y = P(""), S = P("");
+    let $ = null, A = null, E = null, N = "", T = {};
+    const z = P({}), W = b(() => (t.styles || []).filter((ve) => (ve.scope || "block") === "block")), V = b(() => (t.styles || []).filter((ve) => ve.scope === "character")), q = b(() => ({ "--apex-hed-min-h": t.minHeight })), D = {};
+    function _() {
       var dt;
-      const me = (dt = l.value) == null ? void 0 : dt.contentDocument;
-      if (!me) return;
-      me.querySelectorAll("[data-apex-css]").forEach((pt) => pt.remove());
-      const Le = me.createElement("style");
-      Le.setAttribute("data-apex-css", "convention"), Le.textContent = 'ul[data-task-list]{list-style:none;padding-inline-start:1.7em}ul[data-task-list]>li{position:relative}ul[data-task-list]>li::before{content:"";position:absolute;inset-inline-start:-1.4em;inset-block-start:.3em;inline-size:.85em;block-size:.85em;border:1.5px solid currentColor;border-radius:3px;opacity:.5}ul[data-task-list]>li[data-checked="true"]::before{content:"\\2713";display:grid;place-items:center;font-size:.72em;line-height:1;opacity:.85}', me.head.appendChild(Le);
-      const Ne = me.createElement("style");
+      const ve = (dt = l.value) == null ? void 0 : dt.contentDocument;
+      if (!ve) return;
+      ve.querySelectorAll("[data-apex-css]").forEach((pt) => pt.remove());
+      const Le = ve.createElement("style");
+      Le.setAttribute("data-apex-css", "convention"), Le.textContent = 'ul[data-task-list]{list-style:none;padding-inline-start:1.7em}ul[data-task-list]>li{position:relative}ul[data-task-list]>li::before{content:"";position:absolute;inset-inline-start:-1.4em;inset-block-start:.3em;inline-size:.85em;block-size:.85em;border:1.5px solid currentColor;border-radius:3px;opacity:.5}ul[data-task-list]>li[data-checked="true"]::before{content:"\\2713";display:grid;place-items:center;font-size:.72em;line-height:1;opacity:.85}', ve.head.appendChild(Le);
+      const Ne = ve.createElement("style");
       Ne.setAttribute("data-apex-css", "inline"), Ne.textContent = `html,body{margin:0}.apex-hed__surface{outline:none;min-height:${t.minHeight}}.ProseMirror-selectednode{outline:2px solid #4a90d9}html.apex-hed-aids table,html.apex-hed-aids td,html.apex-hed-aids th{outline:1px dashed rgba(120,120,130,.55)}html.apex-hed-blocks p,html.apex-hed-blocks h1,html.apex-hed-blocks h2,html.apex-hed-blocks h3,html.apex-hed-blocks h4,html.apex-hed-blocks h5,html.apex-hed-blocks h6,html.apex-hed-blocks blockquote,html.apex-hed-blocks pre,html.apex-hed-blocks ul,html.apex-hed-blocks ol,html.apex-hed-blocks div,html.apex-hed-blocks section,html.apex-hed-blocks article{outline:1px solid rgba(120,120,130,.35);outline-offset:1px}.tableWrapper{overflow-x:auto}td,th{position:relative}.selectedCell::after{content:"";position:absolute;inset:0;z-index:2;background:rgba(120,160,255,.28);pointer-events:none}.column-resize-handle{position:absolute;inset-block:0;inset-inline-end:-2px;width:4px;z-index:20;background:#4a90d9;pointer-events:none}.resize-cursor{cursor:ew-resize;cursor:col-resize}` + (t.css || ""), (t.stylesheets || []).forEach((pt) => {
-        const wt = z[pt];
+        const wt = D[pt];
         if (typeof wt == "string") {
-          const V = me.createElement("style");
-          V.setAttribute("data-apex-css", "sheet"), V.setAttribute("data-href", pt), V.textContent = wt, me.head.appendChild(V);
+          const H = ve.createElement("style");
+          H.setAttribute("data-apex-css", "sheet"), H.setAttribute("data-href", pt), H.textContent = wt, ve.head.appendChild(H);
           return;
         }
-        const te = me.createElement("link");
-        te.rel = "stylesheet", te.href = pt, te.setAttribute("data-apex-css", "link"), me.head.appendChild(te), wt === void 0 && (z[pt] = null, fetch(pt).then((V) => V.ok ? V.text() : Promise.reject(V.status)).then((V) => {
-          z[pt] = V, P();
+        const te = ve.createElement("link");
+        te.rel = "stylesheet", te.href = pt, te.setAttribute("data-apex-css", "link"), ve.head.appendChild(te), wt === void 0 && (D[pt] = null, fetch(pt).then((H) => H.ok ? H.text() : Promise.reject(H.status)).then((H) => {
+          D[pt] = H, _();
         }).catch(() => {
-          z[pt] = !1;
+          D[pt] = !1;
         }));
-      }), me.head.appendChild(Ne), t.bodyClass && (me.body.className = t.bodyClass), gt();
+      }), ve.head.appendChild(Ne), t.bodyClass && (ve.body.className = t.bodyClass), gt();
     }
-    function H(me) {
+    function R(ve) {
       var dt;
       const Ne = (((dt = l.value) == null ? void 0 : dt.contentDocument) || document).createElement("div");
-      return Ne.innerHTML = me || "", D.DOMParser.fromSchema(A).parse(Ne);
+      return Ne.innerHTML = ve || "", E.DOMParser.fromSchema(A).parse(Ne);
     }
     async function Q() {
-      const me = await Ad(), { model: Le, state: Ne, history: dt, keymap: pt, schemaList: wt } = me, te = me.commands, V = me.view;
-      D = { ...me.view, ...Le }, A = new Le.Schema({
+      const ve = await Ad(), { model: Le, state: Ne, history: dt, keymap: pt, schemaList: wt } = ve, te = ve.commands, H = ve.view;
+      E = { ...ve.view, ...Le }, A = new Le.Schema({
         nodes: { ...xs({ ...zd, ...Nd }), ...Xk },
         /* Marks go through the same wrapper as nodes: a mark's own getAttrs reads
            its href, so leaving marks raw left that unguarded — and a
@@ -17313,10 +17314,10 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       const we = l.value;
       if (!we) return;
       const je = we.contentDocument;
-      je.open(), je.write('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body></body></html>'), je.close(), P();
+      je.open(), je.write('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body></body></html>'), je.close(), _();
       const He = je.createElement("div");
       He.className = "apex-hed__surface", je.body.appendChild(He);
-      const At = { commands: te, schemaList: wt, history: dt, tables: me.tables, inputrules: me.inputrules }, Lt = {
+      const At = { commands: te, schemaList: wt, history: dt, tables: ve.tables, inputrules: ve.inputrules }, Lt = {
         ...Rd(A, At),
         ...Fd(A, At)
       }, Vt = lk(A);
@@ -17340,90 +17341,90 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           "Shift-Tab": Wt.goToNextCell(-1)
         })), Ft.push(Wt.tableEditing()), t.resizableColumns && Ft.push(Wt.columnResizing({ cellMinWidth: 48 })), t.resizableRows && Ft.push(jx());
       }
-      $ = new V.EditorView(He, {
+      $ = new H.EditorView(He, {
         state: Ne.EditorState.create({
-          doc: H(t.html),
+          doc: R(t.html),
           plugins: Ft
         }),
         editable: () => t.editable,
         dispatchTransaction(Wt) {
-          $ && ($.updateState($.state.apply(Wt)), Wt.docChanged && ce(), K());
+          $ && ($.updateState($.state.apply(Wt)), Wt.docChanged && be(), K());
         }
       }), r.value = !0, K(), xe(), o("ready");
     }
     function G() {
       var dt;
       if (!$ || !A || !((dt = l.value) != null && dt.contentDocument)) return "";
-      const me = D, Le = l.value.contentDocument, Ne = Le.createElement("div");
+      const ve = E, Le = l.value.contentDocument, Ne = Le.createElement("div");
       return Ne.appendChild(
-        me.DOMSerializer.fromSchema(A).serializeFragment($.state.doc.content, { document: Le })
+        ve.DOMSerializer.fromSchema(A).serializeFragment($.state.doc.content, { document: Le })
       ), Ne.querySelectorAll("[data-tight]").forEach((pt) => pt.removeAttribute("data-tight")), Ne.innerHTML;
     }
-    function oe(me) {
+    function oe(ve) {
       if (!$) return !1;
-      const Le = H(me), Ne = $.state.tr.replaceWith(0, $.state.doc.content.size, Le.content);
+      const Le = R(ve), Ne = $.state.tr.replaceWith(0, $.state.doc.content.size, Le.content);
       return Ne.setMeta("addToHistory", !1), $.dispatch(Ne), !0;
     }
-    function ce() {
-      const me = G();
-      R = me, o("update:html", me), xe();
+    function be() {
+      const ve = G();
+      N = ve, o("update:html", ve), xe();
     }
     function xe() {
       var Le, Ne;
-      const me = (Ne = (Le = l.value) == null ? void 0 : Le.contentDocument) == null ? void 0 : Ne.body;
-      !me || !l.value || (l.value.style.height = `${Math.max(
+      const ve = (Ne = (Le = l.value) == null ? void 0 : Le.contentDocument) == null ? void 0 : Ne.body;
+      !ve || !l.value || (l.value.style.height = `${Math.max(
         parseInt(t.minHeight, 10) || 320,
-        me.scrollHeight + 24
+        ve.scrollHeight + 24
       )}px`);
     }
-    function ve(me) {
-      const Le = String(me || "").replace(/>\s*</g, `>
+    function se(ve) {
+      const Le = String(ve || "").replace(/>\s*</g, `>
 <`).split(`
 `);
       let Ne = 0;
       return Le.map((dt) => {
-        const pt = /^<\//.test(dt), wt = (dt.match(/^<\/?\s*([a-zA-Z0-9-]+)/) || [])[1], te = /\/>$/.test(dt) || !!wt && po.includes(wt.toLowerCase()), V = /^<([a-zA-Z0-9-]+)[^>]*>.*<\/\1>$/.test(dt);
+        const pt = /^<\//.test(dt), wt = (dt.match(/^<\/?\s*([a-zA-Z0-9-]+)/) || [])[1], te = /\/>$/.test(dt) || !!wt && po.includes(wt.toLowerCase()), H = /^<([a-zA-Z0-9-]+)[^>]*>.*<\/\1>$/.test(dt);
         pt && (Ne = Math.max(0, Ne - 1));
         const we = "  ".repeat(Ne) + dt;
-        return !pt && !te && !V && (Ne += 1), we;
+        return !pt && !te && !H && (Ne += 1), we;
       }).join(`
 `);
     }
-    function be() {
+    function ge() {
       if (!t.sourceView) return !1;
-      const me = j();
-      return $ && K(), me;
+      const ve = j();
+      return $ && K(), ve;
     }
     function j() {
       if (!t.sourceView) return !1;
       if (!f.value)
-        return y.value = ve(G()), S.value = "", f.value = !0, !0;
+        return y.value = se(G()), S.value = "", f.value = !0, !0;
       try {
         oe(y.value), S.value = "", f.value = !1;
-      } catch (me) {
-        S.value = String((me == null ? void 0 : me.message) || me), o("source-error", { reason: me, html: y.value });
+      } catch (ve) {
+        S.value = String((ve == null ? void 0 : ve.message) || ve), o("source-error", { reason: ve, html: y.value });
       }
       return !0;
     }
     function K() {
       if (!$ || !A) return;
-      const me = n1($.state, t.styles || [], A), Le = [], Ne = $.state.selection.$from;
+      const ve = n1($.state, t.styles || [], A), Le = [], Ne = $.state.selection.$from;
       for (let te = Ne.depth; te > 0; te -= 1) {
-        const V = Ne.node(te);
+        const H = Ne.node(te);
         Le.unshift({
           depth: te,
-          tag: V.attrs.tag || V.type.name,
+          tag: H.attrs.tag || H.type.name,
           pos: Ne.before(te)
         });
       }
       const dt = Ld($.state, A), pt = {};
       Object.keys(T).forEach((te) => {
-        var V;
+        var H;
         if (te.startsWith("cell_")) {
           pt[te] = !!c.value.cell;
           return;
         }
-        if ((V = jl[te]) != null && V.takesValue) {
+        if ((H = jl[te]) != null && H.takesValue) {
           try {
             const we = T[te](null);
             pt[te] = typeof we == "function" ? !!we($.state) : !1;
@@ -17441,14 +17442,14 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         } catch {
           pt[te] = !1;
         }
-      }), E.value = pt;
+      }), z.value = pt;
       const wt = Ae();
       Object.keys(wt).forEach((te) => {
         pt[te] = wt[te].can ? !!wt[te].can() : !0;
-      }), E.value = pt, B.value = Ct(), c.value = {
+      }), z.value = pt, B.value = Ct(), c.value = {
         ...dt,
-        blockStyle: me.block,
-        characterStyle: me.character,
+        blockStyle: ve.block,
+        characterStyle: ve.character,
         path: Le,
         /* Read from the document, so the colour, font and size controls show what is
            under the caret rather than what was last picked. */
@@ -17463,9 +17464,9 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         fullscreen: M.value
       }, o("selection-change", c.value);
     }
-    function re(me, Le) {
+    function re(ve, Le) {
       if (!A) return null;
-      switch (me) {
+      switch (ve) {
         case "wrap":
           return Yx(A, Le || "div");
         case "unwrap":
@@ -17482,32 +17483,32 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           return null;
       }
     }
-    function Se(me, Le) {
-      const Ne = re(me, Le);
+    function Se(ve, Le) {
+      const Ne = re(ve, Le);
       if (!Ne || !$) return !1;
       const dt = Ne($.state, (pt) => $ == null ? void 0 : $.dispatch(pt));
       return $.focus(), dt;
     }
-    function Te(me, Le) {
-      const Ne = re(me, Le);
+    function Te(ve, Le) {
+      const Ne = re(ve, Le);
       return !!(Ne && $ && Ne($.state));
     }
-    function qe(me) {
-      const Le = me.type.name;
-      return Le === "table" ? "table" : Le !== "void_inline" && Le !== "void_element" ? null : me.attrs.tag === "img" ? "image" : "embed";
+    function qe(ve) {
+      const Le = ve.type.name;
+      return Le === "table" ? "table" : Le !== "void_inline" && Le !== "void_element" ? null : ve.attrs.tag === "img" ? "image" : "embed";
     }
     function Ve() {
       if (!$) return null;
-      const me = $.state.selection;
-      if (me.node) {
-        const Ne = qe(me.node);
+      const ve = $.state.selection;
+      if (ve.node) {
+        const Ne = qe(ve.node);
         if (Ne) {
-          const dt = $.nodeDOM(me.from), pt = Ie(dt);
+          const dt = $.nodeDOM(ve.from), pt = Ie(dt);
           if (pt)
             return at = dt, { kind: Ne, rect: pt };
         }
       }
-      const Le = me.$from;
+      const Le = ve.$from;
       for (let Ne = Le.depth; Ne > 0; Ne -= 1) {
         const dt = qe(Le.node(Ne));
         if (!dt) continue;
@@ -17521,8 +17522,8 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     function Ot() {
       return at ? Ie(at) : null;
     }
-    function Ie(me) {
-      const Le = me;
+    function Ie(ve) {
+      const Le = ve;
       if (!Le || typeof Le.getBoundingClientRect != "function" || !l.value) return null;
       const Ne = Le.getBoundingClientRect();
       if (!Ne.width && !Ne.height) return null;
@@ -17532,7 +17533,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     const De = Symbol("apex.noValue");
     function Ae() {
       return {
-        source_code: { run: () => be(), can: () => !!t.sourceView },
+        source_code: { run: () => ge(), can: () => !!t.sourceView },
         show_blocks: { run: () => (v.value = !v.value, gt(), !0) },
         visual_aids: { run: () => (m.value = !m.value, gt(), !0) },
         fullscreen: { run: () => (M.value = !M.value, !0) },
@@ -17546,8 +17547,8 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           can: () => {
             if (!$ || f.value) return !1;
             if (!$.state.selection.empty) return !0;
-            const me = A == null ? void 0 : A.marks.link;
-            return me ? !!me.isInSet($.state.storedMarks || $.state.selection.$from.marks()) : !1;
+            const ve = A == null ? void 0 : A.marks.link;
+            return ve ? !!ve.isInSet($.state.storedMarks || $.state.selection.$from.marks()) : !1;
           }
         },
         new_document: { run: () => Tt() },
@@ -17568,36 +17569,36 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         }
       };
     }
-    function Ce(me, Le) {
+    function Ce(ve, Le) {
       if (!$ || !A) return !1;
-      const Ne = Ci(A, Math.max(1, me || 1), Math.max(1, Le || 1), !0);
+      const Ne = Ci(A, Math.max(1, ve || 1), Math.max(1, Le || 1), !0);
       return Ne ? ($.dispatch($.state.tr.replaceSelectionWith(Ne).scrollIntoView()), $.focus(), !0) : !1;
     }
     function ze() {
       var Ne;
-      const me = (Ne = $ == null ? void 0 : $.state.selection) == null ? void 0 : Ne.node, Le = me == null ? void 0 : me.attrs;
-      return !me || !Le || Le.tag !== "img" || me.type.name !== "void_inline" && me.type.name !== "void_element" ? null : { ...Le.attrs || {} };
+      const ve = (Ne = $ == null ? void 0 : $.state.selection) == null ? void 0 : Ne.node, Le = ve == null ? void 0 : ve.attrs;
+      return !ve || !Le || Le.tag !== "img" || ve.type.name !== "void_inline" && ve.type.name !== "void_element" ? null : { ...Le.attrs || {} };
     }
-    function ut(me) {
+    function ut(ve) {
       if (!$) return !1;
       const Le = $.state.selection, Ne = Le.node, dt = Ne == null ? void 0 : Ne.attrs;
-      return !!Ne && (dt == null ? void 0 : dt.tag) === "img" && (Ne.type.name === "void_inline" || Ne.type.name === "void_element") ? ($.dispatch($.state.tr.setNodeMarkup(Le.from, null, { tag: "img", attrs: me })), $.focus(), !0) : St(me);
+      return !!Ne && (dt == null ? void 0 : dt.tag) === "img" && (Ne.type.name === "void_inline" || Ne.type.name === "void_element") ? ($.dispatch($.state.tr.setNodeMarkup(Le.from, null, { tag: "img", attrs: ve })), $.focus(), !0) : St(ve);
     }
     function gt() {
       var Le, Ne;
-      const me = (Ne = (Le = l.value) == null ? void 0 : Le.contentDocument) == null ? void 0 : Ne.documentElement;
-      me && (me.classList.toggle("apex-hed-blocks", v.value), me.classList.toggle("apex-hed-aids", m.value));
+      const ve = (Ne = (Le = l.value) == null ? void 0 : Le.contentDocument) == null ? void 0 : Ne.documentElement;
+      ve && (ve.classList.toggle("apex-hed-blocks", v.value), ve.classList.toggle("apex-hed-aids", m.value));
     }
     function Ct() {
       var Le;
       return $ && ((Le = $.state.doc.textBetween(0, $.state.doc.content.size, " ", " ").trim().match(/[^\s]+/g)) == null ? void 0 : Le.length) || 0;
     }
-    function Ht(me, Le) {
+    function Ht(ve, Le) {
       var pt;
-      const Ne = $.state.doc.textBetween(me, Le, `
+      const Ne = $.state.doc.textBetween(ve, Le, `
 `, " ");
       let dt = 0;
-      return $.state.doc.nodesBetween(me, Le, (wt) => {
+      return $.state.doc.nodesBetween(ve, Le, (wt) => {
         wt.isTextblock && (dt += 1);
       }), {
         words: ((pt = Ne.match(/[^\s]+/g)) == null ? void 0 : pt.length) || 0,
@@ -17608,53 +17609,53 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     }
     function Ze() {
       if (!$) return { doc: null, selection: null };
-      const me = $.state.selection;
+      const ve = $.state.selection;
       return {
         doc: Ht(0, $.state.doc.content.size),
         /* null rather than a zeroed row: nothing is selected, which is not the same
            as a selection of nothing. */
-        selection: me.empty ? null : Ht(me.from, me.to)
+        selection: ve.empty ? null : Ht(ve.from, ve.to)
       };
     }
     function Ue() {
       var Ne, dt;
-      if (!$ || !D) return !1;
-      const me = (Ne = D.commands) == null ? void 0 : Ne.selectAll;
-      if (typeof me == "function") return J(me);
-      const Le = (dt = D.state) == null ? void 0 : dt.AllSelection;
+      if (!$ || !E) return !1;
+      const ve = (Ne = E.commands) == null ? void 0 : Ne.selectAll;
+      if (typeof ve == "function") return J(ve);
+      const Le = (dt = E.state) == null ? void 0 : dt.AllSelection;
       return Le ? ($.dispatch($.state.tr.setSelection(new Le($.state.doc))), $.focus(), !0) : !1;
     }
     function Tt() {
       var dt;
-      if (!$ || !D) return !1;
-      const me = H("<p></p>"), Le = $.state.tr.replaceWith(0, $.state.doc.content.size, me.content), Ne = (dt = D.state) == null ? void 0 : dt.Selection;
+      if (!$ || !E) return !1;
+      const ve = R("<p></p>"), Le = $.state.tr.replaceWith(0, $.state.doc.content.size, ve.content), Ne = (dt = E.state) == null ? void 0 : dt.Selection;
       return Ne && Le.setSelection(Ne.atStart(Le.doc)), $.dispatch(Le), $.focus(), !0;
     }
-    function pe() {
+    function me() {
       var Le, Ne;
-      const me = [];
+      const ve = [];
       return (Ne = (Le = l.value) == null ? void 0 : Le.contentDocument) == null || Ne.querySelectorAll('[data-apex-css="sheet"],[data-apex-css="link"],[data-apex-css="convention"]').forEach((dt) => {
-        dt.tagName === "STYLE" ? me.push(`<style>${dt.textContent}</style>`) : me.push(`<link rel="stylesheet" href="${dt.getAttribute("href")}">`);
-      }), `<!DOCTYPE html><html><head><meta charset="utf-8">${me.join("")}</head><body class="${t.bodyClass || ""}">${G()}</body></html>`;
+        dt.tagName === "STYLE" ? ve.push(`<style>${dt.textContent}</style>`) : ve.push(`<link rel="stylesheet" href="${dt.getAttribute("href")}">`);
+      }), `<!DOCTYPE html><html><head><meta charset="utf-8">${ve.join("")}</head><body class="${t.bodyClass || ""}">${G()}</body></html>`;
     }
-    function Oe(me) {
+    function Oe(ve) {
       const Le = window.open("", "_blank");
-      return Le ? (Le.document.open(), Le.document.write(pe()), Le.document.close(), me && Le.setTimeout(() => me(Le), 120), !0) : !1;
+      return Le ? (Le.document.open(), Le.document.write(me()), Le.document.close(), ve && Le.setTimeout(() => ve(Le), 120), !0) : !1;
     }
     function ee() {
-      return Oe((me) => {
-        me.focus(), me.print();
+      return Oe((ve) => {
+        ve.focus(), ve.print();
       });
     }
     function ye() {
       return Oe();
     }
-    function J(me, Le = De) {
-      if (typeof me == "string") {
-        const pt = Ae()[me];
+    function J(ve, Le = De) {
+      if (typeof ve == "string") {
+        const pt = Ae()[ve];
         if (pt) return !!pt.run();
       }
-      let Ne = typeof me == "function" ? me : T[me];
+      let Ne = typeof ve == "function" ? ve : T[ve];
       if (!Ne || !$ || Le !== De && (typeof Ne != "function" || (Ne = Ne(Le), typeof Ne != "function")))
         return !1;
       const dt = Ne(
@@ -17664,60 +17665,60 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       );
       return $.focus(), dt;
     }
-    function he(me) {
-      return E.value[me] !== !1;
+    function pe(ve) {
+      return z.value[ve] !== !1;
     }
-    function Be(me) {
+    function Be(ve) {
       const Le = A == null ? void 0 : A.marks.link;
-      return Le ? J(ar(Le, me)) : !1;
+      return Le ? J(ar(Le, ve)) : !1;
     }
     function Pe() {
-      const me = A == null ? void 0 : A.marks.link;
-      return me ? J(ai(me)) : !1;
+      const ve = A == null ? void 0 : A.marks.link;
+      return ve ? J(ai(ve)) : !1;
     }
     function Re() {
       if (!$ || !(A != null && A.marks.link)) return { href: "", target: null };
-      const me = A.marks.link.isInSet($.state.selection.$from.marks());
-      return me ? { href: String(me.attrs.href), target: me.attrs.target } : { href: "", target: null };
+      const ve = A.marks.link.isInSet($.state.selection.$from.marks());
+      return ve ? { href: String(ve.attrs.href), target: ve.attrs.target } : { href: "", target: null };
     }
-    function Je(me, Le) {
-      const Ne = T[me];
+    function Je(ve, Le) {
+      const Ne = T[ve];
       return typeof Ne == "function" ? J(Ne(Le)) : !1;
     }
-    function Xe(me, Le) {
-      const Ne = T[me];
+    function Xe(ve, Le) {
+      const Ne = T[ve];
       return typeof Ne == "function" ? J(Ne(Le)) : !1;
     }
-    function St(me) {
+    function St(ve) {
       const Le = T.insert_image;
-      return typeof Le == "function" ? J(Le(me)) : !1;
+      return typeof Le == "function" ? J(Le(ve)) : !1;
     }
-    function Rt(me) {
+    function Rt(ve) {
       if (!$ || !A) return !1;
-      const dt = (((me == null ? void 0 : me.scope) || "block") === "character" ? a1(A, me, t.styles || []) : t1(A, me, t.styles || []))($.state, (pt) => $ == null ? void 0 : $.dispatch(pt));
+      const dt = (((ve == null ? void 0 : ve.scope) || "block") === "character" ? a1(A, ve, t.styles || []) : t1(A, ve, t.styles || []))($.state, (pt) => $ == null ? void 0 : $.dispatch(pt));
       return $.focus(), dt;
     }
-    function Ee(me) {
-      return Rt({ className: null, scope: me });
+    function Ee(ve) {
+      return Rt({ className: null, scope: ve });
     }
-    function Pt(me) {
-      if (!$ || !D) return;
-      const Le = D;
+    function Pt(ve) {
+      if (!$ || !E) return;
+      const Le = E;
       $.dispatch($.state.tr.setSelection(
-        Le.NodeSelection.create($.state.doc, me.pos)
+        Le.NodeSelection.create($.state.doc, ve.pos)
       )), $.focus();
     }
     Na(async () => {
       try {
         await Q();
-      } catch (me) {
-        s.value = String((me == null ? void 0 : me.message) || me), o("error", me);
+      } catch (ve) {
+        s.value = String((ve == null ? void 0 : ve.message) || ve), o("error", ve);
       }
     }), Nt(() => {
       $ == null || $.destroy(), $ = null;
-    }), Ke(() => t.html, (me) => {
-      me !== R && $ && oe(me);
-    }), Ke(() => [t.css, t.stylesheets], P, { deep: !0 }), Ke(() => t.styles, K, { deep: !0 }), Ke(() => t.editable, () => $ == null ? void 0 : $.updateState($.state)), n({
+    }), Ke(() => t.html, (ve) => {
+      ve !== N && $ && oe(ve);
+    }), Ke(() => [t.css, t.stylesheets], _, { deep: !0 }), Ke(() => t.styles, K, { deep: !0 }), Ke(() => t.editable, () => $ == null ? void 0 : $.updateState($.state)), n({
       getView: () => $,
       getSchema: () => A,
       getHtml: G,
@@ -17727,28 +17728,28 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       clearStyle: Ee,
       selectPath: Pt,
       run: J,
-      canRun: he,
+      canRun: pe,
       setLink: Be,
       unsetLink: Pe,
       getLinkContext: Re,
       setTextStyle: Je,
       setCellStyle: Xe,
       insertImage: St,
-      getCommands: () => E.value,
+      getCommands: () => z.value,
       structure: Se,
       canStructure: Te,
-      toggleSource: be,
+      toggleSource: ge,
       isSourceOpen: () => f.value,
       focus: () => $ == null ? void 0 : $.focus(),
       isReady: () => r.value
     });
     const Dt = b(() => ra(t));
-    return (me, Le) => (i(), ne(ia, Bt(Dt.value, {
+    return (ve, Le) => (i(), ne(ia, Bt(Dt.value, {
       value: e.html,
       "label-for": !1
     }), {
       default: tt(({ id: Ne, describedBy: dt, invalid: pt, labelId: wt }) => {
-        var te, V;
+        var te, H;
         return [
           C("div", {
             class: p(["apex-hed", (te = e.ui) == null ? void 0 : te.root]),
@@ -17758,11 +17759,11 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             "aria-describedby": dt,
             "aria-invalid": pt || void 0,
             "aria-required": e.required || void 0,
-            style: ge(q.value),
+            style: he(q.value),
             "data-ready": r.value ? "true" : "false",
             "data-fullscreen": M.value ? "true" : "false"
           }, [
-            s.value ? ue(me.$slots, "error", { message: s.value }, () => {
+            s.value ? de(ve.$slots, "error", { message: s.value }, () => {
               var we;
               return [
                 C("div", {
@@ -17771,10 +17772,10 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 }, I(s.value), 3)
               ];
             }, void 0, 0) : k("", !0),
-            ue(me.$slots, "toolbar", {
+            de(ve.$slots, "toolbar", {
               styles: e.styles || [],
               blockStyles: W.value,
-              characterStyles: F.value,
+              characterStyles: V.value,
               active: c.value,
               apply: Rt,
               clear: Ee,
@@ -17782,10 +17783,10 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
               can: Te,
               containers: ae(Ux),
               sourceOpen: f.value,
-              toggleSource: be,
+              toggleSource: ge,
               run: J,
-              canRun: he,
-              commands: E.value,
+              canRun: pe,
+              commands: z.value,
               objectRect: Ot,
               linkRequest: h.value,
               imageRequest: g.value,
@@ -17803,7 +17804,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
               cell: c.value.cell,
               setCellStyle: Xe
             }),
-            f.value ? ue(me.$slots, "source-view", {
+            f.value ? de(ve.$slots, "source-view", {
               text: y.value,
               setText: (we) => {
                 y.value = we;
@@ -17829,12 +17830,12 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             Da(C("iframe", {
               ref_key: "frame",
               ref: l,
-              class: p(["apex-hed__frame", (V = e.ui) == null ? void 0 : V.frame]),
+              class: p(["apex-hed__frame", (H = e.ui) == null ? void 0 : H.frame]),
               title: "Page content"
             }, null, 2), [
               [ko, !f.value]
             ]),
-            !r.value && !s.value ? ue(me.$slots, "loading", {}, () => {
+            !r.value && !s.value ? de(ve.$slots, "loading", {}, () => {
               var we;
               return [
                 C("div", {
@@ -17842,7 +17843,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 }, "Loading the editor…", 2)
               ];
             }, void 0, 2) : k("", !0),
-            r.value ? ue(me.$slots, "status", {
+            r.value ? de(ve.$slots, "status", {
               path: c.value.path,
               words: B.value,
               selectPath: Pt,
@@ -17858,7 +17859,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                     key: 0,
                     class: p(["apex-hed__path", (je = e.ui) == null ? void 0 : je.path])
                   }, [
-                    (i(!0), d(Z, null, se(c.value.path, (At) => {
+                    (i(!0), d(Z, null, ue(c.value.path, (At) => {
                       var Lt;
                       return i(), d("button", {
                         key: At.depth,
@@ -17949,187 +17950,187 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       ApexOrgChart: sd,
       ApexDataView: id,
       ApexPaginator: zo
-    }, o = e, l = a, r = Qa(al, {}), s = b(() => o.ripple ?? r.ripple ?? !1), u = $l(o, "apex-form"), c = _(null), f = _(0), v = tl({}), m = _(!0), h = _(null), g = _({}), x = _(!1), w = _(!1), M = _(0);
+    }, o = e, l = a, r = Qa(al, {}), s = b(() => o.ripple ?? r.ripple ?? !1), u = $l(o, "apex-form"), c = P(null), f = P(0), v = tl({}), m = P(!0), h = P(null), g = P({}), x = P(!1), w = P(!1), M = P(0);
     let B = 0;
-    const y = "apexform-" + (B += 1), S = _(as(o.form, o.modelValue));
+    const y = "apexform-" + (B += 1), S = P(as(o.form, o.modelValue));
     function $() {
-      g.value = {}, x.value = !1, w.value = !1, Object.keys(v).forEach((V) => {
-        delete v[V];
+      g.value = {}, x.value = !1, w.value = !1, Object.keys(v).forEach((H) => {
+        delete v[H];
       });
     }
-    Ke(() => Le(), (V, we) => {
-      V && !we && $();
+    Ke(() => Le(), (H, we) => {
+      H && !we && $();
     }), Ke(() => o.form, () => {
       S.value = as(o.form, o.modelValue), $();
     });
     const A = b(() => {
-      const V = Lb(o.schema);
-      return o.layout && (V.layout = o.layout), o.shell && (V.shell = o.shell === "page" ? "page" : "modal"), V;
+      const H = Lb(o.schema);
+      return o.layout && (H.layout = o.layout), o.shell && (H.shell = o.shell === "page" ? "page" : "modal"), H;
     });
     Ke(() => A.value.layout, () => {
       f.value = 0;
     });
-    const D = b(() => A.value.shell === "modal");
-    Ke(D, (V) => {
-      V && o.open == null && (m.value = !0);
+    const E = b(() => A.value.shell === "modal");
+    Ke(E, (H) => {
+      H && o.open == null && (m.value = !0);
     });
-    const R = b(() => (M.value, S.value.kind === "internal" ? S.value.values() : ei(o.form))), T = b(() => {
+    const N = b(() => (M.value, S.value.kind === "internal" ? S.value.values() : ei(o.form))), T = b(() => {
       M.value;
-      const V = S.value.serverErrors() || {}, we = {};
+      const H = S.value.serverErrors() || {}, we = {};
       return Object.keys(g.value).forEach((je) => {
         g.value[je].length && (we[je] = g.value[je]);
-      }), Object.keys(V).forEach((je) => {
-        V[je] && (we[je] = [].concat(V[je]));
+      }), Object.keys(H).forEach((je) => {
+        H[je] && (we[je] = [].concat(H[je]));
       }), we;
-    }), E = (V) => V.items || [], W = (V) => V.items || [], F = b(() => A.value.sections), q = b(() => A.value.layout === "long" || A.value.layout === "rail"), z = b(() => {
-      if (q.value) return F.value.map((we, je) => ({ s: we, i: je }));
-      const V = F.value[f.value] ? f.value : 0;
-      return [{ s: F.value[V], i: V }];
-    }), P = b(() => !q.value && F.value.length > 1), H = b(() => A.value.layout === "rail" && F.value.length > 1), Q = cl(), G = (V) => !!Q["section-aside-" + V.id], oe = (V) => !!Q["section-head-" + V.id], ce = (V) => {
+    }), z = (H) => H.items || [], W = (H) => H.items || [], V = b(() => A.value.sections), q = b(() => A.value.layout === "long" || A.value.layout === "rail"), D = b(() => {
+      if (q.value) return V.value.map((we, je) => ({ s: we, i: je }));
+      const H = V.value[f.value] ? f.value : 0;
+      return [{ s: V.value[H], i: H }];
+    }), _ = b(() => !q.value && V.value.length > 1), R = b(() => A.value.layout === "rail" && V.value.length > 1), Q = cl(), G = (H) => !!Q["section-aside-" + H.id], oe = (H) => !!Q["section-head-" + H.id], be = (H) => {
       var we;
-      return typeof V.railBadge == "string" ? V.railBadge : ((we = V.railBadge) == null ? void 0 : we.text) || "";
-    }, xe = (V) => {
+      return typeof H.railBadge == "string" ? H.railBadge : ((we = H.railBadge) == null ? void 0 : we.text) || "";
+    }, xe = (H) => {
       var we;
-      return typeof V.railBadge == "object" && ((we = V.railBadge) != null && we.tone) ? V.railBadge.tone : "neutral";
-    }, ve = _({}), be = (V) => (we) => {
-      ve.value[V] = we || null;
+      return typeof H.railBadge == "object" && ((we = H.railBadge) != null && we.tone) ? H.railBadge.tone : "neutral";
+    }, se = P({}), ge = (H) => (we) => {
+      se.value[H] = we || null;
     };
-    function j(V) {
+    function j(H) {
       var je;
-      f.value = V;
-      const we = ve.value[(je = F.value[V]) == null ? void 0 : je.id];
+      f.value = H;
+      const we = se.value[(je = V.value[H]) == null ? void 0 : je.id];
       we == null || we.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     let K = null;
     function re() {
-      K == null || K.disconnect(), !(!H.value || typeof IntersectionObserver > "u") && (K = new IntersectionObserver((V) => {
-        const we = V.filter((He) => He.isIntersecting).sort((He, At) => He.boundingClientRect.top - At.boundingClientRect.top)[0];
+      K == null || K.disconnect(), !(!R.value || typeof IntersectionObserver > "u") && (K = new IntersectionObserver((H) => {
+        const we = H.filter((He) => He.isIntersecting).sort((He, At) => He.boundingClientRect.top - At.boundingClientRect.top)[0];
         if (!we) return;
-        const je = F.value.findIndex((He) => He.id === we.target.dataset.section);
+        const je = V.value.findIndex((He) => He.id === we.target.dataset.section);
         je > -1 && (f.value = je);
-      }, { rootMargin: "-80px 0px -60% 0px" }), Object.values(ve.value).forEach((V) => V && (K == null ? void 0 : K.observe(V))));
+      }, { rootMargin: "-80px 0px -60% 0px" }), Object.values(se.value).forEach((H) => H && (K == null ? void 0 : K.observe(H))));
     }
-    Na(() => It(re)), Nt(() => K == null ? void 0 : K.disconnect()), Ke(() => F.value.map((V) => V.id).join("|"), () => It(re));
+    Na(() => It(re)), Nt(() => K == null ? void 0 : K.disconnect()), Ke(() => V.value.map((H) => H.id).join("|"), () => It(re));
     const Se = b(() => (M.value, S.value.processing())), Te = b(() => S.value.validating());
-    function qe(V) {
-      return M.value, S.value.get(V.key || "");
+    function qe(H) {
+      return M.value, S.value.get(H.key || "");
     }
-    function Ve(V) {
-      return Eb(V);
+    function Ve(H) {
+      return Eb(H);
     }
-    function at(V) {
-      const we = t[Ve(V).tag], je = (we == null ? void 0 : we.props) || {};
+    function at(H) {
+      const we = t[Ve(H).tag], je = (we == null ? void 0 : we.props) || {};
       return ((we == null ? void 0 : we.emits) || []).filter((At) => At.startsWith("update:") && At !== "update:value" && At !== "update:modelValue").map((At) => At.slice(7)).filter((At) => At in je);
     }
-    function Ot(V) {
-      return Ve(V).valueProp || "value";
+    function Ot(H) {
+      return Ve(H).valueProp || "value";
     }
-    function Ie(V) {
+    function Ie(H) {
       var je;
-      const we = t[Ve(V).tag];
-      return !!((je = we == null ? void 0 : we.emits) != null && je.includes(`update:${Ot(V)}`));
+      const we = t[Ve(H).tag];
+      return !!((je = we == null ? void 0 : we.emits) != null && je.includes(`update:${Ot(H)}`));
     }
-    function De(V) {
+    function De(H) {
       M.value;
       const we = {};
-      return at(V).forEach((je) => {
-        const He = S.value.get(`${V.key}__${je}`);
+      return at(H).forEach((je) => {
+        const He = S.value.get(`${H.key}__${je}`);
         He !== void 0 && (we[je] = He);
       }), we;
     }
-    function Ae(V) {
+    function Ae(H) {
       const we = {};
-      return at(V).forEach((je) => {
+      return at(H).forEach((je) => {
         we[`update:${je}`] = (He) => {
-          S.value.set(`${V.key}__${je}`, He), M.value += 1, l("field-change", { key: `${V.key}__${je}`, value: He }), l("change", R.value), S.value.kind === "internal" && l("update:modelValue", R.value);
+          S.value.set(`${H.key}__${je}`, He), M.value += 1, l("field-change", { key: `${H.key}__${je}`, value: He }), l("change", N.value), S.value.kind === "internal" && l("update:modelValue", N.value);
         };
-      }), Ie(V) && (we[`update:${Ot(V)}`] = (je) => gt(V, je)), we;
+      }), Ie(H) && (we[`update:${Ot(H)}`] = (je) => gt(H, je)), we;
     }
-    function Ce(V) {
-      return Ve(V).valueProp || "modelValue";
+    function Ce(H) {
+      return Ve(H).valueProp || "modelValue";
     }
-    function ze(V) {
-      const we = gd(V, S.value.get(V.key || ""), R.value);
-      g.value = Object.assign({}, g.value, { [V.key || ""]: we });
+    function ze(H) {
+      const we = gd(H, S.value.get(H.key || ""), N.value);
+      g.value = Object.assign({}, g.value, { [H.key || ""]: we });
     }
-    function ut(V, we) {
-      const je = F.value.flatMap((He) => He.fields).find((He) => He.key === V);
+    function ut(H, we) {
+      const je = V.value.flatMap((He) => He.fields).find((He) => He.key === H);
       if (je) {
         gt(je, we);
         return;
       }
-      S.value.set(V, we), w.value = !0, M.value += 1;
+      S.value.set(H, we), w.value = !0, M.value += 1;
     }
-    function gt(V, we) {
-      S.value.set(V.key || "", we), w.value = !0, M.value += 1, S.value.clearError(V.key), (o.eager || v[V.key || ""] || x.value) && ze(V), l("field-change", { key: V.key, value: we }), l("change", R.value), S.value.kind === "internal" && l("update:modelValue", R.value);
+    function gt(H, we) {
+      S.value.set(H.key || "", we), w.value = !0, M.value += 1, S.value.clearError(H.key), (o.eager || v[H.key || ""] || x.value) && ze(H), l("field-change", { key: H.key, value: we }), l("change", N.value), S.value.kind === "internal" && l("update:modelValue", N.value);
     }
-    function Ct(V) {
-      v[V.key || ""] = !0, ze(V), S.value.validateField && S.value.validateField(V.key || "");
+    function Ct(H) {
+      v[H.key || ""] = !0, ze(H), S.value.validateField && S.value.validateField(H.key || "");
     }
-    function Ht(V) {
-      return yd(V, R.value);
+    function Ht(H) {
+      return yd(H, N.value);
     }
-    function Ze(V) {
-      return V.fields.filter((we) => Ht(we));
+    function Ze(H) {
+      return H.fields.filter((we) => Ht(we));
     }
     const Ue = b(() => {
       if (o.readonly) return !0;
-      const V = F.value.flatMap((we) => we.fields.filter((je) => Ht(je)));
-      return V.length > 0 && V.every((we) => !!we.readonly);
+      const H = V.value.flatMap((we) => we.fields.filter((je) => Ht(je)));
+      return H.length > 0 && H.every((we) => !!we.readonly);
     });
     Ke(Ue, () => $());
-    function Tt(V, we) {
-      const je = Ve(V), He = t[je.tag], At = He && He.props, Lt = zb(je.tag, je.props, V, At);
+    function Tt(H, we) {
+      const je = Ve(H), He = t[je.tag], At = He && He.props, Lt = zb(je.tag, je.props, H, At);
       return Object.assign({}, Lt, {
         [je.valueProp || "modelValue"]: we,
-        label: V.label,
-        help: V.help,
-        required: !!V.required,
-        disabled: Sb(V, R.value) || Se.value,
-        readonly: o.readonly || !!V.readonly,
-        error: T.value[V.key || ""],
-        name: V.key
+        label: H.label,
+        help: H.help,
+        required: !!H.required,
+        disabled: Sb(H, N.value) || Se.value,
+        readonly: o.readonly || !!H.readonly,
+        error: T.value[H.key || ""],
+        name: H.key
       });
     }
-    function pe(V, we) {
-      const { span: je, start: He } = Db(V, we, ye);
+    function me(H, we) {
+      const { span: je, start: He } = Db(H, we, ye);
       return He ? { "--cell-span": je, "--cell-start": He } : { "--cell-span": je };
     }
-    function Oe(V) {
-      const we = Ib(V, r.formGap, ye);
-      return we ? { "--form-cols": Qr(V.columns), "--apex-form-gap": we } : { "--form-cols": Qr(V.columns) };
+    function Oe(H) {
+      const we = Ib(H, r.formGap, ye);
+      return we ? { "--form-cols": Qr(H.columns), "--apex-form-gap": we } : { "--form-cols": Qr(H.columns) };
     }
     const ee = {};
-    function ye(V) {
-      ee[V] || (ee[V] = !0, console.warn(V));
+    function ye(H) {
+      ee[H] || (ee[H] = !0, console.warn(H));
     }
-    function J(V) {
-      const we = qe(V);
-      return ki(we) ? "—" : Array.isArray(we) ? we.map((je) => he(V, je)).join(", ") : typeof we == "boolean" ? we ? "Yes" : "No" : he(V, we);
+    function J(H) {
+      const we = qe(H);
+      return ki(we) ? "—" : Array.isArray(we) ? we.map((je) => pe(H, je)).join(", ") : typeof we == "boolean" ? we ? "Yes" : "No" : pe(H, we);
     }
-    function he(V, we) {
-      const He = $n(V.options || []).find((At) => String(At.value) === String(we));
+    function pe(H, we) {
+      const He = $n(H.options || []).find((At) => String(At.value) === String(we));
       return He ? He.label : String((we == null ? void 0 : we.name) || we);
     }
-    function Be(V) {
-      return V.fields.filter((we) => we.key && Ht(we) && !xd(we.type) && T.value[we.key]).length;
+    function Be(H) {
+      return H.fields.filter((we) => we.key && Ht(we) && !xd(we.type) && T.value[we.key]).length;
     }
-    function Pe(V) {
-      return V.fields.filter((we) => we.key && Ht(we) && T.value[we.key]).map((we) => ({ key: we.key, message: T.value[we.key][0] }));
+    function Pe(H) {
+      return H.fields.filter((we) => we.key && Ht(we) && T.value[we.key]).map((we) => ({ key: we.key, message: T.value[we.key][0] }));
     }
-    function Re(V, we) {
-      f.value = V, It(() => {
+    function Re(H, we) {
+      f.value = H, It(() => {
         var He;
         const je = (He = c.value) == null ? void 0 : He.querySelector('[role="tabpanel"]');
         je == null || je.focus();
       });
     }
-    function Je(V) {
-      return y + "-tab-" + V;
+    function Je(H) {
+      return y + "-tab-" + H;
     }
-    function Xe(V, we, je) {
+    function Xe(H, we, je) {
       if (!Be(je)) return;
-      const He = V.currentTarget.getBoundingClientRect(), At = A.value.layout === "sidebar";
+      const He = H.currentTarget.getBoundingClientRect(), At = A.value.layout === "sidebar";
       h.value = {
         i: we,
         x: At ? He.right + 8 : He.left,
@@ -18142,17 +18143,17 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       h.value = null;
     }
     function Rt() {
-      const V = h.value;
-      return V ? ir(V.x, V.y, 320, 200, 0) : {};
+      const H = h.value;
+      return H ? ir(H.x, H.y, 320, 200, 0) : {};
     }
-    function Ee(V) {
-      return y + "-panel-" + V;
+    function Ee(H) {
+      return y + "-panel-" + H;
     }
-    function Pt(V, we) {
-      const je = F.value.length - 1, He = A.value.layout === "sidebar", At = He ? "ArrowUp" : "ArrowLeft", Lt = He ? "ArrowDown" : "ArrowRight";
+    function Pt(H, we) {
+      const je = V.value.length - 1, He = A.value.layout === "sidebar", At = He ? "ArrowUp" : "ArrowLeft", Lt = He ? "ArrowDown" : "ArrowRight";
       let Vt = null;
-      if (V.key === Lt ? Vt = we >= je ? 0 : we + 1 : V.key === At ? Vt = we <= 0 ? je : we - 1 : V.key === "Home" ? Vt = 0 : V.key === "End" && (Vt = je), Vt === null) return;
-      V.preventDefault(), f.value = Vt;
+      if (H.key === Lt ? Vt = we >= je ? 0 : we + 1 : H.key === At ? Vt = we <= 0 ? je : we - 1 : H.key === "Home" ? Vt = 0 : H.key === "End" && (Vt = je), Vt === null) return;
+      H.preventDefault(), f.value = Vt;
       const Ft = Vt;
       It(() => {
         var Wt, ba;
@@ -18161,25 +18162,25 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     }
     function Dt() {
       It(() => {
-        var V, we;
-        (we = (V = c.value) == null ? void 0 : V.querySelector('[aria-invalid="true"]')) == null || we.focus();
+        var H, we;
+        (we = (H = c.value) == null ? void 0 : H.querySelector('[aria-invalid="true"]')) == null || we.focus();
       });
     }
-    function me(V) {
-      if (!V) return;
-      const we = F.value.findIndex((je) => je.fields.some((He) => He.key === V));
+    function ve(H) {
+      if (!H) return;
+      const we = V.value.findIndex((je) => je.fields.some((He) => He.key === H));
       we >= 0 && (f.value = we), It(() => {
         var He;
-        const je = (He = c.value) == null ? void 0 : He.querySelector('[name="' + V + '"], #' + String(V).replace(/\./g, "\\."));
+        const je = (He = c.value) == null ? void 0 : He.querySelector('[name="' + H + '"], #' + String(H).replace(/\./g, "\\."));
         je == null || je.focus();
       });
     }
     function Le() {
       return o.open == null ? m.value : o.open;
     }
-    const Ne = _(!1);
-    Ke(() => Le(), (V) => {
-      V && (Ne.value = !0);
+    const Ne = P(!1);
+    Ke(() => Le(), (H) => {
+      H && (Ne.value = !0);
     }, { immediate: !0 });
     function dt() {
       o.open == null && (m.value = !1), l("update:open", !1);
@@ -18189,18 +18190,18 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     }
     function wt() {
       x.value = !0;
-      const V = _b(A.value, R.value);
-      if (g.value = V.errors, !V.ok) {
-        const we = F.value.findIndex((je) => Be(je) > 0);
+      const H = _b(A.value, N.value);
+      if (g.value = H.errors, !H.ok) {
+        const we = V.value.findIndex((je) => Be(je) > 0);
         we >= 0 && (f.value = we), Dt();
         return;
       }
-      l("submit", R.value), o.open == null && dt();
+      l("submit", N.value), o.open == null && dt();
     }
-    function te(V) {
-      w.value = !0, M.value += 1, l("field-change", { key: V.key, value: S.value.get(V.key || "") }), l("change", R.value), S.value.kind === "internal" && l("update:modelValue", R.value);
+    function te(H) {
+      w.value = !0, M.value += 1, l("field-change", { key: H.key, value: S.value.get(H.key || "") }), l("change", N.value), S.value.kind === "internal" && l("update:modelValue", N.value);
     }
-    return n({ submit: wt, cancel: pt, focusField: me, isOpen: Le, reset: $ }), (V, we) => {
+    return n({ submit: wt, cancel: pt, focusField: ve, isOpen: Le, reset: $ }), (H, we) => {
       var je, He, At;
       return i(), d("div", {
         ref_key: "root",
@@ -18208,20 +18209,20 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         class: p(["apex-form", (je = e.ui) == null ? void 0 : je.root]),
         "data-shell": A.value.shell,
         "data-layout": A.value.layout,
-        "data-open": D.value ? String(Ne.value) : void 0,
+        "data-open": E.value ? String(Ne.value) : void 0,
         "data-readonly": e.readonly ? "true" : "false"
       }, [
-        D.value && Le() ? (i(), d("div", {
+        E.value && Le() ? (i(), d("div", {
           key: 0,
           class: p(["apex-form__scrim", (He = e.ui) == null ? void 0 : He.scrim])
         }, null, 2)) : k("", !0),
-        de(rn, Bt(ae(u), {
+        ce(rn, Bt(ae(u), {
           onAfterLeave: we[0] || (we[0] = (Lt) => Ne.value = !1)
         }), {
           default: tt(() => {
             var Lt, Vt, Ft, Wt, ba, ca, pa, xa, Ma, Fa, za, dn, cn, fn, vn;
             return [
-              !D.value || Le() ? (i(), d("form", {
+              !E.value || Le() ? (i(), d("form", {
                 key: 0,
                 class: p(["apex-form__panel", (Lt = e.ui) == null ? void 0 : Lt.panel]),
                 novalidate: "",
@@ -18235,7 +18236,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                     key: 0,
                     class: p(["apex-form__badge", (Ft = e.ui) == null ? void 0 : Ft.badge])
                   }, [
-                    de(U, {
+                    ce(U, {
                       name: A.value.icon,
                       size: 24
                     }, null, 8, ["name"])
@@ -18250,15 +18251,15 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                     C("h2", null, I(A.value.title), 1),
                     A.value.subtitle ? (i(), d("p", s1, I(A.value.subtitle), 1)) : k("", !0)
                   ], 2),
-                  ue(V.$slots, "head-end", { update: ut })
+                  de(H.$slots, "head-end", { update: ut })
                 ], 2)) : k("", !0),
-                A.value.layout === "tabs" && F.value.length > 1 ? (i(), d("nav", {
+                A.value.layout === "tabs" && V.value.length > 1 ? (i(), d("nav", {
                   key: 1,
                   class: p(["apex-form__tabs", (ca = e.ui) == null ? void 0 : ca.tabs]),
                   role: "tablist",
                   "aria-orientation": "horizontal"
                 }, [
-                  (i(!0), d(Z, null, se(F.value, (vt, Y) => (i(), d("button", {
+                  (i(!0), d(Z, null, ue(V.value, (vt, Y) => (i(), d("button", {
                     key: vt.id,
                     type: "button",
                     role: "tab",
@@ -18287,13 +18288,13 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 C("div", {
                   class: p(["apex-form__body", (pa = e.ui) == null ? void 0 : pa.body])
                 }, [
-                  A.value.layout === "sidebar" && F.value.length > 1 ? (i(), d("nav", {
+                  A.value.layout === "sidebar" && V.value.length > 1 ? (i(), d("nav", {
                     key: 0,
                     class: p(["apex-form__side", (xa = e.ui) == null ? void 0 : xa.side]),
                     role: "tablist",
                     "aria-orientation": "vertical"
                   }, [
-                    (i(!0), d(Z, null, se(F.value, (vt, Y) => (i(), d("button", {
+                    (i(!0), d(Z, null, ue(V.value, (vt, Y) => (i(), d("button", {
                       key: vt.id,
                       type: "button",
                       role: "tab",
@@ -18316,19 +18317,19 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                         size: 19
                       }, null, 8, ["name"])) : k("", !0),
                       C("span", f1, I(vt.title || "Section " + (Y + 1)), 1),
-                      Be(vt) ? (i(), d("em", v1, I(Be(vt)), 1)) : ce(vt) ? (i(), d("small", {
+                      Be(vt) ? (i(), d("em", v1, I(Be(vt)), 1)) : be(vt) ? (i(), d("small", {
                         key: 2,
                         class: "apex-form__railbadge",
                         "data-tone": xe(vt)
-                      }, I(ce(vt)), 9, m1)) : k("", !0)
+                      }, I(be(vt)), 9, m1)) : k("", !0)
                     ], 40, c1))), 128))
                   ], 2)) : k("", !0),
-                  H.value ? (i(), d("nav", {
+                  R.value ? (i(), d("nav", {
                     key: 1,
                     class: p(["apex-form__rail", (Ma = e.ui) == null ? void 0 : Ma.rail]),
                     "aria-label": "Sections"
                   }, [
-                    (i(!0), d(Z, null, se(F.value, (vt, Y) => (i(), d("button", {
+                    (i(!0), d(Z, null, ue(V.value, (vt, Y) => (i(), d("button", {
                       key: vt.id,
                       type: "button",
                       "aria-current": f.value === Y ? "true" : void 0,
@@ -18341,31 +18342,31 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                         size: 17
                       }, null, 8, ["name"])) : k("", !0),
                       C("span", h1, I(vt.title || "Section " + (Y + 1)), 1),
-                      Be(vt) ? (i(), d("em", g1, I(Be(vt)), 1)) : ce(vt) ? (i(), d("small", {
+                      Be(vt) ? (i(), d("em", g1, I(Be(vt)), 1)) : be(vt) ? (i(), d("small", {
                         key: 2,
                         class: "apex-form__railbadge",
                         "data-tone": xe(vt)
-                      }, I(ce(vt)), 9, y1)) : k("", !0)
+                      }, I(be(vt)), 9, y1)) : k("", !0)
                     ], 8, p1))), 128)),
                     ae(Q)["rail-end"] ? (i(), d("div", b1, [
-                      ue(V.$slots, "rail-end")
+                      de(H.$slots, "rail-end")
                     ])) : k("", !0)
                   ], 2)) : k("", !0),
                   C("div", {
                     class: p(["apex-form__main", (Fa = e.ui) == null ? void 0 : Fa.main])
                   }, [
-                    (i(!0), d(Z, null, se(z.value, (vt) => {
+                    (i(!0), d(Z, null, ue(D.value, (vt) => {
                       var Y, ie, Qe;
                       return i(), d("section", {
                         key: vt.s.id,
                         class: p(["apex-form__section", [(Y = e.ui) == null ? void 0 : Y.section, vt.s.class]]),
                         ref_for: !0,
-                        ref: be(vt.s.id),
+                        ref: ge(vt.s.id),
                         "data-section": vt.s.id,
-                        role: P.value ? "tabpanel" : void 0,
-                        id: P.value ? Ee(vt.i) : void 0,
-                        "aria-labelledby": P.value ? Je(vt.i) : void 0,
-                        tabindex: P.value ? 0 : void 0
+                        role: _.value ? "tabpanel" : void 0,
+                        id: _.value ? Ee(vt.i) : void 0,
+                        "aria-labelledby": _.value ? Je(vt.i) : void 0,
+                        tabindex: _.value ? 0 : void 0
                       }, [
                         !vt.s.fieldset && (vt.s.title && q.value || vt.s.subtitle) ? (i(), d("div", {
                           key: 0,
@@ -18381,7 +18382,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                           ])) : k("", !0),
                           vt.s.subtitle ? (i(), d("p", w1, I(vt.s.subtitle), 1)) : k("", !0),
                           oe(vt.s) ? (i(), d("span", C1, [
-                            ue(V.$slots, "section-head-" + vt.s.id, {
+                            de(H.$slots, "section-head-" + vt.s.id, {
                               section: vt.s
                             })
                           ])) : k("", !0)
@@ -18407,14 +18408,14 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                               }, [
                                 C("div", {
                                   class: p(["apex-form__grid", (Yt = e.ui) == null ? void 0 : Yt.grid]),
-                                  style: ge(Oe(vt.s))
+                                  style: he(Oe(vt.s))
                                 }, [
-                                  (i(!0), d(Z, null, se(Ze(vt.s), (ct) => {
+                                  (i(!0), d(Z, null, ue(Ze(vt.s), (ct) => {
                                     var sa, Ge, zt, Gt, qa, tn;
                                     return i(), d("div", {
                                       key: ct.key || ct.label,
                                       class: p(["apex-form__cell", (sa = e.ui) == null ? void 0 : sa.cell]),
-                                      style: ge(pe(ct, vt.s)),
+                                      style: he(me(ct, vt.s)),
                                       "data-type": ct.type || "text"
                                     }, [
                                       e.readonly || ct.readonlyText ? (i(), d("div", {
@@ -18430,9 +18431,9 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                                       ], 2)) : ct.type === "action-split" ? (i(), ne(nd, Bt({
                                         key: 1,
                                         label: ct.label,
-                                        model: E(ct)
+                                        model: z(ct)
                                       }, { ref_for: !0 }, ct.props, {
-                                        onClick: (ta) => ct.onClick && ct.onClick(R.value)
+                                        onClick: (ta) => ct.onClick && ct.onClick(N.value)
                                       }), null, 16, ["label", "model", "onClick"])) : ct.type === "action-dial" ? (i(), ne(ad, Bt({
                                         key: 2,
                                         items: W(ct)
@@ -18465,7 +18466,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                                             key: "1"
                                           } : void 0
                                         ]), 1040, ["aria-label", "onCellEditComplete", "onRowEditSave"]))
-                                      ], 2)) : ue(V.$slots, "field-" + ct.key, {
+                                      ], 2)) : de(H.$slots, "field-" + ct.key, {
                                         field: ct,
                                         value: qe(ct),
                                         error: T.value[ct.key || ""],
@@ -18480,7 +18481,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                                   }), 128))
                                 ], 6),
                                 G(vt.s) ? (i(), d("aside", S1, [
-                                  ue(V.$slots, "section-aside-" + vt.s.id, {
+                                  de(H.$slots, "section-aside-" + vt.s.id, {
                                     section: vt.s
                                   })
                                 ])) : k("", !0)
@@ -18496,7 +18497,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                     key: 2,
                     class: p(["apex-form__formaside", (za = e.ui) == null ? void 0 : za.formAside])
                   }, [
-                    ue(V.$slots, "aside")
+                    de(H.$slots, "aside")
                   ], 2)) : k("", !0)
                 ], 2),
                 e.actions ? (i(), d("footer", {
@@ -18507,7 +18508,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                     key: 0,
                     class: p(["apex-form__validating", (cn = e.ui) == null ? void 0 : cn.validating])
                   }, [
-                    de(U, {
+                    ce(U, {
                       name: "progress_activity",
                       size: 15,
                       spin: ""
@@ -18517,7 +18518,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                     key: 1,
                     class: p(["apex-form__dirty", (fn = e.ui) == null ? void 0 : fn.dirty])
                   }, [
-                    de(U, {
+                    ce(U, {
                       name: "edit",
                       size: 15
                     }),
@@ -18526,12 +18527,12 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                   C("span", {
                     class: p(["apex-form__spacer", (vn = e.ui) == null ? void 0 : vn.spacer])
                   }, null, 2),
-                  ue(V.$slots, "actions", {
+                  de(H.$slots, "actions", {
                     submit: wt,
                     cancel: pt,
                     processing: Se.value
                   }, () => [
-                    Da(de(Qt, {
+                    Da(ce(Qt, {
                       variant: "text",
                       severity: "secondary",
                       label: A.value.cancelLabel,
@@ -18540,7 +18541,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                     }, null, 8, ["label", "disabled"]), [
                       [ae(ql), s.value]
                     ]),
-                    Da(de(Qt, {
+                    Da(ce(Qt, {
                       icon: "check",
                       label: A.value.submitLabel,
                       loading: Se.value,
@@ -18561,10 +18562,10 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             class: p(["apex-form__tiperr", (At = e.ui) == null ? void 0 : At.tabTip]),
             role: "tooltip",
             id: Je(h.value.i) + "-err",
-            style: ge(Rt())
+            style: he(Rt())
           }, [
             C("b", null, I(h.value.count) + " " + I(h.value.count === 1 ? "error" : "errors"), 1),
-            (i(!0), d(Z, null, se(h.value.rows, (Lt) => (i(), d("span", {
+            (i(!0), d(Z, null, ue(h.value.rows, (Lt) => (i(), d("span", {
               key: Lt.key
             }, I(Lt.message), 1))), 128))
           ], 14, M1)) : k("", !0)
@@ -18637,7 +18638,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           _: 1
         }, 8, ["type", "data-toggleable", "aria-expanded"])),
         s.value ? (i(), d("ul", D1, [
-          (i(!0), d(Z, null, se(e.item.items, (v, m) => (i(), ne(f, {
+          (i(!0), d(Z, null, ue(e.item.items, (v, m) => (i(), ne(f, {
             key: m,
             item: v,
             depth: e.depth + 1,
@@ -18718,70 +18719,70 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
   },
   emits: ["update:expandedKeys", "item-click", "show", "hide"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = Tn(), r = b(() => Ml(t.items, l)), s = _({ ...t.expandedKeys || {} });
-    Ke(() => t.expandedKeys, (E) => {
-      E && (s.value = { ...E });
+    const t = e, o = a, l = Tn(), r = b(() => Ml(t.items, l)), s = P({ ...t.expandedKeys || {} });
+    Ke(() => t.expandedKeys, (z) => {
+      z && (s.value = { ...z });
     }, { deep: !0 });
     const u = b(() => t.expandedKeys ? t.expandedKeys : s.value);
-    function c(E) {
-      const W = String(E.key ?? E.label ?? ""), F = { ...u.value, [W]: !u.value[W] };
-      s.value = F, o("update:expandedKeys", F);
+    function c(z) {
+      const W = String(z.key ?? z.label ?? ""), V = { ...u.value, [W]: !u.value[W] };
+      s.value = V, o("update:expandedKeys", V);
     }
-    function f(E, W) {
-      typeof E.command == "function" && E.command({ item: E, originalEvent: W }), o("item-click", { item: E, originalEvent: W }), t.popup && B();
+    function f(z, W) {
+      typeof z.command == "function" && z.command({ item: z, originalEvent: W }), o("item-click", { item: z, originalEvent: W }), t.popup && B();
     }
-    const v = _(!1), m = _(null), h = _(null), g = _({ x: 0, y: 0, side: t.side, arrow: 0 }), x = _(!1);
+    const v = P(!1), m = P(null), h = P(null), g = P({ x: 0, y: 0, side: t.side, arrow: 0 }), x = P(!1);
     function w() {
-      const E = m.value, W = Kn(h.value);
-      if (!E || !W) return;
-      const F = E.getBoundingClientRect();
-      g.value = Sl(W.getBoundingClientRect(), { width: F.width, height: F.height }, {
+      const z = m.value, W = Kn(h.value);
+      if (!z || !W) return;
+      const V = z.getBoundingClientRect();
+      g.value = Sl(W.getBoundingClientRect(), { width: V.width, height: V.height }, {
         side: t.side,
         align: t.align,
         gap: t.gap
       }), x.value = !0;
     }
-    function M(E, W) {
-      h.value = W ?? E, x.value = !1, v.value = !0, o("show"), It(w);
+    function M(z, W) {
+      h.value = W ?? z, x.value = !1, v.value = !0, o("show"), It(w);
     }
     function B() {
       v.value && (v.value = !1, o("hide"));
     }
-    function y(E, W) {
-      v.value ? B() : M(E, W);
+    function y(z, W) {
+      v.value ? B() : M(z, W);
     }
-    function S(E) {
-      const W = m.value, F = Kn(h.value);
+    function S(z) {
+      const W = m.value, V = Kn(h.value);
       if (!W) return;
-      const q = E.target;
-      W.contains(q) || F && F.contains(q) || B();
+      const q = z.target;
+      W.contains(q) || V && V.contains(q) || B();
     }
-    function $(E) {
-      E.key === "Escape" && (E.stopPropagation(), B());
+    function $(z) {
+      z.key === "Escape" && (z.stopPropagation(), B());
     }
     const A = () => w();
-    Ke(v, (E) => {
-      typeof document > "u" || (E ? (document.addEventListener("pointerdown", S, !0), document.addEventListener("keydown", $, !0), window.addEventListener("resize", A), window.addEventListener("scroll", A, !0)) : (document.removeEventListener("pointerdown", S, !0), document.removeEventListener("keydown", $, !0), window.removeEventListener("resize", A), window.removeEventListener("scroll", A, !0)));
+    Ke(v, (z) => {
+      typeof document > "u" || (z ? (document.addEventListener("pointerdown", S, !0), document.addEventListener("keydown", $, !0), window.addEventListener("resize", A), window.addEventListener("scroll", A, !0)) : (document.removeEventListener("pointerdown", S, !0), document.removeEventListener("keydown", $, !0), window.removeEventListener("resize", A), window.removeEventListener("scroll", A, !0)));
     }), Nt(() => {
       typeof document > "u" || (document.removeEventListener("pointerdown", S, !0), document.removeEventListener("keydown", $, !0), window.removeEventListener("resize", A), window.removeEventListener("scroll", A, !0));
     });
-    const D = b(() => {
-      const E = {};
-      return t.width && (E["--mnu-w"] = t.width), t.maxHeight && (E["--mnu-maxh"] = t.maxHeight), t.padding && (E["--mnu-pad"] = t.padding), t.background && (E["--mnu-bg"] = t.background), t.borderColor && (E["--mnu-border"] = t.borderColor), t.radius && (E["--mnu-radius"] = t.radius), t.textColor && (E["--mnu-fg"] = t.textColor), t.hoverBackground && (E["--mnu-hover-bg"] = t.hoverBackground), t.hoverTextColor && (E["--mnu-hover-fg"] = t.hoverTextColor), t.labelColor && (E["--mnu-label-fg"] = t.labelColor), t.iconColor && (E["--mnu-icon"] = t.iconColor), t.activeColor && (E["--mnu-active-fg"] = t.activeColor), t.activeBackground && (E["--mnu-active-bg"] = t.activeBackground), t.popup && (E.insetInlineStart = g.value.x + "px", E.insetBlockStart = g.value.y + "px", E.zIndex = String(t.zIndex), E.visibility = x.value ? "visible" : "hidden"), E;
-    }), R = cl();
-    function T(E) {
-      const W = {}, F = (q, z) => q.forEach((P) => {
-        var H;
-        (H = P.items) != null && H.length && ((P.toggleable ?? z > 0) && (W[String(P.key ?? P.label ?? "")] = E), F(P.items, z + 1));
+    const E = b(() => {
+      const z = {};
+      return t.width && (z["--mnu-w"] = t.width), t.maxHeight && (z["--mnu-maxh"] = t.maxHeight), t.padding && (z["--mnu-pad"] = t.padding), t.background && (z["--mnu-bg"] = t.background), t.borderColor && (z["--mnu-border"] = t.borderColor), t.radius && (z["--mnu-radius"] = t.radius), t.textColor && (z["--mnu-fg"] = t.textColor), t.hoverBackground && (z["--mnu-hover-bg"] = t.hoverBackground), t.hoverTextColor && (z["--mnu-hover-fg"] = t.hoverTextColor), t.labelColor && (z["--mnu-label-fg"] = t.labelColor), t.iconColor && (z["--mnu-icon"] = t.iconColor), t.activeColor && (z["--mnu-active-fg"] = t.activeColor), t.activeBackground && (z["--mnu-active-bg"] = t.activeBackground), t.popup && (z.insetInlineStart = g.value.x + "px", z.insetBlockStart = g.value.y + "px", z.zIndex = String(t.zIndex), z.visibility = x.value ? "visible" : "hidden"), z;
+    }), N = cl();
+    function T(z) {
+      const W = {}, V = (q, D) => q.forEach((_) => {
+        var R;
+        (R = _.items) != null && R.length && ((_.toggleable ?? D > 0) && (W[String(_.key ?? _.label ?? "")] = z), V(_.items, D + 1));
       });
-      F(r.value, 0), s.value = W, o("update:expandedKeys", W);
+      V(r.value, 0), s.value = W, o("update:expandedKeys", W);
     }
-    return n({ show: M, hide: B, toggle: y, expandAll: () => T(!0), collapseAll: () => T(!1), visible: v }), (E, W) => (i(), ne(ya(e.popup ? Ka : "div"), {
+    return n({ show: M, hide: B, toggle: y, expandAll: () => T(!0), collapseAll: () => T(!1), visible: v }), (z, W) => (i(), ne(ya(e.popup ? Ka : "div"), {
       to: e.popup ? "body" : void 0,
       class: p(e.popup ? void 0 : "apex-mnu-host")
     }, {
       default: tt(() => [
-        de(rn, {
+        ce(rn, {
           name: e.popup ? "apex-pop-fade" : "apex-none"
         }, {
           default: tt(() => [
@@ -18790,28 +18791,28 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
               ref_key: "panel",
               ref: m,
               class: "apex-mnu",
-              style: ge(D.value),
+              style: he(E.value),
               "data-popup": e.popup ? "true" : "false",
               "data-caps": e.labelCaps ? "true" : "false",
               role: "menu"
             }, [
-              R.start ? (i(), d("div", F1, [
-                ue(E.$slots, "start")
+              N.start ? (i(), d("div", F1, [
+                de(z.$slots, "start")
               ])) : k("", !0),
               C("ul", V1, [
-                (i(!0), d(Z, null, se(r.value, (F, q) => (i(), ne(R1, {
+                (i(!0), d(Z, null, ue(r.value, (V, q) => (i(), ne(R1, {
                   key: q,
-                  item: F,
+                  item: V,
                   depth: 0,
                   expanded: u.value,
-                  "item-render": R.item ? (z) => R.item(z) : void 0,
-                  "label-render": R.submenulabel ? (z) => R.submenulabel(z) : void 0,
+                  "item-render": N.item ? (D) => N.item(D) : void 0,
+                  "label-render": N.submenulabel ? (D) => N.submenulabel(D) : void 0,
                   onPick: f,
                   onToggle: c
                 }, null, 8, ["item", "expanded", "item-render", "label-render"]))), 128))
               ]),
-              R.end ? (i(), d("div", H1, [
-                ue(E.$slots, "end")
+              N.end ? (i(), d("div", H1, [
+                de(z.$slots, "end")
               ])) : k("", !0)
             ], 12, N1)) : k("", !0)
           ]),
@@ -18918,65 +18919,65 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       /* full already shows everything inline; an overflow holding nothing would
          still draw its button. */
       full: []
-    }, c = _(null), f = b(() => new Set(a.exclude || [])), v = (D) => !f.value.has(D.command || "") && !f.value.has(D.slot || "") && !f.value.has(D.custom || "");
-    function m(D) {
+    }, c = P(null), f = b(() => new Set(a.exclude || [])), v = (E) => !f.value.has(E.command || "") && !f.value.has(E.slot || "") && !f.value.has(E.custom || "");
+    function m(E) {
       var T;
-      const R = [];
-      for (const E of D) {
-        if (!v(E)) continue;
-        const W = E.options ? Object.assign({}, E, { options: E.options.filter(v) }) : E;
-        W.type === "select" && !((T = W.options) != null && T.length) || W.type === "separator" && (!R.length || R[R.length - 1].type === "separator") || R.push(W);
+      const N = [];
+      for (const z of E) {
+        if (!v(z)) continue;
+        const W = z.options ? Object.assign({}, z, { options: z.options.filter(v) }) : z;
+        W.type === "select" && !((T = W.options) != null && T.length) || W.type === "separator" && (!N.length || N[N.length - 1].type === "separator") || N.push(W);
       }
-      for (; R.length && R[R.length - 1].type === "separator"; ) R.pop();
-      return R;
+      for (; N.length && N[N.length - 1].type === "separator"; ) N.pop();
+      return N;
     }
-    const h = b(() => m((a.items || s[a.preset] || []).map((D) => kl(D)))), g = b(() => h.value.some((D) => D.type === "overflow")), x = b(() => m((a.overflowItems || u[a.preset] || []).map((D) => kl(D)).filter((D) => D.type !== "select" && D.type !== "custom"))), w = b(() => {
-      const D = [];
-      for (x.value.forEach((R) => {
-        if (R.type === "separator") {
-          D.length && !D[D.length - 1].separator && D.push({ separator: !0 });
+    const h = b(() => m((a.items || s[a.preset] || []).map((E) => kl(E)))), g = b(() => h.value.some((E) => E.type === "overflow")), x = b(() => m((a.overflowItems || u[a.preset] || []).map((E) => kl(E)).filter((E) => E.type !== "select" && E.type !== "custom"))), w = b(() => {
+      const E = [];
+      for (x.value.forEach((N) => {
+        if (N.type === "separator") {
+          E.length && !E[E.length - 1].separator && E.push({ separator: !0 });
           return;
         }
-        if (!R.command) return;
-        const T = R.command;
-        D.push({
-          label: R.label,
-          icon: R.icon,
-          hint: R.keys ? $(R.keys) : void 0,
-          disabled: B(R),
+        if (!N.command) return;
+        const T = N.command;
+        E.push({
+          label: N.label,
+          icon: N.icon,
+          hint: N.keys ? $(N.keys) : void 0,
+          disabled: B(N),
           command: () => S(T)
         });
-      }); D.length && D[D.length - 1].separator; ) D.pop();
-      return D;
+      }); E.length && E[E.length - 1].separator; ) E.pop();
+      return E;
     });
-    function M(D) {
-      const R = a.active;
-      return R ? D.activeFlag ? !!R[D.activeFlag] : D.activeMark ? !!R.marks[D.activeMark] : D.activeBlock ? R.blockType !== D.activeBlock ? !1 : D.activeAttrs ? Object.keys(D.activeAttrs).every((T) => R.blockAttrs[T] === D.activeAttrs[T]) : !0 : !1 : !1;
+    function M(E) {
+      const N = a.active;
+      return N ? E.activeFlag ? !!N[E.activeFlag] : E.activeMark ? !!N.marks[E.activeMark] : E.activeBlock ? N.blockType !== E.activeBlock ? !1 : E.activeAttrs ? Object.keys(E.activeAttrs).every((T) => N.blockAttrs[T] === E.activeAttrs[T]) : !0 : !1 : !1;
     }
-    function B(D) {
-      return a.disabled && !D.ignoresDisabled ? !0 : !D.command || !a.can || !Object.keys(a.can).length ? !1 : !Object.prototype.hasOwnProperty.call(a.can, D.command) || a.can[D.command] === !1;
+    function B(E) {
+      return a.disabled && !E.ignoresDisabled ? !0 : !E.command || !a.can || !Object.keys(a.can).length ? !1 : !Object.prototype.hasOwnProperty.call(a.can, E.command) || a.can[E.command] === !1;
     }
     const y = b(() => {
-      var E;
-      const D = a.active;
-      if (!D || D.blockMixed) return "";
-      const R = h.value.find((W) => W.type === "select"), T = (E = R == null ? void 0 : R.options) == null ? void 0 : E.find((W) => W.activeBlock !== D.blockType ? !1 : W.activeAttrs ? Object.keys(W.activeAttrs).every((F) => D.blockAttrs[F] === W.activeAttrs[F]) : !0);
+      var z;
+      const E = a.active;
+      if (!E || E.blockMixed) return "";
+      const N = h.value.find((W) => W.type === "select"), T = (z = N == null ? void 0 : N.options) == null ? void 0 : z.find((W) => W.activeBlock !== E.blockType ? !1 : W.activeAttrs ? Object.keys(W.activeAttrs).every((V) => E.blockAttrs[V] === W.activeAttrs[V]) : !0);
       return T ? T.command : "";
     });
-    function S(D) {
-      if (!D || !a.run) return;
-      const R = a.run(D);
-      t("command", { command: D, applied: R });
+    function S(E) {
+      if (!E || !a.run) return;
+      const N = a.run(E);
+      t("command", { command: E, applied: N });
     }
-    function $(D) {
-      const R = typeof navigator < "u" && /Mac|iP(hone|[oa]d)/.test(navigator.platform);
-      return D.replace(/Mod-/g, R ? "⌘" : "Ctrl+").replace(/Shift-/g, R ? "⇧" : "Shift+");
+    function $(E) {
+      const N = typeof navigator < "u" && /Mac|iP(hone|[oa]d)/.test(navigator.platform);
+      return E.replace(/Mod-/g, N ? "⌘" : "Ctrl+").replace(/Shift-/g, N ? "⇧" : "Shift+");
     }
-    function A(D) {
-      return D.keys ? `${D.label} · ${$(D.keys)}` : D.label;
+    function A(E) {
+      return E.keys ? `${E.label} · ${$(E.keys)}` : E.label;
     }
-    return (D, R) => {
-      var T, E, W;
+    return (E, N) => {
+      var T, z, W;
       return i(), d("div", {
         class: p(["apex-edbar", (T = e.ui) == null ? void 0 : T.toolbar]),
         "data-size": e.size,
@@ -18985,28 +18986,28 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         role: "toolbar",
         "aria-label": "Formatting"
       }, [
-        (i(!0), d(Z, null, se(h.value, (F, q) => {
-          var z, P, H, Q, G;
+        (i(!0), d(Z, null, ue(h.value, (V, q) => {
+          var D, _, R, Q, G;
           return i(), d(Z, { key: q }, [
-            F.type === "separator" ? (i(), d("span", {
+            V.type === "separator" ? (i(), d("span", {
               key: 0,
-              class: p(["apex-edbar__sep", (z = e.ui) == null ? void 0 : z.toolbarSep]),
+              class: p(["apex-edbar__sep", (D = e.ui) == null ? void 0 : D.toolbarSep]),
               role: "separator"
-            }, null, 2)) : F.type === "overflow" ? (i(), d(Z, { key: 1 }, [
+            }, null, 2)) : V.type === "overflow" ? (i(), d(Z, { key: 1 }, [
               w.value.length ? (i(), d("button", {
                 key: 0,
                 type: "button",
-                class: p(["apex-edbar__btn", (P = e.ui) == null ? void 0 : P.toolbarButton]),
+                class: p(["apex-edbar__btn", (_ = e.ui) == null ? void 0 : _.toolbarButton]),
                 disabled: e.disabled,
                 title: "More formatting",
                 "aria-label": "More formatting",
                 "aria-haspopup": "menu",
-                onClick: R[0] || (R[0] = (oe) => {
-                  var ce;
-                  return (ce = c.value) == null ? void 0 : ce.toggle(oe, oe.currentTarget);
+                onClick: N[0] || (N[0] = (oe) => {
+                  var be;
+                  return (be = c.value) == null ? void 0 : be.toggle(oe, oe.currentTarget);
                 })
               }, [
-                de(U, {
+                ce(U, {
                   name: "more_vert",
                   size: e.size === "sm" ? 18 : 20
                 }, null, 8, ["size"])
@@ -19021,21 +19022,21 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 side: "bottom",
                 align: "end"
               }, null, 8, ["items"])) : k("", !0)
-            ], 64)) : F.type === "select" ? (i(), d("select", {
+            ], 64)) : V.type === "select" ? (i(), d("select", {
               key: 2,
-              class: p(["apex-edbar__select", (H = e.ui) == null ? void 0 : H.toolbarSelect]),
+              class: p(["apex-edbar__select", (R = e.ui) == null ? void 0 : R.toolbarSelect]),
               value: y.value,
               disabled: e.disabled,
-              "aria-label": F.label || "Block type",
-              onChange: R[1] || (R[1] = (oe) => S(oe.target.value))
+              "aria-label": V.label || "Block type",
+              onChange: N[1] || (N[1] = (oe) => S(oe.target.value))
             }, [
               y.value ? k("", !0) : (i(), d("option", j1, I((Q = e.active) != null && Q.blockMixed ? "Mixed" : "—"), 1)),
-              (i(!0), d(Z, null, se(F.options, (oe) => (i(), d("option", {
+              (i(!0), d(Z, null, ue(V.options, (oe) => (i(), d("option", {
                 key: oe.command,
                 value: oe.command
               }, I(oe.label), 9, U1))), 128))
-            ], 42, q1)) : F.type === "custom" ? ue(D.$slots, F.slot, {
-              item: F,
+            ], 42, q1)) : V.type === "custom" ? de(E.$slots, V.slot, {
+              item: V,
               active: e.active,
               can: e.can,
               run: e.run
@@ -19043,24 +19044,24 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
               key: 4,
               type: "button",
               class: p(["apex-edbar__btn", (G = e.ui) == null ? void 0 : G.toolbarButton]),
-              "data-on": M(F) ? "true" : "false",
-              disabled: B(F),
-              title: A(F),
-              "aria-label": F.label,
-              "aria-pressed": F.activeMark ? M(F) : void 0,
-              onClick: (oe) => S(F.command)
+              "data-on": M(V) ? "true" : "false",
+              disabled: B(V),
+              title: A(V),
+              "aria-label": V.label,
+              "aria-pressed": V.activeMark ? M(V) : void 0,
+              onClick: (oe) => S(V.command)
             }, [
-              F.icon ? (i(), ne(U, {
+              V.icon ? (i(), ne(U, {
                 key: 0,
-                name: F.icon,
+                name: V.icon,
                 size: e.size === "sm" ? 18 : 20
-              }, null, 8, ["name", "size"])) : (i(), d("span", G1, I(F.label), 1))
+              }, null, 8, ["name", "size"])) : (i(), d("span", G1, I(V.label), 1))
             ], 10, Y1))
           ], 64);
         }), 128)),
         !g.value && w.value.length ? (i(), d(Z, { key: 0 }, [
           C("span", {
-            class: p(["apex-edbar__sep", (E = e.ui) == null ? void 0 : E.toolbarSep]),
+            class: p(["apex-edbar__sep", (z = e.ui) == null ? void 0 : z.toolbarSep]),
             role: "separator"
           }, null, 2),
           C("button", {
@@ -19070,17 +19071,17 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             title: "More formatting",
             "aria-label": "More formatting",
             "aria-haspopup": "menu",
-            onClick: R[2] || (R[2] = (F) => {
+            onClick: N[2] || (N[2] = (V) => {
               var q;
-              return (q = c.value) == null ? void 0 : q.toggle(F, F.currentTarget);
+              return (q = c.value) == null ? void 0 : q.toggle(V, V.currentTarget);
             })
           }, [
-            de(U, {
+            ce(U, {
               name: "more_vert",
               size: e.size === "sm" ? 18 : 20
             }, null, 8, ["size"])
           ], 10, X1),
-          de(cr, {
+          ce(cr, {
             ref_key: "more",
             ref: c,
             items: w.value,
@@ -19089,7 +19090,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             align: "end"
           }, null, 8, ["items"])
         ], 64)) : k("", !0),
-        ue(D.$slots, "end")
+        de(E.$slots, "end")
       ], 10, W1);
     };
   }
@@ -19122,41 +19123,41 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
   },
   emits: ["item-click"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = Tn(), r = b(() => Ml(t.items, l)), s = _(-1), u = _(null), c = _("end"), f = (A) => !!(A.items && A.items.length);
+    const t = e, o = a, l = Tn(), r = b(() => Ml(t.items, l)), s = P(-1), u = P(null), c = P("end"), f = (A) => !!(A.items && A.items.length);
     function v() {
-      var E;
-      const A = (E = u.value) == null ? void 0 : E.querySelector(".apex-mbar__panel"), D = A == null ? void 0 : A.parentElement;
-      if (!A || !D) return;
-      const R = 8, T = D.getBoundingClientRect();
-      c.value = T.left + A.offsetWidth > document.documentElement.clientWidth - R ? "start" : "end";
+      var z;
+      const A = (z = u.value) == null ? void 0 : z.querySelector(".apex-mbar__panel"), E = A == null ? void 0 : A.parentElement;
+      if (!A || !E) return;
+      const N = 8, T = E.getBoundingClientRect();
+      c.value = T.left + A.offsetWidth > document.documentElement.clientWidth - N ? "start" : "end";
     }
     function m(A) {
       s.value = A, c.value = "end", It(v);
     }
-    function h(A, D) {
+    function h(A, E) {
       if (t.trigger === "hover" || s.value >= 0) {
-        if (f(D)) {
+        if (f(E)) {
           m(A);
           return;
         }
         s.value >= 0 && (s.value = -1);
       }
     }
-    function g(A, D, R) {
-      if (!D.disabled) {
-        if (f(D)) {
-          A.preventDefault(), s.value === R ? s.value = -1 : m(R);
+    function g(A, E, N) {
+      if (!E.disabled) {
+        if (f(E)) {
+          A.preventDefault(), s.value === N ? s.value = -1 : m(N);
           return;
         }
-        s.value = -1, typeof D.command == "function" && D.command({ item: D, originalEvent: A }), o("item-click", { item: D, originalEvent: A });
+        s.value = -1, typeof E.command == "function" && E.command({ item: E, originalEvent: A }), o("item-click", { item: E, originalEvent: A });
       }
     }
-    function x(A, D) {
-      s.value = -1, typeof A.command == "function" && A.command({ item: A, originalEvent: D }), o("item-click", { item: A, originalEvent: D });
+    function x(A, E) {
+      s.value = -1, typeof A.command == "function" && A.command({ item: A, originalEvent: E }), o("item-click", { item: A, originalEvent: E });
     }
     function w(A) {
-      var D;
-      (D = u.value) != null && D.contains(A.target) || (s.value = -1);
+      var E;
+      (E = u.value) != null && E.contains(A.target) || (s.value = -1);
     }
     function M(A) {
       A.key === "Escape" && (s.value = -1);
@@ -19175,43 +19176,43 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     }) : void 0);
     return n({ close: () => {
       s.value = -1;
-    }, openIndex: s }), (A, D) => (i(), d("div", {
+    }, openIndex: s }), (A, E) => (i(), d("div", {
       ref_key: "root",
       ref: u,
       class: "apex-mbar",
-      style: ge(B.value),
+      style: he(B.value),
       "data-size": e.size
     }, [
       y.start ? (i(), d("div", J1, [
-        ue(A.$slots, "start")
+        de(A.$slots, "start")
       ])) : k("", !0),
       C("ul", Q1, [
-        (i(!0), d(Z, null, se(r.value, (R, T) => (i(), d("li", {
+        (i(!0), d(Z, null, ue(r.value, (N, T) => (i(), d("li", {
           key: T,
           class: "apex-mbar__root",
           "data-open": s.value === T ? "true" : "false",
-          onMouseenter: (E) => h(T, R)
+          onMouseenter: (z) => h(T, N)
         }, [
-          (i(), ne(ya(R.href && !f(R) ? "a" : "button"), {
+          (i(), ne(ya(N.href && !f(N) ? "a" : "button"), {
             class: "apex-mbar__rootlink",
-            type: R.href && !f(R) ? void 0 : "button",
-            href: R.href,
-            target: R.target,
+            type: N.href && !f(N) ? void 0 : "button",
+            href: N.href,
+            target: N.target,
             role: "menuitem",
-            "aria-haspopup": f(R) ? "menu" : void 0,
-            "aria-expanded": f(R) ? s.value === T : void 0,
-            "data-disabled": R.disabled ? "true" : "false",
-            onClick: (E) => g(E, R, T)
+            "aria-haspopup": f(N) ? "menu" : void 0,
+            "aria-expanded": f(N) ? s.value === T : void 0,
+            "data-disabled": N.disabled ? "true" : "false",
+            onClick: (z) => g(z, N, T)
           }, {
             default: tt(() => [
-              R.icon ? (i(), ne(U, {
+              N.icon ? (i(), ne(U, {
                 key: 0,
-                name: R.icon,
+                name: N.icon,
                 size: 18,
                 class: "apex-mbar__rooticon"
               }, null, 8, ["name"])) : k("", !0),
-              C("span", null, I(R.label), 1),
-              f(R) ? (i(), ne(U, {
+              C("span", null, I(N.label), 1),
+              f(N) ? (i(), ne(U, {
                 key: 1,
                 name: "expand_more",
                 size: 17,
@@ -19220,16 +19221,16 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             ]),
             _: 2
           }, 1032, ["type", "href", "target", "aria-haspopup", "aria-expanded", "data-disabled", "onClick"])),
-          f(R) && s.value === T ? (i(), d("ul", {
+          f(N) && s.value === T ? (i(), d("ul", {
             key: 0,
             class: "apex-mbar__panel apex-menu",
             "data-side": c.value,
-            style: ge({ zIndex: String(e.zIndex) }),
+            style: he({ zIndex: String(e.zIndex) }),
             role: "menu"
           }, [
-            (i(!0), d(Z, null, se(R.items, (E, W) => (i(), ne(ae(Ao), {
+            (i(!0), d(Z, null, ue(N.items, (z, W) => (i(), ne(ae(Ao), {
               key: W,
-              item: E,
+              item: z,
               "item-render": S.value,
               "panel-render": $.value,
               onPick: x
@@ -19238,7 +19239,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         ], 40, ew))), 128))
       ]),
       y.end ? (i(), d("div", aw, [
-        ue(A.$slots, "end")
+        de(A.$slots, "end")
       ])) : k("", !0)
     ], 12, Z1));
   }
@@ -19255,7 +19256,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
   },
   emits: ["insert"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(!1), l = _(0), r = _(0), s = b(() => r.value && l.value ? `${r.value} × ${l.value}` : "Pick a size"), u = b(() => a.inline || o.value);
+    const a = e, t = n, o = P(!1), l = P(0), r = P(0), s = b(() => r.value && l.value ? `${r.value} × ${l.value}` : "Pick a size"), u = b(() => a.inline || o.value);
     function c() {
       l.value = 1, r.value = 1, o.value = !0;
     }
@@ -19313,7 +19314,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           "aria-expanded": o.value,
           onClick: v
         }, [
-          de(U, {
+          ce(U, {
             name: "table",
             size: 18
           })
@@ -19330,22 +19331,22 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           C("div", {
             class: p(["apex-edgrid__grid", ($ = e.ui) == null ? void 0 : $.gridBody]),
             role: "grid",
-            style: ge({ "--apex-ed-grid-cols": e.cols })
+            style: he({ "--apex-ed-grid-cols": e.cols })
           }, [
-            (i(!0), d(Z, null, se(e.rows * e.cols, (A) => {
-              var D;
+            (i(!0), d(Z, null, ue(e.rows * e.cols, (A) => {
+              var E;
               return i(), d("button", {
                 key: A,
                 type: "button",
-                class: p(["apex-edgrid__cell", (D = e.ui) == null ? void 0 : D.gridCell]),
+                class: p(["apex-edgrid__cell", (E = e.ui) == null ? void 0 : E.gridCell]),
                 "data-on": x(A) <= l.value && w(A) <= r.value ? "true" : "false",
                 "aria-label": `${w(A)} by ${x(A)}`,
-                onMouseenter: (R) => m(x(A), w(A)),
-                onClick: (R) => h(x(A), w(A))
+                onMouseenter: (N) => m(x(A), w(A)),
+                onClick: (N) => h(x(A), w(A))
               }, null, 42, ow);
             }), 128))
           ], 6),
-          ue(M.$slots, "readout", {
+          de(M.$slots, "readout", {
             rows: l.value,
             cols: r.value,
             text: s.value
@@ -19453,7 +19454,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       "separator",
       { type: "custom", slot: "link", label: "Link" },
       { command: "highlight", icon: "format_ink_highlighter", label: "Highlight", activeMark: "highlight" }
-    ], t = _(!1), o = _({ x: 0, y: 0, flip: !1 }), l = _(null);
+    ], t = P(!1), o = P({ x: 0, y: 0, flip: !1 }), l = P(null);
     function r() {
       var y;
       const c = n.view;
@@ -19500,12 +19501,12 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             ref_key: "el",
             ref: l,
             class: p(["apex-edbub", (v = e.ui) == null ? void 0 : v.bubble]),
-            style: ge(u.value),
+            style: he(u.value),
             "data-flip": o.value.flip ? "true" : "false",
             onPointerdown: f[0] || (f[0] = lt(() => {
             }, ["prevent"]))
           }, [
-            de(Yd, {
+            ce(Yd, {
               items: e.items || a,
               active: e.active,
               can: e.can,
@@ -19513,7 +19514,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
               size: "sm"
             }, {
               link: tt((m) => [
-                ue(c.$slots, "link", ul(dl(m)))
+                de(c.$slots, "link", ul(dl(m)))
               ]),
               _: 3
             }, 8, ["items", "active", "can", "run"])
@@ -19534,7 +19535,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
   },
   emits: ["apply"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(!1), r = _("general"), s = _(!1), u = _(!1), c = _(""), f = _(!1), v = _(!0), m = _(null), h = _({ src: "", alt: "", width: "", height: "" }), g = _(null), x = _(null), w = b(() => {
+    const t = e, o = a, l = P(!1), r = P("general"), s = P(!1), u = P(!1), c = P(""), f = P(!1), v = P(!0), m = P(null), h = P({ src: "", alt: "", width: "", height: "" }), g = P(null), x = P(null), w = b(() => {
       var q;
       return !!((q = t.attrs) != null && q.src);
     });
@@ -19546,8 +19547,8 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         width: q.width == null ? "" : String(q.width),
         height: q.height == null ? "" : String(q.height)
       }, f.value = w.value && q.alt === "", m.value = S(h.value), r.value = "general", c.value = "", l.value = !0, It(() => {
-        var z;
-        return (z = g.value) == null ? void 0 : z.focus();
+        var D;
+        return (D = g.value) == null ? void 0 : D.focus();
       });
     }
     function B() {
@@ -19560,8 +19561,8 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       t.disabled || M();
     });
     function S(q) {
-      const z = parseFloat(q.width), P = parseFloat(q.height);
-      return z > 0 && P > 0 ? z / P : null;
+      const D = parseFloat(q.width), _ = parseFloat(q.height);
+      return D > 0 && _ > 0 ? D / _ : null;
     }
     function $() {
       if (!v.value || !m.value) return;
@@ -19573,14 +19574,14 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       const q = parseFloat(h.value.height);
       h.value.width = q > 0 ? String(Math.round(q * m.value)) : "";
     }
-    function D(q) {
-      var z, P;
-      s.value = !1, T((P = (z = q.dataTransfer) == null ? void 0 : z.files) == null ? void 0 : P[0]);
+    function E(q) {
+      var D, _;
+      s.value = !1, T((_ = (D = q.dataTransfer) == null ? void 0 : D.files) == null ? void 0 : _[0]);
     }
-    function R(q) {
-      var H;
-      const z = q.target, P = (H = z.files) == null ? void 0 : H[0];
-      z.value = "", T(P);
+    function N(q) {
+      var R;
+      const D = q.target, _ = (R = D.files) == null ? void 0 : R[0];
+      D.value = "", T(_);
     }
     function T(q) {
       if (!q) return;
@@ -19593,51 +19594,51 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         return;
       }
       c.value = "", u.value = !0;
-      const z = (H) => {
-        h.value.src = H, W(H), u.value = !1, r.value = "general";
-      }, P = (H) => {
+      const D = (R) => {
+        h.value.src = R, W(R), u.value = !1, r.value = "general";
+      }, _ = (R) => {
         u.value = !1;
-        const Q = H == null ? void 0 : H.message;
+        const Q = R == null ? void 0 : R.message;
         c.value = `That image could not be read${Q ? `: ${Q}` : "."}`;
       };
       try {
-        Promise.resolve(t.upload ? t.upload(q) : E(q)).then(z, P);
-      } catch (H) {
-        P(H);
+        Promise.resolve(t.upload ? t.upload(q) : z(q)).then(D, _);
+      } catch (R) {
+        _(R);
       }
     }
-    function E(q) {
-      return new Promise((z, P) => {
-        const H = new FileReader();
-        H.onload = () => z(String(H.result)), H.onerror = () => P(H.error || new Error("unreadable")), H.readAsDataURL(q);
+    function z(q) {
+      return new Promise((D, _) => {
+        const R = new FileReader();
+        R.onload = () => D(String(R.result)), R.onerror = () => _(R.error || new Error("unreadable")), R.readAsDataURL(q);
       });
     }
     function W(q) {
-      const z = new Image();
-      z.onload = () => {
-        z.naturalWidth && (m.value = z.naturalWidth / z.naturalHeight, !h.value.width && !h.value.height && (h.value.width = String(z.naturalWidth), h.value.height = String(z.naturalHeight)));
-      }, z.src = q;
+      const D = new Image();
+      D.onload = () => {
+        D.naturalWidth && (m.value = D.naturalWidth / D.naturalHeight, !h.value.width && !h.value.height && (h.value.width = String(D.naturalWidth), h.value.height = String(D.naturalHeight)));
+      }, D.src = q;
     }
-    function F() {
+    function V() {
       const q = String(h.value.src || "").trim();
       if (!q) return;
       if (!$i("src", q)) {
         c.value = "That address is not allowed as an image source.";
         return;
       }
-      const z = { src: q };
-      f.value ? z.alt = "" : h.value.alt.trim() && (z.alt = h.value.alt.trim()), h.value.width.trim() && (z.width = h.value.width.trim()), h.value.height.trim() && (z.height = h.value.height.trim()), o("apply", z), B();
+      const D = { src: q };
+      f.value ? D.alt = "" : h.value.alt.trim() && (D.alt = h.value.alt.trim()), h.value.width.trim() && (D.width = h.value.width.trim()), h.value.height.trim() && (D.height = h.value.height.trim()), o("apply", D), B();
     }
-    return n({ show: M, hide: B, save: F, cancel: y, draft: h, decorative: f, error: c, onWidth: $, onHeight: A }), (q, z) => {
-      var P, H, Q, G, oe, ce, xe, ve, be, j, K, re, Se, Te, qe, Ve, at, Ot, Ie, De, Ae, Ce, ze, ut, gt, Ct, Ht, Ze;
+    return n({ show: M, hide: B, save: V, cancel: y, draft: h, decorative: f, error: c, onWidth: $, onHeight: A }), (q, D) => {
+      var _, R, Q, G, oe, be, xe, se, ge, j, K, re, Se, Te, qe, Ve, at, Ot, Ie, De, Ae, Ce, ze, ut, gt, Ct, Ht, Ze;
       return i(), ne(Ka, { to: "body" }, [
         l.value ? (i(), d("div", {
           key: 0,
-          class: p(["apex-edimg__scrim", (P = e.ui) == null ? void 0 : P.imageScrim]),
+          class: p(["apex-edimg__scrim", (_ = e.ui) == null ? void 0 : _.imageScrim]),
           onPointerdown: lt(y, ["self"])
         }, [
           C("div", {
-            class: p(["apex-edimg", (H = e.ui) == null ? void 0 : H.image]),
+            class: p(["apex-edimg", (R = e.ui) == null ? void 0 : R.image]),
             role: "dialog",
             "aria-modal": "true",
             "aria-label": w.value ? "Edit image" : "Insert image",
@@ -19655,14 +19656,14 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 "aria-label": "Close",
                 onClick: y
               }, [
-                de(U, {
+                ce(U, {
                   name: "close",
                   size: 18
                 })
               ], 2)
             ], 2),
             C("div", {
-              class: p(["apex-edimg__tabs", (ce = e.ui) == null ? void 0 : ce.imageTabs]),
+              class: p(["apex-edimg__tabs", (be = e.ui) == null ? void 0 : be.imageTabs]),
               role: "tablist"
             }, [
               C("button", {
@@ -19671,33 +19672,33 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 class: p(["apex-edimg__tab", (xe = e.ui) == null ? void 0 : xe.imageTab]),
                 "aria-selected": r.value === "general",
                 "data-on": r.value === "general" ? "true" : "false",
-                onClick: z[0] || (z[0] = (Ue) => r.value = "general")
+                onClick: D[0] || (D[0] = (Ue) => r.value = "general")
               }, "General", 10, dw),
               C("button", {
                 type: "button",
                 role: "tab",
-                class: p(["apex-edimg__tab", (ve = e.ui) == null ? void 0 : ve.imageTab]),
+                class: p(["apex-edimg__tab", (se = e.ui) == null ? void 0 : se.imageTab]),
                 "aria-selected": r.value === "upload",
                 "data-on": r.value === "upload" ? "true" : "false",
-                onClick: z[1] || (z[1] = (Ue) => r.value = "upload")
+                onClick: D[1] || (D[1] = (Ue) => r.value = "upload")
               }, "Upload", 10, cw)
             ], 2),
             r.value === "general" ? (i(), d("div", {
               key: 0,
-              class: p(["apex-edimg__pane", (be = e.ui) == null ? void 0 : be.imagePane])
+              class: p(["apex-edimg__pane", (ge = e.ui) == null ? void 0 : ge.imagePane])
             }, [
               C("label", {
                 class: p(["apex-edimg__field", (j = e.ui) == null ? void 0 : j.imageField])
               }, [
-                z[12] || (z[12] = C("span", null, "Source", -1)),
+                D[12] || (D[12] = C("span", null, "Source", -1)),
                 Da(C("input", {
                   ref_key: "srcField",
                   ref: g,
-                  "onUpdate:modelValue": z[2] || (z[2] = (Ue) => h.value.src = Ue),
+                  "onUpdate:modelValue": D[2] || (D[2] = (Ue) => h.value.src = Ue),
                   type: "url",
                   class: p(["apex-edimg__input", (K = e.ui) == null ? void 0 : K.imageInput]),
                   placeholder: "https://example.com/image.png",
-                  onChange: z[3] || (z[3] = (Ue) => W(h.value.src))
+                  onChange: D[3] || (D[3] = (Ue) => W(h.value.src))
                 }, null, 34), [
                   [Hn, h.value.src]
                 ])
@@ -19705,9 +19706,9 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
               C("label", {
                 class: p(["apex-edimg__field", (re = e.ui) == null ? void 0 : re.imageField])
               }, [
-                z[13] || (z[13] = C("span", null, "Alternative description", -1)),
+                D[13] || (D[13] = C("span", null, "Alternative description", -1)),
                 Da(C("input", {
-                  "onUpdate:modelValue": z[4] || (z[4] = (Ue) => h.value.alt = Ue),
+                  "onUpdate:modelValue": D[4] || (D[4] = (Ue) => h.value.alt = Ue),
                   type: "text",
                   class: p(["apex-edimg__input", (Se = e.ui) == null ? void 0 : Se.imageInput]),
                   disabled: f.value,
@@ -19720,14 +19721,14 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 class: p(["apex-edimg__check", (Te = e.ui) == null ? void 0 : Te.imageCheck])
               }, [
                 Da(C("input", {
-                  "onUpdate:modelValue": z[5] || (z[5] = (Ue) => f.value = Ue),
+                  "onUpdate:modelValue": D[5] || (D[5] = (Ue) => f.value = Ue),
                   type: "checkbox"
                 }, null, 512), [
                   [Su, f.value]
                 ]),
-                z[14] || (z[14] = C("span", null, "Decorative — no description needed", -1))
+                D[14] || (D[14] = C("span", null, "Decorative — no description needed", -1))
               ], 2),
-              ue(q.$slots, "fields", {
+              de(q.$slots, "fields", {
                 draft: h.value,
                 editing: w.value
               }),
@@ -19737,9 +19738,9 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 C("label", {
                   class: p(["apex-edimg__field", (Ve = e.ui) == null ? void 0 : Ve.imageField])
                 }, [
-                  z[15] || (z[15] = C("span", null, "Width", -1)),
+                  D[15] || (D[15] = C("span", null, "Width", -1)),
                   Da(C("input", {
-                    "onUpdate:modelValue": z[6] || (z[6] = (Ue) => h.value.width = Ue),
+                    "onUpdate:modelValue": D[6] || (D[6] = (Ue) => h.value.width = Ue),
                     class: p(["apex-edimg__input", (at = e.ui) == null ? void 0 : at.imageInput]),
                     inputmode: "numeric",
                     onInput: $
@@ -19750,9 +19751,9 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 C("label", {
                   class: p(["apex-edimg__field", (Ot = e.ui) == null ? void 0 : Ot.imageField])
                 }, [
-                  z[16] || (z[16] = C("span", null, "Height", -1)),
+                  D[16] || (D[16] = C("span", null, "Height", -1)),
                   Da(C("input", {
-                    "onUpdate:modelValue": z[7] || (z[7] = (Ue) => h.value.height = Ue),
+                    "onUpdate:modelValue": D[7] || (D[7] = (Ue) => h.value.height = Ue),
                     class: p(["apex-edimg__input", (Ie = e.ui) == null ? void 0 : Ie.imageInput]),
                     inputmode: "numeric",
                     onInput: A
@@ -19766,9 +19767,9 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                   "data-on": v.value ? "true" : "false",
                   "aria-pressed": v.value,
                   "aria-label": "Lock aspect ratio",
-                  onClick: z[8] || (z[8] = (Ue) => v.value = !v.value)
+                  onClick: D[8] || (D[8] = (Ue) => v.value = !v.value)
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: v.value ? "lock" : "lock_open",
                     size: 16
                   }, null, 8, ["name"])
@@ -19781,9 +19782,9 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
               C("div", {
                 class: p(["apex-edimg__drop", (Ce = e.ui) == null ? void 0 : Ce.imageDrop]),
                 "data-over": s.value ? "true" : "false",
-                onDragover: z[10] || (z[10] = lt((Ue) => s.value = !0, ["prevent"])),
-                onDragleave: z[11] || (z[11] = (Ue) => s.value = !1),
-                onDrop: lt(D, ["prevent"])
+                onDragover: D[10] || (D[10] = lt((Ue) => s.value = !0, ["prevent"])),
+                onDragleave: D[11] || (D[11] = (Ue) => s.value = !1),
+                onDrop: lt(E, ["prevent"])
               }, [
                 C("p", {
                   class: p(["apex-edimg__dropmsg", (ze = e.ui) == null ? void 0 : ze.imageDropMessage])
@@ -19792,7 +19793,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                   type: "button",
                   class: p(["apex-edimg__browse", (ut = e.ui) == null ? void 0 : ut.imageBrowse]),
                   disabled: u.value,
-                  onClick: z[9] || (z[9] = (Ue) => {
+                  onClick: D[9] || (D[9] = (Ue) => {
                     var Tt;
                     return (Tt = x.value) == null ? void 0 : Tt.click();
                   })
@@ -19803,7 +19804,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                   type: "file",
                   accept: "image/*",
                   class: p(["apex-edimg__file", (gt = e.ui) == null ? void 0 : gt.imageFile]),
-                  onChange: R
+                  onChange: N
                 }, null, 34)
               ], 42, mw),
               e.upload ? k("", !0) : (i(), d("p", {
@@ -19825,14 +19826,14 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 alt: ""
               }, null, 8, hw)
             ], 2)) : k("", !0),
-            ue(q.$slots, "footer", {
+            de(q.$slots, "footer", {
               draft: h.value,
               editing: w.value,
-              save: F,
+              save: V,
               cancel: y,
               canSave: !!h.value.src.trim() && !u.value
             }, () => {
-              var Ue, Tt, pe;
+              var Ue, Tt, me;
               return [
                 C("footer", {
                   class: p(["apex-edimg__foot", (Ue = e.ui) == null ? void 0 : Ue.imageFoot])
@@ -19844,9 +19845,9 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                   }, "Cancel", 2),
                   C("button", {
                     type: "button",
-                    class: p(["apex-edimg__save", (pe = e.ui) == null ? void 0 : pe.imageSave]),
+                    class: p(["apex-edimg__save", (me = e.ui) == null ? void 0 : me.imageSave]),
                     disabled: !h.value.src.trim() || u.value,
-                    onClick: F
+                    onClick: V
                   }, I(w.value ? "Save" : "Insert"), 11, gw)
                 ], 2)
               ];
@@ -19869,7 +19870,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
   },
   emits: ["apply", "remove"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(!1), l = _(""), r = _(!1), s = _(null), u = b(() => {
+    const a = e, t = n, o = P(!1), l = P(""), r = P(!1), s = P(null), u = b(() => {
       var x;
       return !!((x = a.active) != null && x.marks.link);
     });
@@ -19901,7 +19902,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     }), Ke(() => a.openRequest, () => {
       a.disabled || c();
     }), (x, w) => {
-      var M, B, y, S, $, A, D, R;
+      var M, B, y, S, $, A, E, N;
       return i(), d("span", {
         class: p(["apex-edlink", (M = e.ui) == null ? void 0 : M.link])
       }, [
@@ -19915,7 +19916,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           "aria-expanded": o.value,
           onClick: w[0] || (w[0] = (T) => o.value ? f() : c())
         }, [
-          de(U, {
+          ce(U, {
             name: "link",
             size: 18
           })
@@ -19960,12 +19961,12 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
             u.value ? (i(), d("button", {
               key: 0,
               type: "button",
-              class: p(["apex-edlink__rm", (D = e.ui) == null ? void 0 : D.linkRemove]),
+              class: p(["apex-edlink__rm", (E = e.ui) == null ? void 0 : E.linkRemove]),
               onClick: h
             }, "Remove", 2)) : k("", !0),
             C("button", {
               type: "button",
-              class: p(["apex-edlink__cancel", (R = e.ui) == null ? void 0 : R.linkCancel]),
+              class: p(["apex-edlink__cancel", (N = e.ui) == null ? void 0 : N.linkCancel]),
               onClick: g
             }, "Cancel", 2)
           ], 2)
@@ -20018,7 +20019,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     const s = b(() => {
       const x = n.cell;
       return x ? x.selectedCells && x.selectedCells > 1 ? `${x.selectedCells} cells` : `Cell${(x.colspan || 1) > 1 || (x.rowspan || 1) > 1 ? ` · ${x.colspan || 1}×${x.rowspan || 1}` : ""}` : "";
-    }), u = _(""), c = _($s);
+    }), u = P(""), c = P($s);
     Ke(() => {
       var x;
       return (x = n.cell) == null ? void 0 : x.border;
@@ -20057,23 +20058,23 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         C("span", {
           class: p(["apex-tbl-tools__scope", (B = e.ui) == null ? void 0 : B.tableToolsScope])
         }, I(s.value), 3),
-        (i(!0), d(Z, null, se(o.value, (D, R) => {
-          var T, E;
-          return i(), d(Z, { key: R }, [
-            D.type === "separator" ? (i(), d("span", {
+        (i(!0), d(Z, null, ue(o.value, (E, N) => {
+          var T, z;
+          return i(), d(Z, { key: N }, [
+            E.type === "separator" ? (i(), d("span", {
               key: 0,
               class: p(["apex-tbl-tools__sep", (T = e.ui) == null ? void 0 : T.tableToolsSep])
             }, null, 2)) : (i(), d("button", {
               key: 1,
               type: "button",
-              class: p(["apex-tbl-tools__btn", (E = e.ui) == null ? void 0 : E.tableToolsButton]),
-              disabled: m(D.command),
-              title: D.label,
-              "aria-label": D.label,
-              onClick: (W) => g(D.command)
+              class: p(["apex-tbl-tools__btn", (z = e.ui) == null ? void 0 : z.tableToolsButton]),
+              disabled: m(E.command),
+              title: E.label,
+              "aria-label": E.label,
+              onClick: (W) => g(E.command)
             }, [
-              de(U, {
-                name: D.icon || "table",
+              ce(U, {
+                name: E.icon || "table",
                 size: 17
               }, null, 8, ["name"])
             ], 10, $w))
@@ -20082,38 +20083,38 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         C("span", {
           class: p(["apex-tbl-tools__sep", (y = e.ui) == null ? void 0 : y.tableToolsSep])
         }, null, 2),
-        (i(), d(Z, null, se(a, (D) => {
-          var R;
+        (i(), d(Z, null, ue(a, (E) => {
+          var N;
           return C("button", {
-            key: D.value,
+            key: E.value,
             type: "button",
-            class: p(["apex-tbl-tools__btn", (R = e.ui) == null ? void 0 : R.tableToolsButton]),
-            "data-on": r("text-align", D.value) ? "true" : "false",
+            class: p(["apex-tbl-tools__btn", (N = e.ui) == null ? void 0 : N.tableToolsButton]),
+            "data-on": r("text-align", E.value) ? "true" : "false",
             disabled: e.disabled,
-            title: D.label,
-            "aria-label": D.label,
-            onClick: (T) => h("text-align", r("text-align", D.value) ? null : D.value)
+            title: E.label,
+            "aria-label": E.label,
+            onClick: (T) => h("text-align", r("text-align", E.value) ? null : E.value)
           }, [
-            de(U, {
-              name: D.icon,
+            ce(U, {
+              name: E.icon,
               size: 17
             }, null, 8, ["name"])
           ], 10, Sw);
         }), 64)),
-        (i(), d(Z, null, se(t, (D) => {
-          var R;
+        (i(), d(Z, null, ue(t, (E) => {
+          var N;
           return C("button", {
-            key: D.value,
+            key: E.value,
             type: "button",
-            class: p(["apex-tbl-tools__btn", (R = e.ui) == null ? void 0 : R.tableToolsButton]),
-            "data-on": r("vertical-align", D.value) ? "true" : "false",
+            class: p(["apex-tbl-tools__btn", (N = e.ui) == null ? void 0 : N.tableToolsButton]),
+            "data-on": r("vertical-align", E.value) ? "true" : "false",
             disabled: e.disabled,
-            title: D.label,
-            "aria-label": D.label,
-            onClick: (T) => h("vertical-align", r("vertical-align", D.value) ? null : D.value)
+            title: E.label,
+            "aria-label": E.label,
+            onClick: (T) => h("vertical-align", r("vertical-align", E.value) ? null : E.value)
           }, [
-            de(U, {
-              name: D.icon,
+            ce(U, {
+              name: E.icon,
               size: 17
             }, null, 8, ["name"])
           ], 10, Mw);
@@ -20126,27 +20127,27 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         }, [
           w[5] || (w[5] = C("span", { "aria-hidden": "true" }, "B", -1)),
           Da(C("input", {
-            "onUpdate:modelValue": w[0] || (w[0] = (D) => u.value = D),
+            "onUpdate:modelValue": w[0] || (w[0] = (E) => u.value = E),
             type: "number",
             min: "0",
             max: "12",
             inputmode: "numeric",
             disabled: e.disabled,
             "aria-label": "Border width in pixels",
-            onChange: w[1] || (w[1] = (D) => f(u.value)),
-            onKeydown: w[2] || (w[2] = oa(lt((D) => f(u.value), ["prevent"]), ["enter"]))
+            onChange: w[1] || (w[1] = (E) => f(u.value)),
+            onKeydown: w[2] || (w[2] = oa(lt((E) => f(u.value), ["prevent"]), ["enter"]))
           }, null, 40, Bw), [
             [Hn, u.value]
           ])
         ], 2),
-        de(hi, {
+        ce(hi, {
           modelValue: c.value,
-          "onUpdate:modelValue": w[3] || (w[3] = (D) => c.value = D),
+          "onUpdate:modelValue": w[3] || (w[3] = (E) => c.value = E),
           class: p(["apex-tbl-tools__colour", (A = e.ui) == null ? void 0 : A.tableToolsColour]),
           disabled: e.disabled,
           size: "sm",
           "aria-label": "Border colour",
-          onChange: w[4] || (w[4] = (D) => v(c.value))
+          onChange: w[4] || (w[4] = (E) => v(c.value))
         }, null, 8, ["modelValue", "class", "disabled"])
       ], 2)) : k("", !0);
     };
@@ -20163,7 +20164,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     ui: {}
   },
   setup(e) {
-    const n = e, a = _(null), t = _({ x: 0, y: 0 }), o = _("bottom"), l = _(!1), r = b(() => ({
+    const n = e, a = P(null), t = P({ x: 0, y: 0 }), o = P("bottom"), l = P(!1), r = b(() => ({
       position: "fixed",
       insetInlineStart: `${t.value.x}px`,
       insetBlockStart: `${t.value.y}px`,
@@ -20217,14 +20218,14 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           ref_key: "bar",
           ref: a,
           class: p(["apex-objbar", (m = e.ui) == null ? void 0 : m.objectBar]),
-          style: ge(r.value),
+          style: he(r.value),
           "data-side": o.value,
           "data-kind": e.kind,
           role: "group",
           "aria-label": `${e.kind} tools`,
           onPointerdown: c
         }, [
-          ue(f.$slots, "default")
+          de(f.$slots, "default")
         ], 46, zw)) : k("", !0)
       ]);
     };
@@ -20245,7 +20246,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       { value: "left", label: "Square — text on the right", icon: "format_image_left" },
       { value: "right", label: "Square — text on the left", icon: "format_image_right" },
       { value: "block", label: "Top and bottom", icon: "horizontal_split" }
-    ], l = _(null), r = b(() => {
+    ], l = P(null), r = b(() => {
       var y;
       return String(((y = n.image) == null ? void 0 : y.wrap) || "block");
     }), s = b(() => {
@@ -20264,7 +20265,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
     }))), c = (y) => {
       const S = String(y ?? "").trim(), $ = parseFloat(S);
       return Number.isFinite($) && /^[0-9.]+(px)?$/.test(S) ? String(Math.round($)) : "";
-    }, f = _(""), v = _(""), m = _(""), h = _("");
+    }, f = P(""), v = P(""), m = P(""), h = P("");
     Ke(() => n.image, (y) => {
       f.value = c(y == null ? void 0 : y.width) || String((y == null ? void 0 : y.renderedWidth) ?? ""), v.value = c(y == null ? void 0 : y.height) || String((y == null ? void 0 : y.renderedHeight) ?? ""), m.value = (y == null ? void 0 : y.alt) == null ? "" : String(y.alt), h.value = (y == null ? void 0 : y.caption) == null ? "" : String(y.caption);
     }, { immediate: !0, deep: !0 });
@@ -20284,7 +20285,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       ($ = n.run) == null || $.call(n, y, String(S ?? "").trim() || null);
     }
     return (y, S) => {
-      var $, A, D, R, T, E, W, F, q, z, P;
+      var $, A, E, N, T, z, W, V, q, D, _;
       return e.image ? (i(), d("div", {
         key: 0,
         class: p(["apex-objtools", ($ = e.ui) == null ? void 0 : $.imageTools]),
@@ -20295,23 +20296,23 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           class: p(["apex-objtools__alt", (A = e.ui) == null ? void 0 : A.imageToolsAlt]),
           "data-warn": w.value ? "true" : "false"
         }, [
-          de(U, {
+          ce(U, {
             name: w.value ? "warning" : "image",
             size: 15
           }, null, 8, ["name"]),
           Da(C("input", {
-            "onUpdate:modelValue": S[0] || (S[0] = (H) => m.value = H),
+            "onUpdate:modelValue": S[0] || (S[0] = (R) => m.value = R),
             type: "text",
             class: "apex-objtools__altinput",
             disabled: e.disabled,
             placeholder: "Describe this image",
             "aria-label": "Alternative description",
             title: w.value ? "This image has no description" : "Alternative description",
-            onChange: S[1] || (S[1] = (H) => {
+            onChange: S[1] || (S[1] = (R) => {
               var Q;
               return (Q = e.run) == null ? void 0 : Q.call(e, "image_alt", m.value);
             }),
-            onKeydown: S[2] || (S[2] = oa(lt((H) => {
+            onKeydown: S[2] || (S[2] = oa(lt((R) => {
               var Q;
               return (Q = e.run) == null ? void 0 : Q.call(e, "image_alt", m.value);
             }, ["prevent"]), ["enter"]))
@@ -20321,25 +20322,25 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
         ], 10, Dw),
         g.value ? (i(), d("label", {
           key: 0,
-          class: p(["apex-objtools__alt", (D = e.ui) == null ? void 0 : D.imageToolsCaption])
+          class: p(["apex-objtools__alt", (E = e.ui) == null ? void 0 : E.imageToolsCaption])
         }, [
-          de(U, {
+          ce(U, {
             name: "closed_caption",
             size: 15
           }),
           Da(C("input", {
-            "onUpdate:modelValue": S[3] || (S[3] = (H) => h.value = H),
+            "onUpdate:modelValue": S[3] || (S[3] = (R) => h.value = R),
             type: "text",
             class: "apex-objtools__altinput",
             disabled: e.disabled,
             placeholder: "Caption",
             "aria-label": "Caption",
             title: "Caption shown under the picture",
-            onChange: S[4] || (S[4] = (H) => {
+            onChange: S[4] || (S[4] = (R) => {
               var Q;
               return (Q = e.run) == null ? void 0 : Q.call(e, "image_caption", h.value);
             }),
-            onKeydown: S[5] || (S[5] = oa(lt((H) => {
+            onKeydown: S[5] || (S[5] = oa(lt((R) => {
               var Q;
               return (Q = e.run) == null ? void 0 : Q.call(e, "image_caption", h.value);
             }, ["prevent"]), ["enter"]))
@@ -20348,38 +20349,38 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           ])
         ], 2)) : k("", !0),
         C("span", {
-          class: p(["apex-objtools__sep", (R = e.ui) == null ? void 0 : R.imageToolsSep])
+          class: p(["apex-objtools__sep", (N = e.ui) == null ? void 0 : N.imageToolsSep])
         }, null, 2),
         C("span", {
           class: p(["apex-objtools__group", (T = e.ui) == null ? void 0 : T.imageToolsGroup]),
           "aria-label": "Alignment"
         }, [
-          (i(!0), d(Z, null, se(t.value, (H) => {
+          (i(!0), d(Z, null, ue(t.value, (R) => {
             var Q;
             return i(), d("button", {
-              key: H.command,
+              key: R.command,
               type: "button",
               class: p(["apex-objtools__btn", (Q = e.ui) == null ? void 0 : Q.imageToolsButton]),
-              "data-cmd": H.command,
-              "data-on": x.value === H.command ? "true" : "false",
-              disabled: !M(H.command),
-              "aria-label": H.label,
-              title: H.label,
+              "data-cmd": R.command,
+              "data-on": x.value === R.command ? "true" : "false",
+              disabled: !M(R.command),
+              "aria-label": R.label,
+              title: R.label,
               onClick: (G) => {
                 var oe;
-                return (oe = e.run) == null ? void 0 : oe.call(e, H.command);
+                return (oe = e.run) == null ? void 0 : oe.call(e, R.command);
               }
             }, [
-              H.icon ? (i(), ne(U, {
+              R.icon ? (i(), ne(U, {
                 key: 0,
-                name: H.icon,
+                name: R.icon,
                 size: 17
               }, null, 8, ["name"])) : k("", !0)
             ], 10, Lw);
           }), 128))
         ], 2),
         C("span", {
-          class: p(["apex-objtools__sep", (E = e.ui) == null ? void 0 : E.imageToolsSep])
+          class: p(["apex-objtools__sep", (z = e.ui) == null ? void 0 : z.imageToolsSep])
         }, null, 2),
         C("span", {
           class: p(["apex-objtools__size", (W = e.ui) == null ? void 0 : W.imageToolsSize])
@@ -20387,14 +20388,14 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           C("label", _w, [
             S[14] || (S[14] = C("span", { "aria-hidden": "true" }, "W", -1)),
             Da(C("input", {
-              "onUpdate:modelValue": S[6] || (S[6] = (H) => f.value = H),
+              "onUpdate:modelValue": S[6] || (S[6] = (R) => f.value = R),
               type: "number",
               min: "24",
               inputmode: "numeric",
               disabled: e.disabled,
               "aria-label": "Width in pixels",
-              onChange: S[7] || (S[7] = (H) => B("image_width", f.value)),
-              onKeydown: S[8] || (S[8] = oa(lt((H) => B("image_width", f.value), ["prevent"]), ["enter"]))
+              onChange: S[7] || (S[7] = (R) => B("image_width", f.value)),
+              onKeydown: S[8] || (S[8] = oa(lt((R) => B("image_width", f.value), ["prevent"]), ["enter"]))
             }, null, 40, Pw), [
               [Hn, f.value]
             ])
@@ -20402,21 +20403,21 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           C("label", Ow, [
             S[15] || (S[15] = C("span", { "aria-hidden": "true" }, "H", -1)),
             Da(C("input", {
-              "onUpdate:modelValue": S[9] || (S[9] = (H) => v.value = H),
+              "onUpdate:modelValue": S[9] || (S[9] = (R) => v.value = R),
               type: "number",
               min: "24",
               inputmode: "numeric",
               disabled: e.disabled,
               "aria-label": "Height in pixels",
-              onChange: S[10] || (S[10] = (H) => B("image_height", v.value)),
-              onKeydown: S[11] || (S[11] = oa(lt((H) => B("image_height", v.value), ["prevent"]), ["enter"]))
+              onChange: S[10] || (S[10] = (R) => B("image_height", v.value)),
+              onKeydown: S[11] || (S[11] = oa(lt((R) => B("image_height", v.value), ["prevent"]), ["enter"]))
             }, null, 40, Rw), [
               [Hn, v.value]
             ])
           ])
         ], 2),
         C("span", {
-          class: p(["apex-objtools__sep", (F = e.ui) == null ? void 0 : F.imageToolsSep])
+          class: p(["apex-objtools__sep", (V = e.ui) == null ? void 0 : V.imageToolsSep])
         }, null, 2),
         C("button", {
           type: "button",
@@ -20425,21 +20426,21 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           "aria-label": "Text wrapping",
           title: "Text wrapping",
           "aria-haspopup": "menu",
-          onClick: S[12] || (S[12] = (H) => {
+          onClick: S[12] || (S[12] = (R) => {
             var Q;
-            return (Q = l.value) == null ? void 0 : Q.toggle(H, H.currentTarget);
+            return (Q = l.value) == null ? void 0 : Q.toggle(R, R.currentTarget);
           })
         }, [
-          de(U, {
+          ce(U, {
             name: s.value,
             size: 17
           }, null, 8, ["name"]),
-          de(U, {
+          ce(U, {
             name: "arrow_drop_down",
             size: 14
           })
         ], 10, Nw),
-        de(cr, {
+        ce(cr, {
           ref_key: "wrapMenu",
           ref: l,
           items: u.value,
@@ -20448,21 +20449,21 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
           align: "start"
         }, null, 8, ["items"]),
         C("span", {
-          class: p(["apex-objtools__sep", (z = e.ui) == null ? void 0 : z.imageToolsSep])
+          class: p(["apex-objtools__sep", (D = e.ui) == null ? void 0 : D.imageToolsSep])
         }, null, 2),
         C("button", {
           type: "button",
-          class: p(["apex-objtools__btn", (P = e.ui) == null ? void 0 : P.imageToolsButton]),
+          class: p(["apex-objtools__btn", (_ = e.ui) == null ? void 0 : _.imageToolsButton]),
           "data-danger": "true",
           disabled: !M("image_delete"),
           "aria-label": "Delete image",
           title: "Delete image",
-          onClick: S[13] || (S[13] = (H) => {
+          onClick: S[13] || (S[13] = (R) => {
             var Q;
             return (Q = e.run) == null ? void 0 : Q.call(e, "image_delete");
           })
         }, [
-          de(U, {
+          ce(U, {
             name: "delete",
             size: 17
           })
@@ -20486,7 +20487,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
       { key: "chars", label: "Characters (with spaces)" },
       { key: "charsNoSpaces", label: "Characters (no spaces)" },
       { key: "blocks", label: "Paragraphs" }
-    ], o = _(!1), l = _(null), r = _(null);
+    ], o = P(!1), l = P(null), r = P(null);
     function s() {
       var v;
       const f = ((v = a.stats) == null ? void 0 : v.call(a)) || null;
@@ -20524,7 +20525,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 "aria-label": "Close",
                 onClick: u
               }, [
-                de(U, {
+                ce(U, {
                   name: "close",
                   size: 18
                 })
@@ -20541,7 +20542,7 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                 ])
               ]),
               C("tbody", null, [
-                (i(), d(Z, null, se(t, ($) => {
+                (i(), d(Z, null, ue(t, ($) => {
                   var A;
                   return C("tr", {
                     key: $.key
@@ -20614,114 +20615,114 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
   },
   emits: ["update:visible", "show", "hide", "after-hide"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(!!t.visible);
-    Ke(() => t.visible, (P) => {
-      l.value = !!P;
+    const t = e, o = a, l = P(!!t.visible);
+    Ke(() => t.visible, (_) => {
+      l.value = !!_;
     });
-    const r = _(null), s = _(null), u = _(null), c = _(null), f = _(1);
+    const r = P(null), s = P(null), u = P(null), c = P(null), f = P(1);
     let v = null, m = null, h = null;
     function g() {
       l.value = !1, o("update:visible", !1), o("hide");
     }
     function x() {
       if (w(), !t.autoClose) return;
-      const P = performance.now();
+      const _ = performance.now();
       if (m = window.setTimeout(g, t.autoClose), t.showTimer) {
-        const H = () => {
-          const Q = performance.now() - P;
-          f.value = Math.max(0, 1 - Q / t.autoClose), f.value > 0 && l.value && (h = requestAnimationFrame(H));
+        const R = () => {
+          const Q = performance.now() - _;
+          f.value = Math.max(0, 1 - Q / t.autoClose), f.value > 0 && l.value && (h = requestAnimationFrame(R));
         };
-        h = requestAnimationFrame(H);
+        h = requestAnimationFrame(R);
       }
     }
     function w() {
       m && (clearTimeout(m), m = null), h && (cancelAnimationFrame(h), h = null), f.value = 1;
     }
-    function M(P) {
-      if (P.key !== "Tab" || !t.modal || !s.value) return;
-      const H = [...s.value.querySelectorAll(Ss)].filter((oe) => oe.offsetParent !== null);
-      if (!H.length) return;
-      const Q = H[0], G = H[H.length - 1];
-      P.shiftKey && document.activeElement === Q ? (P.preventDefault(), G.focus()) : !P.shiftKey && document.activeElement === G && (P.preventDefault(), Q.focus());
+    function M(_) {
+      if (_.key !== "Tab" || !t.modal || !s.value) return;
+      const R = [...s.value.querySelectorAll(Ss)].filter((oe) => oe.offsetParent !== null);
+      if (!R.length) return;
+      const Q = R[0], G = R[R.length - 1];
+      _.shiftKey && document.activeElement === Q ? (_.preventDefault(), G.focus()) : !_.shiftKey && document.activeElement === G && (_.preventDefault(), Q.focus());
     }
-    function B(P) {
-      if (P.key === "Escape" && t.closeOnEscape && t.closable) {
-        P.stopPropagation(), g();
+    function B(_) {
+      if (_.key === "Escape" && t.closeOnEscape && t.closable) {
+        _.stopPropagation(), g();
         return;
       }
-      M(P);
+      M(_);
     }
-    Ke(l, (P) => {
-      var H;
-      typeof document > "u" || (P ? (v = document.activeElement, t.modal && (document.documentElement.style.overflow = "hidden"), document.addEventListener("keydown", B, !0), u.value = null, x(), o("show"), It(() => {
+    Ke(l, (_) => {
+      var R;
+      typeof document > "u" || (_ ? (v = document.activeElement, t.modal && (document.documentElement.style.overflow = "hidden"), document.addEventListener("keydown", B, !0), u.value = null, x(), o("show"), It(() => {
         var G, oe;
         const Q = ((G = s.value) == null ? void 0 : G.querySelector("[data-autofocus]")) || ((oe = s.value) == null ? void 0 : oe.querySelector(Ss)) || s.value;
         Q == null || Q.focus();
-      })) : (t.modal && (document.documentElement.style.overflow = ""), document.removeEventListener("keydown", B, !0), w(), (H = v == null ? void 0 : v.focus) == null || H.call(v), v = null));
+      })) : (t.modal && (document.documentElement.style.overflow = ""), document.removeEventListener("keydown", B, !0), w(), (R = v == null ? void 0 : v.focus) == null || R.call(v), v = null));
     }), Nt(() => {
       typeof document > "u" || (document.removeEventListener("keydown", B, !0), document.documentElement.style.overflow = "", w());
     });
-    function y(P) {
+    function y(_) {
       var Q;
-      if (!t.draggable || !s.value || (Q = P.target) != null && Q.closest('button,a,input,select,textarea,[role="button"]')) return;
-      P.currentTarget.setPointerCapture(P.pointerId);
-      const H = u.value || { x: 0, y: 0 };
-      c.value = { px: P.clientX, py: P.clientY, ox: H.x, oy: H.y };
+      if (!t.draggable || !s.value || (Q = _.target) != null && Q.closest('button,a,input,select,textarea,[role="button"]')) return;
+      _.currentTarget.setPointerCapture(_.pointerId);
+      const R = u.value || { x: 0, y: 0 };
+      c.value = { px: _.clientX, py: _.clientY, ox: R.x, oy: R.y };
     }
-    function S(P) {
-      const H = c.value;
-      H && (u.value = { x: H.ox + (P.clientX - H.px), y: H.oy + (P.clientY - H.py) });
+    function S(_) {
+      const R = c.value;
+      R && (u.value = { x: R.ox + (_.clientX - R.px), y: R.oy + (_.clientY - R.py) });
     }
     const $ = () => {
       c.value = null;
     }, A = b(() => {
-      const P = { zIndex: String(t.zIndex) };
-      return t.maskColor && (P["--dlg-mask"] = t.maskColor), P;
-    }), D = b(() => {
-      const P = {};
-      return t.width && (P["--dlg-w"] = t.width), t.maxWidth ? P["--dlg-maxw"] = t.maxWidth : t.width && (P["--dlg-maxw"] = `min(92vw, ${t.width})`), t.padding && (P["--dlg-pad"] = t.padding), t.background && (P["--dlg-bg"] = t.background), t.radius && (P["--dlg-radius"] = t.radius), t.borderColor && (P["--dlg-border"] = t.borderColor), u.value && (P.transform = `translate(${u.value.x}px, ${u.value.y}px)`), P;
-    }), R = $l(t, "apex-dlg"), T = b(() => !!(R.value.enterActiveClass || R.value.leaveActiveClass)), E = _(l.value);
-    Ke(l, (P) => {
-      P && (E.value = !0);
+      const _ = { zIndex: String(t.zIndex) };
+      return t.maskColor && (_["--dlg-mask"] = t.maskColor), _;
+    }), E = b(() => {
+      const _ = {};
+      return t.width && (_["--dlg-w"] = t.width), t.maxWidth ? _["--dlg-maxw"] = t.maxWidth : t.width && (_["--dlg-maxw"] = `min(92vw, ${t.width})`), t.padding && (_["--dlg-pad"] = t.padding), t.background && (_["--dlg-bg"] = t.background), t.radius && (_["--dlg-radius"] = t.radius), t.borderColor && (_["--dlg-border"] = t.borderColor), u.value && (_.transform = `translate(${u.value.x}px, ${u.value.y}px)`), _;
+    }), N = $l(t, "apex-dlg"), T = b(() => !!(N.value.enterActiveClass || N.value.leaveActiveClass)), z = P(l.value);
+    Ke(l, (_) => {
+      _ && (z.value = !0);
     });
-    const W = b(() => T.value ? { css: !1 } : R.value), F = b(() => T.value ? { ...R.value, appear: !0 } : { css: !1 });
+    const W = b(() => T.value ? { css: !1 } : N.value), V = b(() => T.value ? { ...N.value, appear: !0 } : { css: !1 });
     function q() {
       T.value || o("after-hide");
     }
-    function z() {
-      T.value && (E.value = !1, o("after-hide"));
+    function D() {
+      T.value && (z.value = !1, o("after-hide"));
     }
-    return n({ close: g, panel: s }), (P, H) => (i(), ne(Ka, { to: "body" }, [
-      de(rn, Bt(W.value, { onAfterLeave: q }), {
+    return n({ close: g, panel: s }), (_, R) => (i(), ne(Ka, { to: "body" }, [
+      ce(rn, Bt(W.value, { onAfterLeave: q }), {
         default: tt(() => [
-          (T.value ? E.value : l.value) ? (i(), d("div", {
+          (T.value ? z.value : l.value) ? (i(), d("div", {
             key: 0,
             ref_key: "root",
             ref: r,
             class: "apex-dlg",
-            style: ge(A.value),
+            style: he(A.value),
             "data-position": e.position,
             "data-modal": e.modal ? "true" : "false",
             "data-blur": e.maskBlur ? "true" : "false",
             "data-closing": T.value && !l.value ? "true" : void 0,
-            onClick: H[1] || (H[1] = lt((Q) => e.dismissableMask && e.closable && g(), ["self"]))
+            onClick: R[1] || (R[1] = lt((Q) => e.dismissableMask && e.closable && g(), ["self"]))
           }, [
-            de(rn, Bt(F.value, { onAfterLeave: z }), {
+            ce(rn, Bt(V.value, { onAfterLeave: D }), {
               default: tt(() => [
                 l.value ? (i(), d("div", {
                   key: 0,
                   ref_key: "panel",
                   ref: s,
                   class: p(["apex-dlg__panel", e.contentClass]),
-                  style: ge(D.value),
+                  style: he(E.value),
                   role: "dialog",
                   "aria-modal": e.modal || void 0,
                   "aria-label": e.header || void 0,
                   tabindex: "-1",
-                  onClick: H[0] || (H[0] = lt(() => {
+                  onClick: R[0] || (R[0] = lt(() => {
                   }, ["stop"]))
                 }, [
-                  e.header || e.icon || e.closable || P.$slots.header ? (i(), d("div", {
+                  e.header || e.icon || e.closable || _.$slots.header ? (i(), d("div", {
                     key: 0,
                     class: "apex-dlg__head",
                     "data-eyebrow": e.eyebrow ? "true" : void 0,
@@ -20731,9 +20732,9 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                     onPointerup: $,
                     onPointercancel: $
                   }, [
-                    ue(P.$slots, "header", {}, () => [
+                    de(_.$slots, "header", {}, () => [
                       e.icon && e.eyebrow ? (i(), d("span", Xw, [
-                        de(U, {
+                        ce(U, {
                           name: e.icon,
                           size: 24
                         }, null, 8, ["name"])
@@ -20756,23 +20757,23 @@ const l1 = ["id", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-r
                       "aria-label": "Close",
                       onClick: g
                     }, [
-                      de(U, {
+                      ce(U, {
                         name: "close",
                         size: 19
                       })
                     ])) : k("", !0)
                   ], 40, Gw)) : k("", !0),
                   C("div", t0, [
-                    ue(P.$slots, "default")
+                    de(_.$slots, "default")
                   ]),
-                  P.$slots.footer ? (i(), d("div", a0, [
-                    ue(P.$slots, "footer")
+                  _.$slots.footer ? (i(), d("div", a0, [
+                    de(_.$slots, "footer")
                   ])) : k("", !0),
                   e.autoClose && e.showTimer ? (i(), d("div", {
                     key: 2,
                     class: "apex-dlg__timer",
                     "aria-hidden": "true",
-                    style: ge({ transform: `scaleX(${f.value})` })
+                    style: he({ transform: `scaleX(${f.value})` })
                   }, null, 4)) : k("", !0)
                 ], 14, Yw)) : k("", !0)
               ]),
@@ -21384,7 +21385,7 @@ const _s = {
       danger: "var(--accent-danger)",
       help: "var(--accent-help)",
       neutral: "var(--apex-n-500)"
-    }, o = [15, 30, 45, 60, 90, 120, 180, 240], l = e, r = a, s = _(l.mode), u = _(l.anchor), c = _([...l.groupKeys]);
+    }, o = [15, 30, 45, 60, 90, 120, 180, 240], l = e, r = a, s = P(l.mode), u = P(l.anchor), c = P([...l.groupKeys]);
     Ke(() => l.mode, (te) => {
       s.value = te;
     }), Ke(() => l.anchor, (te) => {
@@ -21392,26 +21393,26 @@ const _s = {
     }), Ke(() => l.groupKeys, (te) => {
       c.value = [...te];
     });
-    const f = _({}), v = _(null), m = _(Date.now());
+    const f = P({}), v = P(null), m = P(Date.now());
     let h;
-    const g = _(null), x = _(null), w = _(null), M = _(null), B = b(() => $0(s.value, u.value)), y = b(() => M0(l.resources, c.value)), S = b(() => ic(y.value, f.value)), $ = b(() => D0(l.events, B.value)), A = b(() => ({ "--apex-sched-leftw": l.resourceWidth, "--apex-sched-h": l.height })), D = b(() => Object.keys(l.types).map((te) => {
-      const V = l.types[te];
+    const g = P(null), x = P(null), w = P(null), M = P(null), B = b(() => $0(s.value, u.value)), y = b(() => M0(l.resources, c.value)), S = b(() => ic(y.value, f.value)), $ = b(() => D0(l.events, B.value)), A = b(() => ({ "--apex-sched-leftw": l.resourceWidth, "--apex-sched-h": l.height })), E = b(() => Object.keys(l.types).map((te) => {
+      const H = l.types[te];
       return {
         key: te,
-        label: V.label,
-        icon: V.icon || "event",
-        tone: V.tone || "info",
-        createLabel: V.createLabel || `Create ${V.label.toLowerCase()}`
+        label: H.label,
+        icon: H.icon || "event",
+        tone: H.tone || "info",
+        createLabel: H.createLabel || `Create ${H.label.toLowerCase()}`
       };
-    })), R = [
+    })), N = [
       { label: "Year", value: "year" },
       { label: "Month", value: "month" },
       { label: "Day", value: "day" },
       { label: "15 min", value: "quarter" }
-    ], T = b(() => D.value.map((te) => ({ label: te.label, value: te.key }))), E = b(() => l.resources.map((te) => ({ label: ce(te), value: te.id }))), W = o.map((te) => ({
+    ], T = b(() => E.value.map((te) => ({ label: te.label, value: te.key }))), z = b(() => l.resources.map((te) => ({ label: be(te), value: te.id }))), W = o.map((te) => ({
       label: te < 60 ? `${te} min` : `${te / 60} hr${te >= 120 ? "s" : ""}`,
       value: te
-    })), F = [
+    })), V = [
       { label: "Does not repeat", value: "none" },
       { label: "Daily", value: "daily" },
       { label: "Every weekday (Mon–Fri)", value: "weekdays" },
@@ -21420,23 +21421,23 @@ const _s = {
     ], q = b(() => {
       const te = u.value;
       return s.value === "year" ? String(te.getFullYear()) : s.value === "month" ? `${fr[te.getMonth()]} ${te.getFullYear()}` : `${rc[te.getDay()]}, ${te.getDate()} ${fr[te.getMonth()]} ${te.getFullYear()}`;
-    }), z = b(() => {
-      const te = l.resources.length, V = c.value.length;
-      return `${te} ${l.leafLabel.toLowerCase()}${te === 1 ? "" : "s"} · ${V} group level${V === 1 ? "" : "s"}`;
-    }), P = b(() => {
+    }), D = b(() => {
+      const te = l.resources.length, H = c.value.length;
+      return `${te} ${l.leafLabel.toLowerCase()}${te === 1 ? "" : "s"} · ${H} group level${H === 1 ? "" : "s"}`;
+    }), _ = b(() => {
       const te = B.value;
       if (!te.continuous) return;
-      const V = te.mode === "day" ? te.colWidth : te.colWidth * 4, we = te.mode === "day" ? te.colWidth / 4 : te.colWidth;
-      return `repeating-linear-gradient(90deg, var(--border-default) 0 1px, transparent 1px ${V}px), repeating-linear-gradient(90deg, var(--border-subtle) 0 1px, transparent 1px ${we}px)`;
-    }), H = b(() => {
+      const H = te.mode === "day" ? te.colWidth : te.colWidth * 4, we = te.mode === "day" ? te.colWidth / 4 : te.colWidth;
+      return `repeating-linear-gradient(90deg, var(--border-default) 0 1px, transparent 1px ${H}px), repeating-linear-gradient(90deg, var(--border-subtle) 0 1px, transparent 1px ${we}px)`;
+    }), R = b(() => {
       const te = B.value;
       return !te.continuous || !oi(new Date(m.value), u.value) ? null : _r(te, m.value);
     }), Q = b(() => {
-      const te = B.value, V = [];
+      const te = B.value, H = [];
       return S.value.forEach(({ node: we, depth: je }) => {
         if (!we.leaf) {
           const Ft = l.groupFields.find((Wt) => Wt.key === we.type);
-          V.push({
+          H.push({
             key: we.id,
             kind: "group",
             id: we.id,
@@ -21453,14 +21454,14 @@ const _s = {
           key: we.id,
           id: we.id,
           depth: je,
-          name: ce(He),
+          name: be(He),
           sub: xe(He),
           icon: l.leafIcon,
           resourceId: He.id
         };
         if (te.continuous) {
           const Ft = te.rangeStart || 0, Wt = Ft + (te.span || 0), { placed: ba, laneCount: ca } = B0(At.filter((xa) => xa.start < Wt && xa.end > Ft)), pa = E0(ca);
-          V.push({
+          H.push({
             ...Lt,
             kind: "cont",
             height: pa,
@@ -21479,7 +21480,7 @@ const _s = {
           return;
         }
         const Vt = te.cols || [];
-        V.push({
+        H.push({
           ...Lt,
           kind: "discrete",
           height: z0,
@@ -21493,7 +21494,7 @@ const _s = {
             };
           })
         });
-      }), V;
+      }), H;
     }), G = b(() => {
       const te = g.value;
       return te ? {
@@ -21504,30 +21505,30 @@ const _s = {
       const te = x.value;
       return te ? {
         insetInlineStart: `${Math.min(te.x, window.innerWidth - 226)}px`,
-        insetBlockStart: `${Math.min(te.y, window.innerHeight - 60 - D.value.length * 36)}px`
+        insetBlockStart: `${Math.min(te.y, window.innerHeight - 60 - E.value.length * 36)}px`
       } : {};
     });
-    function ce(te) {
+    function be(te) {
       return l.resourceName ? l.resourceName(te) : String(te.room ?? te.id);
     }
     function xe(te) {
       return l.resourceSub ? l.resourceSub(te) : void 0;
     }
-    function ve(te) {
-      const V = l.resources.find((we) => we.id === te);
-      return V ? ce(V) : te;
+    function se(te) {
+      const H = l.resources.find((we) => we.id === te);
+      return H ? be(H) : te;
     }
-    function be(te) {
+    function ge(te) {
       return l.types[te] || _s.event;
     }
     function j(te) {
-      return be(te).tone || "info";
+      return ge(te).tone || "info";
     }
     function K(te) {
-      return be(te).icon || "event";
+      return ge(te).icon || "event";
     }
     function re(te) {
-      return be(te).label;
+      return ge(te).label;
     }
     function Se(te) {
       return t[te] || t.info;
@@ -21539,8 +21540,8 @@ const _s = {
       return C0(te);
     }
     function Ve(te) {
-      const V = `${te.title} · ${il(te.start)}–${il(te.end)}`;
-      return te.recurring && te.rrule ? `${V} · ${Ds(te.rrule)}` : V;
+      const H = `${te.title} · ${il(te.start)}–${il(te.end)}`;
+      return te.recurring && te.rrule ? `${H} · ${Ds(te.rrule)}` : H;
     }
     function at(te) {
       return l.draggable && B.value.continuous && !!te;
@@ -21552,10 +21553,10 @@ const _s = {
       return l.resizable && Au(te.currentTarget, te.clientX) <= 8 ? "resize" : "move";
     }
     const De = b(() => br());
-    function Ae(te, V = {}) {
+    function Ae(te, H = {}) {
       return {
         event: te,
-        compact: !!V.compact,
+        compact: !!H.compact,
         clipped: { start: !1, end: !1 },
         tone: j(te.type),
         view: s.value,
@@ -21563,35 +21564,35 @@ const _s = {
       };
     }
     function Ce(te) {
-      return te.resourceId ? l.resources.find((V) => V.id === te.resourceId) : void 0;
+      return te.resourceId ? l.resources.find((H) => H.id === te.resourceId) : void 0;
     }
-    const ze = _(null);
-    function ut(te, V, we, je, He, At) {
-      const Lt = (l.events || []).find((ba) => ba.id === V.id) || V, Vt = { start: we, end: je };
-      He && He !== V.roomId && (Vt.roomId = He);
+    const ze = P(null);
+    function ut(te, H, we, je, He, At) {
+      const Lt = (l.events || []).find((ba) => ba.id === H.id) || H, Vt = { start: we, end: je };
+      He && He !== H.roomId && (Vt.roomId = He);
       const Ft = li(
         Lt,
-        V.originalStart ?? V.start,
+        H.originalStart ?? H.start,
         At,
         Vt,
-        l.newId ? l.newId(V) : `${V.id}-${Date.now().toString(36)}`
+        l.newId ? l.newId(H) : `${H.id}-${Date.now().toString(36)}`
       );
       ze.value = null;
       const Wt = {
-        id: V.id,
+        id: H.id,
         resourceId: He,
         start: we,
         end: je,
         scope: At,
-        occurrenceStart: V.originalStart ?? V.start,
+        occurrenceStart: H.originalStart ?? H.start,
         update: Ft.update,
         create: Ft.create
       };
       r(te === "resize" ? "event-resize" : "event-move", Wt);
     }
     function gt(te) {
-      const V = ze.value;
-      V && ut(V.mode, V.inst, V.start, V.end, V.resourceId, te);
+      const H = ze.value;
+      H && ut(H.mode, H.inst, H.start, H.end, H.resourceId, te);
     }
     function Ct() {
       ze.value = null;
@@ -21612,27 +21613,27 @@ const _s = {
       return {
         inlineSize: `${B.value.timelineW}px`,
         blockSize: `${te.height}px`,
-        backgroundImage: te.kind === "cont" ? P.value : void 0
+        backgroundImage: te.kind === "cont" ? _.value : void 0
       };
     }
-    function pe(te) {
+    function me(te) {
       te && (s.value = te, r("update:mode", s.value));
     }
     function Oe(te) {
       u.value = te, r("update:anchor", te);
     }
     function ee(te) {
-      const V = new Date(u.value);
-      s.value === "year" ? V.setFullYear(V.getFullYear() + te) : s.value === "month" ? V.setMonth(V.getMonth() + te) : V.setDate(V.getDate() + te), Oe(V);
+      const H = new Date(u.value);
+      s.value === "year" ? H.setFullYear(H.getFullYear() + te) : s.value === "month" ? H.setMonth(H.getMonth() + te) : H.setDate(H.getDate() + te), Oe(H);
     }
     function ye() {
       Oe(/* @__PURE__ */ new Date());
     }
     function J(te) {
-      const V = c.value.includes(te), we = l.groupFields.map((je) => je.key).filter((je) => je === te ? !V : c.value.includes(je));
+      const H = c.value.includes(te), we = l.groupFields.map((je) => je.key).filter((je) => je === te ? !H : c.value.includes(je));
       c.value = we, r("update:groupKeys", we);
     }
-    function he(te) {
+    function pe(te) {
       f.value = { ...f.value, [te]: f.value[te] === !1 };
     }
     function Be() {
@@ -21640,25 +21641,25 @@ const _s = {
     }
     function Pe() {
       const te = {};
-      sc(y.value).forEach((V) => {
-        te[V] = !1;
+      sc(y.value).forEach((H) => {
+        te[H] = !1;
       }), f.value = te;
     }
-    function Re(te, V) {
-      r("event-click", { instance: te, originalEvent: V }), l.inlineEditor && (g.value = { inst: te, x: V.clientX, y: V.clientY });
+    function Re(te, H) {
+      r("event-click", { instance: te, originalEvent: H }), l.inlineEditor && (g.value = { inst: te, x: H.clientX, y: H.clientY });
     }
-    function Je(te, V, we) {
+    function Je(te, H, we) {
       var He;
-      const je = we || ((He = D.value[0]) == null ? void 0 : He.key) || "event";
+      const je = we || ((He = E.value[0]) == null ? void 0 : He.key) || "event";
       if (!l.inlineEditor) {
-        r("create-request", { resourceId: te, start: V, type: je });
+        r("create-request", { resourceId: te, start: H, type: je });
         return;
       }
       M.value = {
         resourceId: te,
         title: "",
         type: je,
-        start: new Date(V),
+        start: new Date(H),
         durMin: 60,
         repeat: "none"
       };
@@ -21668,29 +21669,29 @@ const _s = {
         r("event-click", { instance: te, originalEvent: new MouseEvent("click") });
         return;
       }
-      const V = l.events.find((we) => we.id === te.id) || te;
+      const H = l.events.find((we) => we.id === te.id) || te;
       M.value = {
         id: te.id,
-        resourceId: V.roomId,
-        title: V.title,
-        type: V.type,
-        start: new Date(V.start),
-        durMin: Math.max(15, Math.round((V.end - V.start) / 6e4)),
-        repeat: ni(V.rrule)
+        resourceId: H.roomId,
+        title: H.title,
+        type: H.type,
+        start: new Date(H.start),
+        durMin: Math.max(15, Math.round((H.end - H.start) / 6e4)),
+        repeat: ni(H.rrule)
       };
     }
     function St() {
       const te = M.value;
       if (!te) return;
-      const V = te.start.getTime();
+      const H = te.start.getTime();
       r("event-save", {
         id: te.id,
         resourceId: te.resourceId,
         type: te.type,
         title: te.title || re(te.type),
-        start: V,
-        end: V + te.durMin * 6e4,
-        rrule: ec(te.repeat, V)
+        start: H,
+        end: H + te.durMin * 6e4,
+        rrule: ec(te.repeat, H)
       }), M.value = null;
     }
     function Rt(te) {
@@ -21699,7 +21700,7 @@ const _s = {
     function Ee(te) {
       te || (M.value = null);
     }
-    function Pt(te, V) {
+    function Pt(te, H) {
       if (!l.creatable) return;
       te.preventDefault();
       const we = B.value, je = jo(te.currentTarget, te.clientX);
@@ -21709,72 +21710,72 @@ const _s = {
         const At = we.cols || [], Lt = Math.max(0, Math.min(At.length - 1, Math.floor(je / we.colWidth)));
         He = At.length ? At[Lt].start + 12 * To : Date.now();
       }
-      x.value = { resourceId: V, start: He, x: te.clientX, y: te.clientY };
+      x.value = { resourceId: H, start: He, x: te.clientX, y: te.clientY };
     }
     function Dt(te) {
-      const V = x.value;
-      V && (x.value = null, Je(V.resourceId, V.start, te));
+      const H = x.value;
+      H && (x.value = null, Je(H.resourceId, H.start, te));
     }
-    let me = null;
-    function Le(te, V) {
-      if (!B.value.continuous || !at(V)) {
-        me = null, Re(V, te);
+    let ve = null;
+    function Le(te, H) {
+      if (!B.value.continuous || !at(H)) {
+        ve = null, Re(H, te);
         return;
       }
-      te.preventDefault(), te.stopPropagation(), me = {
+      te.preventDefault(), te.stopPropagation(), ve = {
         mode: Ie(te),
-        inst: V,
-        dur: V.end - V.start,
+        inst: H,
+        dur: H.end - H.start,
         grabOffX: jo(te.currentTarget, te.clientX),
         startX: te.clientX,
         startY: te.clientY,
         moved: !1,
-        resourceId: V.roomId,
-        newStart: V.start,
-        newEnd: V.end
+        resourceId: H.roomId,
+        newStart: H.start,
+        newEnd: H.end
       }, window.addEventListener("pointermove", Ne), window.addEventListener("pointerup", dt);
     }
     function Ne(te) {
-      const V = me;
-      if (!V || (!V.moved && Math.abs(te.clientX - V.startX) + Math.abs(te.clientY - V.startY) > 4 && (V.moved = !0, document.body.dataset.schedDragging = V.mode), !V.moved)) return;
+      const H = ve;
+      if (!H || (!H.moved && Math.abs(te.clientX - H.startX) + Math.abs(te.clientY - H.startY) > 4 && (H.moved = !0, document.body.dataset.schedDragging = H.mode), !H.moved)) return;
       const we = B.value, je = document.elementFromPoint(te.clientX, te.clientY), He = je == null ? void 0 : je.closest(".apex-sched__track[data-resource-id]");
       if (He)
-        if (V.mode === "resize") {
+        if (H.mode === "resize") {
           const At = (we.rangeStart || 0) + jo(He, te.clientX) / we.timelineW * (we.span || 0);
-          V.newEnd = Math.max(V.inst.start + 15 * 6e4, Pr(we, At)), V.newStart = V.inst.start;
+          H.newEnd = Math.max(H.inst.start + 15 * 6e4, Pr(we, At)), H.newStart = H.inst.start;
         } else {
-          const At = jo(He, te.clientX) - V.grabOffX;
-          V.newStart = Pr(we, (we.rangeStart || 0) + At / we.timelineW * (we.span || 0), V.dur), V.newEnd = V.newStart + V.dur, V.resourceId = He.getAttribute("data-resource-id") || V.resourceId;
+          const At = jo(He, te.clientX) - H.grabOffX;
+          H.newStart = Pr(we, (we.rangeStart || 0) + At / we.timelineW * (we.span || 0), H.dur), H.newEnd = H.newStart + H.dur, H.resourceId = He.getAttribute("data-resource-id") || H.resourceId;
         }
       w.value = {
         x: te.clientX,
         y: te.clientY,
-        tone: j(V.inst.type),
-        title: V.inst.title,
-        label: `${il(V.newStart)}–${il(V.newEnd)} · ${ve(V.resourceId)}`
+        tone: j(H.inst.type),
+        title: H.inst.title,
+        label: `${il(H.newStart)}–${il(H.newEnd)} · ${se(H.resourceId)}`
       };
     }
     function dt(te) {
       window.removeEventListener("pointermove", Ne), window.removeEventListener("pointerup", dt);
-      const V = me;
-      if (me = null, w.value = null, delete document.body.dataset.schedDragging, !!V) {
-        if (!V.moved) {
-          Re(V.inst, te);
+      const H = ve;
+      if (ve = null, w.value = null, delete document.body.dataset.schedDragging, !!H) {
+        if (!H.moved) {
+          Re(H.inst, te);
           return;
         }
-        if (V.inst.recurring) {
+        if (H.inst.recurring) {
           ze.value = {
-            mode: V.mode,
-            inst: V.inst,
-            start: V.newStart,
-            end: V.newEnd,
-            resourceId: V.resourceId,
+            mode: H.mode,
+            inst: H.inst,
+            start: H.newStart,
+            end: H.newEnd,
+            resourceId: H.resourceId,
             x: te.clientX,
             y: te.clientY
           };
           return;
         }
-        ut(V.mode, V.inst, V.newStart, V.newEnd, V.resourceId, "all");
+        ut(H.mode, H.inst, H.newStart, H.newEnd, H.resourceId, "all");
       }
     }
     function pt(te) {
@@ -21785,9 +21786,9 @@ const _s = {
       te && (te.scrollLeft = B.value.continuous ? l.scrollToHour / 24 * B.value.timelineW : 0);
     }
     return Ke(B, (te) => {
-      var V, we, je, He;
+      var H, we, je, He;
       r("range-change", {
-        from: te.continuous ? te.rangeStart || 0 : ((we = (V = te.cols) == null ? void 0 : V[0]) == null ? void 0 : we.start) || 0,
+        from: te.continuous ? te.rangeStart || 0 : ((we = (H = te.cols) == null ? void 0 : H[0]) == null ? void 0 : we.start) || 0,
         to: te.continuous ? (te.rangeStart || 0) + (te.span || 0) : ((He = (je = te.cols) == null ? void 0 : je[te.cols.length - 1]) == null ? void 0 : He.end) || 0,
         mode: te.mode
       }), It(wt);
@@ -21797,23 +21798,23 @@ const _s = {
       }, 6e4);
     }), Nt(() => {
       window.removeEventListener("keydown", pt), window.removeEventListener("pointermove", Ne), window.removeEventListener("pointerup", dt), h && window.clearInterval(h), delete document.body.dataset.schedDragging;
-    }), n({ openCreate: Je, expandAll: Be, collapseAll: Pe, goToday: ye, step: ee }), (te, V) => {
+    }), n({ openCreate: Je, expandAll: Be, collapseAll: Pe, goToday: ye, step: ee }), (te, H) => {
       var we, je, He, At, Lt, Vt, Ft, Wt, ba, ca, pa, xa, Ma, Fa, za, dn, cn, fn, vn, vt, Y, ie, Qe, Mt, Yt, ct, sa;
       return i(), d("div", {
         class: p(["apex-sched", (we = e.ui) == null ? void 0 : we.root]),
-        style: ge(A.value)
+        style: he(A.value)
       }, [
         e.showToolbar ? (i(), d("div", {
           key: 0,
           class: p(["apex-sched__toolbar", (je = e.ui) == null ? void 0 : je.toolbar])
         }, [
-          de(gi, {
+          ce(gi, {
             "model-value": s.value,
-            options: R,
+            options: N,
             "allow-empty": !1,
             label: "Granularity",
             "label-placement": "hidden",
-            "onUpdate:modelValue": pe
+            "onUpdate:modelValue": me
           }, null, 8, ["model-value"]),
           C("div", {
             class: p(["apex-sched__nav", (He = e.ui) == null ? void 0 : He.nav])
@@ -21821,9 +21822,9 @@ const _s = {
             C("button", {
               type: "button",
               "aria-label": "Previous",
-              onClick: V[0] || (V[0] = (Ge) => ee(-1))
+              onClick: H[0] || (H[0] = (Ge) => ee(-1))
             }, [
-              de(U, {
+              ce(U, {
                 name: "chevron_left",
                 size: 16
               })
@@ -21836,9 +21837,9 @@ const _s = {
             C("button", {
               type: "button",
               "aria-label": "Next",
-              onClick: V[1] || (V[1] = (Ge) => ee(1))
+              onClick: H[1] || (H[1] = (Ge) => ee(1))
             }, [
-              de(U, {
+              ce(U, {
                 name: "chevron_right",
                 size: 16
               })
@@ -21854,24 +21855,24 @@ const _s = {
             key: 0,
             class: p(["apex-sched__legend", (Vt = e.ui) == null ? void 0 : Vt.legend])
           }, [
-            (i(!0), d(Z, null, se(D.value, (Ge) => {
+            (i(!0), d(Z, null, ue(E.value, (Ge) => {
               var zt;
               return i(), d("span", {
                 key: Ge.key
               }, [
                 C("i", {
                   class: p(["apex-sched__swatch", (zt = e.ui) == null ? void 0 : zt.swatch]),
-                  style: ge({ background: Se(Ge.tone) })
+                  style: he({ background: Se(Ge.tone) })
                 }, null, 6),
                 Ye(I(Ge.label), 1)
               ]);
             }), 128)),
             C("span", null, [
-              de(U, {
+              ce(U, {
                 name: "repeat",
                 size: 13
               }),
-              V[16] || (V[16] = Ye("Recurring", -1))
+              H[16] || (H[16] = Ye("Recurring", -1))
             ])
           ], 2)) : k("", !0)
         ], 2)) : k("", !0),
@@ -21882,7 +21883,7 @@ const _s = {
           C("span", {
             class: p(["apex-sched__glabel", (Wt = e.ui) == null ? void 0 : Wt.groupLabel])
           }, "Group by", 2),
-          (i(!0), d(Z, null, se(e.groupFields, (Ge) => {
+          (i(!0), d(Z, null, ue(e.groupFields, (Ge) => {
             var zt, Gt;
             return i(), d("button", {
               key: Ge.key,
@@ -21903,7 +21904,7 @@ const _s = {
               Ye(I(Ge.label), 1)
             ], 10, T0);
           }), 128)),
-          de(U, {
+          ce(U, {
             name: "chevron_right",
             size: 13,
             class: p(["apex-sched__arrow", (ba = e.ui) == null ? void 0 : ba.arrow])
@@ -21911,7 +21912,7 @@ const _s = {
           C("span", {
             class: p(["apex-sched__gfixed", (ca = e.ui) == null ? void 0 : ca.groupFixed])
           }, [
-            de(U, {
+            ce(U, {
               name: e.leafIcon,
               size: 14
             }, null, 8, ["name"]),
@@ -21927,21 +21928,21 @@ const _s = {
               type: "button",
               onClick: Be
             }, [
-              de(U, {
+              ce(U, {
                 name: "unfold_more",
                 size: 14
               }),
-              V[17] || (V[17] = Ye("Expand all", -1))
+              H[17] || (H[17] = Ye("Expand all", -1))
             ]),
             C("button", {
               type: "button",
               onClick: Pe
             }, [
-              de(U, {
+              ce(U, {
                 name: "unfold_less",
                 size: 14
               }),
-              V[18] || (V[18] = Ye("Collapse all", -1))
+              H[18] || (H[18] = Ye("Collapse all", -1))
             ])
           ], 2)
         ], 2)) : k("", !0),
@@ -21960,25 +21961,25 @@ const _s = {
                 class: p(["apex-sched__corner", (dn = e.ui) == null ? void 0 : dn.corner])
               }, [
                 C("h4", null, I(e.leafLabel) + "s", 1),
-                C("p", null, I(z.value), 1)
+                C("p", null, I(D.value), 1)
               ], 2),
               C("div", {
                 class: p(["apex-sched__axis", (cn = e.ui) == null ? void 0 : cn.axis]),
-                style: ge({ inlineSize: B.value.timelineW + "px" })
+                style: he({ inlineSize: B.value.timelineW + "px" })
               }, [
                 C("div", I0, [
-                  (i(!0), d(Z, null, se(B.value.tier1, (Ge, zt) => (i(), d("div", {
+                  (i(!0), d(Z, null, ue(B.value.tier1, (Ge, zt) => (i(), d("div", {
                     key: zt,
-                    style: ge({ inlineSize: (Ge.width || B.value.colWidth) + "px" })
+                    style: he({ inlineSize: (Ge.width || B.value.colWidth) + "px" })
                   }, I(Ge.label), 5))), 128))
                 ]),
                 C("div", L0, [
-                  (i(!0), d(Z, null, se(B.value.tier2, (Ge, zt) => (i(), d("div", {
+                  (i(!0), d(Z, null, ue(B.value.tier2, (Ge, zt) => (i(), d("div", {
                     key: zt,
                     "data-today": Ge.today ? "true" : "false",
-                    style: ge({ inlineSize: B.value.colWidth + "px" })
+                    style: he({ inlineSize: B.value.colWidth + "px" })
                   }, [
-                    ue(te.$slots, "column-header", {
+                    de(te.$slots, "column-header", {
                       column: Ge,
                       label: Ge.label,
                       sub: Ge.sub,
@@ -22000,22 +22001,22 @@ const _s = {
             C("div", {
               class: p(["apex-sched__rows", (fn = e.ui) == null ? void 0 : fn.rows])
             }, [
-              H.value !== null ? (i(), d("div", {
+              R.value !== null ? (i(), d("div", {
                 key: 0,
                 class: p(["apex-sched__now", (vn = e.ui) == null ? void 0 : vn.now]),
-                style: ge({ insetInlineStart: "calc(var(--apex-sched-leftw) + " + H.value + "px)" })
+                style: he({ insetInlineStart: "calc(var(--apex-sched-leftw) + " + R.value + "px)" })
               }, null, 6)) : k("", !0),
-              (i(!0), d(Z, null, se(Q.value, (Ge) => {
+              (i(!0), d(Z, null, ue(Q.value, (Ge) => {
                 var zt, Gt, qa, tn, ta, In, Ln, jn;
                 return i(), d("div", {
                   key: Ge.key,
                   class: p(["apex-sched__row", (zt = e.ui) == null ? void 0 : zt.row]),
-                  style: ge({ blockSize: Ge.height + "px" })
+                  style: he({ blockSize: Ge.height + "px" })
                 }, [
                   C("div", {
                     class: p(["apex-sched__rowhead", (Gt = e.ui) == null ? void 0 : Gt.rowHead]),
                     "data-group": Ge.kind === "group" ? "true" : "false",
-                    style: ge({ paddingInlineStart: 8 + Ge.depth * 16 + "px" })
+                    style: he({ paddingInlineStart: 8 + Ge.depth * 16 + "px" })
                   }, [
                     Ge.kind === "group" ? (i(), d("button", {
                       key: 0,
@@ -22023,13 +22024,13 @@ const _s = {
                       class: p(["apex-sched__twirl", (qa = e.ui) == null ? void 0 : qa.twirl]),
                       "aria-expanded": Ge.open ? "true" : "false",
                       "aria-label": "Toggle " + Ge.name,
-                      onClick: (Kt) => he(Ge.id)
+                      onClick: (Kt) => pe(Ge.id)
                     }, null, 10, O0)) : k("", !0),
                     C("span", {
                       class: p(["apex-sched__rhicon", (tn = e.ui) == null ? void 0 : tn.rowIcon]),
-                      style: ge(Ge.kind === "group" ? void 0 : { marginInlineStart: "22px" })
+                      style: he(Ge.kind === "group" ? void 0 : { marginInlineStart: "22px" })
                     }, [
-                      de(U, {
+                      ce(U, {
                         name: Ge.icon,
                         size: Ge.kind === "group" ? 16 : 15
                       }, null, 8, ["name", "size"])
@@ -22037,7 +22038,7 @@ const _s = {
                     C("div", {
                       class: p(["apex-sched__rhbody", (ta = e.ui) == null ? void 0 : ta.rowBody])
                     }, [
-                      ue(te.$slots, Ge.name, {
+                      de(te.$slots, Ge.name, {
                         resource: Ce(Ge),
                         row: Ge,
                         sub: Ge.sub,
@@ -22065,10 +22066,10 @@ const _s = {
                     class: p(["apex-sched__track", (Ln = e.ui) == null ? void 0 : Ln.track]),
                     "data-group": Ge.kind === "group" ? "true" : "false",
                     "data-resource-id": Ge.resourceId,
-                    style: ge(Tt(Ge)),
+                    style: he(Tt(Ge)),
                     onContextmenu: (Kt) => Ge.resourceId && Pt(Kt, Ge.resourceId)
                   }, [
-                    Ge.kind === "cont" ? (i(!0), d(Z, { key: 0 }, se(Ge.blocks, (Kt) => {
+                    Ge.kind === "cont" ? (i(!0), d(Z, { key: 0 }, ue(Ge.blocks, (Kt) => {
                       var Ea, fa;
                       return i(), d("div", {
                         key: Kt.inst.instanceId,
@@ -22081,7 +22082,7 @@ const _s = {
                         "data-resizable": Ot(Kt.inst) ? "true" : "false",
                         title: Ve(Kt.inst),
                         "data-apex-custom": te.$slots.event ? "true" : "false",
-                        style: ge({
+                        style: he({
                           insetInlineStart: Kt.left + "px",
                           insetBlockStart: Kt.top + "px",
                           inlineSize: Kt.width + "px",
@@ -22094,12 +22095,12 @@ const _s = {
                         C("span", {
                           class: p(["apex-sched__evthumb", (fa = e.ui) == null ? void 0 : fa.eventThumb])
                         }, [
-                          de(U, {
+                          ce(U, {
                             name: K(Kt.inst.type),
                             size: Kt.compact ? 11 : 15
                           }, null, 8, ["name", "size"])
                         ], 2),
-                        ue(te.$slots, "event", Bt({ ref_for: !0 }, Ae(Kt.inst, { compact: Kt.compact })), () => {
+                        de(te.$slots, "event", Bt({ ref_for: !0 }, Ae(Kt.inst, { compact: Kt.compact })), () => {
                           var Xt, Ga, _a, Xa;
                           return [
                             Kt.compact ? k("", !0) : (i(), d("div", {
@@ -22130,15 +22131,15 @@ const _s = {
                       key: 1,
                       class: p(["apex-sched__cellrow", (jn = e.ui) == null ? void 0 : jn.cellRow])
                     }, [
-                      (i(!0), d(Z, null, se(Ge.cells, (Kt) => {
+                      (i(!0), d(Z, null, ue(Ge.cells, (Kt) => {
                         var Ea, fa;
                         return i(), d("div", {
                           key: Kt.key,
                           class: p(["apex-sched__cell", (Ea = e.ui) == null ? void 0 : Ea.cell]),
                           "data-today": Kt.today ? "true" : "false",
-                          style: ge({ inlineSize: B.value.colWidth + "px" })
+                          style: he({ inlineSize: B.value.colWidth + "px" })
                         }, [
-                          (i(!0), d(Z, null, se(Kt.shown, (Xt) => {
+                          (i(!0), d(Z, null, ue(Kt.shown, (Xt) => {
                             var Ga;
                             return i(), d("button", {
                               key: Xt.instanceId,
@@ -22149,7 +22150,7 @@ const _s = {
                               "data-apex-custom": te.$slots.chip ? "true" : "false",
                               onClick: lt((_a) => Re(Xt, _a), ["stop"])
                             }, [
-                              ue(te.$slots, "chip", Bt({ ref_for: !0 }, Ae(Xt, { compact: !0 }), {
+                              de(te.$slots, "chip", Bt({ ref_for: !0 }, Ae(Xt, { compact: !0 }), {
                                 icon: K(Xt.type)
                               }), () => {
                                 var _a, Xa, O, le, ke;
@@ -22157,7 +22158,7 @@ const _s = {
                                   C("span", {
                                     class: p(["apex-sched__chipthumb", (_a = e.ui) == null ? void 0 : _a.chipThumb])
                                   }, [
-                                    de(U, {
+                                    ce(U, {
                                       name: K(Xt.type),
                                       size: 11
                                     }, null, 8, ["name"])
@@ -22207,9 +22208,9 @@ const _s = {
             C("div", {
               class: "apex-scope",
               role: "dialog",
-              style: ge(Ue.value)
+              style: he(Ue.value)
             }, [
-              ue(te.$slots, "scope-prompt", {
+              de(te.$slots, "scope-prompt", {
                 event: ze.value.inst,
                 title: ze.value.inst.title,
                 choose: gt,
@@ -22218,7 +22219,7 @@ const _s = {
               }, () => [
                 C("h4", null, I(ze.value.inst.title), 1),
                 C("p", null, I(De.value.t("recurring")), 1),
-                (i(!0), d(Z, null, se(Ht.value, (Ge) => (i(), d("button", {
+                (i(!0), d(Z, null, ue(Ht.value, (Ge) => (i(), d("button", {
                   key: Ge.scope,
                   type: "button",
                   onClick: (zt) => gt(Ge.scope)
@@ -22234,11 +22235,11 @@ const _s = {
           g.value ? (i(), d(Z, { key: 1 }, [
             C("div", {
               class: p(["apex-sched__catch", (vt = e.ui) == null ? void 0 : vt.catcher]),
-              onClick: V[2] || (V[2] = (Ge) => g.value = null)
+              onClick: H[2] || (H[2] = (Ge) => g.value = null)
             }, null, 2),
             C("div", {
               class: p(["apex-sched__pop", (Y = e.ui) == null ? void 0 : Y.popover]),
-              style: ge(G.value),
+              style: he(G.value),
               role: "dialog",
               "aria-label": g.value.inst.title
             }, [
@@ -22246,8 +22247,8 @@ const _s = {
                 class: p(["apex-sched__popbar", (ie = e.ui) == null ? void 0 : ie.popoverBar]),
                 "data-tone": j(g.value.inst.type)
               }, null, 10, K0),
-              ue(te.$slots, "popover", Bt(Ae(g.value.inst), {
-                resource: ve(g.value.inst.roomId),
+              de(te.$slots, "popover", Bt(Ae(g.value.inst), {
+                resource: se(g.value.inst.roomId),
                 close: Ze,
                 edit: () => g.value && Xe(g.value.inst),
                 remove: () => g.value && Rt(g.value.inst.id)
@@ -22261,22 +22262,22 @@ const _s = {
                     C("div", {
                       class: p(["apex-sched__popmeta", (zt = e.ui) == null ? void 0 : zt.popoverMeta])
                     }, [
-                      de(U, {
+                      ce(U, {
                         name: e.leafIcon,
                         size: 14
                       }, null, 8, ["name"]),
-                      C("span", null, I(ve(g.value.inst.roomId)), 1),
-                      de(U, {
+                      C("span", null, I(se(g.value.inst.roomId)), 1),
+                      ce(U, {
                         name: "event",
                         size: 14
                       }),
                       C("span", null, I(qe(g.value.inst.start)), 1),
-                      de(U, {
+                      ce(U, {
                         name: "schedule",
                         size: 14
                       }),
                       C("span", null, I(Te(g.value.inst.start)) + " – " + I(Te(g.value.inst.end)), 1),
-                      de(U, {
+                      ce(U, {
                         name: K(g.value.inst.type),
                         size: 14
                       }, null, 8, ["name"]),
@@ -22286,7 +22287,7 @@ const _s = {
                       key: 0,
                       class: p(["apex-sched__poprec", (Gt = e.ui) == null ? void 0 : Gt.popoverRecurrence])
                     }, [
-                      de(U, {
+                      ce(U, {
                         name: "repeat",
                         size: 13
                       }),
@@ -22295,33 +22296,33 @@ const _s = {
                   ], 2)
                 ];
               }),
-              V[19] || (V[19] = Ye()),
+              H[19] || (H[19] = Ye()),
               C("div", {
                 class: p(["apex-sched__popfoot", (Qe = e.ui) == null ? void 0 : Qe.popoverFoot])
               }, [
-                de(Qt, {
+                ce(Qt, {
                   icon: "delete",
                   severity: "secondary",
                   variant: "text",
                   size: "sm",
                   "icon-only": "",
                   label: "Delete",
-                  onClick: V[3] || (V[3] = (Ge) => Rt(g.value.inst.id))
+                  onClick: H[3] || (H[3] = (Ge) => Rt(g.value.inst.id))
                 }),
-                de(Qt, {
+                ce(Qt, {
                   severity: "secondary",
                   variant: "outlined",
                   size: "sm",
                   label: "Close",
                   style: { flex: "1" },
-                  onClick: V[4] || (V[4] = (Ge) => g.value = null)
+                  onClick: H[4] || (H[4] = (Ge) => g.value = null)
                 }),
-                de(Qt, {
+                ce(Qt, {
                   icon: "edit",
                   size: "sm",
                   label: "Edit",
                   style: { flex: "1" },
-                  onClick: V[5] || (V[5] = (Ge) => Xe(g.value.inst))
+                  onClick: H[5] || (H[5] = (Ge) => Xe(g.value.inst))
                 })
               ], 2)
             ], 14, W0)
@@ -22329,22 +22330,22 @@ const _s = {
           x.value ? (i(), d(Z, { key: 2 }, [
             C("div", {
               class: p(["apex-sched__catch", (Mt = e.ui) == null ? void 0 : Mt.catcher]),
-              onClick: V[6] || (V[6] = (Ge) => x.value = null),
-              onContextmenu: V[7] || (V[7] = lt((Ge) => x.value = null, ["prevent"]))
+              onClick: H[6] || (H[6] = (Ge) => x.value = null),
+              onContextmenu: H[7] || (H[7] = lt((Ge) => x.value = null, ["prevent"]))
             }, null, 34),
             C("div", {
               class: p(["apex-sched__ctx", (Yt = e.ui) == null ? void 0 : Yt.menu]),
-              style: ge(oe.value),
+              style: he(oe.value),
               role: "menu"
             }, [
               C("div", {
                 class: p(["apex-sched__ctxtime", (ct = e.ui) == null ? void 0 : ct.menuTime])
               }, [
-                C("b", null, I(ve(x.value.resourceId)), 1),
-                V[20] || (V[20] = C("br", null, null, -1)),
+                C("b", null, I(se(x.value.resourceId)), 1),
+                H[20] || (H[20] = C("br", null, null, -1)),
                 Ye(I(qe(x.value.start)) + " · " + I(Te(x.value.start)), 1)
               ], 2),
-              (i(!0), d(Z, null, se(D.value, (Ge) => {
+              (i(!0), d(Z, null, ue(E.value, (Ge) => {
                 var zt;
                 return i(), d("button", {
                   key: Ge.key,
@@ -22353,7 +22354,7 @@ const _s = {
                   role: "menuitem",
                   onClick: (Gt) => Dt(Ge.key)
                 }, [
-                  de(U, {
+                  ce(U, {
                     name: Ge.icon,
                     size: 14
                   }, null, 8, ["name"]),
@@ -22367,7 +22368,7 @@ const _s = {
             class: p(["apex-sched__ghost", (sa = e.ui) == null ? void 0 : sa.ghost]),
             "data-tone": w.value.tone,
             "aria-hidden": "true",
-            style: ge({ insetInlineStart: w.value.x + "px", insetBlockStart: w.value.y + "px" })
+            style: he({ insetInlineStart: w.value.x + "px", insetBlockStart: w.value.y + "px" })
           }, [
             C("b", null, I(w.value.title), 1),
             C("span", null, I(w.value.label), 1)
@@ -22390,15 +22391,15 @@ const _s = {
               variant: "text",
               label: "Delete",
               style: { "margin-inline-end": "auto" },
-              onClick: V[14] || (V[14] = (Ge) => Rt(M.value.id))
+              onClick: H[14] || (H[14] = (Ge) => Rt(M.value.id))
             })) : k("", !0),
-            de(Qt, {
+            ce(Qt, {
               severity: "secondary",
               variant: "text",
               label: "Cancel",
-              onClick: V[15] || (V[15] = (Ge) => M.value = null)
+              onClick: H[15] || (H[15] = (Ge) => M.value = null)
             }),
-            de(Qt, {
+            ce(Qt, {
               icon: "check",
               label: "Save",
               onClick: St
@@ -22412,52 +22413,52 @@ const _s = {
                 class: p(["apex-sched__grid", (Ge = e.ui) == null ? void 0 : Ge.grid])
               }, [
                 C("div", U0, [
-                  de(Mo, {
+                  ce(Mo, {
                     modelValue: M.value.title,
-                    "onUpdate:modelValue": V[8] || (V[8] = (zt) => M.value.title = zt),
+                    "onUpdate:modelValue": H[8] || (H[8] = (zt) => M.value.title = zt),
                     label: "Title",
                     placeholder: re(M.value.type)
                   }, null, 8, ["modelValue", "placeholder"])
                 ]),
                 C("div", Y0, [
-                  de(Wn, {
+                  ce(Wn, {
                     modelValue: M.value.resourceId,
-                    "onUpdate:modelValue": V[9] || (V[9] = (zt) => M.value.resourceId = zt),
+                    "onUpdate:modelValue": H[9] || (H[9] = (zt) => M.value.resourceId = zt),
                     label: e.leafLabel,
-                    options: E.value
+                    options: z.value
                   }, null, 8, ["modelValue", "label", "options"])
                 ]),
                 C("div", null, [
-                  de(Wn, {
+                  ce(Wn, {
                     modelValue: M.value.type,
-                    "onUpdate:modelValue": V[10] || (V[10] = (zt) => M.value.type = zt),
+                    "onUpdate:modelValue": H[10] || (H[10] = (zt) => M.value.type = zt),
                     label: "Type",
                     options: T.value
                   }, null, 8, ["modelValue", "options"])
                 ]),
                 C("div", null, [
-                  de(Wn, {
+                  ce(Wn, {
                     modelValue: M.value.durMin,
-                    "onUpdate:modelValue": V[11] || (V[11] = (zt) => M.value.durMin = zt),
+                    "onUpdate:modelValue": H[11] || (H[11] = (zt) => M.value.durMin = zt),
                     label: "Duration",
                     options: ae(W)
                   }, null, 8, ["modelValue", "options"])
                 ]),
                 C("div", G0, [
-                  de(Bo, {
+                  ce(Bo, {
                     modelValue: M.value.start,
-                    "onUpdate:modelValue": V[12] || (V[12] = (zt) => M.value.start = zt),
+                    "onUpdate:modelValue": H[12] || (H[12] = (zt) => M.value.start = zt),
                     label: "Starts",
                     "show-time": "",
                     "step-minute": 15
                   }, null, 8, ["modelValue"])
                 ]),
                 C("div", X0, [
-                  de(Wn, {
+                  ce(Wn, {
                     modelValue: M.value.repeat,
-                    "onUpdate:modelValue": V[13] || (V[13] = (zt) => M.value.repeat = zt),
+                    "onUpdate:modelValue": H[13] || (H[13] = (zt) => M.value.repeat = zt),
                     label: "Repeat",
-                    options: F
+                    options: V
                   }, null, 8, ["modelValue"])
                 ])
               ], 2)) : k("", !0)
@@ -22709,19 +22710,19 @@ function Xo(e, n, a = {}) {
           v[$] = [];
           break;
         }
-        let D = !0;
-        for (let R = y; R < y + S; R += 1) if (v[$][R]) {
-          D = !1;
+        let E = !0;
+        for (let N = y; N < y + S; N += 1) if (v[$][N]) {
+          E = !1;
           break;
         }
-        if (D) break;
+        if (E) break;
       }
-      for (let D = y; D < y + S; D += 1) v[$][D] = !0;
+      for (let E = y; E < y + S; E += 1) v[$][E] = !0;
       const A = t != null && $ >= t;
       if (A)
-        for (let D = y; D < y + S; D += 1) {
-          const R = s.days[D].key;
-          (h[R] = h[R] || []).push(w);
+        for (let E = y; E < y + S; E += 1) {
+          const N = s.days[E].key;
+          (h[N] = h[N] || []).push(w);
         }
       m.push({
         event: w,
@@ -22862,49 +22863,49 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
   },
   emits: ["update:anchor", "update:view", "range-change", "slot-click", "date-click", "event-click", "more-click", "event-move", "event-resize", "edit-refused", "event-save", "event-delete"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(t.anchor == null ? Date.now() : +t.anchor);
+    const t = e, o = a, l = P(t.anchor == null ? Date.now() : +t.anchor);
     Ke(() => t.anchor, (Y) => {
       Y != null && (l.value = +Y);
     });
-    const r = _(t.view);
+    const r = P(t.view);
     Ke(() => t.view, (Y) => {
       r.value = Y;
     });
-    const s = _(null), u = _(null), c = _(Date.now());
+    const s = P(null), u = P(null), c = P(Date.now());
     let f;
-    const v = _(null);
+    const v = P(null);
     let m = null;
-    const h = _(null), g = _(null), x = _(null), w = _(null), M = b(() => br(t.locale)), B = b(() => t.firstDay == null ? M.value.firstDay : t.firstDay), y = b(() => t.timeZone), S = b(() => r.value === "week" || r.value === "day"), $ = b(() => r.value === "list"), A = b(() => r.value === "year"), D = b(() => xn(l.value, y.value).year), R = b(() => ({
-      from: el(`${D.value}-01-01`, y.value),
-      to: el(`${D.value + 1}-01-01`, y.value)
-    })), T = b(() => Or(l.value, t.listDays, { tz: y.value, now: c.value })), E = b(() => r.value === "day" ? Or(l.value, 1, { tz: y.value, now: c.value }) : Or(l.value, 7, { tz: y.value, firstDay: B.value, now: c.value })), W = b(() => oC({
+    const h = P(null), g = P(null), x = P(null), w = P(null), M = b(() => br(t.locale)), B = b(() => t.firstDay == null ? M.value.firstDay : t.firstDay), y = b(() => t.timeZone), S = b(() => r.value === "week" || r.value === "day"), $ = b(() => r.value === "list"), A = b(() => r.value === "year"), E = b(() => xn(l.value, y.value).year), N = b(() => ({
+      from: el(`${E.value}-01-01`, y.value),
+      to: el(`${E.value + 1}-01-01`, y.value)
+    })), T = b(() => Or(l.value, t.listDays, { tz: y.value, now: c.value })), z = b(() => r.value === "day" ? Or(l.value, 1, { tz: y.value, now: c.value }) : Or(l.value, 7, { tz: y.value, firstDay: B.value, now: c.value })), W = b(() => oC({
       minTime: t.slotMinTime,
       maxTime: t.slotMaxTime,
       slotDuration: t.slotDuration
-    })), F = b(() => W.value.slots.length * t.slotHeight), q = b(() => Vs(l.value, {
+    })), V = b(() => W.value.slots.length * t.slotHeight), q = b(() => Vs(l.value, {
       tz: y.value,
       firstDay: B.value,
       fixedWeeks: t.fixedWeeks
-    })), z = b(() => {
-      if (A.value) return R.value;
-      const Y = $.value ? T.value : S.value ? E.value : q.value.flatMap((Qe) => Qe.days), ie = Y[Y.length - 1];
+    })), D = b(() => {
+      if (A.value) return N.value;
+      const Y = $.value ? T.value : S.value ? z.value : q.value.flatMap((Qe) => Qe.days), ie = Y[Y.length - 1];
       return { from: Y[0].start, to: ie.start + ie.hours * 36e5 };
-    }), P = b(() => Ns(t.events, z.value.from, z.value.to, y.value)), H = b(() => Ns(
+    }), _ = b(() => Ns(t.events, D.value.from, D.value.to, y.value)), R = b(() => Ns(
       t.backgroundEvents.map((Y) => ({ ...Y, background: !0 })),
-      z.value.from,
-      z.value.to,
+      D.value.from,
+      D.value.to,
       y.value
     )), Q = b(() => {
       const Y = h.value;
-      return Y ? P.value.map((ie) => ie.instanceId === Y.instanceId ? tC(ie, Y.start, Y.end, y.value) : ie) : P.value;
+      return Y ? _.value.map((ie) => ie.instanceId === Y.instanceId ? tC(ie, Y.start, Y.end, y.value) : ie) : _.value;
     }), G = b(() => Xo(Q.value, q.value, {
       maxPerDay: t.maxEventsPerDay
-    })), oe = b(() => Xo(H.value, q.value, { includeBackground: !0 })), ce = b(() => Xo(
+    })), oe = b(() => Xo(R.value, q.value, { includeBackground: !0 })), be = b(() => Xo(
       Q.value.filter((Y) => Y.allDay || Y.dayCount > 1),
-      [{ days: E.value, start: E.value[0].start }],
+      [{ days: z.value, start: z.value[0].start }],
       { maxPerDay: t.maxAllDay }
-    )[0]), xe = b(() => r.value === "day" && t.resources.length > 0), ve = b(() => {
-      const Y = E.value[0];
+    )[0]), xe = b(() => r.value === "day" && t.resources.length > 0), se = b(() => {
+      const Y = z.value[0];
       return t.resources.map((ie) => ({
         resource: ie,
         day: Y,
@@ -22913,26 +22914,26 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
            rooms would divide a width they do not share. */
         blocks: Hs(Q.value.filter((Qe) => Qe.resourceId === ie.id), Y, W.value, y.value),
         tints: Ws(
-          H.value.filter((Qe) => !Qe.resourceId || Qe.resourceId === ie.id),
+          R.value.filter((Qe) => !Qe.resourceId || Qe.resourceId === ie.id),
           Y,
           W.value,
           y.value
         ),
         allDay: Q.value.filter((Qe) => (Qe.allDay || Qe.dayCount > 1) && Qe.resourceId === ie.id && Qe.end > Y.start && Qe.start < Y.start + Y.hours * 36e5)
       }));
-    }), be = b(() => E.value.map((Y) => ({
+    }), ge = b(() => z.value.map((Y) => ({
       day: Y,
       blocks: Hs(Q.value, Y, W.value, y.value),
-      tints: Ws(H.value, Y, W.value, y.value)
+      tints: Ws(R.value, Y, W.value, y.value)
     }))), j = b(() => {
       if (!S.value) return null;
-      const Y = La(c.value, y.value), ie = E.value.findIndex((Mt) => Mt.key === Y);
+      const Y = La(c.value, y.value), ie = z.value.findIndex((Mt) => Mt.key === Y);
       if (ie < 0) return null;
       const Qe = Gl(c.value, y.value);
       return Qe < W.value.minTime || Qe > W.value.maxTime ? null : { index: ie, top: (Qe - W.value.minTime) / W.value.span };
     }), K = b(() => {
       if (!A.value) return [];
-      const Y = D.value;
+      const Y = E.value;
       return Array.from({ length: 12 }, (ie, Qe) => {
         const Mt = el(`${Y}-${String(Qe + 1).padStart(2, "0")}-01`, y.value), Yt = Vs(Mt, {
           tz: y.value,
@@ -22945,19 +22946,19 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           rows: Xo(Q.value, Yt, { maxPerDay: t.yearLayout === "grid" ? 1 : 2 })
         };
       });
-    }), re = b(() => $.value ? rC(Q.value, z.value.from, z.value.to, y.value) : []), Se = b(() => {
+    }), re = b(() => $.value ? rC(Q.value, D.value.from, D.value.to, y.value) : []), Se = b(() => {
       const Y = M.value.names.daysShort, ie = [];
       for (let Qe = 0; Qe < 7; Qe += 1) ie.push(Y[(Qe + B.value) % 7]);
       return ie;
     }), Te = b(() => {
       const Y = (ie, Qe) => M.value.fmt(ie, { ...Qe, timeZone: y.value });
       if (r.value === "day")
-        return Y(E.value[0].start, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        return Y(z.value[0].start, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
       if (r.value === "week" || r.value === "list") {
-        const ie = r.value === "list" ? T.value : E.value, Qe = ie[0], Mt = ie[ie.length - 1];
+        const ie = r.value === "list" ? T.value : z.value, Qe = ie[0], Mt = ie[ie.length - 1];
         return Qe.month === Mt.month && Qe.year === Mt.year ? `${M.value.num(Qe.dayOfMonth)} – ${Y(Mt.start, { day: "numeric", month: "long", year: "numeric" })}` : `${Y(Qe.start, { day: "numeric", month: "short" })} – ${Y(Mt.start, { day: "numeric", month: "short", year: "numeric" })}`;
       }
-      return r.value === "year" ? Y(R.value.from, { year: "numeric" }) : Y(l.value, { month: "long", year: "numeric" });
+      return r.value === "year" ? Y(N.value.from, { year: "numeric" }) : Y(l.value, { month: "long", year: "numeric" });
     }), qe = b(() => {
       var Y;
       try {
@@ -22970,8 +22971,8 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       }
     }), Ve = b(() => W.value.slots.filter((Y) => Y.major).map((Y) => ({
       minutes: Y.minutes,
-      top: (Y.minutes - W.value.minTime) / W.value.span * F.value,
-      label: M.value.fmt(E.value[0].start + Y.minutes * 6e4, M.value.hour12 ? { hour: "numeric", hour12: !0, timeZone: y.value } : { hour: "2-digit", minute: "2-digit", hour12: !1, timeZone: y.value })
+      top: (Y.minutes - W.value.minTime) / W.value.span * V.value,
+      label: M.value.fmt(z.value[0].start + Y.minutes * 6e4, M.value.hour12 ? { hour: "numeric", hour12: !0, timeZone: y.value } : { hour: "2-digit", minute: "2-digit", hour12: !1, timeZone: y.value })
     }))), at = b(() => {
       const Y = t.slotHeight;
       return `repeating-linear-gradient(180deg, var(--border-subtle) 0 1px, transparent 1px ${Y}px), repeating-linear-gradient(180deg, var(--border-default) 0 1px, transparent 1px ${Y * Math.max(1, Math.round(60 / t.slotDuration))}px)`;
@@ -23030,23 +23031,23 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
         view: Qe || r.value
       };
     }
-    function pe(Y) {
-      return Math.max(16, Y.height * F.value) < Rr;
+    function me(Y) {
+      return Math.max(16, Y.height * V.value) < Rr;
     }
     function Oe(Y) {
       return {
-        insetBlockStart: `${Y.top * F.value}px`,
+        insetBlockStart: `${Y.top * V.value}px`,
         /* A floor of 16px: a 15-minute booking on a 24px slot would otherwise be four
            pixels tall and unreadable, and unclickable with it. */
-        blockSize: `${Math.max(16, Y.height * F.value)}px`,
+        blockSize: `${Math.max(16, Y.height * V.value)}px`,
         insetInlineStart: `calc(${Y.left * 100}% + 1px)`,
         inlineSize: `calc(${Y.width * 100}% - 3px)`
       };
     }
     function ee(Y) {
       return {
-        insetBlockStart: `${Y.top * F.value}px`,
-        blockSize: `${Y.height * F.value}px`
+        insetBlockStart: `${Y.top * V.value}px`,
+        blockSize: `${Y.height * V.value}px`
       };
     }
     function ye(Y) {
@@ -23064,7 +23065,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
         date: M.value.fmt(Y.start, { day: "numeric", month: "long", year: "numeric", timeZone: y.value })
       };
     }
-    function he(Y) {
+    function pe(Y) {
       return Y.allDay ? M.value.t("allDay") : ye(Y);
     }
     function Be(Y) {
@@ -23077,7 +23078,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
     function Re(Y) {
       const ie = document.elementFromPoint(Y.clientX, Y.clientY), Qe = ie == null ? void 0 : ie.closest("[data-day-key]");
       if (!Qe) return null;
-      const Mt = Qe.getAttribute("data-day-key"), ct = (S.value ? E.value : q.value.flatMap((Gt) => Gt.days)).find((Gt) => Gt.key === Mt);
+      const Mt = Qe.getAttribute("data-day-key"), ct = (S.value ? z.value : q.value.flatMap((Gt) => Gt.days)).find((Gt) => Gt.key === Mt);
       if (!ct) return null;
       const sa = Qe.getAttribute("data-resource-id") || void 0;
       if (!S.value) return { day: ct, minutes: 0, resourceId: sa };
@@ -23208,7 +23209,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       };
       o(Y === "move" ? "event-move" : "event-resize", Gt);
     }
-    function me(Y) {
+    function ve(Y) {
       const ie = x.value;
       if (ie) {
         if (ie.kind === "move" || ie.kind === "resize") {
@@ -23262,7 +23263,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
     ]), te = b(() => {
       const Y = x.value;
       return Y ? ir(Y.x, Y.y, 270, 230) : {};
-    }), V = b(() => Object.keys(t.types).map((Y) => ({
+    }), H = b(() => Object.keys(t.types).map((Y) => ({
       label: t.types[Y].label || Y,
       value: Y
     }))), we = b(() => t.durations.map((Y) => ({
@@ -23284,7 +23285,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       const Yt = ie ? Math.max(15, Math.round((ie - Y) / 6e4)) : 60;
       w.value = {
         title: "",
-        type: ((ct = V.value[0]) == null ? void 0 : ct.value) || "event",
+        type: ((ct = H.value[0]) == null ? void 0 : ct.value) || "event",
         allDay: Qe,
         start: new Date(Y),
         durMin: Yt,
@@ -23299,7 +23300,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
         id: Y.id,
         event: Y,
         title: Y.title,
-        type: Y.type || ((ie = V.value[0]) == null ? void 0 : ie.value) || "event",
+        type: Y.type || ((ie = H.value[0]) == null ? void 0 : ie.value) || "event",
         allDay: Y.allDay,
         /* The OCCURRENCE's own start, because that is what the author clicked — the
            scope prompt is what decides whether editing it touches the series. */
@@ -23428,12 +23429,12 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
     function vt(Y) {
       Y.key === "Escape" && (v.value = null, x.value && pt());
     }
-    return Ke(z, (Y) => o("range-change", { from: Y.from, to: Y.to, view: r.value }), { immediate: !0 }), Ke([S, () => t.scrollToTime, F], () => {
+    return Ke(D, (Y) => o("range-change", { from: Y.from, to: Y.to, view: r.value }), { immediate: !0 }), Ke([S, () => t.scrollToTime, V], () => {
       It(() => {
         const Y = u.value;
         if (!Y || !S.value) return;
         const ie = (t.scrollToTime - W.value.minTime) / W.value.span;
-        Y.scrollTop = Math.max(0, ie * F.value);
+        Y.scrollTop = Math.max(0, ie * V.value);
       });
     }, { immediate: !0 }), Na(() => {
       window.addEventListener("keydown", vt), f = window.setInterval(() => {
@@ -23445,7 +23446,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       var Qe, Mt, Yt, ct, sa, Ge, zt, Gt, qa, tn, ta, In, Ln, jn, Kt, Ea, fa, Xt, Ga, _a, Xa;
       return i(), d("div", {
         class: p(["apex-calendar", (Qe = e.ui) == null ? void 0 : Qe.root]),
-        style: ge(Ot.value),
+        style: he(Ot.value),
         dir: M.value.rtl ? "rtl" : void 0,
         "data-variant": e.eventVariant === "solid" ? void 0 : e.eventVariant,
         "data-week-numbers": e.showWeekNumbers ? "true" : "false"
@@ -23454,7 +23455,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           key: 0,
           class: p(["apex-calendar__bar", (Mt = e.ui) == null ? void 0 : Mt.bar])
         }, [
-          ue(Y.$slots, "toolbar-start", {
+          de(Y.$slots, "toolbar-start", {
             view: r.value,
             anchor: new Date(l.value)
           }),
@@ -23466,7 +23467,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               "aria-label": M.value.t("previous"),
               onClick: ie[0] || (ie[0] = (O) => xa(-1))
             }, [
-              de(U, {
+              ce(U, {
                 name: M.value.rtl ? "chevron_right" : "chevron_left",
                 size: 18
               }, null, 8, ["name"])
@@ -23481,7 +23482,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               "aria-label": M.value.t("next"),
               onClick: ie[1] || (ie[1] = (O) => xa(1))
             }, [
-              de(U, {
+              ce(U, {
                 name: M.value.rtl ? "chevron_left" : "chevron_right",
                 size: 18
               }, null, 8, ["name"])
@@ -23498,14 +23499,14 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             class: p(["apex-calendar__views", (Ge = e.ui) == null ? void 0 : Ge.views]),
             role: "group"
           }, [
-            (i(!0), d(Z, null, se(e.views, (O) => (i(), d("button", {
+            (i(!0), d(Z, null, ue(e.views, (O) => (i(), d("button", {
               key: O,
               type: "button",
               "aria-pressed": r.value === O,
               onClick: (le) => ca(O)
             }, I(M.value.t(O)), 9, dC))), 128))
           ], 2)) : k("", !0),
-          ue(Y.$slots, "toolbar-end")
+          de(Y.$slots, "toolbar-end")
         ], 2)) : k("", !0),
         r.value === "month" ? (i(), d("div", {
           key: 1,
@@ -23518,13 +23519,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               key: 0,
               class: p(["apex-calendar__wd", (qa = e.ui) == null ? void 0 : qa.weekday])
             }, null, 2)) : k("", !0),
-            (i(!0), d(Z, null, se(Se.value, (O, le) => {
+            (i(!0), d(Z, null, ue(Se.value, (O, le) => {
               var ke;
               return i(), d("div", {
                 key: le,
                 class: p(["apex-calendar__wd", (ke = e.ui) == null ? void 0 : ke.weekday])
               }, [
-                ue(Y.$slots, "day-header", {
+                de(Y.$slots, "day-header", {
                   label: O,
                   weekday: (le + B.value) % 7,
                   index: le,
@@ -23535,7 +23536,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               ], 2);
             }), 128))
           ], 2),
-          (i(!0), d(Z, null, se(G.value, (O, le) => {
+          (i(!0), d(Z, null, ue(G.value, (O, le) => {
             var ke, Fe, nt, yt, _t, va, bt;
             return i(), d("div", {
               key: le,
@@ -23548,7 +23549,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                   key: 0,
                   class: p(["apex-calendar__weekno", (nt = e.ui) == null ? void 0 : nt.weekNumber])
                 }, I(Ct(O.week)), 3)) : k("", !0),
-                (i(!0), d(Z, null, se(O.week.days, (xt) => {
+                (i(!0), d(Z, null, ue(O.week.days, (xt) => {
                   var ha;
                   return i(), d("div", {
                     key: xt.key,
@@ -23567,13 +23568,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                 class: p(["apex-calendar__bg", (yt = e.ui) == null ? void 0 : yt.background]),
                 "aria-hidden": "true"
               }, [
-                (i(!0), d(Z, null, se(oe.value[le].segments, (xt, ha) => {
+                (i(!0), d(Z, null, ue(oe.value[le].segments, (xt, ha) => {
                   var $t;
                   return i(), d("div", {
                     key: ha,
                     class: p(["apex-calendar__bgspan", ($t = e.ui) == null ? void 0 : $t.backgroundSpan]),
                     "data-tone": Ie(xt.event.type).tone || "success",
-                    style: ge(ut({ ...xt, lane: 0 }, e.showWeekNumbers ? 1 : 0))
+                    style: he(ut({ ...xt, lane: 0 }, e.showWeekNumbers ? 1 : 0))
                   }, null, 14, fC);
                 }), 128))
               ], 2),
@@ -23582,18 +23583,18 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               }, [
                 e.showWeekNumbers ? (i(), d("div", {
                   key: 0,
-                  style: ge(gt(-1, 1))
+                  style: he(gt(-1, 1))
                 }, null, 4)) : k("", !0),
-                (i(!0), d(Z, null, se(O.week.days, (xt, ha) => {
+                (i(!0), d(Z, null, ue(O.week.days, (xt, ha) => {
                   var $t;
                   return i(), d("div", {
                     key: xt.key,
                     class: p(["apex-calendar__num", ($t = e.ui) == null ? void 0 : $t.num]),
                     "data-outside": xt.inMonth ? "false" : "true",
                     "data-today": xt.today ? "true" : "false",
-                    style: ge(gt(ha, e.showWeekNumbers ? 1 : 0))
+                    style: he(gt(ha, e.showWeekNumbers ? 1 : 0))
                   }, [
-                    ue(Y.$slots, "day-cell", Bt({ ref_for: !0 }, Tt(xt, O)), () => [
+                    de(Y.$slots, "day-cell", Bt({ ref_for: !0 }, Tt(xt, O)), () => [
                       Ye(I(M.value.num(xt.dayOfMonth)), 1)
                     ])
                   ], 14, vC);
@@ -23602,7 +23603,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               C("div", {
                 class: p(["apex-calendar__lanes", (va = e.ui) == null ? void 0 : va.lanes])
               }, [
-                (i(!0), d(Z, null, se(ze(O), (xt) => {
+                (i(!0), d(Z, null, ue(ze(O), (xt) => {
                   var ha;
                   return i(), d("button", {
                     key: xt.event.instanceId + "-" + xt.col,
@@ -23612,7 +23613,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                     "data-timed": Ce(xt.event) ? "false" : "true",
                     "data-start": xt.isStart ? "true" : "false",
                     "data-end": xt.isEnd ? "true" : "false",
-                    style: ge(ut(xt, e.showWeekNumbers ? 1 : 0)),
+                    style: he(ut(xt, e.showWeekNumbers ? 1 : 0)),
                     title: xt.event.title,
                     "data-editable": e.editable ? "true" : "false",
                     "data-apex-custom": Y.$slots.event ? "true" : "false",
@@ -23621,7 +23622,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                     onPointerdown: ($t) => Xe($t, xt.event, Je($t, "x")),
                     onClick: ($t) => za(xt.event, $t)
                   }, [
-                    ue(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(xt.event, { compact: Ht, clippedStart: !xt.isStart, clippedEnd: !xt.isEnd })), () => {
+                    de(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(xt.event, { compact: Ht, clippedStart: !xt.isStart, clippedEnd: !xt.isEnd })), () => {
                       var $t, Ba, Ca;
                       return [
                         Ce(xt.event) ? k("", !0) : (i(), d("span", {
@@ -23648,7 +23649,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               C("div", {
                 class: p(["apex-calendar__mores", (bt = e.ui) == null ? void 0 : bt.mores])
               }, [
-                (i(!0), d(Z, null, se(O.week.days, (xt, ha) => {
+                (i(!0), d(Z, null, ue(O.week.days, (xt, ha) => {
                   var $t;
                   return i(), d(Z, {
                     key: xt.key
@@ -23657,7 +23658,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                       key: 0,
                       type: "button",
                       class: p(["apex-calendar__more", ($t = e.ui) == null ? void 0 : $t.more]),
-                      style: ge(gt(ha, e.showWeekNumbers ? 1 : 0)),
+                      style: he(gt(ha, e.showWeekNumbers ? 1 : 0)),
                       onClick: (Ba) => dn(xt.key, O.hiddenEvents[xt.key], Ba)
                     }, I(M.value.t("more", { n: M.value.num(O.hiddenCounts[xt.key]) })), 15, pC)) : k("", !0)
                   ], 64);
@@ -23670,7 +23671,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           ref_key: "gridEl",
           ref: u,
           class: p(["apex-calendar__tg", (tn = e.ui) == null ? void 0 : tn.timeGrid]),
-          style: ge({ "--apex-cal-cols": "repeat(" + (xe.value ? e.resources.length : E.value.length) + ",minmax(0,1fr))" })
+          style: he({ "--apex-cal-cols": "repeat(" + (xe.value ? e.resources.length : z.value.length) + ",minmax(0,1fr))" })
         }, [
           C("div", {
             class: p(["apex-calendar__daybar", (ta = e.ui) == null ? void 0 : ta.dayBar])
@@ -23678,7 +23679,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             C("div", {
               class: p(["apex-calendar__zone", (In = e.ui) == null ? void 0 : In.zone])
             }, I(e.showZoneLabel ? qe.value : ""), 3),
-            xe.value ? (i(!0), d(Z, { key: 0 }, se(ve.value, (O) => {
+            xe.value ? (i(!0), d(Z, { key: 0 }, ue(se.value, (O) => {
               var le;
               return i(), d("div", {
                 key: O.resource.id,
@@ -23687,7 +23688,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               }, [
                 C("b", null, I(O.resource.title || O.resource.id), 1)
               ], 2);
-            }), 128)) : (i(!0), d(Z, { key: 1 }, se(E.value, (O) => {
+            }), 128)) : (i(!0), d(Z, { key: 1 }, ue(z.value, (O) => {
               var le;
               return i(), d("div", {
                 key: O.key,
@@ -23705,13 +23706,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             C("div", {
               class: p(["apex-calendar__alllabel", (jn = e.ui) == null ? void 0 : jn.allDayLabel])
             }, I(M.value.t("allDay")), 3),
-            xe.value ? (i(!0), d(Z, { key: 0 }, se(ve.value, (O) => {
+            xe.value ? (i(!0), d(Z, { key: 0 }, ue(se.value, (O) => {
               var le;
               return i(), d("div", {
                 key: O.resource.id,
                 class: p(["apex-calendar__allcell", (le = e.ui) == null ? void 0 : le.allDayCell])
               }, [
-                (i(!0), d(Z, null, se(O.allDay, (ke) => {
+                (i(!0), d(Z, null, ue(O.allDay, (ke) => {
                   var Fe;
                   return i(), d("button", {
                     key: ke.instanceId,
@@ -23725,7 +23726,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                     "data-apex-custom": Y.$slots.event ? "true" : "false",
                     onClick: (nt) => za(ke, nt)
                   }, [
-                    ue(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(ke, { compact: Ht })), () => {
+                    de(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(ke, { compact: Ht })), () => {
                       var nt;
                       return [
                         C("span", {
@@ -23740,7 +23741,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               key: 1,
               class: p(["apex-calendar__allrow", (Kt = e.ui) == null ? void 0 : Kt.allDayRow])
             }, [
-              (i(!0), d(Z, null, se(ze(ce.value), (O) => {
+              (i(!0), d(Z, null, ue(ze(be.value), (O) => {
                 var le;
                 return i(), d("button", {
                   key: O.event.instanceId + "-" + O.col,
@@ -23750,7 +23751,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                   "data-timed": "false",
                   "data-start": O.isStart ? "true" : "false",
                   "data-end": O.isEnd ? "true" : "false",
-                  style: ge(ut(O, 0)),
+                  style: he(ut(O, 0)),
                   title: O.event.title,
                   "data-editable": e.editable ? "true" : "false",
                   "data-apex-custom": Y.$slots.event ? "true" : "false",
@@ -23759,7 +23760,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                   onPointerdown: (ke) => Xe(ke, O.event, Je(ke, "x")),
                   onClick: (ke) => za(O.event, ke)
                 }, [
-                  ue(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(O.event, { compact: Ht, clippedStart: !O.isStart, clippedEnd: !O.isEnd })), () => {
+                  de(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(O.event, { compact: Ht, clippedStart: !O.isStart, clippedEnd: !O.isEnd })), () => {
                     var ke;
                     return [
                       O.event.recurring ? (i(), ne(U, {
@@ -23778,40 +23779,40 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           ], 2),
           C("div", {
             class: p(["apex-calendar__slots", (Ea = e.ui) == null ? void 0 : Ea.slots]),
-            style: ge({ blockSize: F.value + "px" })
+            style: he({ blockSize: V.value + "px" })
           }, [
             C("div", {
               class: p(["apex-calendar__axis", (fa = e.ui) == null ? void 0 : fa.axis])
             }, [
-              (i(!0), d(Z, null, se(Ve.value, (O) => {
+              (i(!0), d(Z, null, ue(Ve.value, (O) => {
                 var le;
                 return i(), d("span", {
                   key: O.minutes,
                   class: p(["apex-calendar__tick", (le = e.ui) == null ? void 0 : le.tick]),
-                  style: ge({ insetBlockStart: O.top + "px" })
+                  style: he({ insetBlockStart: O.top + "px" })
                 }, I(O.label), 7);
               }), 128))
             ], 2),
-            xe.value ? (i(!0), d(Z, { key: 0 }, se(ve.value, (O) => {
+            xe.value ? (i(!0), d(Z, { key: 0 }, ue(se.value, (O) => {
               var le, ke;
               return i(), d("div", {
                 key: O.resource.id,
                 class: p(["apex-calendar__col", (le = e.ui) == null ? void 0 : le.column]),
                 "data-day-key": O.day.key,
                 "data-resource-id": O.resource.id,
-                style: ge({ backgroundImage: at.value }),
+                style: he({ backgroundImage: at.value }),
                 onClick: (Fe) => pa(O.day, Fe, O.resource.id)
               }, [
-                (i(!0), d(Z, null, se(O.tints, (Fe, nt) => {
+                (i(!0), d(Z, null, ue(O.tints, (Fe, nt) => {
                   var yt;
                   return i(), d("div", {
                     key: nt,
                     class: p(["apex-calendar__tgbg", (yt = e.ui) == null ? void 0 : yt.timeGridBg]),
                     "data-tone": Ie(Fe.event.type).tone || "success",
-                    style: ge(ee(Fe))
+                    style: he(ee(Fe))
                   }, null, 14, xC);
                 }), 128)),
-                (i(!0), d(Z, null, se(O.blocks, (Fe) => {
+                (i(!0), d(Z, null, ue(O.blocks, (Fe) => {
                   var nt;
                   return i(), d("button", {
                     key: Fe.event.instanceId,
@@ -23820,8 +23821,8 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                     "data-tone": De(Fe.event),
                     "data-clip-start": Fe.clippedStart ? "true" : "false",
                     "data-clip-end": Fe.clippedEnd ? "true" : "false",
-                    "data-compact": pe(Fe) ? "true" : "false",
-                    style: ge(Oe(Fe)),
+                    "data-compact": me(Fe) ? "true" : "false",
+                    style: he(Oe(Fe)),
                     title: Fe.event.title + " · " + ye(Fe.event),
                     "data-editable": e.editable ? "true" : "false",
                     "data-apex-custom": Y.$slots.event ? "true" : "false",
@@ -23829,8 +23830,8 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                     onPointerdown: (yt) => Xe(yt, Fe.event, Je(yt, "y")),
                     onClick: lt((yt) => za(Fe.event, yt), ["stop"])
                   }, [
-                    ue(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(Fe.event, {
-                      compact: pe(Fe),
+                    de(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(Fe.event, {
+                      compact: me(Fe),
                       clippedStart: Fe.clippedStart,
                       clippedEnd: Fe.clippedEnd
                     })), () => [
@@ -23842,30 +23843,30 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                 j.value ? (i(), d("div", {
                   key: 0,
                   class: p(["apex-calendar__now", (ke = e.ui) == null ? void 0 : ke.now]),
-                  style: ge({ insetBlockStart: j.value.top * F.value + "px" })
+                  style: he({ insetBlockStart: j.value.top * V.value + "px" })
                 }, null, 6)) : k("", !0)
               ], 14, bC);
             }), 128)) : k("", !0),
-            (i(!0), d(Z, null, se(xe.value ? [] : be.value, (O, le) => {
+            (i(!0), d(Z, null, ue(xe.value ? [] : ge.value, (O, le) => {
               var ke, Fe;
               return i(), d("div", {
                 key: O.day.key,
                 class: p(["apex-calendar__col", (ke = e.ui) == null ? void 0 : ke.column]),
                 "data-day-key": O.day.key,
                 "data-today": O.day.today ? "true" : "false",
-                style: ge({ backgroundImage: at.value }),
+                style: he({ backgroundImage: at.value }),
                 onClick: (nt) => pa(O.day, nt)
               }, [
-                (i(!0), d(Z, null, se(O.tints, (nt, yt) => {
+                (i(!0), d(Z, null, ue(O.tints, (nt, yt) => {
                   var _t;
                   return i(), d("div", {
                     key: yt,
                     class: p(["apex-calendar__tgbg", (_t = e.ui) == null ? void 0 : _t.timeGridBg]),
                     "data-tone": Ie(nt.event.type).tone || "success",
-                    style: ge(ee(nt))
+                    style: he(ee(nt))
                   }, null, 14, CC);
                 }), 128)),
-                (i(!0), d(Z, null, se(O.blocks, (nt) => {
+                (i(!0), d(Z, null, ue(O.blocks, (nt) => {
                   var yt;
                   return i(), d("button", {
                     key: nt.event.instanceId,
@@ -23874,8 +23875,8 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                     "data-tone": De(nt.event),
                     "data-clip-start": nt.clippedStart ? "true" : "false",
                     "data-clip-end": nt.clippedEnd ? "true" : "false",
-                    "data-compact": pe(nt) ? "true" : "false",
-                    style: ge(Oe(nt)),
+                    "data-compact": me(nt) ? "true" : "false",
+                    style: he(Oe(nt)),
                     title: nt.event.title + " · " + ye(nt.event),
                     "data-editable": e.editable ? "true" : "false",
                     "data-apex-custom": Y.$slots.event ? "true" : "false",
@@ -23884,8 +23885,8 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                     onPointerdown: (_t) => Xe(_t, nt.event, Je(_t, "y")),
                     onClick: lt((_t) => za(nt.event, _t), ["stop"])
                   }, [
-                    ue(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(nt.event, {
-                      compact: pe(nt),
+                    de(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(nt.event, {
+                      compact: me(nt),
                       clippedStart: nt.clippedStart,
                       clippedEnd: nt.clippedEnd
                     })), () => [
@@ -23897,7 +23898,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                 j.value && j.value.index === le ? (i(), d("div", {
                   key: 0,
                   class: p(["apex-calendar__now", (Fe = e.ui) == null ? void 0 : Fe.now]),
-                  style: ge({ insetBlockStart: j.value.top * F.value + "px" })
+                  style: he({ insetBlockStart: j.value.top * V.value + "px" })
                 }, null, 6)) : k("", !0)
               ], 14, wC);
             }), 128))
@@ -23906,7 +23907,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           key: 3,
           class: p(["apex-calendar__list", (Xt = e.ui) == null ? void 0 : Xt.list])
         }, [
-          (i(!0), d(Z, null, se(re.value, (O) => {
+          (i(!0), d(Z, null, ue(re.value, (O) => {
             var le;
             return i(), d(Z, {
               key: O.key
@@ -23917,7 +23918,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                 Ye(I(J(O).weekday), 1),
                 C("span", null, I(J(O).date), 1)
               ], 2),
-              (i(!0), d(Z, null, se(O.events, (ke) => {
+              (i(!0), d(Z, null, ue(O.events, (ke) => {
                 var Fe;
                 return i(), d("button", {
                   key: ke.instanceId + O.key,
@@ -23926,14 +23927,14 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                   "data-apex-custom": Y.$slots["list-item"] ? "true" : "false",
                   onClick: (nt) => za(ke, nt)
                 }, [
-                  ue(Y.$slots, "list-item", Bt({ ref_for: !0 }, Ue(ke, { view: "list" }), {
+                  de(Y.$slots, "list-item", Bt({ ref_for: !0 }, Ue(ke, { view: "list" }), {
                     day: O.key
                   }), () => {
                     var nt, yt, _t;
                     return [
                       C("span", {
                         class: p(["apex-calendar__ltime", (nt = e.ui) == null ? void 0 : nt.listTime])
-                      }, I(he(ke)), 3),
+                      }, I(pe(ke)), 3),
                       C("span", {
                         class: p(["apex-calendar__ldot", (yt = e.ui) == null ? void 0 : yt.listDot]),
                         "data-tone": De(ke)
@@ -23963,7 +23964,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           class: p(["apex-calendar__year", (_a = e.ui) == null ? void 0 : _a.year]),
           "data-layout": e.yearLayout
         }, [
-          (i(!0), d(Z, null, se(K.value, (O) => {
+          (i(!0), d(Z, null, ue(K.value, (O) => {
             var le, ke, Fe;
             return i(), d("section", {
               key: O.month,
@@ -23975,13 +23976,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               C("div", {
                 class: p(["apex-calendar__head", (Fe = e.ui) == null ? void 0 : Fe.head])
               }, [
-                (i(!0), d(Z, null, se(Se.value, (nt, yt) => {
+                (i(!0), d(Z, null, ue(Se.value, (nt, yt) => {
                   var _t;
                   return i(), d("div", {
                     key: yt,
                     class: p(["apex-calendar__wd", (_t = e.ui) == null ? void 0 : _t.weekday])
                   }, [
-                    ue(Y.$slots, "day-header", {
+                    de(Y.$slots, "day-header", {
                       label: nt.slice(0, 1),
                       weekday: (yt + B.value) % 7,
                       index: yt,
@@ -23992,7 +23993,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                   ], 2);
                 }), 128))
               ], 2),
-              (i(!0), d(Z, null, se(O.rows, (nt, yt) => {
+              (i(!0), d(Z, null, ue(O.rows, (nt, yt) => {
                 var _t, va, bt, xt, ha;
                 return i(), d("div", {
                   key: yt,
@@ -24001,7 +24002,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                   C("div", {
                     class: p(["apex-calendar__cells", (va = e.ui) == null ? void 0 : va.cells])
                   }, [
-                    (i(!0), d(Z, null, se(nt.week.days, ($t) => {
+                    (i(!0), d(Z, null, ue(nt.week.days, ($t) => {
                       var Ba;
                       return i(), d("div", {
                         key: $t.key,
@@ -24018,16 +24019,16 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                   C("div", {
                     class: p(["apex-calendar__nums", (bt = e.ui) == null ? void 0 : bt.nums])
                   }, [
-                    (i(!0), d(Z, null, se(nt.week.days, ($t, Ba) => {
+                    (i(!0), d(Z, null, ue(nt.week.days, ($t, Ba) => {
                       var Ca;
                       return i(), d("div", {
                         key: $t.key,
                         class: p(["apex-calendar__num", (Ca = e.ui) == null ? void 0 : Ca.num]),
                         "data-outside": $t.inMonth ? "false" : "true",
                         "data-today": $t.today ? "true" : "false",
-                        style: ge(gt(Ba, 0))
+                        style: he(gt(Ba, 0))
                       }, [
-                        ue(Y.$slots, "day-cell", Bt({ ref_for: !0 }, Tt($t, nt, "year")), () => [
+                        de(Y.$slots, "day-cell", Bt({ ref_for: !0 }, Tt($t, nt, "year")), () => [
                           Ye(I(M.value.num($t.dayOfMonth)), 1)
                         ])
                       ], 14, zC);
@@ -24036,7 +24037,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                   C("div", {
                     class: p(["apex-calendar__lanes", (xt = e.ui) == null ? void 0 : xt.lanes])
                   }, [
-                    (i(!0), d(Z, null, se(ze(nt), ($t) => {
+                    (i(!0), d(Z, null, ue(ze(nt), ($t) => {
                       var Ba;
                       return i(), d("button", {
                         key: $t.event.instanceId + "-" + $t.col,
@@ -24046,12 +24047,12 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                         "data-timed": Ce($t.event) ? "false" : "true",
                         "data-start": $t.isStart ? "true" : "false",
                         "data-end": $t.isEnd ? "true" : "false",
-                        style: ge(ut($t, 0)),
+                        style: he(ut($t, 0)),
                         title: $t.event.title,
                         "data-apex-custom": Y.$slots.event ? "true" : "false",
                         onClick: (Ca) => za($t.event, Ca)
                       }, [
-                        ue(Y.$slots, "event", Bt({ ref_for: !0 }, Ue($t.event, {
+                        de(Y.$slots, "event", Bt({ ref_for: !0 }, Ue($t.event, {
                           view: "year",
                           compact: Ze,
                           clippedStart: !$t.isStart,
@@ -24074,7 +24075,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                   C("div", {
                     class: p(["apex-calendar__mores", (ha = e.ui) == null ? void 0 : ha.mores])
                   }, [
-                    (i(!0), d(Z, null, se(nt.week.days, ($t, Ba) => {
+                    (i(!0), d(Z, null, ue(nt.week.days, ($t, Ba) => {
                       var Ca;
                       return i(), d(Z, {
                         key: $t.key
@@ -24083,7 +24084,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                           key: 0,
                           type: "button",
                           class: p(["apex-calendar__more", (Ca = e.ui) == null ? void 0 : Ca.more]),
-                          style: ge(gt(Ba, 0)),
+                          style: he(gt(Ba, 0)),
                           onClick: (an) => dn($t.key, nt.hiddenEvents[$t.key], an)
                         }, " +" + I(M.value.num(nt.hiddenCounts[$t.key])), 15, DC)) : k("", !0)
                       ], 64);
@@ -24102,22 +24103,22 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             }),
             C("div", {
               class: "apex-scope",
-              style: ge(te.value),
+              style: he(te.value),
               role: "dialog"
             }, [
-              ue(Y.$slots, "scope-prompt", {
+              de(Y.$slots, "scope-prompt", {
                 event: x.value.event,
                 title: x.value.event.title,
-                choose: me,
+                choose: ve,
                 cancel: pt,
                 options: wt.value
               }, () => [
                 C("h4", null, I(x.value.event.title), 1),
                 C("p", null, I(M.value.t("recurring")), 1),
-                (i(!0), d(Z, null, se(wt.value, (O) => (i(), d("button", {
+                (i(!0), d(Z, null, ue(wt.value, (O) => (i(), d("button", {
                   key: O.scope,
                   type: "button",
-                  onClick: (le) => me(O.scope)
+                  onClick: (le) => ve(O.scope)
                 }, I(O.label), 9, TC))), 128)),
                 C("button", {
                   type: "button",
@@ -24134,17 +24135,17 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             }),
             C("div", {
               class: p(["apex-calendar__pop", (Xa = e.ui) == null ? void 0 : Xa.popover]),
-              style: ge(cn.value),
+              style: he(cn.value),
               role: "dialog"
             }, [
-              ue(Y.$slots, "more-popover", {
+              de(Y.$slots, "more-popover", {
                 events: v.value.events,
                 day: v.value.key,
                 title: vn(),
                 close: fn
               }, () => [
                 C("h4", null, I(vn()), 1),
-                (i(!0), d(Z, null, se(v.value.events, (O) => {
+                (i(!0), d(Z, null, ue(v.value.events, (O) => {
                   var le;
                   return i(), d("button", {
                     key: O.instanceId,
@@ -24159,7 +24160,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                       za(O, ke), v.value = null;
                     }
                   }, [
-                    ue(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(O)), () => {
+                    de(Y.$slots, "event", Bt({ ref_for: !0 }, Ue(O)), () => {
                       var ke, Fe, nt;
                       return [
                         Ce(O) ? k("", !0) : (i(), d("span", {
@@ -24199,13 +24200,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               style: { "margin-inline-end": "auto" },
               onClick: Wt
             }, null, 8, ["label"])) : k("", !0),
-            de(Qt, {
+            ce(Qt, {
               severity: "secondary",
               variant: "text",
               label: M.value.t("cancel"),
               onClick: ie[10] || (ie[10] = (O) => w.value = null)
             }, null, 8, ["label"]),
-            de(Qt, {
+            ce(Qt, {
               icon: "check",
               label: M.value.t("save"),
               onClick: Ft
@@ -24219,29 +24220,29 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                 class: p(["apex-calendar__grid", (O = e.ui) == null ? void 0 : O.grid])
               }, [
                 C("div", LC, [
-                  de(Mo, {
+                  ce(Mo, {
                     modelValue: w.value.title,
                     "onUpdate:modelValue": ie[3] || (ie[3] = (ke) => w.value.title = ke),
                     label: M.value.t("fieldTitle")
                   }, null, 8, ["modelValue", "label"])
                 ]),
                 C("div", null, [
-                  de(Wn, {
+                  ce(Wn, {
                     modelValue: w.value.type,
                     "onUpdate:modelValue": ie[4] || (ie[4] = (ke) => w.value.type = ke),
                     label: M.value.t("fieldType"),
-                    options: V.value
+                    options: H.value
                   }, null, 8, ["modelValue", "label", "options"])
                 ]),
                 C("div", _C, [
-                  de(bi, {
+                  ce(bi, {
                     modelValue: w.value.allDay,
                     "onUpdate:modelValue": ie[5] || (ie[5] = (ke) => w.value.allDay = ke),
                     label: M.value.t("allDay")
                   }, null, 8, ["modelValue", "label"])
                 ]),
                 C("div", PC, [
-                  de(Bo, {
+                  ce(Bo, {
                     modelValue: w.value.start,
                     "onUpdate:modelValue": ie[6] || (ie[6] = (ke) => w.value.start = ke),
                     label: M.value.t("fieldStarts"),
@@ -24266,7 +24267,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                   }, null, 8, ["modelValue", "label", "options"]))
                 ]),
                 C("div", RC, [
-                  de(Wn, {
+                  ce(Wn, {
                     modelValue: w.value.repeat,
                     "onUpdate:modelValue": ie[9] || (ie[9] = (ke) => w.value.repeat = ke),
                     label: M.value.t("fieldRepeat"),
@@ -24311,15 +24312,15 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
   },
   emits: ["update:value", "panel-open", "panel-close"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = b(() => t.items || []), r = _(t.multiple ? [] : null), s = b(() => t.value !== void 0 ? t.value : r.value), u = b(() => {
+    const t = e, o = a, l = b(() => t.items || []), r = P(t.multiple ? [] : null), s = b(() => t.value !== void 0 ? t.value : r.value), u = b(() => {
       const $ = s.value;
       return $ == null ? [] : Array.isArray($) ? $ : [$];
     }), c = ($) => u.value.includes($.value), f = Fb();
     Ke(u, ($, A) => {
-      const D = new Set(A ?? []), R = new Set($);
-      $.filter((T) => !D.has(T)).forEach((T) => f.open(T, !1)), (A ?? []).filter((T) => !R.has(T)).forEach((T) => f.open(T, !0));
+      const E = new Set(A ?? []), N = new Set($);
+      $.filter((T) => !E.has(T)).forEach((T) => f.open(T, !1)), (A ?? []).filter((T) => !N.has(T)).forEach((T) => f.open(T, !0));
     });
-    const v = _(/* @__PURE__ */ new Set()), m = ($) => !t.lazy || c($) || v.value.has($.value);
+    const v = P(/* @__PURE__ */ new Set()), m = ($) => !t.lazy || c($) || v.value.has($.value);
     function h($) {
       r.value = $, o("update:value", $);
     }
@@ -24327,8 +24328,8 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       if ($.disabled) return;
       const A = c($);
       if (A || (v.value = new Set(v.value).add($.value)), t.multiple) {
-        const D = u.value.slice();
-        h(A ? D.filter((R) => R !== $.value) : [...D, $.value]);
+        const E = u.value.slice();
+        h(A ? E.filter((N) => N !== $.value) : [...E, $.value]);
       } else if (A) {
         if (!t.collapsible) return;
         h(null);
@@ -24336,46 +24337,46 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
         h($.value);
       o(A ? "panel-close" : "panel-open", $);
     }
-    const x = _([]);
+    const x = P([]);
     function w($, A) {
-      var R;
-      const D = l.value.length;
-      for (let T = 1; T <= D; T++) {
-        const E = ($ + A * T + D * T) % D;
-        if (!l.value[E].disabled) {
-          (R = x.value[E]) == null || R.focus();
+      var N;
+      const E = l.value.length;
+      for (let T = 1; T <= E; T++) {
+        const z = ($ + A * T + E * T) % E;
+        if (!l.value[z].disabled) {
+          (N = x.value[z]) == null || N.focus();
           return;
         }
       }
     }
     function M($) {
-      var D;
+      var E;
       const A = l.value.length;
-      for (let R = 0; R < A; R++) {
-        const T = $ === "first" ? R : A - 1 - R;
+      for (let N = 0; N < A; N++) {
+        const T = $ === "first" ? N : A - 1 - N;
         if (!l.value[T].disabled) {
-          (D = x.value[T]) == null || D.focus();
+          (E = x.value[T]) == null || E.focus();
           return;
         }
       }
     }
-    function B($, A, D) {
-      switch (D.key) {
+    function B($, A, E) {
+      switch (E.key) {
         case "ArrowDown":
-          D.preventDefault(), w($, 1);
+          E.preventDefault(), w($, 1);
           break;
         case "ArrowUp":
-          D.preventDefault(), w($, -1);
+          E.preventDefault(), w($, -1);
           break;
         case "Home":
-          D.preventDefault(), M("first");
+          E.preventDefault(), M("first");
           break;
         case "End":
-          D.preventDefault(), M("last");
+          E.preventDefault(), M("last");
           break;
         case " ":
         case "Enter":
-          D.preventDefault(), g(A);
+          E.preventDefault(), g(A);
           break;
       }
     }
@@ -24384,22 +24385,22 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       return t.gap && ($["--apex-accordion-gap"] = t.gap), t.headerBackground && ($["--apex-accordion-head-bg"] = t.headerBackground), t.headerColor && ($["--apex-accordion-head-fg"] = t.headerColor), t.activeBackground && ($["--apex-accordion-active-bg"] = t.activeBackground), t.activeColor && ($["--apex-accordion-active-fg"] = t.activeColor), t.contentBackground && ($["--apex-accordion-body-bg"] = t.contentBackground), t.borderColor && ($["--apex-accordion-border"] = t.borderColor), t.radius && ($["--apex-accordion-radius"] = t.radius), $;
     }), S = ($) => `apex-ac-${String($.value).replace(/\W+/g, "-")}`;
     return n({ toggle: g, isOpen: c }), ($, A) => {
-      var D;
+      var E;
       return i(), d("div", {
-        class: p(["apex-ac", (D = e.ui) == null ? void 0 : D.root]),
-        style: ge(y.value),
+        class: p(["apex-ac", (E = e.ui) == null ? void 0 : E.root]),
+        style: he(y.value),
         "data-size": e.size,
         "data-toggle": e.togglePosition,
         "data-separated": e.gap ? "true" : "false",
         "data-bordered": e.bordered ? "true" : "false"
       }, [
-        (i(!0), d(Z, null, se(l.value, (R, T) => {
-          var E, W, F, q, z, P, H, Q, G;
+        (i(!0), d(Z, null, ue(l.value, (N, T) => {
+          var z, W, V, q, D, _, R, Q, G;
           return i(), d("section", {
-            key: R.value,
-            class: p(["apex-ac__panel", (E = e.ui) == null ? void 0 : E.panel]),
-            "data-open": c(R) ? "true" : "false",
-            "data-disabled": R.disabled ? "true" : "false"
+            key: N.value,
+            class: p(["apex-ac__panel", (z = e.ui) == null ? void 0 : z.panel]),
+            "data-open": c(N) ? "true" : "false",
+            "data-disabled": N.disabled ? "true" : "false"
           }, [
             C("h3", {
               class: p(["apex-ac__heading", (W = e.ui) == null ? void 0 : W.heading])
@@ -24409,76 +24410,76 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                 ref_key: "headers",
                 ref: x,
                 type: "button",
-                class: p(["apex-ac__header", (F = e.ui) == null ? void 0 : F.head]),
-                id: `${S(R)}-h`,
-                "aria-expanded": c(R),
-                "aria-controls": S(R),
-                "aria-disabled": R.disabled || void 0,
-                disabled: R.disabled,
-                "data-p": c(R) ? "active" : "inactive",
-                onClick: (oe) => g(R),
-                onKeydown: (oe) => B(T, R, oe)
+                class: p(["apex-ac__header", (V = e.ui) == null ? void 0 : V.head]),
+                id: `${S(N)}-h`,
+                "aria-expanded": c(N),
+                "aria-controls": S(N),
+                "aria-disabled": N.disabled || void 0,
+                disabled: N.disabled,
+                "data-p": c(N) ? "active" : "inactive",
+                onClick: (oe) => g(N),
+                onKeydown: (oe) => B(T, N, oe)
               }, [
                 C("span", {
                   class: p(["apex-ac__toggle", (q = e.ui) == null ? void 0 : q.toggle])
                 }, [
-                  ue($.$slots, "toggleicon", {
-                    panel: R,
-                    active: c(R)
+                  de($.$slots, "toggleicon", {
+                    panel: N,
+                    active: c(N)
                   }, () => [
-                    de(U, {
-                      name: c(R) ? e.collapseIcon : e.expandIcon,
+                    ce(U, {
+                      name: c(N) ? e.collapseIcon : e.expandIcon,
                       size: 20
                     }, null, 8, ["name"])
                   ])
                 ], 2),
-                R.icon ? (i(), ne(U, {
+                N.icon ? (i(), ne(U, {
                   key: 0,
-                  name: R.icon,
-                  class: p(["apex-ac__icon", (z = e.ui) == null ? void 0 : z.icon]),
+                  name: N.icon,
+                  class: p(["apex-ac__icon", (D = e.ui) == null ? void 0 : D.icon]),
                   size: 18
                 }, null, 8, ["name", "class"])) : k("", !0),
                 C("span", {
-                  class: p(["apex-ac__title", (P = e.ui) == null ? void 0 : P.title])
+                  class: p(["apex-ac__title", (_ = e.ui) == null ? void 0 : _.title])
                 }, [
-                  ue($.$slots, "header", {
-                    panel: R,
-                    active: c(R),
+                  de($.$slots, "header", {
+                    panel: N,
+                    active: c(N),
                     index: T
                   }, () => [
-                    Ye(I(R.header), 1)
+                    Ye(I(N.header), 1)
                   ])
                 ], 2),
-                R.badge != null ? (i(), d("span", {
+                N.badge != null ? (i(), d("span", {
                   key: 1,
-                  class: p(["apex-dt__badge", (H = e.ui) == null ? void 0 : H.badge]),
+                  class: p(["apex-dt__badge", (R = e.ui) == null ? void 0 : R.badge]),
                   "data-tone": "neutral"
-                }, I(R.badge), 3)) : k("", !0)
+                }, I(N.badge), 3)) : k("", !0)
               ], 42, KC)
             ], 2),
             C("div", {
               ref_for: !0,
-              ref: (oe) => ae(f).setEl(R.value, oe),
+              ref: (oe) => ae(f).setEl(N.value, oe),
               class: p(["apex-ac__body", (Q = e.ui) == null ? void 0 : Q.body]),
-              id: S(R),
+              id: S(N),
               role: "region",
-              "aria-labelledby": `${S(R)}-h`,
-              hidden: !c(R) && !ae(f).animating(R.value)
+              "aria-labelledby": `${S(N)}-h`,
+              hidden: !c(N) && !ae(f).animating(N.value)
             }, [
-              m(R) ? (i(), d("div", {
+              m(N) ? (i(), d("div", {
                 key: 0,
                 class: p(["apex-ac__inner", (G = e.ui) == null ? void 0 : G.inner])
               }, [
-                ue($.$slots, "content", {
-                  panel: R,
-                  active: c(R),
+                de($.$slots, "content", {
+                  panel: N,
+                  active: c(N),
                   index: T
                 }, () => [
-                  ue($.$slots, "default", {
-                    panel: R,
+                  de($.$slots, "default", {
+                    panel: N,
                     index: T
                   }, () => [
-                    Ye(I(R.content), 1)
+                    Ye(I(N.content), 1)
                   ])
                 ])
               ], 2)) : k("", !0)
@@ -24535,7 +24536,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
     }), r = b(() => typeof n.size == "number" ? void 0 : n.size);
     return (s, u) => (i(), d("span", {
       class: "apex-av",
-      style: ge(l.value),
+      style: he(l.value),
       "data-shape": e.shape,
       "data-size": r.value,
       "data-ring": e.ring ? "true" : "false",
@@ -24555,7 +24556,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
         name: "person",
         class: "apex-av__icon"
       })),
-      ue(s.$slots, "default"),
+      de(s.$slots, "default"),
       e.badge !== void 0 && e.badge !== "" ? (i(), d("span", {
         key: 4,
         class: "apex-av__badge",
@@ -24588,10 +24589,10 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
     }), o = b(() => n.max != null ? (n.people || []).slice(0, n.max) : n.people || []), l = b(() => Math.max(0, (n.people || []).length - o.value.length)), r = b(() => ({ "--apex-avatar-overlap": n.overlap || t.value }));
     return (s, u) => (i(), d("div", {
       class: "apex-avg",
-      style: ge(r.value)
+      style: he(r.value)
     }, [
-      ue(s.$slots, "default", {}, () => [
-        (i(!0), d(Z, null, se(o.value, (c, f) => (i(), ne(vr, Bt({ key: f }, { ref_for: !0 }, c, {
+      de(s.$slots, "default", {}, () => [
+        (i(!0), d(Z, null, ue(o.value, (c, f) => (i(), ne(vr, Bt({ key: f }, { ref_for: !0 }, c, {
           size: e.size,
           shape: e.shape,
           "auto-color": e.autoColor,
@@ -24630,13 +24631,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
     }), t = b(() => typeof n.size == "number" ? void 0 : n.size);
     return (o, l) => (i(), d("span", {
       class: "apex-bdg",
-      style: ge(a.value),
+      style: he(a.value),
       "data-severity": e.severity,
       "data-size": t.value,
       "data-variant": e.variant,
       "data-dot": e.dot ? "true" : "false"
     }, [
-      e.dot ? k("", !0) : ue(o.$slots, "default", {}, () => [
+      e.dot ? k("", !0) : de(o.$slots, "default", {}, () => [
         Ye(I(e.value), 1)
       ], void 0, 0)
     ], 12, QC));
@@ -24669,7 +24670,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
   },
   emits: ["update:blocked", "block", "unblock", "timeout"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(1);
+    const a = e, t = n, o = P(1);
     let l = null, r = null;
     function s() {
       l && (clearTimeout(l), l = null), r && (cancelAnimationFrame(r), r = null), o.value = 1;
@@ -24704,13 +24705,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       class: p(e.fullScreen ? void 0 : "apex-blk")
     }, {
       default: tt(() => [
-        e.fullScreen ? k("", !0) : ue(v.$slots, "default", {}, void 0, void 0, 0),
-        de(rn, { name: "apex-blk-fade" }, {
+        e.fullScreen ? k("", !0) : de(v.$slots, "default", {}, void 0, void 0, 0),
+        ce(rn, { name: "apex-blk-fade" }, {
           default: tt(() => [
             e.blocked ? (i(), d("div", {
               key: 0,
               class: "apex-blk__cover",
-              style: ge(f.value),
+              style: he(f.value),
               "data-full": e.fullScreen ? "true" : "false",
               "data-blur": e.blur ? "true" : "false",
               "data-pass": e.passthrough ? "true" : "false",
@@ -24718,7 +24719,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               role: "presentation",
               onClick: m[0] || (m[0] = (h) => e.dismissable && u())
             }, [
-              ue(v.$slots, "content", {}, () => [
+              de(v.$slots, "content", {}, () => [
                 e.spinner || e.icon || e.message ? (i(), d("div", t$, [
                   e.icon ? (i(), ne(U, {
                     key: 0,
@@ -24737,7 +24738,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                 key: 0,
                 class: "apex-blk__timer",
                 "aria-hidden": "true",
-                style: ge({ transform: `scaleX(${o.value})` })
+                style: he({ transform: `scaleX(${o.value})` })
               }, null, 4)) : k("", !0)
             ], 12, e$)) : k("", !0)
           ]),
@@ -24793,7 +24794,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
     });
     return (c, f) => (i(), ne(ya(o.value ? "button" : "span"), {
       class: "apex-chp",
-      style: ge(u.value),
+      style: he(u.value),
       type: o.value ? "button" : void 0,
       "data-severity": e.severity,
       "data-variant": e.variant,
@@ -24806,7 +24807,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       onClick: r
     }, {
       default: tt(() => [
-        ue(c.$slots, "leading", {}, () => [
+        de(c.$slots, "leading", {}, () => [
           e.image ? (i(), d("img", {
             key: 0,
             class: "apex-chp__img",
@@ -24819,7 +24820,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           }, null, 8, ["name"])) : k("", !0)
         ]),
         e.label || c.$slots.default ? (i(), d("span", o$, [
-          ue(c.$slots, "default", {}, () => [
+          de(c.$slots, "default", {}, () => [
             Ye(I(e.label), 1)
           ])
         ])) : k("", !0),
@@ -24836,7 +24837,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           disabled: e.disabled || void 0,
           onClick: s
         }, [
-          de(U, { name: e.removeIcon }, null, 8, ["name"])
+          ce(U, { name: e.removeIcon }, null, 8, ["name"])
         ], 8, r$)) : k("", !0)
       ]),
       _: 3
@@ -24871,7 +24872,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
   },
   emits: ["update:active", "open", "close"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(null), r = _(t.active), s = _(t.active);
+    const t = e, o = a, l = P(null), r = P(t.active), s = P(t.active);
     Ke(() => t.active, (v) => {
       r.value = v, v && (s.value = !0);
     });
@@ -24895,13 +24896,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       ref_key: "root",
       ref: l,
       class: "apex-inp",
-      style: ge(f.value),
+      style: he(f.value),
       "data-active": r.value ? "true" : "false",
       "data-outlined": e.outlined ? "true" : "false",
       "data-disabled": e.disabled ? "true" : "false"
     }, [
       r.value ? s.value || e.keepAlive ? (i(), d("div", d$, [
-        ue(v.$slots, "content", {
+        de(v.$slots, "content", {
           close: c,
           active: r.value
         }),
@@ -24913,7 +24914,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           "aria-label": "Close",
           onClick: c
         }, [
-          de(U, {
+          ce(U, {
             name: e.closeIcon,
             size: 17
           }, null, 8, ["name"])
@@ -24926,7 +24927,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
         disabled: e.disabled || void 0,
         onClick: u
       }, [
-        ue(v.$slots, "display", { open: u }, () => [
+        de(v.$slots, "display", { open: u }, () => [
           e.displayIcon ? (i(), ne(U, {
             key: 0,
             name: e.displayIcon
@@ -24988,7 +24989,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
     });
     return (v, m) => (i(), d("div", {
       class: "apex-mtr",
-      style: ge(f.value),
+      style: he(f.value),
       "data-orientation": e.orientation,
       "data-labels": e.labelPosition,
       "data-label-orientation": e.labelOrientation,
@@ -24998,9 +24999,9 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       "aria-valuemax": e.max,
       "aria-valuenow": u.value
     }, [
-      ue(v.$slots, "start", { total: u.value }),
+      de(v.$slots, "start", { total: u.value }),
       C("div", v$, [
-        (i(!0), d(Z, null, se(l.value, (h, g) => ue(v.$slots, "meter", {
+        (i(!0), d(Z, null, ue(l.value, (h, g) => de(v.$slots, "meter", {
           item: h,
           index: g,
           percent: s(h.value),
@@ -25009,19 +25010,19 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           C("div", {
             class: "apex-mtr__seg",
             "data-animated": e.animated ? "true" : "false",
-            style: ge({ "--apex-meter-fill": c(h, g), "--apex-meter-pct": s(h.value) + "%" }),
+            style: he({ "--apex-meter-fill": c(h, g), "--apex-meter-pct": s(h.value) + "%" }),
             title: h.label,
             onClick: (x) => o("item-click", { item: h, index: g })
           }, null, 12, m$)
         ], void 0, g)), 128))
       ]),
       e.showLabels ? (i(), d("div", p$, [
-        ue(v.$slots, "label", {
+        de(v.$slots, "label", {
           items: l.value,
           total: u.value
         }, () => [
           C("ul", h$, [
-            (i(!0), d(Z, null, se(l.value, (h, g) => (i(), d("li", {
+            (i(!0), d(Z, null, ue(l.value, (h, g) => (i(), d("li", {
               key: g,
               class: "apex-mtr__label"
             }, [
@@ -25029,11 +25030,11 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                 key: 0,
                 name: h.icon,
                 class: "apex-mtr__licon",
-                style: ge({ color: c(h, g) })
+                style: he({ color: c(h, g) })
               }, null, 8, ["name", "style"])) : e.showMarkers ? (i(), d("span", {
                 key: 1,
                 class: "apex-mtr__marker",
-                style: ge({ background: c(h, g) })
+                style: he({ background: c(h, g) })
               }, null, 4)) : k("", !0),
               C("span", null, I(h.label), 1),
               e.showValues ? (i(), d("span", g$, "(" + I(Math.round(s(h.value))) + "%)", 1)) : k("", !0)
@@ -25041,7 +25042,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           ])
         ])
       ])) : k("", !0),
-      ue(v.$slots, "end", { total: u.value })
+      de(v.$slots, "end", { total: u.value })
     ], 12, f$));
   }
 }), b$ = ["data-pos"], x$ = /* @__PURE__ */ We({
@@ -25064,10 +25065,10 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
     return (n, a) => (i(), d("span", {
       class: "apex-obdg",
       "data-pos": e.position,
-      style: ge(e.ringColor ? { "--apex-badge-ring": e.ringColor } : void 0)
+      style: he(e.ringColor ? { "--apex-badge-ring": e.ringColor } : void 0)
     }, [
-      ue(n.$slots, "default"),
-      de(vc, {
+      de(n.$slots, "default"),
+      ce(vc, {
         class: "apex-obdg__badge",
         "data-ring": e.ring ? "true" : "false",
         value: e.value,
@@ -25081,7 +25082,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
         radius: e.radius
       }, {
         default: tt(() => [
-          ue(n.$slots, "badge", {}, () => [
+          de(n.$slots, "badge", {}, () => [
             Ye(I(e.value), 1)
           ])
         ]),
@@ -25119,7 +25120,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       var u;
       return i(), ne(ya(o.value), {
         class: p(["apex-cd", (u = e.ui) == null ? void 0 : u.root]),
-        style: ge(l.value),
+        style: he(l.value),
         href: e.href,
         type: o.value === "button" ? "button" : void 0,
         "data-bordered": e.bordered ? "true" : "false",
@@ -25135,7 +25136,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               key: 0,
               class: p(["apex-cd__media", (c = e.ui) == null ? void 0 : c.media])
             }, [
-              ue(r.$slots, "media", {}, () => [
+              de(r.$slots, "media", {}, () => [
                 C("img", {
                   src: e.image,
                   alt: e.imageAlt || ""
@@ -25146,7 +25147,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               key: 1,
               class: p(["apex-cd__head", (f = e.ui) == null ? void 0 : f.head])
             }, [
-              ue(r.$slots, "header", {}, () => {
+              de(r.$slots, "header", {}, () => {
                 var h, g;
                 return [
                   e.title ? (i(), d("h3", {
@@ -25164,13 +25165,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               key: 2,
               class: p(["apex-cd__body", (v = e.ui) == null ? void 0 : v.body])
             }, [
-              ue(r.$slots, "default")
+              de(r.$slots, "default")
             ], 2)) : k("", !0),
             r.$slots.footer ? (i(), d("footer", {
               key: 3,
               class: p(["apex-cd__foot", (m = e.ui) == null ? void 0 : m.foot])
             }, [
-              ue(r.$slots, "footer")
+              de(r.$slots, "footer")
             ], 2)) : k("", !0)
           ];
         }),
@@ -25206,13 +25207,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
   },
   emits: ["update:collapsed", "toggle"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(!1), l = b(() => a.collapsed !== void 0 ? a.collapsed : o.value);
+    const a = e, t = n, o = P(!1), l = b(() => a.collapsed !== void 0 ? a.collapsed : o.value);
     function r() {
       if (!a.toggleable) return;
       const v = !l.value;
       o.value = v, t("update:collapsed", v), t("toggle", { collapsed: v });
     }
-    const s = _(null), { animating: u } = $d(l, s), c = b(() => {
+    const s = P(null), { animating: u } = $d(l, s), c = b(() => {
       const v = {};
       return a.radius && (v["--apex-panel-radius"] = a.radius), a.padding && (v["--apex-panel-pad"] = a.padding), a.background && (v["--apex-panel-bg"] = a.background), a.borderColor && (v["--apex-panel-border"] = a.borderColor), a.headerBackground && (v["--apex-panel-head-bg"] = a.headerBackground), a.headerColor && (v["--apex-panel-head-fg"] = a.headerColor), v;
     }), f = b(() => !!(a.header || a.subheader || a.icon || a.toggleable));
@@ -25220,7 +25221,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       var h, g, x, w, M, B;
       return i(), d("section", {
         class: p(["apex-pn", (h = e.ui) == null ? void 0 : h.root]),
-        style: ge(c.value),
+        style: he(c.value),
         "data-size": e.size,
         "data-shadow": e.shadow,
         "data-bordered": e.bordered ? "true" : "false",
@@ -25240,14 +25241,14 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             "aria-label": l.value ? "Expand" : "Collapse",
             onClick: r
           }, [
-            ue(v.$slots, "toggleicon", { collapsed: l.value }, () => [
-              de(U, {
+            de(v.$slots, "toggleicon", { collapsed: l.value }, () => [
+              ce(U, {
                 name: l.value ? e.expandIcon : e.collapseIcon,
                 size: 19
               }, null, 8, ["name"])
             ])
           ], 10, $$)) : k("", !0),
-          ue(v.$slots, "header", {}, () => {
+          de(v.$slots, "header", {}, () => {
             var y, S, $;
             return [
               e.icon ? (i(), ne(U, {
@@ -25269,7 +25270,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             ];
           }),
           v.$slots.icons ? (i(), d("span", M$, [
-            ue(v.$slots, "icons")
+            de(v.$slots, "icons")
           ])) : k("", !0)
         ], 2)) : k("", !0),
         C("div", {
@@ -25281,13 +25282,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           C("div", {
             class: p(["apex-pn__body", (M = e.ui) == null ? void 0 : M.body])
           }, [
-            ue(v.$slots, "default")
+            de(v.$slots, "default")
           ], 2),
           v.$slots.footer ? (i(), d("footer", {
             key: 0,
             class: p(["apex-pn__foot", (B = e.ui) == null ? void 0 : B.foot])
           }, [
-            ue(v.$slots, "footer")
+            de(v.$slots, "footer")
           ], 2)) : k("", !0)
         ], 10, B$)
       ], 14, C$);
@@ -25311,97 +25312,97 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
   },
   emits: ["scroll"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(null), r = _(null), s = _(null), u = _({ y: !1, x: !1 }), c = _({ ySize: 0, yPos: 0, xSize: 0, xPos: 0 }), f = _({ top: !1, bottom: !1, left: !1, right: !1 }), v = _(!1), m = _({ y: 0, x: 0 });
+    const t = e, o = a, l = P(null), r = P(null), s = P(null), u = P({ y: !1, x: !1 }), c = P({ ySize: 0, yPos: 0, xSize: 0, xPos: 0 }), f = P({ top: !1, bottom: !1, left: !1, right: !1 }), v = P(!1), m = P({ y: 0, x: 0 });
     let h = 0;
-    const g = `apex-sa-vp-${++h}-${Math.random().toString(36).slice(2, 7)}`, x = _(null);
+    const g = `apex-sa-vp-${++h}-${Math.random().toString(36).slice(2, 7)}`, x = P(null);
     let w;
     function M() {
-      var be, j;
-      const E = l.value;
-      if (!E) return;
-      const { scrollTop: W, scrollHeight: F, clientHeight: q, scrollLeft: z, scrollWidth: P, clientWidth: H } = E, Q = F - q > 1, G = P - H > 1;
+      var ge, j;
+      const z = l.value;
+      if (!z) return;
+      const { scrollTop: W, scrollHeight: V, clientHeight: q, scrollLeft: D, scrollWidth: _, clientWidth: R } = z, Q = V - q > 1, G = _ - R > 1;
       u.value = { y: Q, x: G };
-      const oe = ((be = r.value) == null ? void 0 : be.clientHeight) ?? q, ce = ((j = s.value) == null ? void 0 : j.clientWidth) ?? H, xe = Q ? Math.min(oe, Math.max(24, q / F * oe)) : 0, ve = G ? Math.min(ce, Math.max(24, H / P * ce)) : 0;
+      const oe = ((ge = r.value) == null ? void 0 : ge.clientHeight) ?? q, be = ((j = s.value) == null ? void 0 : j.clientWidth) ?? R, xe = Q ? Math.min(oe, Math.max(24, q / V * oe)) : 0, se = G ? Math.min(be, Math.max(24, R / _ * be)) : 0;
       c.value = {
         ySize: xe,
-        yPos: Q ? W / (F - q) * (oe - xe) : 0,
-        xSize: ve,
-        xPos: G ? z / (P - H) * (ce - ve) : 0
+        yPos: Q ? W / (V - q) * (oe - xe) : 0,
+        xSize: se,
+        xPos: G ? D / (_ - R) * (be - se) : 0
       }, m.value = {
-        y: Q ? Math.round(W / (F - q) * 100) : 0,
-        x: G ? Math.round(z / (P - H) * 100) : 0
+        y: Q ? Math.round(W / (V - q) * 100) : 0,
+        x: G ? Math.round(D / (_ - R) * 100) : 0
       }, f.value = {
         top: W > 1,
-        bottom: Q && W < F - q - 1,
-        left: z > 1,
-        right: G && z < P - H - 1
+        bottom: Q && W < V - q - 1,
+        left: D > 1,
+        right: G && D < _ - R - 1
       };
     }
     function B() {
       M();
-      const E = l.value;
-      E && o("scroll", { top: E.scrollTop, left: E.scrollLeft }), t.variant === "scroll" && (v.value = !0, clearTimeout(w), w = setTimeout(() => {
+      const z = l.value;
+      z && o("scroll", { top: z.scrollTop, left: z.scrollLeft }), t.variant === "scroll" && (v.value = !0, clearTimeout(w), w = setTimeout(() => {
         v.value = !1;
       }, 700));
     }
-    function y(E, W) {
-      const F = l.value;
-      F && (W.currentTarget.setPointerCapture(W.pointerId), x.value = {
-        axis: E,
-        start: E === "y" ? W.clientY : W.clientX,
-        from: E === "y" ? F.scrollTop : F.scrollLeft
+    function y(z, W) {
+      const V = l.value;
+      V && (W.currentTarget.setPointerCapture(W.pointerId), x.value = {
+        axis: z,
+        start: z === "y" ? W.clientY : W.clientX,
+        from: z === "y" ? V.scrollTop : V.scrollLeft
       });
     }
-    function S(E) {
-      var q, z;
-      const W = x.value, F = l.value;
-      if (!(!W || !F))
+    function S(z) {
+      var q, D;
+      const W = x.value, V = l.value;
+      if (!(!W || !V))
         if (W.axis === "y") {
-          const P = (((q = r.value) == null ? void 0 : q.clientHeight) ?? F.clientHeight) - c.value.ySize, H = P > 0 ? (F.scrollHeight - F.clientHeight) / P : 0;
-          F.scrollTop = W.from + (E.clientY - W.start) * H;
+          const _ = (((q = r.value) == null ? void 0 : q.clientHeight) ?? V.clientHeight) - c.value.ySize, R = _ > 0 ? (V.scrollHeight - V.clientHeight) / _ : 0;
+          V.scrollTop = W.from + (z.clientY - W.start) * R;
         } else {
-          const P = (((z = s.value) == null ? void 0 : z.clientWidth) ?? F.clientWidth) - c.value.xSize, H = P > 0 ? (F.scrollWidth - F.clientWidth) / P : 0;
-          F.scrollLeft = W.from + (E.clientX - W.start) * H;
+          const _ = (((D = s.value) == null ? void 0 : D.clientWidth) ?? V.clientWidth) - c.value.xSize, R = _ > 0 ? (V.scrollWidth - V.clientWidth) / _ : 0;
+          V.scrollLeft = W.from + (z.clientX - W.start) * R;
         }
     }
     const $ = () => {
       x.value = null;
     };
-    function A(E, W) {
-      const F = l.value;
-      if (!F || x.value) return;
-      const z = W.currentTarget.getBoundingClientRect();
-      if (E === "y") {
-        const P = W.clientY - z.top < c.value.yPos;
-        F.scrollBy({ top: P ? -F.clientHeight : F.clientHeight, behavior: "smooth" });
+    function A(z, W) {
+      const V = l.value;
+      if (!V || x.value) return;
+      const D = W.currentTarget.getBoundingClientRect();
+      if (z === "y") {
+        const _ = W.clientY - D.top < c.value.yPos;
+        V.scrollBy({ top: _ ? -V.clientHeight : V.clientHeight, behavior: "smooth" });
       } else {
-        const P = W.clientX - z.left < c.value.xPos;
-        F.scrollBy({ left: P ? -F.clientWidth : F.clientWidth, behavior: "smooth" });
+        const _ = W.clientX - D.left < c.value.xPos;
+        V.scrollBy({ left: _ ? -V.clientWidth : V.clientWidth, behavior: "smooth" });
       }
     }
-    let D;
+    let E;
     Na(() => {
       if (M(), requestAnimationFrame(M), typeof ResizeObserver < "u" && l.value) {
-        D = new ResizeObserver(M), D.observe(l.value);
-        const E = l.value.firstElementChild;
-        E && D.observe(E);
+        E = new ResizeObserver(M), E.observe(l.value);
+        const z = l.value.firstElementChild;
+        z && E.observe(z);
       }
       window.addEventListener("resize", M);
     }), Nt(() => {
-      D == null || D.disconnect(), window.removeEventListener("resize", M), clearTimeout(w);
+      E == null || E.disconnect(), window.removeEventListener("resize", M), clearTimeout(w);
     });
-    const R = b(() => {
-      const E = { "--apex-scroll-size": t.scrollbarSize + "px" };
-      return t.height && (E["--apex-scroll-h"] = t.height), t.maxHeight && (E["--apex-scroll-max-h"] = t.maxHeight), t.width && (E["--apex-scroll-w"] = t.width), t.thumbColor && (E["--apex-scroll-thumb"] = t.thumbColor), t.thumbHoverColor && (E["--apex-scroll-thumb-hover"] = t.thumbHoverColor), t.trackColor && (E["--apex-scroll-track"] = t.trackColor), t.thumbRadius && (E["--apex-scroll-radius"] = t.thumbRadius), t.padding && (E["--apex-scroll-pad"] = t.padding), E;
+    const N = b(() => {
+      const z = { "--apex-scroll-size": t.scrollbarSize + "px" };
+      return t.height && (z["--apex-scroll-h"] = t.height), t.maxHeight && (z["--apex-scroll-max-h"] = t.maxHeight), t.width && (z["--apex-scroll-w"] = t.width), t.thumbColor && (z["--apex-scroll-thumb"] = t.thumbColor), t.thumbHoverColor && (z["--apex-scroll-thumb-hover"] = t.thumbHoverColor), t.trackColor && (z["--apex-scroll-track"] = t.trackColor), t.thumbRadius && (z["--apex-scroll-radius"] = t.thumbRadius), t.padding && (z["--apex-scroll-pad"] = t.padding), z;
     }), T = b(() => t.variant === "hidden" ? !1 : t.variant === "scroll" ? v.value || !!x.value : !0);
-    return n({ viewport: l, measure: M, scrollTo: (E) => {
+    return n({ viewport: l, measure: M, scrollTo: (z) => {
       var W;
-      return (W = l.value) == null ? void 0 : W.scrollTo(E);
-    } }), (E, W) => {
-      var F, q, z, P, H, Q, G;
+      return (W = l.value) == null ? void 0 : W.scrollTo(z);
+    } }), (z, W) => {
+      var V, q, D, _, R, Q, G;
       return i(), d("div", {
-        class: p(["apex-sa", (F = e.ui) == null ? void 0 : F.root]),
-        style: ge(R.value),
+        class: p(["apex-sa", (V = e.ui) == null ? void 0 : V.root]),
+        style: he(N.value),
         "data-variant": e.variant,
         "data-bars": T.value ? "true" : "false",
         "data-dragging": x.value ? "true" : "false",
@@ -25421,21 +25422,21 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           onScroll: B
         }, [
           C("div", {
-            class: p(["apex-sa__content", (z = e.ui) == null ? void 0 : z.content])
+            class: p(["apex-sa__content", (D = e.ui) == null ? void 0 : D.content])
           }, [
-            ue(E.$slots, "default")
+            de(z.$slots, "default")
           ], 2)
         ], 34),
         u.value.y && e.variant !== "hidden" ? (i(), d("div", {
           key: 0,
           ref_key: "yBar",
           ref: r,
-          class: p(["apex-sa__bar", (P = e.ui) == null ? void 0 : P.bar]),
+          class: p(["apex-sa__bar", (_ = e.ui) == null ? void 0 : _.bar]),
           "data-axis": "y",
           onMousedown: W[1] || (W[1] = (oe) => A("y", oe))
         }, [
           C("span", {
-            class: p(["apex-sa__thumb", (H = e.ui) == null ? void 0 : H.thumb]),
+            class: p(["apex-sa__thumb", (R = e.ui) == null ? void 0 : R.thumb]),
             role: "scrollbar",
             "aria-orientation": "vertical",
             "aria-controls": g,
@@ -25443,7 +25444,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             "aria-valuemax": 100,
             "aria-valuenow": m.value.y,
             "aria-label": "Vertical scrollbar",
-            style: ge({ blockSize: c.value.ySize + "px", transform: `translateY(${c.value.yPos}px)` }),
+            style: he({ blockSize: c.value.ySize + "px", transform: `translateY(${c.value.yPos}px)` }),
             onPointerdown: W[0] || (W[0] = lt((oe) => y("y", oe), ["stop"])),
             onPointermove: S,
             onPointerup: $,
@@ -25467,7 +25468,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             "aria-valuemax": 100,
             "aria-valuenow": m.value.x,
             "aria-label": "Horizontal scrollbar",
-            style: ge({ inlineSize: c.value.xSize + "px", transform: `translateX(${c.value.xPos}px)` }),
+            style: he({ inlineSize: c.value.xSize + "px", transform: `translateX(${c.value.xPos}px)` }),
             onPointerdown: W[2] || (W[2] = lt((oe) => y("x", oe), ["stop"])),
             onPointermove: S,
             onPointerup: $,
@@ -25501,99 +25502,99 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
   setup(e, { expose: n, emit: a }) {
     const t = e, o = a, l = b(() => t.panels && t.panels.length ? t.panels : [{}, {}]), r = b(() => l.value.length);
     function s() {
-      const T = l.value.map((z) => z.size), E = T.filter((z) => typeof z == "number"), W = 100 - E.reduce((z, P) => z + P, 0), F = T.length - E.length, q = F ? W / F : 0;
-      return T.map((z) => typeof z == "number" ? z : q);
+      const T = l.value.map((D) => D.size), z = T.filter((D) => typeof D == "number"), W = 100 - z.reduce((D, _) => D + _, 0), V = T.length - z.length, q = V ? W / V : 0;
+      return T.map((D) => typeof D == "number" ? D : q);
     }
     const u = b(() => !t.stateKey || typeof window > "u" ? null : t.stateStorage === "session" ? window.sessionStorage : window.localStorage);
     function c() {
       var T;
       try {
-        const E = (T = u.value) == null ? void 0 : T.getItem(t.stateKey), W = E ? JSON.parse(E) : null;
+        const z = (T = u.value) == null ? void 0 : T.getItem(t.stateKey), W = z ? JSON.parse(z) : null;
         return Array.isArray(W) && W.length === r.value ? W : null;
       } catch {
         return null;
       }
     }
-    const f = _(c() || s()), v = b(() => {
+    const f = P(c() || s()), v = b(() => {
       const T = t.sizes && t.sizes.length === r.value ? t.sizes : f.value;
       return T.length === r.value ? T : s();
     });
     Ke(() => t.panels, () => {
       t.sizes || (f.value = c() || s());
     });
-    function m(T, E, W) {
-      var F;
-      if (f.value = T, o("update:sizes", T), o(W, { sizes: T, index: E }), t.stateKey)
+    function m(T, z, W) {
+      var V;
+      if (f.value = T, o("update:sizes", T), o(W, { sizes: T, index: z }), t.stateKey)
         try {
-          (F = u.value) == null || F.setItem(t.stateKey, JSON.stringify(T));
+          (V = u.value) == null || V.setItem(t.stateKey, JSON.stringify(T));
         } catch {
         }
     }
-    const h = _(null), g = _(null), x = b(() => t.layout === "horizontal");
+    const h = P(null), g = P(null), x = b(() => t.layout === "horizontal");
     function w() {
       return !x.value || !h.value || typeof getComputedStyle > "u" ? 1 : getComputedStyle(h.value).direction === "rtl" ? -1 : 1;
     }
-    const M = (T, E, W) => Math.min(W, Math.max(E, T));
-    function B(T, E, W) {
-      const F = v.value.slice(), q = l.value[T], z = l.value[T + 1], P = E + W, H = q.minSize ?? 0, Q = q.maxSize ?? 100, G = z.minSize ?? 0, oe = z.maxSize ?? 100;
-      let ce = M(E, H, Math.min(Q, P - G));
-      if (ce = M(ce, P - oe, ce), q.collapsible) {
+    const M = (T, z, W) => Math.min(W, Math.max(z, T));
+    function B(T, z, W) {
+      const V = v.value.slice(), q = l.value[T], D = l.value[T + 1], _ = z + W, R = q.minSize ?? 0, Q = q.maxSize ?? 100, G = D.minSize ?? 0, oe = D.maxSize ?? 100;
+      let be = M(z, R, Math.min(Q, _ - G));
+      if (be = M(be, _ - oe, be), q.collapsible) {
         const xe = q.collapsedSize ?? 0;
-        E < xe + (H - xe) / 2 && (ce = xe);
+        z < xe + (R - xe) / 2 && (be = xe);
       }
-      if (z.collapsible) {
-        const xe = z.collapsedSize ?? 0;
-        P - E < xe + (G - xe) / 2 && (ce = P - xe);
+      if (D.collapsible) {
+        const xe = D.collapsedSize ?? 0;
+        _ - z < xe + (G - xe) / 2 && (be = _ - xe);
       }
-      return F[T] = ce, F[T + 1] = P - ce, F;
+      return V[T] = be, V[T + 1] = _ - be, V;
     }
-    function y(T, E) {
+    function y(T, z) {
       if (t.disabled) return;
       const W = h.value;
       if (!W) return;
-      E.currentTarget.setPointerCapture(E.pointerId);
-      const F = x.value ? W.clientWidth : W.clientHeight;
+      z.currentTarget.setPointerCapture(z.pointerId);
+      const V = x.value ? W.clientWidth : W.clientHeight;
       g.value = {
         index: T,
-        start: x.value ? E.clientX : E.clientY,
+        start: x.value ? z.clientX : z.clientY,
         a: v.value[T],
         b: v.value[T + 1],
-        total: F
+        total: V
       }, o("resizestart", { sizes: v.value.slice(), index: T });
     }
     function S(T) {
-      const E = g.value;
-      if (!E || !E.total) return;
-      const F = ((x.value ? T.clientX : T.clientY) - E.start) * w() / E.total * 100;
-      m(B(E.index, E.a + F, E.b - F), E.index, "resize");
+      const z = g.value;
+      if (!z || !z.total) return;
+      const V = ((x.value ? T.clientX : T.clientY) - z.start) * w() / z.total * 100;
+      m(B(z.index, z.a + V, z.b - V), z.index, "resize");
     }
     function $() {
       const T = g.value;
       if (g.value = null, !T) return;
       o("resizeend", { sizes: v.value.slice(), index: T.index });
-      const E = l.value[T.index], W = l.value[T.index + 1], F = E.collapsible && v.value[T.index] === (E.collapsedSize ?? 0), q = W.collapsible && v.value[T.index + 1] === (W.collapsedSize ?? 0);
-      F && o("collapse", { index: T.index, collapsed: !0, sizes: v.value.slice() }), q && o("collapse", { index: T.index + 1, collapsed: !0, sizes: v.value.slice() });
+      const z = l.value[T.index], W = l.value[T.index + 1], V = z.collapsible && v.value[T.index] === (z.collapsedSize ?? 0), q = W.collapsible && v.value[T.index + 1] === (W.collapsedSize ?? 0);
+      V && o("collapse", { index: T.index, collapsed: !0, sizes: v.value.slice() }), q && o("collapse", { index: T.index + 1, collapsed: !0, sizes: v.value.slice() });
     }
-    function A(T, E) {
+    function A(T, z) {
       if (t.disabled) return;
-      const W = x.value ? "ArrowRight" : "ArrowDown", F = x.value ? "ArrowLeft" : "ArrowUp", q = w();
-      let z = 0;
-      if (E.key === W) z = t.step * q;
-      else if (E.key === F) z = -t.step * q;
-      else if (E.key === "Home") z = -100;
-      else if (E.key === "End") z = 100;
+      const W = x.value ? "ArrowRight" : "ArrowDown", V = x.value ? "ArrowLeft" : "ArrowUp", q = w();
+      let D = 0;
+      if (z.key === W) D = t.step * q;
+      else if (z.key === V) D = -t.step * q;
+      else if (z.key === "Home") D = -100;
+      else if (z.key === "End") D = 100;
       else return;
-      E.preventDefault();
-      const P = v.value[T], H = v.value[T + 1], Q = l.value[T];
-      let G = P + z;
-      Q.collapsible && z < 0 && G <= (Q.minSize ?? 0) && (G = Q.collapsedSize ?? 0);
-      const oe = B(T, G, H - (G - P));
+      z.preventDefault();
+      const _ = v.value[T], R = v.value[T + 1], Q = l.value[T];
+      let G = _ + D;
+      Q.collapsible && D < 0 && G <= (Q.minSize ?? 0) && (G = Q.collapsedSize ?? 0);
+      const oe = B(T, G, R - (G - _));
       m(oe, T, "resizeend"), Q.collapsible && oe[T] === (Q.collapsedSize ?? 0) && o("collapse", { index: T, collapsed: !0, sizes: oe });
     }
-    const D = b(() => {
+    const E = b(() => {
       const T = { "--apex-splitter-gutter": t.gutterSize + "px" };
       return t.height && (T["--apex-splitter-h"] = t.height), t.radius && (T["--apex-splitter-radius"] = t.radius), t.borderColor && (T["--apex-splitter-border"] = t.borderColor), t.gutterColor && (T["--apex-splitter-gutter-bg"] = t.gutterColor), t.gutterHoverColor && (T["--apex-splitter-gutter-hover"] = t.gutterHoverColor), T;
-    }), R = (T) => ({ flexBasis: v.value[T] + "%" });
+    }), N = (T) => ({ flexBasis: v.value[T] + "%" });
     return Na(() => {
       if (!t.sizes) {
         const T = c();
@@ -25601,33 +25602,33 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       }
     }), Nt(() => {
       g.value = null;
-    }), n({ sizes: v, reset: () => m(s(), 0, "resizeend") }), (T, E) => {
+    }), n({ sizes: v, reset: () => m(s(), 0, "resizeend") }), (T, z) => {
       var W;
       return i(), d("div", {
         ref_key: "root",
         ref: h,
         class: p(["apex-sp", (W = e.ui) == null ? void 0 : W.root]),
-        style: ge(D.value),
+        style: he(E.value),
         "data-layout": e.layout,
         "data-bordered": e.bordered ? "true" : "false",
         "data-disabled": e.disabled ? "true" : "false",
         "data-dragging": g.value ? "true" : "false"
       }, [
-        (i(!0), d(Z, null, se(l.value, (F, q) => {
-          var z, P;
+        (i(!0), d(Z, null, ue(l.value, (V, q) => {
+          var D, _;
           return i(), d(Z, {
-            key: F.key ?? q
+            key: V.key ?? q
           }, [
             C("div", {
-              class: p(["apex-sp__panel", (z = e.ui) == null ? void 0 : z.panel]),
-              style: ge(R(q)),
+              class: p(["apex-sp__panel", (D = e.ui) == null ? void 0 : D.panel]),
+              style: he(N(q)),
               "data-index": q
             }, [
-              ue(T.$slots, `panel-${q + 1}`, {
+              de(T.$slots, `panel-${q + 1}`, {
                 size: v.value[q],
                 index: q
               }, () => [
-                ue(T.$slots, "default", {
+                de(T.$slots, "default", {
                   size: v.value[q],
                   index: q
                 })
@@ -25635,7 +25636,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             ], 14, L$),
             q < r.value - 1 ? (i(), d("div", {
               key: 0,
-              class: p(["apex-sp__gutter", (P = e.ui) == null ? void 0 : P.gutter]),
+              class: p(["apex-sp__gutter", (_ = e.ui) == null ? void 0 : _.gutter]),
               role: "separator",
               tabindex: "0",
               "aria-orientation": x.value ? "vertical" : "horizontal",
@@ -25644,18 +25645,18 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               "aria-valuemax": 100,
               "aria-label": `Resize panel ${q + 1}`,
               "aria-disabled": e.disabled || void 0,
-              onPointerdown: (H) => y(q, H),
+              onPointerdown: (R) => y(q, R),
               onPointermove: S,
               onPointerup: $,
               onPointercancel: $,
-              onKeydown: (H) => A(q, H)
+              onKeydown: (R) => A(q, R)
             }, [
-              ue(T.$slots, "gutter", { index: q }, () => {
-                var H;
+              de(T.$slots, "gutter", { index: q }, () => {
+                var R;
                 return [
                   e.showHandle ? (i(), d("span", {
                     key: 0,
-                    class: p(["apex-sp__grip", (H = e.ui) == null ? void 0 : H.grip])
+                    class: p(["apex-sp__grip", (R = e.ui) == null ? void 0 : R.grip])
                   }, null, 2)) : k("", !0)
                 ];
               })
@@ -25691,7 +25692,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
   },
   emits: ["update:modelValue", "step-change", "finish"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = b(() => t.steps || []), r = (y, S) => y.value ?? S + 1, s = _(void 0), u = b(() => {
+    const t = e, o = a, l = b(() => t.steps || []), r = (y, S) => y.value ?? S + 1, s = P(void 0), u = b(() => {
       const y = t.modelValue ?? s.value;
       return y !== void 0 && l.value.some((S, $) => r(S, $) === y) ? y : l.value.length ? r(l.value[0], 0) : 1;
     }), c = b(() => l.value.findIndex((y, S) => r(y, S) === u.value)), f = (y, S) => y.completed ?? S < c.value;
@@ -25721,17 +25722,17 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       }
       m(y + 1);
     }
-    const x = _([]);
+    const x = P([]);
     function w(y, S) {
-      var R;
+      var N;
       const $ = t.orientation === "vertical" ? "ArrowDown" : "ArrowRight", A = t.orientation === "vertical" ? "ArrowUp" : "ArrowLeft";
-      let D = -1;
-      if (S.key === $) D = Math.min(y + 1, l.value.length - 1);
-      else if (S.key === A) D = Math.max(y - 1, 0);
-      else if (S.key === "Home") D = 0;
-      else if (S.key === "End") D = l.value.length - 1;
+      let E = -1;
+      if (S.key === $) E = Math.min(y + 1, l.value.length - 1);
+      else if (S.key === A) E = Math.max(y - 1, 0);
+      else if (S.key === "Home") E = 0;
+      else if (S.key === "End") E = l.value.length - 1;
       else return;
-      S.preventDefault(), (R = x.value[D]) == null || R.focus();
+      S.preventDefault(), (N = x.value[E]) == null || N.focus();
     }
     Ke(() => t.steps, () => {
       t.modelValue === void 0 && !l.value.some((y, S) => r(y, S) === s.value) && (s.value = void 0);
@@ -25741,50 +25742,50 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       return t.activeColor && (y["--apex-steps-active"] = t.activeColor), t.completeColor && (y["--apex-steps-complete"] = t.completeColor), t.connectorColor && (y["--apex-steps-line"] = t.connectorColor), t.markerSize && (y["--apex-steps-marker"] = t.markerSize + "px"), y;
     }), B = (y, S) => S === c.value ? "active" : f(y, S) ? "complete" : "todo";
     return n({ goTo: m, back: h, next: g, activeIndex: c }), (y, S) => {
-      var $, A, D, R;
+      var $, A, E, N;
       return i(), d("div", {
         class: p(["apex-st", ($ = e.ui) == null ? void 0 : $.root]),
-        style: ge(M.value),
+        style: he(M.value),
         "data-orientation": e.orientation,
         "data-size": e.size,
         "data-linear": e.linear ? "true" : "false",
         "data-connector": e.hideConnector ? "false" : "true",
         "data-disabled": e.disabled ? "true" : "false"
       }, [
-        e.orientation === "vertical" ? (i(!0), d(Z, { key: 0 }, se(l.value, (T, E) => {
-          var W, F, q, z, P;
+        e.orientation === "vertical" ? (i(!0), d(Z, { key: 0 }, ue(l.value, (T, z) => {
+          var W, V, q, D, _;
           return i(), d("div", {
-            key: r(T, E),
+            key: r(T, z),
             class: p(["apex-st__item", (W = e.ui) == null ? void 0 : W.item]),
-            "data-state": B(T, E)
+            "data-state": B(T, z)
           }, [
             (i(), ne(ya(e.as), {
               ref_for: !0,
               ref_key: "headers",
               ref: x,
-              class: p(["apex-st__head", (F = e.ui) == null ? void 0 : F.head]),
+              class: p(["apex-st__head", (V = e.ui) == null ? void 0 : V.head]),
               type: e.as === "button" ? "button" : void 0,
-              disabled: e.as === "button" && !v(T, E) ? !0 : void 0,
-              "aria-current": E === c.value ? "step" : void 0,
-              "aria-disabled": e.as !== "button" && !v(T, E) ? "true" : void 0,
+              disabled: e.as === "button" && !v(T, z) ? !0 : void 0,
+              "aria-current": z === c.value ? "step" : void 0,
+              "aria-disabled": e.as !== "button" && !v(T, z) ? "true" : void 0,
               tabindex: e.as === "button" ? void 0 : 0,
-              onClick: (H) => m(E),
-              onKeydown: (H) => w(E, H)
+              onClick: (R) => m(z),
+              onKeydown: (R) => w(z, R)
             }, {
               default: tt(() => [
-                ue(y.$slots, `step-${E + 1}`, {
+                de(y.$slots, `step-${z + 1}`, {
                   step: T,
-                  index: E,
-                  active: E === c.value,
-                  complete: f(T, E),
-                  goTo: () => m(E)
+                  index: z,
+                  active: z === c.value,
+                  complete: f(T, z),
+                  goTo: () => m(z)
                 }, () => {
-                  var H, Q, G, oe;
+                  var R, Q, G, oe;
                   return [
                     C("span", {
-                      class: p(["apex-st__marker", (H = e.ui) == null ? void 0 : H.marker])
+                      class: p(["apex-st__marker", (R = e.ui) == null ? void 0 : R.marker])
                     }, [
-                      e.showComplete && f(T, E) ? (i(), ne(U, {
+                      e.showComplete && f(T, z) ? (i(), ne(U, {
                         key: 0,
                         name: e.completeIcon,
                         size: 16
@@ -25793,7 +25794,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                         name: T.icon,
                         size: 17
                       }, null, 8, ["name"])) : (i(), d(Z, { key: 2 }, [
-                        Ye(I(E + 1), 1)
+                        Ye(I(z + 1), 1)
                       ], 64))
                     ], 2),
                     C("span", {
@@ -25815,24 +25816,24 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             e.stepsOnly ? k("", !0) : (i(), d("div", {
               key: 0,
               class: p(["apex-st__body", (q = e.ui) == null ? void 0 : q.body]),
-              "data-open": E === c.value
+              "data-open": z === c.value
             }, [
-              E === c.value ? (i(), d("div", {
+              z === c.value ? (i(), d("div", {
                 key: 0,
-                class: p(["apex-st__panel", (z = e.ui) == null ? void 0 : z.panel])
+                class: p(["apex-st__panel", (D = e.ui) == null ? void 0 : D.panel])
               }, [
-                ue(y.$slots, `panel-${E + 1}`, {
+                de(y.$slots, `panel-${z + 1}`, {
                   step: T,
-                  index: E,
+                  index: z,
                   back: h,
                   next: g
                 }),
                 e.showNav ? (i(), d("div", {
                   key: 0,
-                  class: p(["apex-st__nav", (P = e.ui) == null ? void 0 : P.nav])
+                  class: p(["apex-st__nav", (_ = e.ui) == null ? void 0 : _.nav])
                 }, [
-                  de(Qt, {
-                    disabled: E === 0,
+                  ce(Qt, {
+                    disabled: z === 0,
                     variant: "ghost",
                     onClick: h
                   }, {
@@ -25841,9 +25842,9 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                     ]),
                     _: 1
                   }, 8, ["disabled"]),
-                  de(Qt, { onClick: g }, {
+                  ce(Qt, { onClick: g }, {
                     default: tt(() => [
-                      Ye(I(E === l.value.length - 1 ? e.finishLabel : e.nextLabel), 1)
+                      Ye(I(z === l.value.length - 1 ? e.finishLabel : e.nextLabel), 1)
                     ]),
                     _: 2
                   }, 1024)
@@ -25857,42 +25858,42 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             role: "tablist",
             "aria-orientation": e.orientation
           }, [
-            (i(!0), d(Z, null, se(l.value, (T, E) => {
-              var W, F;
+            (i(!0), d(Z, null, ue(l.value, (T, z) => {
+              var W, V;
               return i(), d("div", {
-                key: r(T, E),
+                key: r(T, z),
                 class: p(["apex-st__item", (W = e.ui) == null ? void 0 : W.item]),
-                "data-state": B(T, E)
+                "data-state": B(T, z)
               }, [
                 (i(), ne(ya(e.as), {
                   ref_for: !0,
                   ref_key: "headers",
                   ref: x,
-                  class: p(["apex-st__head", (F = e.ui) == null ? void 0 : F.head]),
+                  class: p(["apex-st__head", (V = e.ui) == null ? void 0 : V.head]),
                   type: e.as === "button" ? "button" : void 0,
-                  disabled: e.as === "button" && !v(T, E) ? !0 : void 0,
-                  "aria-current": E === c.value ? "step" : void 0,
-                  "aria-disabled": e.as !== "button" && !v(T, E) ? "true" : void 0,
+                  disabled: e.as === "button" && !v(T, z) ? !0 : void 0,
+                  "aria-current": z === c.value ? "step" : void 0,
+                  "aria-disabled": e.as !== "button" && !v(T, z) ? "true" : void 0,
                   tabindex: e.as === "button" ? void 0 : 0,
-                  onClick: (q) => m(E),
-                  onKeydown: (q) => w(E, q)
+                  onClick: (q) => m(z),
+                  onKeydown: (q) => w(z, q)
                 }, {
                   default: tt(() => {
                     var q;
                     return [
-                      ue(y.$slots, `step-${E + 1}`, {
+                      de(y.$slots, `step-${z + 1}`, {
                         step: T,
-                        index: E,
-                        active: E === c.value,
-                        complete: f(T, E),
-                        goTo: () => m(E)
+                        index: z,
+                        active: z === c.value,
+                        complete: f(T, z),
+                        goTo: () => m(z)
                       }, () => {
-                        var z, P, H, Q;
+                        var D, _, R, Q;
                         return [
                           C("span", {
-                            class: p(["apex-st__marker", (z = e.ui) == null ? void 0 : z.marker])
+                            class: p(["apex-st__marker", (D = e.ui) == null ? void 0 : D.marker])
                           }, [
-                            e.showComplete && f(T, E) ? (i(), ne(U, {
+                            e.showComplete && f(T, z) ? (i(), ne(U, {
                               key: 0,
                               name: e.completeIcon,
                               size: 16
@@ -25901,14 +25902,14 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                               name: T.icon,
                               size: 17
                             }, null, 8, ["name"])) : (i(), d(Z, { key: 2 }, [
-                              Ye(I(E + 1), 1)
+                              Ye(I(z + 1), 1)
                             ], 64))
                           ], 2),
                           C("span", {
-                            class: p(["apex-st__text", (P = e.ui) == null ? void 0 : P.text])
+                            class: p(["apex-st__text", (_ = e.ui) == null ? void 0 : _.text])
                           }, [
                             C("span", {
-                              class: p(["apex-st__label", (H = e.ui) == null ? void 0 : H.label])
+                              class: p(["apex-st__label", (R = e.ui) == null ? void 0 : R.label])
                             }, I(T.label), 3),
                             T.subtitle ? (i(), d("span", {
                               key: 0,
@@ -25917,7 +25918,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                           ], 2)
                         ];
                       }),
-                      !e.hideConnector && E < l.value.length - 1 ? (i(), d("span", {
+                      !e.hideConnector && z < l.value.length - 1 ? (i(), d("span", {
                         key: 0,
                         class: p(["apex-st__rail", (q = e.ui) == null ? void 0 : q.rail]),
                         "aria-hidden": "true"
@@ -25931,9 +25932,9 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           ], 10, F$),
           e.stepsOnly ? k("", !0) : (i(), d("div", {
             key: 0,
-            class: p(["apex-st__panel", (D = e.ui) == null ? void 0 : D.panel])
+            class: p(["apex-st__panel", (E = e.ui) == null ? void 0 : E.panel])
           }, [
-            ue(y.$slots, `panel-${c.value + 1}`, {
+            de(y.$slots, `panel-${c.value + 1}`, {
               step: l.value[c.value],
               index: c.value,
               back: h,
@@ -25941,9 +25942,9 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             }),
             e.showNav ? (i(), d("div", {
               key: 0,
-              class: p(["apex-st__nav", (R = e.ui) == null ? void 0 : R.nav])
+              class: p(["apex-st__nav", (N = e.ui) == null ? void 0 : N.nav])
             }, [
-              de(Qt, {
+              ce(Qt, {
                 disabled: c.value === 0,
                 variant: "ghost",
                 onClick: h
@@ -25953,7 +25954,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
                 ]),
                 _: 1
               }, 8, ["disabled"]),
-              de(Qt, { onClick: g }, {
+              ce(Qt, { onClick: g }, {
                 default: tt(() => [
                   Ye(I(c.value === l.value.length - 1 ? e.finishLabel : e.nextLabel), 1)
                 ]),
@@ -25993,92 +25994,92 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
   },
   emits: ["update:modelValue", "tab-change"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = b(() => t.tabs || []), r = (W, F) => W.value ?? F + 1, s = _(void 0), u = b(() => {
+    const t = e, o = a, l = b(() => t.tabs || []), r = (W, V) => W.value ?? V + 1, s = P(void 0), u = b(() => {
       const W = t.modelValue ?? s.value;
-      if (W !== void 0 && l.value.some((q, z) => r(q, z) === W)) return W;
-      const F = l.value.findIndex((q) => !q.disabled);
-      return l.value.length ? r(l.value[Math.max(0, F)], Math.max(0, F)) : 1;
-    }), c = b(() => l.value.findIndex((W, F) => r(W, F) === u.value)), f = _(/* @__PURE__ */ new Set());
+      if (W !== void 0 && l.value.some((q, D) => r(q, D) === W)) return W;
+      const V = l.value.findIndex((q) => !q.disabled);
+      return l.value.length ? r(l.value[Math.max(0, V)], Math.max(0, V)) : 1;
+    }), c = b(() => l.value.findIndex((W, V) => r(W, V) === u.value)), f = P(/* @__PURE__ */ new Set());
     Ke(u, (W) => {
       f.value = new Set(f.value).add(W);
     }, { immediate: !0 });
     const v = (W) => W.lazy ?? t.lazy;
-    function m(W, F) {
-      return F === c.value ? !0 : t.unmountInactive ? !1 : v(W) ? f.value.has(r(W, F)) : !0;
+    function m(W, V) {
+      return V === c.value ? !0 : t.unmountInactive ? !1 : v(W) ? f.value.has(r(W, V)) : !0;
     }
     function h(W) {
-      const F = l.value[W];
-      if (!F || F.disabled || t.disabled) return;
-      const q = r(F, W);
+      const V = l.value[W];
+      if (!V || V.disabled || t.disabled) return;
+      const q = r(V, W);
       if (q === u.value) return;
-      const z = u.value;
-      s.value = q, o("update:modelValue", q), o("tab-change", { value: q, index: W, previous: z });
+      const D = u.value;
+      s.value = q, o("update:modelValue", q), o("tab-change", { value: q, index: W, previous: D });
     }
-    const g = _([]), x = b(() => t.placement === "left" || t.placement === "right");
+    const g = P([]), x = b(() => t.placement === "left" || t.placement === "right");
     function w(W) {
-      const F = g.value[W];
-      F == null || F.focus(), t.selectOnFocus && h(W);
+      const V = g.value[W];
+      V == null || V.focus(), t.selectOnFocus && h(W);
     }
-    function M(W, F) {
+    function M(W, V) {
       const q = l.value.length;
-      for (let z = 1; z <= q; z++) {
-        const P = (W + F * z + q * z) % q;
-        if (!l.value[P].disabled) return P;
+      for (let D = 1; D <= q; D++) {
+        const _ = (W + V * D + q * D) % q;
+        if (!l.value[_].disabled) return _;
       }
       return W;
     }
-    function B(W, F) {
-      const q = x.value ? "ArrowDown" : "ArrowRight", z = x.value ? "ArrowUp" : "ArrowLeft";
-      if (F.key === q) {
-        F.preventDefault(), w(M(W, 1));
+    function B(W, V) {
+      const q = x.value ? "ArrowDown" : "ArrowRight", D = x.value ? "ArrowUp" : "ArrowLeft";
+      if (V.key === q) {
+        V.preventDefault(), w(M(W, 1));
         return;
       }
-      if (F.key === z) {
-        F.preventDefault(), w(M(W, -1));
+      if (V.key === D) {
+        V.preventDefault(), w(M(W, -1));
         return;
       }
-      if (F.key === "Home") {
-        F.preventDefault(), w(M(-1, 1));
+      if (V.key === "Home") {
+        V.preventDefault(), w(M(-1, 1));
         return;
       }
-      if (F.key === "End") {
-        F.preventDefault(), w(M(l.value.length, -1));
+      if (V.key === "End") {
+        V.preventDefault(), w(M(l.value.length, -1));
         return;
       }
-      (F.key === "Enter" || F.key === " ") && (F.preventDefault(), h(W));
+      (V.key === "Enter" || V.key === " ") && (V.preventDefault(), h(W));
     }
-    const y = _(null), S = _({ pos: 0, size: 0 }), $ = _({ before: !1, after: !1 });
+    const y = P(null), S = P({ pos: 0, size: 0 }), $ = P({ before: !1, after: !1 });
     function A() {
-      const W = y.value, F = g.value[c.value];
-      if (!W || !F) return;
-      const q = W.getBoundingClientRect(), z = F.getBoundingClientRect();
+      const W = y.value, V = g.value[c.value];
+      if (!W || !V) return;
+      const q = W.getBoundingClientRect(), D = V.getBoundingClientRect();
       if (x.value)
-        S.value = { pos: z.top - q.top + W.scrollTop, size: z.height }, $.value = {
+        S.value = { pos: D.top - q.top + W.scrollTop, size: D.height }, $.value = {
           before: W.scrollTop > 1,
           after: W.scrollTop + W.clientHeight < W.scrollHeight - 1
         };
       else {
-        const H = getComputedStyle(W).direction === "rtl" ? q.right - z.right : z.left - q.left;
-        S.value = { pos: H + W.scrollLeft, size: z.width };
+        const R = getComputedStyle(W).direction === "rtl" ? q.right - D.right : D.left - q.left;
+        S.value = { pos: R + W.scrollLeft, size: D.width };
         const Q = W.scrollWidth - W.clientWidth, G = Math.abs(W.scrollLeft);
         $.value = { before: G > 1, after: G < Q - 1 };
       }
     }
-    const D = () => It(A);
-    Ke([u, l, () => t.placement, () => t.variant, () => t.size, () => t.fill], D);
-    function R(W) {
-      const F = y.value;
-      if (!F) return;
-      const q = (x.value ? F.clientHeight : F.clientWidth) * 0.7 * W;
-      x.value ? F.scrollBy({ top: q, behavior: "smooth" }) : F.scrollBy({ left: q, behavior: "smooth" });
+    const E = () => It(A);
+    Ke([u, l, () => t.placement, () => t.variant, () => t.size, () => t.fill], E);
+    function N(W) {
+      const V = y.value;
+      if (!V) return;
+      const q = (x.value ? V.clientHeight : V.clientWidth) * 0.7 * W;
+      x.value ? V.scrollBy({ top: q, behavior: "smooth" }) : V.scrollBy({ left: q, behavior: "smooth" });
     }
     let T = null;
     Na(() => {
-      A(), typeof ResizeObserver < "u" && y.value && (T = new ResizeObserver(D), T.observe(y.value)), typeof document < "u" && document.fonts && document.fonts.ready.then(D);
+      A(), typeof ResizeObserver < "u" && y.value && (T = new ResizeObserver(E), T.observe(y.value)), typeof document < "u" && document.fonts && document.fonts.ready.then(E);
     }), Nt(() => {
       T == null || T.disconnect(), T = null;
     });
-    const E = b(() => {
+    const z = b(() => {
       const W = {
         /* Runtime geometry, not a theming knob: the component rewrites these on
          every tab change so the indicator can slide to the active tab. They are
@@ -26088,11 +26089,11 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       };
       return t.activeColor && (W["--apex-tabs-active"] = t.activeColor, W["--apex-tabs-active-fg"] = t.activeColor), t.indicatorColor && (W["--apex-tabs-indicator"] = t.indicatorColor), t.tabColor && (W["--apex-tabs-fg"] = t.tabColor), t.stripBackground && (W["--apex-tabs-strip-bg"] = t.stripBackground), t.borderColor && (W["--apex-tabs-border"] = t.borderColor), t.radius && (W["--apex-tabs-radius"] = t.radius), t.padding && (W["--apex-tabs-pad"] = t.padding), t.stripWidth && (W["--apex-tabs-strip-w"] = t.stripWidth), W;
     });
-    return n({ select: h, measure: A, activeIndex: c }), (W, F) => {
-      var q, z, P, H, Q, G, oe;
+    return n({ select: h, measure: A, activeIndex: c }), (W, V) => {
+      var q, D, _, R, Q, G, oe;
       return i(), d("div", {
         class: p(["apex-tabs", (q = e.ui) == null ? void 0 : q.root]),
-        style: ge(E.value),
+        style: he(z.value),
         "data-placement": e.placement,
         "data-size": e.size,
         "data-variant": e.variant,
@@ -26103,17 +26104,17 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
         "data-vertical": x.value ? "true" : "false"
       }, [
         C("div", {
-          class: p(["apex-tabs__striparea", (z = e.ui) == null ? void 0 : z.striparea])
+          class: p(["apex-tabs__striparea", (D = e.ui) == null ? void 0 : D.striparea])
         }, [
           $.value.before ? (i(), d("button", {
             key: 0,
             type: "button",
-            class: p(["apex-tabs__scroll", (P = e.ui) == null ? void 0 : P.scroll]),
+            class: p(["apex-tabs__scroll", (_ = e.ui) == null ? void 0 : _.scroll]),
             "data-dir": "before",
             "aria-label": x.value ? "Scroll up" : "Scroll back",
-            onClick: F[0] || (F[0] = (ce) => R(-1))
+            onClick: V[0] || (V[0] = (be) => N(-1))
           }, [
-            de(U, {
+            ce(U, {
               name: x.value ? "keyboard_arrow_up" : "chevron_left",
               size: 18
             }, null, 8, ["name"])
@@ -26121,13 +26122,13 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           C("div", {
             ref_key: "strip",
             ref: y,
-            class: p(["apex-tabs__strip", (H = e.ui) == null ? void 0 : H.strip]),
+            class: p(["apex-tabs__strip", (R = e.ui) == null ? void 0 : R.strip]),
             role: "tablist",
             "aria-orientation": x.value ? "vertical" : "horizontal",
-            onScroll: D
+            onScroll: E
           }, [
-            (i(!0), d(Z, null, se(l.value, (ce, xe) => (i(), d("button", {
-              key: r(ce, xe),
+            (i(!0), d(Z, null, ue(l.value, (be, xe) => (i(), d("button", {
+              key: r(be, xe),
               ref_for: !0,
               ref_key: "buttons",
               ref: g,
@@ -26136,31 +26137,31 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
               role: "tab",
               "data-on": xe === c.value,
               "aria-selected": xe === c.value,
-              disabled: ce.disabled || e.disabled,
+              disabled: be.disabled || e.disabled,
               tabindex: xe === c.value ? 0 : -1,
-              onClick: (ve) => h(xe),
-              onKeydown: (ve) => B(xe, ve)
+              onClick: (se) => h(xe),
+              onKeydown: (se) => B(xe, se)
             }, [
-              ue(W.$slots, `tab-${xe + 1}`, {
-                tab: ce,
+              de(W.$slots, `tab-${xe + 1}`, {
+                tab: be,
                 index: xe,
                 active: xe === c.value
               }, () => {
-                var ve, be;
+                var se, ge;
                 return [
-                  ce.icon ? (i(), ne(U, {
+                  be.icon ? (i(), ne(U, {
                     key: 0,
-                    name: ce.icon,
+                    name: be.icon,
                     size: 17
                   }, null, 8, ["name"])) : k("", !0),
                   C("span", {
-                    class: p(["apex-tabs__label", (ve = e.ui) == null ? void 0 : ve.label])
-                  }, I(ce.label), 3),
-                  ce.badge !== void 0 ? (i(), d("span", {
+                    class: p(["apex-tabs__label", (se = e.ui) == null ? void 0 : se.label])
+                  }, I(be.label), 3),
+                  be.badge !== void 0 ? (i(), d("span", {
                     key: 1,
-                    class: p(["apex-tabs__badge", (be = e.ui) == null ? void 0 : be.badge]),
-                    "data-tone": ce.badgeSeverity || "neutral"
-                  }, I(ce.badge), 11, U$)) : k("", !0)
+                    class: p(["apex-tabs__badge", (ge = e.ui) == null ? void 0 : ge.badge]),
+                    "data-tone": be.badgeSeverity || "neutral"
+                  }, I(be.badge), 11, U$)) : k("", !0)
                 ];
               })
             ], 40, j$))), 128)),
@@ -26175,9 +26176,9 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
             class: p(["apex-tabs__scroll", (G = e.ui) == null ? void 0 : G.scroll]),
             "data-dir": "after",
             "aria-label": x.value ? "Scroll down" : "Scroll forward",
-            onClick: F[1] || (F[1] = (ce) => R(1))
+            onClick: V[1] || (V[1] = (be) => N(1))
           }, [
-            de(U, {
+            ce(U, {
               name: x.value ? "keyboard_arrow_down" : "chevron_right",
               size: 18
             }, null, 8, ["name"])
@@ -26187,16 +26188,16 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           key: 0,
           class: p(["apex-tabs__panels", (oe = e.ui) == null ? void 0 : oe.panels])
         }, [
-          (i(!0), d(Z, null, se(l.value, (ce, xe) => {
-            var ve;
+          (i(!0), d(Z, null, ue(l.value, (be, xe) => {
+            var se;
             return i(), d("div", {
-              key: r(ce, xe),
-              class: p(["apex-tabs__panel", (ve = e.ui) == null ? void 0 : ve.panel]),
+              key: r(be, xe),
+              class: p(["apex-tabs__panel", (se = e.ui) == null ? void 0 : se.panel]),
               role: "tabpanel",
               hidden: xe !== c.value
             }, [
-              m(ce, xe) ? ue(W.$slots, `panel-${xe + 1}`, {
-                tab: ce,
+              m(be, xe) ? de(W.$slots, `panel-${xe + 1}`, {
+                tab: be,
                 index: xe,
                 active: xe === c.value
               }, void 0, void 0, 0) : k("", !0)
@@ -26231,7 +26232,7 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
       var l, r, s, u;
       return i(), d("div", {
         class: p(["apex-tbar", (l = e.ui) == null ? void 0 : l.root]),
-        style: ge(a.value),
+        style: he(a.value),
         "data-size": e.size,
         "data-wrap": e.wrap ? "true" : "false",
         "data-bordered": e.bordered ? "true" : "false",
@@ -26244,23 +26245,23 @@ const iC = ["dir", "data-variant", "data-week-numbers"], sC = ["aria-label"], uC
           class: p(["apex-tbar__region", (r = e.ui) == null ? void 0 : r.region]),
           "data-region": "start"
         }, [
-          ue(t.$slots, "start")
+          de(t.$slots, "start")
         ], 2)) : k("", !0),
         t.$slots.center ? (i(), d("div", {
           key: 1,
           class: p(["apex-tbar__region", (s = e.ui) == null ? void 0 : s.region]),
           "data-region": "center"
         }, [
-          ue(t.$slots, "center")
+          de(t.$slots, "center")
         ], 2)) : k("", !0),
         t.$slots.end ? (i(), d("div", {
           key: 2,
           class: p(["apex-tbar__region", (u = e.ui) == null ? void 0 : u.region]),
           "data-region": "end"
         }, [
-          ue(t.$slots, "end")
+          de(t.$slots, "end")
         ], 2)) : k("", !0),
-        ue(t.$slots, "default")
+        de(t.$slots, "default")
       ], 14, Z$);
     };
   }
@@ -26444,7 +26445,7 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
     }), c = b(() => Math.round(t.value) + "%");
     return (f, v) => (i(), d("div", {
       class: "apex-psp",
-      style: ge(u.value),
+      style: he(u.value),
       "data-tone": o.value,
       "data-mode": a.value ? "determinate" : "indeterminate",
       "data-pulse": e.pulse ? "true" : "false",
@@ -26477,7 +26478,7 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
         }, null, 8, iS)
       ])),
       e.showValue && a.value ? (i(), d("span", sS, [
-        ue(f.$slots, "default", {
+        de(f.$slots, "default", {
           value: e.value,
           percent: t.value,
           formatted: c.value
@@ -26518,7 +26519,7 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
     ui: {}
   },
   setup(e) {
-    const n = e, a = Qa(al, {}), { state: t, settle: o, press: l, close: r } = gc(), s = b(() => t.ripple ?? n.ripple ?? a.ripple ?? !1), u = _(!1);
+    const n = e, a = Qa(al, {}), { state: t, settle: o, press: l, close: r } = gc(), s = b(() => t.ripple ?? n.ripple ?? a.ripple ?? !1), u = P(!1);
     Ke(() => t.open, (oe) => {
       oe && (u.value = !0);
     });
@@ -26538,10 +26539,10 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
       get leaveDuration() {
         return t.leaveDuration ?? n.leaveDuration;
       }
-    }, "apex-alert"), f = en(), v = _(null), m = b(() => n.group ? t.group === n.group : !t.group), h = b(() => t.title ?? n.header), g = b(() => t.message || n.message), x = b(() => t.icon ?? n.icon), w = b(() => t.iconPosition ?? n.iconPosition), M = b(() => t.iconAnimation ?? n.iconAnimation), B = yc({
+    }, "apex-alert"), f = en(), v = P(null), m = b(() => n.group ? t.group === n.group : !t.group), h = b(() => t.title ?? n.header), g = b(() => t.message || n.message), x = b(() => t.icon ?? n.icon), w = b(() => t.iconPosition ?? n.iconPosition), M = b(() => t.iconAnimation ?? n.iconAnimation), B = yc({
       acceptLabel: n.acceptLabel,
       rejectLabel: n.rejectLabel
-    }), y = _(!1);
+    }), y = P(!1);
     let S;
     async function $() {
       try {
@@ -26554,28 +26555,28 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
     function A() {
       t.stage !== "progress" && o(t.cancelText ? "cancel" : "confirm");
     }
-    function D() {
+    function E() {
       t.dismissableMask !== !1 && A();
     }
-    function R(oe) {
+    function N(oe) {
       oe.key === "Escape" && A();
     }
     const T = b(() => !!t.autoClose && t.showTimer && t.stage !== "progress");
-    let E;
+    let z;
     Ke(() => [t.stage, t.seq], () => {
-      clearTimeout(E), !(!t.autoClose || t.stage === "progress") && (E = setTimeout(() => A(), t.autoClose));
+      clearTimeout(z), !(!t.autoClose || t.stage === "progress") && (z = setTimeout(() => A(), t.autoClose));
     });
     const W = b(() => ({
       background: t.maskColor,
       backdropFilter: t.maskBlur === !1 ? "none" : void 0
-    })), F = b(() => ({
+    })), V = b(() => ({
       maxWidth: t.width ?? n.width,
       padding: t.padding,
       background: t.background,
       borderRadius: t.radius
     })), q = b(() => ({
       color: t.iconColor ?? n.iconColor
-    })), z = b(() => ""), P = b(() => `${t.stage}-${t.tone}-${t.seq}`), H = b(() => {
+    })), D = b(() => ""), _ = b(() => `${t.stage}-${t.tone}-${t.seq}`), R = b(() => {
       var oe;
       return [
         t.stage,
@@ -26591,8 +26592,8 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
     };
     let G = !1;
     return Ke(() => t.open, (oe) => {
-      oe ? (G = !1, y.value = !1, window.addEventListener("keydown", R)) : (clearTimeout(E), window.removeEventListener("keydown", R));
-    }), Ke(H, () => {
+      oe ? (G = !1, y.value = !1, window.addEventListener("keydown", N)) : (clearTimeout(z), window.removeEventListener("keydown", N));
+    }), Ke(R, () => {
       if (!t.open) return;
       if (!G) {
         G = !0;
@@ -26600,50 +26601,50 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
       }
       const oe = v.value;
       if (!oe || Q()) return;
-      const ce = oe.offsetHeight;
+      const be = oe.offsetHeight;
       It(() => {
         oe.style.height = "auto";
         const xe = oe.scrollHeight;
-        if (xe === ce) {
+        if (xe === be) {
           oe.style.height = "";
           return;
         }
-        oe.style.height = `${ce}px`, oe.style.overflow = "hidden", oe.offsetHeight, oe.style.transition = "height 350ms var(--ease-out)", oe.style.height = `${xe}px`;
-        const ve = (be) => {
-          be.propertyName === "height" && (oe.style.height = "", oe.style.overflow = "", oe.style.transition = "", oe.removeEventListener("transitionend", ve));
+        oe.style.height = `${be}px`, oe.style.overflow = "hidden", oe.offsetHeight, oe.style.transition = "height 350ms var(--ease-out)", oe.style.height = `${xe}px`;
+        const se = (ge) => {
+          ge.propertyName === "height" && (oe.style.height = "", oe.style.overflow = "", oe.style.transition = "", oe.removeEventListener("transitionend", se));
         };
-        oe.addEventListener("transitionend", ve);
+        oe.addEventListener("transitionend", se);
       });
     }), Nt(() => {
-      clearTimeout(S), clearTimeout(E), window.removeEventListener("keydown", R);
-    }), (oe, ce) => {
+      clearTimeout(S), clearTimeout(z), window.removeEventListener("keydown", N);
+    }), (oe, be) => {
       var xe;
       return i(), ne(Ka, { to: "body" }, [
         u.value && !ae(t).target && m.value ? (i(), d("div", {
           key: 0,
           class: p(["apex-alert-overlay", (xe = e.ui) == null ? void 0 : xe.overlay]),
-          style: ge(W.value),
-          onMousedown: lt(D, ["self"])
+          style: he(W.value),
+          onMousedown: lt(E, ["self"])
         }, [
-          oe.$slots.container && ae(t).open ? ue(oe.$slots, "container", {
+          oe.$slots.container && ae(t).open ? de(oe.$slots, "container", {
             state: ae(t),
             buttons: ae(B),
             press: ae(l),
             close: ae(r)
           }, void 0, void 0, 0) : k("", !0),
-          de(rn, Bt(ae(c), {
+          ce(rn, Bt(ae(c), {
             appear: "",
-            onAfterLeave: ce[0] || (ce[0] = (ve) => u.value = ae(t).open)
+            onAfterLeave: be[0] || (be[0] = (se) => u.value = ae(t).open)
           }), {
             default: tt(() => {
-              var ve, be, j, K, re, Se, Te, qe, Ve;
+              var se, ge, j, K, re, Se, Te, qe, Ve;
               return [
                 !oe.$slots.container && ae(t).open ? (i(), d("div", {
                   key: 0,
                   ref_key: "alertEl",
                   ref: v,
-                  class: p(["apex-alert", [z.value, (ve = e.ui) == null ? void 0 : ve.panel]]),
-                  style: ge(F.value),
+                  class: p(["apex-alert", [D.value, (se = e.ui) == null ? void 0 : se.panel]]),
+                  style: he(V.value),
                   "data-tone": ae(t).stage === "progress" ? "info" : ae(t).tone,
                   "data-icon-pos": w.value,
                   role: "alertdialog",
@@ -26653,28 +26654,28 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
                   ae(t).closable ? (i(), d("button", {
                     key: 0,
                     type: "button",
-                    class: p(["apex-alert-close", (be = e.ui) == null ? void 0 : be.close]),
+                    class: p(["apex-alert-close", (ge = e.ui) == null ? void 0 : ge.close]),
                     "aria-label": ae(f)("apexui.clear"),
                     onClick: A
                   }, [
-                    de(U, {
+                    ce(U, {
                       name: "close",
                       size: 18
                     })
                   ], 10, dS)) : k("", !0),
                   (i(), d("div", {
-                    key: P.value,
+                    key: _.value,
                     class: p(["apex-alert-figure", (j = e.ui) == null ? void 0 : j.figure]),
-                    style: ge(q.value)
+                    style: he(q.value)
                   }, [
-                    ue(oe.$slots, "icon", { state: ae(t) }, () => [
+                    de(oe.$slots, "icon", { state: ae(t) }, () => [
                       ae(t).stage === "progress" && x.value ? (i(), ne(U, {
                         key: 0,
                         class: "apex-alert-icon",
                         name: x.value,
                         size: 64,
                         spin: "",
-                        style: ge({ color: ae(t).iconColor || "var(--apex-alert-ring)" })
+                        style: he({ color: ae(t).iconColor || "var(--apex-alert-ring)" })
                       }, null, 8, ["name", "style"])) : ae(t).stage === "progress" ? (i(), ne(bc, {
                         key: 1,
                         size: 88,
@@ -26691,47 +26692,47 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
                         name: x.value,
                         size: 64,
                         "data-anim": M.value,
-                        style: ge({ color: ae(t).iconColor || "var(--apex-alert-ring)" })
+                        style: he({ color: ae(t).iconColor || "var(--apex-alert-ring)" })
                       }, null, 8, ["name", "data-anim", "style"])) : (i(), d(Z, { key: 4 }, [
-                        ce[8] || (ce[8] = C("div", { class: "apex-alert-pulse" }, null, -1)),
+                        be[8] || (be[8] = C("div", { class: "apex-alert-pulse" }, null, -1)),
                         (i(), d("svg", fS, [
-                          ce[7] || (ce[7] = C("circle", {
+                          be[7] || (be[7] = C("circle", {
                             class: "apex-alert-circle",
                             cx: "84",
                             cy: "84",
                             r: "75"
                           }, null, -1)),
                           ae(t).tone === "success" ? (i(), d("path", vS)) : ae(t).tone === "danger" ? (i(), d(Z, { key: 1 }, [
-                            ce[1] || (ce[1] = C("path", {
+                            be[1] || (be[1] = C("path", {
                               class: "apex-alert-mark",
                               style: { "--len": 70 },
                               d: "M60 60 L108 108"
                             }, null, -1)),
-                            ce[2] || (ce[2] = C("path", {
+                            be[2] || (be[2] = C("path", {
                               class: "apex-alert-mark",
                               style: { "--len": 70, animationDelay: "0.75s" },
                               d: "M108 60 L60 108"
                             }, null, -1))
                           ], 64)) : ae(t).tone === "warn" ? (i(), d(Z, { key: 2 }, [
-                            ce[3] || (ce[3] = C("path", {
+                            be[3] || (be[3] = C("path", {
                               class: "apex-alert-mark",
                               style: { "--len": 50 },
                               d: "M84 48 L84 96"
                             }, null, -1)),
-                            ce[4] || (ce[4] = C("circle", {
+                            be[4] || (be[4] = C("circle", {
                               class: "apex-alert-dot",
                               cx: "84",
                               cy: "120",
                               r: "5.5"
                             }, null, -1))
                           ], 64)) : (i(), d(Z, { key: 3 }, [
-                            ce[5] || (ce[5] = C("circle", {
+                            be[5] || (be[5] = C("circle", {
                               class: "apex-alert-dot",
                               cx: "84",
                               cy: "52",
                               r: "5.5"
                             }, null, -1)),
-                            ce[6] || (ce[6] = C("path", {
+                            be[6] || (be[6] = C("path", {
                               class: "apex-alert-mark",
                               style: { "--len": 50, animationDelay: "0.7s" },
                               d: "M84 72 L84 120"
@@ -26742,13 +26743,13 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
                     ])
                   ], 6)),
                   (i(), d("div", {
-                    key: H.value,
+                    key: R.value,
                     class: p(["apex-alert-content", (K = e.ui) == null ? void 0 : K.content])
                   }, [
                     C("h2", {
                       class: p(["apex-alert-title", (re = e.ui) == null ? void 0 : re.title])
                     }, I(h.value), 3),
-                    ue(oe.$slots, "message", { state: ae(t) }, () => {
+                    de(oe.$slots, "message", { state: ae(t) }, () => {
                       var at;
                       return [
                         g.value ? (i(), d("p", {
@@ -26761,10 +26762,10 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
                       key: 0,
                       class: p(["apex-alert-changes", (Se = e.ui) == null ? void 0 : Se.changes])
                     }, [
-                      (i(!0), d(Z, null, se(ae(t).changes, (at, Ot) => (i(), d("li", { key: Ot }, [
+                      (i(!0), d(Z, null, ue(ae(t).changes, (at, Ot) => (i(), d("li", { key: Ot }, [
                         C("span", mS, I(at.label) + ":", 1),
                         C("span", pS, I(at.from ?? "—"), 1),
-                        ce[9] || (ce[9] = C("span", { class: "apex-alert-changes__arrow" }, "→", -1)),
+                        be[9] || (be[9] = C("span", { class: "apex-alert-changes__arrow" }, "→", -1)),
                         C("span", hS, I(at.to ?? "—"), 1)
                       ]))), 128))
                     ], 2)) : k("", !0),
@@ -26772,11 +26773,11 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
                       key: 1,
                       class: p(["apex-alert-actions", (Te = e.ui) == null ? void 0 : Te.actions])
                     }, [
-                      ue(oe.$slots, "footer", {
+                      de(oe.$slots, "footer", {
                         buttons: ae(B),
                         press: ae(l)
                       }, () => [
-                        (i(!0), d(Z, null, se(ae(B), (at, Ot) => Da((i(), ne(Qt, {
+                        (i(!0), d(Z, null, ue(ae(B), (at, Ot) => Da((i(), ne(Qt, {
                           key: Ot,
                           severity: at.severity,
                           variant: at.variant,
@@ -26812,7 +26813,7 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
                     T.value ? (i(), d("div", {
                       key: 3,
                       class: p(["apex-alert-timer", (Ve = e.ui) == null ? void 0 : Ve.timer]),
-                      style: ge({ "--apex-alert-life": `${ae(t).autoClose}ms` })
+                      style: he({ "--apex-alert-life": `${ae(t).autoClose}ms` })
                     }, null, 6)) : k("", !0)
                   ], 2))
                 ], 14, uS)) : k("", !0)
@@ -26856,7 +26857,7 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
       /* A popup is a small aside, so its reject is quieter than the alert's. */
       variant: S.role === "reject" ? "text" : "solid",
       ...S
-    }))), m = _(null), h = _({ x: 0, y: 0, side: n.side, arrow: 0 }), g = _(!1);
+    }))), m = P(null), h = P({ x: 0, y: 0, side: n.side, arrow: 0 }), g = P(!1);
     function x() {
       const S = m.value, $ = Kn(o.value.target);
       if (!S || !$) return;
@@ -26870,8 +26871,8 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
     function w(S) {
       const $ = m.value, A = Kn(o.value.target);
       if (!$) return;
-      const D = S.target;
-      $.contains(D) || A && A.contains(D) || t.close();
+      const E = S.target;
+      $.contains(E) || A && A.contains(E) || t.close();
     }
     function M(S) {
       S.key === "Escape" && (S.stopPropagation(), t.close());
@@ -26897,27 +26898,27 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
       return $ && (S["--pop-w"] = $), o.value.padding && (S["--pop-pad"] = o.value.padding), o.value.background && (S["--pop-bg"] = o.value.background), o.value.radius && (S["--pop-radius"] = o.value.radius), c.value && (S["--cfm-icon"] = c.value), S;
     });
     return (S, $) => (i(), ne(Ka, { to: "body" }, [
-      de(rn, ul(dl(ae(a))), {
+      ce(rn, ul(dl(ae(a))), {
         default: tt(() => [
           r.value ? (i(), d("div", {
             key: 0,
             ref_key: "panel",
             ref: m,
             class: "apex-cpop",
-            style: ge(y.value),
+            style: he(y.value),
             "data-side": h.value.side,
             "data-arrow": e.showArrow ? "true" : "false",
             role: "dialog",
             "aria-label": s.value
           }, [
-            ue(S.$slots, "container", {
+            de(S.$slots, "container", {
               options: o.value,
               press: ae(t).press,
               close: ae(t).close,
               buttons: v.value
             }, () => [
               C("div", bS, [
-                ue(S.$slots, "message", { options: o.value }, () => [
+                de(S.$slots, "message", { options: o.value }, () => [
                   u.value ? (i(), ne(U, {
                     key: 0,
                     name: u.value,
@@ -26928,14 +26929,14 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
                 ])
               ]),
               C("div", kS, [
-                (i(!0), d(Z, null, se(v.value, (A, D) => (i(), ne(Qt, {
-                  key: D,
+                (i(!0), d(Z, null, ue(v.value, (A, E) => (i(), ne(Qt, {
+                  key: E,
                   size: "sm",
                   severity: A.severity,
                   variant: A.variant,
                   icon: A.icon,
                   "data-autofocus": A.role === "accept" ? "" : void 0,
-                  onClick: (R) => ae(t).press(A, D)
+                  onClick: (N) => ae(t).press(A, E)
                 }, {
                   default: tt(() => [
                     Ye(I(A.label), 1)
@@ -26989,13 +26990,13 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
   },
   emits: ["update:visible", "show", "hide", "after-hide"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = $l(t, () => `apex-drw-${t.position === "full" ? "full" : t.position}`), r = _(!!t.visible);
+    const t = e, o = a, l = $l(t, () => `apex-drw-${t.position === "full" ? "full" : t.position}`), r = P(!!t.visible);
     Ke(() => t.visible, (B) => {
       r.value = !!B;
     });
-    const s = _(null);
+    const s = P(null);
     let u = null;
-    const c = _(!1);
+    const c = P(!1);
     let f = null;
     const v = (B) => {
       c.value = B.matches;
@@ -27040,14 +27041,14 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
       return y && (B["--drw-size"] = y), t.padding && (B["--drw-pad"] = t.padding), t.background && (B["--drw-bg"] = t.background), t.radius && (B["--drw-radius"] = t.radius), t.borderColor && (B["--drw-border"] = t.borderColor), B;
     }), M = b(() => t.position === "top" || t.position === "bottom" ? "y" : "x");
     return n({ close: m, panel: s }), (B, y) => (i(), ne(Ka, { to: "body" }, [
-      de(rn, Bt(ae(l), {
+      ce(rn, Bt(ae(l), {
         onAfterLeave: y[2] || (y[2] = (S) => o("after-hide"))
       }), {
         default: tt(() => [
           r.value ? (i(), d("div", {
             key: 0,
             class: "apex-drw",
-            style: ge(x.value),
+            style: he(x.value),
             "data-position": e.position,
             "data-axis": M.value,
             "data-modal": e.modal ? "true" : "false",
@@ -27058,7 +27059,7 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
               ref_key: "panel",
               ref: s,
               class: p(["apex-drw__panel", e.contentClass]),
-              style: ge(w.value),
+              style: he(w.value),
               role: "dialog",
               "aria-modal": e.modal || void 0,
               "aria-label": e.header || void 0,
@@ -27066,9 +27067,9 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
               onClick: y[0] || (y[0] = lt(() => {
               }, ["stop"]))
             }, [
-              ue(B.$slots, "container", { close: m }, () => [
+              de(B.$slots, "container", { close: m }, () => [
                 e.showHeader && (e.header || e.icon || e.closable || B.$slots.header) ? (i(), d("div", MS, [
-                  ue(B.$slots, "header", {}, () => [
+                  de(B.$slots, "header", {}, () => [
                     e.icon ? (i(), ne(U, {
                       key: 0,
                       name: e.icon,
@@ -27087,17 +27088,17 @@ const lS = ["data-tone", "data-mode", "data-pulse", "aria-label", "aria-valuemin
                     "aria-label": "Close",
                     onClick: m
                   }, [
-                    de(U, {
+                    ce(U, {
                       name: "close",
                       size: 19
                     })
                   ])) : k("", !0)
                 ])) : k("", !0),
                 C("div", ES, [
-                  ue(B.$slots, "default")
+                  de(B.$slots, "default")
                 ]),
                 B.$slots.footer ? (i(), d("div", DS, [
-                  ue(B.$slots, "footer")
+                  de(B.$slots, "footer")
                 ])) : k("", !0)
               ])
             ], 14, SS)
@@ -27188,7 +27189,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
 }), NS = /* @__PURE__ */ We({
   __name: "ApexDynamicDialog",
   setup(e) {
-    return (n, a) => (i(!0), d(Z, null, se(ae(PS).instances, (t, o) => (i(), ne(RS, {
+    return (n, a) => (i(!0), d(Z, null, ue(ae(PS).instances, (t, o) => (i(), ne(RS, {
       key: t.id,
       instance: t,
       index: o
@@ -27218,18 +27219,18 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
   },
   emits: ["ready", "update:rect", "warning", "error"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(null), r = _({ width: 0, height: 0 }), s = _(!1), u = _(null), c = _({ x: 0, y: 0, w: 0, h: 0 }), f = _(null), v = b(() => t.lockRatio && !!t.target), m = b(() => t.target ? t.target.width / t.target.height : 0);
+    const t = e, o = a, l = P(null), r = P({ width: 0, height: 0 }), s = P(!1), u = P(null), c = P({ x: 0, y: 0, w: 0, h: 0 }), f = P(null), v = b(() => t.lockRatio && !!t.target), m = b(() => t.target ? t.target.width / t.target.height : 0);
     function h() {
       u.value && (URL.revokeObjectURL(u.value), u.value = null), l.value && "close" in l.value && l.value.close(), l.value = null;
     }
-    async function g(pe) {
-      s.value = !0, h(), typeof pe != "string" && (u.value = URL.createObjectURL(pe));
+    async function g(me) {
+      s.value = !0, h(), typeof me != "string" && (u.value = URL.createObjectURL(me));
       try {
-        if (typeof pe != "string" && "createImageBitmap" in window)
-          l.value = await createImageBitmap(pe, { imageOrientation: "from-image" }), r.value = { width: l.value.width, height: l.value.height };
+        if (typeof me != "string" && "createImageBitmap" in window)
+          l.value = await createImageBitmap(me, { imageOrientation: "from-image" }), r.value = { width: l.value.width, height: l.value.height };
         else {
-          const Oe = typeof pe == "string" ? pe : u.value, ee = new Image();
-          ee.decoding = "async", typeof pe == "string" && (ee.crossOrigin = "anonymous"), await new Promise((ye, J) => {
+          const Oe = typeof me == "string" ? me : u.value, ee = new Image();
+          ee.decoding = "async", typeof me == "string" && (ee.crossOrigin = "anonymous"), await new Promise((ye, J) => {
             ee.onload = () => ye(), ee.onerror = () => J(new Error("The image could not be read.")), ee.src = Oe;
           }), l.value = ee, r.value = { width: ee.naturalWidth, height: ee.naturalHeight };
         }
@@ -27240,78 +27241,78 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
         s.value = !1;
       }
     }
-    Ke(() => t.src, (pe) => {
-      pe ? g(pe) : h();
+    Ke(() => t.src, (me) => {
+      me ? g(me) : h();
     }, { immediate: !0 }), Nt(h);
     function x() {
       r.value.width && (c.value = t.mode === "auto" && t.target ? w() : { x: 0, y: 0, w: r.value.width, h: r.value.height }, Ce());
     }
     function w() {
-      const { width: pe, height: Oe } = r.value, ee = m.value;
-      let ye = pe, J = Math.round(ye / ee);
-      return J > Oe && (J = Oe, ye = Math.round(J * ee)), { x: Math.round((pe - ye) / 2), y: Math.round((Oe - J) / 2), w: ye, h: J };
+      const { width: me, height: Oe } = r.value, ee = m.value;
+      let ye = me, J = Math.round(ye / ee);
+      return J > Oe && (J = Oe, ye = Math.round(J * ee)), { x: Math.round((me - ye) / 2), y: Math.round((Oe - J) / 2), w: ye, h: J };
     }
     function M() {
       t.target && (c.value = w(), Ce());
     }
-    const B = _(1), y = _({ x: 0, y: 0 }), S = _({ width: 0, height: 0 });
+    const B = P(1), y = P({ x: 0, y: 0 }), S = P({ width: 0, height: 0 });
     let $ = null;
     const A = () => {
-      const pe = f.value;
-      pe && (S.value = { width: pe.clientWidth, height: pe.clientHeight }, F());
+      const me = f.value;
+      me && (S.value = { width: me.clientWidth, height: me.clientHeight }, V());
     };
     Na(() => {
       A(), f.value && typeof ResizeObserver < "u" && ($ = new ResizeObserver(A), $.observe(f.value));
     }), Nt(() => {
-      $ == null || $.disconnect(), be();
+      $ == null || $.disconnect(), ge();
     });
-    const D = b(() => {
-      const { width: pe, height: Oe } = S.value, { width: ee, height: ye } = r.value;
-      return !pe || !ee ? 1 : Oe ? Math.min(pe / ee, Oe / ye) : pe / ee;
-    }), R = b(() => D.value * B.value), T = b(() => ({
-      width: r.value.width * R.value,
-      height: r.value.height * R.value
-    })), E = (pe, Oe, ee) => Math.min(Math.max(pe, Oe), ee), W = (pe, Oe, ee) => ee <= Oe ? (Oe - ee) / 2 : E(pe, Oe - ee, 0);
-    function F() {
+    const E = b(() => {
+      const { width: me, height: Oe } = S.value, { width: ee, height: ye } = r.value;
+      return !me || !ee ? 1 : Oe ? Math.min(me / ee, Oe / ye) : me / ee;
+    }), N = b(() => E.value * B.value), T = b(() => ({
+      width: r.value.width * N.value,
+      height: r.value.height * N.value
+    })), z = (me, Oe, ee) => Math.min(Math.max(me, Oe), ee), W = (me, Oe, ee) => ee <= Oe ? (Oe - ee) / 2 : z(me, Oe - ee, 0);
+    function V() {
       y.value = {
         x: W(y.value.x, S.value.width, T.value.width),
         y: W(y.value.y, S.value.height, T.value.height)
       };
     }
     function q() {
-      B.value = 1, y.value = { x: 0, y: 0 }, F();
+      B.value = 1, y.value = { x: 0, y: 0 }, V();
     }
-    const z = b(() => Math.round(B.value * 100));
-    function P(pe, Oe) {
-      const ee = R.value;
-      B.value = E(pe, GS, XS);
-      const ye = R.value;
-      if (!ee || ee === ye) return F();
-      const J = Oe ?? { x: S.value.width / 2, y: S.value.height / 2 }, he = ye / ee;
-      y.value = { x: J.x - (J.x - y.value.x) * he, y: J.y - (J.y - y.value.y) * he }, F();
+    const D = b(() => Math.round(B.value * 100));
+    function _(me, Oe) {
+      const ee = N.value;
+      B.value = z(me, GS, XS);
+      const ye = N.value;
+      if (!ee || ee === ye) return V();
+      const J = Oe ?? { x: S.value.width / 2, y: S.value.height / 2 }, pe = ye / ee;
+      y.value = { x: J.x - (J.x - y.value.x) * pe, y: J.y - (J.y - y.value.y) * pe }, V();
     }
-    const H = () => P(B.value * js), Q = () => P(B.value / js);
-    function G(pe) {
+    const R = () => _(B.value * js), Q = () => _(B.value / js);
+    function G(me) {
       if (!r.value.width) return;
       const Oe = f.value.getBoundingClientRect();
-      P(
-        pe.deltaY < 0 ? B.value * Us : B.value / Us,
-        { x: pe.clientX - Oe.left, y: pe.clientY - Oe.top }
+      _(
+        me.deltaY < 0 ? B.value * Us : B.value / Us,
+        { x: me.clientX - Oe.left, y: me.clientY - Oe.top }
       );
     }
-    const oe = _(!1);
-    let ce = null;
-    function xe(pe, Oe) {
-      y.value = { x: y.value.x + pe, y: y.value.y + Oe }, F();
+    const oe = P(!1);
+    let be = null;
+    function xe(me, Oe) {
+      y.value = { x: y.value.x + me, y: y.value.y + Oe }, V();
     }
-    function ve(pe) {
-      ce && (y.value = { x: ce.px + (pe.clientX - ce.x), y: ce.py + (pe.clientY - ce.y) }, F());
+    function se(me) {
+      be && (y.value = { x: be.px + (me.clientX - be.x), y: be.py + (me.clientY - be.y) }, V());
     }
-    function be() {
-      oe.value = !1, ce = null, window.removeEventListener("mousemove", ve), window.removeEventListener("mouseup", be);
+    function ge() {
+      oe.value = !1, be = null, window.removeEventListener("mousemove", se), window.removeEventListener("mouseup", ge);
     }
-    function j(pe) {
-      pe.button !== 2 || !r.value.width || (pe.preventDefault(), oe.value = !0, ce = { x: pe.clientX, y: pe.clientY, px: y.value.x, py: y.value.y }, window.addEventListener("mousemove", ve), window.addEventListener("mouseup", be));
+    function j(me) {
+      me.button !== 2 || !r.value.width || (me.preventDefault(), oe.value = !0, be = { x: me.clientX, y: me.clientY, px: y.value.x, py: y.value.y }, window.addEventListener("mousemove", se), window.addEventListener("mouseup", ge));
     }
     const K = b(() => ({
       left: `${y.value.x}px`,
@@ -27319,69 +27320,69 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
       width: `${T.value.width}px`,
       height: `${T.value.height}px`
     })), re = b(() => ({
-      left: y.value.x + c.value.x * R.value,
-      top: y.value.y + c.value.y * R.value,
-      width: c.value.w * R.value,
-      height: c.value.h * R.value
+      left: y.value.x + c.value.x * N.value,
+      top: y.value.y + c.value.y * N.value,
+      width: c.value.w * N.value,
+      height: c.value.h * N.value
     }));
-    function Se(pe) {
+    function Se(me) {
       const Oe = f.value.getBoundingClientRect();
       return {
-        x: (pe.clientX - Oe.left - y.value.x) / R.value,
-        y: (pe.clientY - Oe.top - y.value.y) / R.value
+        x: (me.clientX - Oe.left - y.value.x) / N.value,
+        y: (me.clientY - Oe.top - y.value.y) / N.value
       };
     }
-    const Te = _(null);
-    function qe(pe, Oe) {
-      if (!r.value.width || (pe.button ?? 0) !== 0) return;
-      pe.preventDefault(), pe.currentTarget.setPointerCapture(pe.pointerId);
-      const ee = Se(pe);
+    const Te = P(null);
+    function qe(me, Oe) {
+      if (!r.value.width || (me.button ?? 0) !== 0) return;
+      me.preventDefault(), me.currentTarget.setPointerCapture(me.pointerId);
+      const ee = Se(me);
       Oe ? Te.value = { kind: "resize", handle: Oe } : at(ee) && !Ot.value ? Te.value = { kind: "move", ox: ee.x - c.value.x, oy: ee.y - c.value.y } : (Te.value = { kind: "draw", ax: ee.x, ay: ee.y }, c.value = { x: ee.x, y: ee.y, w: 0, h: 0 });
     }
-    function Ve(pe) {
-      if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(pe.key) || !r.value.width) return;
-      if (pe.preventDefault(), pe.ctrlKey) {
-        const he = ZS;
+    function Ve(me) {
+      if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(me.key) || !r.value.width) return;
+      if (me.preventDefault(), me.ctrlKey) {
+        const pe = ZS;
         xe(
-          pe.key === "ArrowLeft" ? he : pe.key === "ArrowRight" ? -he : 0,
-          pe.key === "ArrowUp" ? he : pe.key === "ArrowDown" ? -he : 0
+          me.key === "ArrowLeft" ? pe : me.key === "ArrowRight" ? -pe : 0,
+          me.key === "ArrowUp" ? pe : me.key === "ArrowDown" ? -pe : 0
         );
         return;
       }
-      const ee = pe.shiftKey ? 1 : Math.max(1, Math.round(10 / R.value)), ye = pe.key === "ArrowLeft" ? -ee : pe.key === "ArrowRight" ? ee : 0, J = pe.key === "ArrowUp" ? -ee : pe.key === "ArrowDown" ? ee : 0;
+      const ee = me.shiftKey ? 1 : Math.max(1, Math.round(10 / N.value)), ye = me.key === "ArrowLeft" ? -ee : me.key === "ArrowRight" ? ee : 0, J = me.key === "ArrowUp" ? -ee : me.key === "ArrowDown" ? ee : 0;
       c.value = {
         ...c.value,
-        x: E(c.value.x + ye, 0, r.value.width - c.value.w),
-        y: E(c.value.y + J, 0, r.value.height - c.value.h)
+        x: z(c.value.x + ye, 0, r.value.width - c.value.w),
+        y: z(c.value.y + J, 0, r.value.height - c.value.h)
       }, Ce();
     }
-    const at = (pe) => pe.x >= c.value.x && pe.x <= c.value.x + c.value.w && pe.y >= c.value.y && pe.y <= c.value.y + c.value.h, Ot = b(() => c.value.w >= r.value.width - 1 && c.value.h >= r.value.height - 1);
-    function Ie(pe) {
+    const at = (me) => me.x >= c.value.x && me.x <= c.value.x + c.value.w && me.y >= c.value.y && me.y <= c.value.y + c.value.h, Ot = b(() => c.value.w >= r.value.width - 1 && c.value.h >= r.value.height - 1);
+    function Ie(me) {
       const Oe = Te.value;
       if (!Oe) return;
-      const ee = Se(pe), { width: ye, height: J } = r.value;
+      const ee = Se(me), { width: ye, height: J } = r.value;
       if (Oe.kind === "move")
         c.value = {
           ...c.value,
-          x: E(ee.x - Oe.ox, 0, ye - c.value.w),
-          y: E(ee.y - Oe.oy, 0, J - c.value.h)
+          x: z(ee.x - Oe.ox, 0, ye - c.value.w),
+          y: z(ee.y - Oe.oy, 0, J - c.value.h)
         };
       else if (Oe.kind === "draw") {
-        let he = Math.abs(ee.x - Oe.ax), Be = Math.abs(ee.y - Oe.ay);
-        v.value && (he / Be > m.value ? Be = he / m.value : he = Be * m.value);
-        const Pe = E(ee.x < Oe.ax ? Oe.ax - he : Oe.ax, 0, ye), Re = E(ee.y < Oe.ay ? Oe.ay - Be : Oe.ay, 0, J);
-        c.value = { x: Pe, y: Re, w: Math.min(he, ye - Pe), h: Math.min(Be, J - Re) };
+        let pe = Math.abs(ee.x - Oe.ax), Be = Math.abs(ee.y - Oe.ay);
+        v.value && (pe / Be > m.value ? Be = pe / m.value : pe = Be * m.value);
+        const Pe = z(ee.x < Oe.ax ? Oe.ax - pe : Oe.ax, 0, ye), Re = z(ee.y < Oe.ay ? Oe.ay - Be : Oe.ay, 0, J);
+        c.value = { x: Pe, y: Re, w: Math.min(pe, ye - Pe), h: Math.min(Be, J - Re) };
       } else
         De(Oe.handle, ee);
       Ce();
     }
-    function De(pe, Oe) {
-      const { width: ee, height: ye } = r.value, J = { ...c.value }, he = J.x + J.w, Be = J.y + J.h;
-      pe.includes("w") && (J.x = E(Oe.x, 0, he - 20), J.w = he - J.x), pe.includes("e") && (J.w = E(Oe.x, J.x + 20, ee) - J.x), pe.includes("n") && (J.y = E(Oe.y, 0, Be - 20), J.h = Be - J.y), pe.includes("s") && (J.h = E(Oe.y, J.y + 20, ye) - J.y), c.value = J;
+    function De(me, Oe) {
+      const { width: ee, height: ye } = r.value, J = { ...c.value }, pe = J.x + J.w, Be = J.y + J.h;
+      me.includes("w") && (J.x = z(Oe.x, 0, pe - 20), J.w = pe - J.x), me.includes("e") && (J.w = z(Oe.x, J.x + 20, ee) - J.x), me.includes("n") && (J.y = z(Oe.y, 0, Be - 20), J.h = Be - J.y), me.includes("s") && (J.h = z(Oe.y, J.y + 20, ye) - J.y), c.value = J;
     }
-    function Ae(pe) {
+    function Ae(me) {
       var Oe, ee;
-      Te.value && ((ee = (Oe = pe.currentTarget).releasePointerCapture) == null || ee.call(Oe, pe.pointerId), (c.value.w < 8 || c.value.h < 8) && x(), Te.value = null, Ce());
+      Te.value && ((ee = (Oe = me.currentTarget).releasePointerCapture) == null || ee.call(Oe, me.pointerId), (c.value.w < 8 || c.value.h < 8) && x(), Te.value = null, Ce());
     }
     function Ce() {
       c.value = {
@@ -27394,11 +27395,11 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
     let ze = null;
     function ut() {
       if (!t.target) return;
-      const pe = c.value.w < t.target.width || c.value.h < t.target.height;
-      pe && ze !== "below-target" ? (ze = "below-target", o("warning", {
+      const me = c.value.w < t.target.width || c.value.h < t.target.height;
+      me && ze !== "below-target" ? (ze = "below-target", o("warning", {
         code: "below-target",
         message: `The selected area is smaller than ${t.target.width} × ${t.target.height}px, so the result will be enlarged and a little softer.`
-      })) : !pe && ze === "below-target" && (ze = null);
+      })) : !me && ze === "below-target" && (ze = null);
     }
     function gt() {
       t.target && (r.value.width < t.target.width || r.value.height < t.target.height) && o("warning", {
@@ -27408,15 +27409,15 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
     }
     const Ct = b(() => {
       if (t.target) return { width: t.target.width, height: t.target.height };
-      const { w: pe, h: Oe } = c.value, ee = t.maxDim;
-      if (!ee || pe <= ee && Oe <= ee) return { width: Math.round(pe), height: Math.round(Oe) };
-      const ye = ee / Math.max(pe, Oe);
-      return { width: Math.round(pe * ye), height: Math.round(Oe * ye) };
+      const { w: me, h: Oe } = c.value, ee = t.maxDim;
+      if (!ee || me <= ee && Oe <= ee) return { width: Math.round(me), height: Math.round(Oe) };
+      const ye = ee / Math.max(me, Oe);
+      return { width: Math.round(me * ye), height: Math.round(Oe * ye) };
     });
     async function Ht() {
       if (!l.value) throw new Error("There is no image to crop.");
-      const { width: pe, height: Oe } = Ct.value, ee = document.createElement("canvas");
-      ee.width = Math.max(1, pe), ee.height = Math.max(1, Oe);
+      const { width: me, height: Oe } = Ct.value, ee = document.createElement("canvas");
+      ee.width = Math.max(1, me), ee.height = Math.max(1, Oe);
       const ye = ee.getContext("2d");
       if (!ye) throw new Error("This browser cannot render the crop.");
       ye.imageSmoothingEnabled = !0, ye.imageSmoothingQuality = "high", ye.drawImage(
@@ -27430,8 +27431,8 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
         ee.width,
         ee.height
       );
-      const J = await new Promise((he) => {
-        ee.toBlob(he, t.type, t.quality);
+      const J = await new Promise((pe) => {
+        ee.toBlob(pe, t.type, t.quality);
       });
       if (!J) throw new Error("The cropped image could not be encoded.");
       return { blob: J, rect: { ...c.value }, width: ee.width, height: ee.height };
@@ -27443,9 +27444,9 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
       "--ic-handle": t.handleColor,
       "--ic-max-h": `${t.maxHeight}px`
     })), Ue = b(() => typeof t.src == "string" ? t.src : u.value), Tt = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
-    return (pe, Oe) => (i(), d("div", {
+    return (me, Oe) => (i(), d("div", {
       class: "apex-ic",
-      style: ge(Ze.value),
+      style: he(Ze.value),
       "data-locked": v.value ? "true" : "false"
     }, [
       e.showControls ? (i(), d("div", VS, [
@@ -27463,7 +27464,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
           ])]),
           _: 1
         }, 8, ["disabled"])) : k("", !0),
-        de(Qt, {
+        ce(Qt, {
           icon: "restart_alt",
           size: "sm",
           variant: "text",
@@ -27488,7 +27489,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
         ref: f,
         class: p(["apex-ic__frame", { "apex-ic__frame--panning": oe.value }]),
         tabindex: "0",
-        style: ge(r.value.width ? { aspectRatio: `${r.value.width} / ${r.value.height}` } : void 0),
+        style: he(r.value.width ? { aspectRatio: `${r.value.width} / ${r.value.height}` } : void 0),
         onPointerdown: qe,
         onPointermove: Ie,
         onPointerup: Ae,
@@ -27503,12 +27504,12 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
           key: 0,
           src: Ue.value,
           class: "apex-ic__img",
-          style: ge(K.value),
+          style: he(K.value),
           alt: "",
           draggable: "false"
         }, null, 12, KS)) : k("", !0),
         s.value ? (i(), d("div", qS, [
-          de(U, {
+          ce(U, {
             name: "progress_activity",
             size: 28,
             spin: ""
@@ -27517,9 +27518,9 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
         r.value.width ? (i(), d("div", {
           key: 2,
           class: "apex-ic__box",
-          style: ge({ left: `${re.value.left}px`, top: `${re.value.top}px`, width: `${re.value.width}px`, height: `${re.value.height}px` })
+          style: he({ left: `${re.value.left}px`, top: `${re.value.top}px`, width: `${re.value.width}px`, height: `${re.value.height}px` })
         }, [
-          (i(), d(Z, null, se(Tt, (ee) => C("span", {
+          (i(), d(Z, null, ue(Tt, (ee) => C("span", {
             key: ee,
             class: p(["apex-ic__handle", `apex-ic__handle--${ee}`]),
             "data-hidden": v.value ? "true" : "false",
@@ -27543,7 +27544,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
             title: "Zoom out",
             onClick: Q
           }, [
-            de(U, {
+            ce(U, {
               name: "remove",
               size: 16
             })
@@ -27553,15 +27554,15 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
             class: "apex-ic__zval",
             title: "Fit the whole image",
             onClick: q
-          }, I(z.value) + "%", 1),
+          }, I(D.value) + "%", 1),
           C("button", {
             type: "button",
             class: "apex-ic__zbtn",
             disabled: B.value >= 8,
             title: "Zoom in",
-            onClick: H
+            onClick: R
           }, [
-            de(U, {
+            ce(U, {
               name: "add",
               size: 16
             })
@@ -27646,9 +27647,9 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
   },
   emits: ["update:modelValue", "update:removed", "warning", "error"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(null), l = _(null), r = _(null), s = _(!1), u = _(!1), c = _(null), f = _(null);
-    Ke(() => a.modelValue, (R) => {
-      f.value && URL.revokeObjectURL(f.value), f.value = R ? URL.createObjectURL(R) : null;
+    const a = e, t = n, o = P(null), l = P(null), r = P(null), s = P(!1), u = P(!1), c = P(null), f = P(null);
+    Ke(() => a.modelValue, (N) => {
+      f.value && URL.revokeObjectURL(f.value), f.value = N ? URL.createObjectURL(N) : null;
     }, { immediate: !0 }), Nt(() => {
       f.value && URL.revokeObjectURL(f.value);
     });
@@ -27656,21 +27657,21 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
       inlineSize: `${a.previewWidth}px`,
       aspectRatio: a.target ? `${a.target.width} / ${a.target.height}` : "3 / 2"
     }));
-    function g(R) {
-      if (R >= 1024 * 1024) {
-        const T = R / 1048576;
+    function g(N) {
+      if (N >= 1024 * 1024) {
+        const T = N / 1048576;
         return `${T >= 10 ? Math.round(T) : Math.round(T * 10) / 10} MB`;
       }
-      return `${Math.max(1, Math.round(R / 1024))} KB`;
+      return `${Math.max(1, Math.round(N / 1024))} KB`;
     }
     function x() {
-      var R;
-      m.value && ((R = o.value) == null || R.click());
+      var N;
+      m.value && ((N = o.value) == null || N.click());
     }
-    function w(R) {
-      var E;
-      const T = (E = R.target.files) == null ? void 0 : E[0];
-      if (R.target.value = "", !!T) {
+    function w(N) {
+      var z;
+      const T = (z = N.target.files) == null ? void 0 : z[0];
+      if (N.target.value = "", !!T) {
         if (c.value = null, a.maxFileSize && T.size > a.maxFileSize) {
           t("error", { message: `That image is larger than ${g(a.maxFileSize)}. Please choose a smaller one.` });
           return;
@@ -27686,10 +27687,10 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
       if (!(!l.value || !r.value)) {
         u.value = !0;
         try {
-          const { blob: R } = await l.value.render(), T = (a.type.split("/")[1] || "webp").replace("jpeg", "jpg"), E = r.value.name.replace(/\.[^.]+$/, "") || "image", W = new File([R], `${E}.${T}`, { type: R.type });
+          const { blob: N } = await l.value.render(), T = (a.type.split("/")[1] || "webp").replace("jpeg", "jpg"), z = r.value.name.replace(/\.[^.]+$/, "") || "image", W = new File([N], `${z}.${T}`, { type: N.type });
           t("update:modelValue", W), a.removed && t("update:removed", !1), s.value = !1, r.value = null;
-        } catch (R) {
-          t("error", { message: R instanceof Error ? R.message : "The image could not be prepared." });
+        } catch (N) {
+          t("error", { message: N instanceof Error ? N.message : "The image could not be prepared." });
         } finally {
           u.value = !1;
         }
@@ -27707,11 +27708,11 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
     function $() {
       t("update:removed", !1);
     }
-    function A(R) {
-      c.value = R.message, t("warning", R);
+    function A(N) {
+      c.value = N.message, t("warning", N);
     }
-    const D = b(() => ra(a));
-    return (R, T) => (i(), ne(ia, Bt(D.value, {
+    const E = b(() => ra(a));
+    return (N, T) => (i(), ne(ia, Bt(E.value, {
       "label-for": !1,
       filled: ""
     }), {
@@ -27727,10 +27728,10 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
           }, null, 40, QS),
           C("div", {
             class: "apex-imf__preview",
-            style: ge(h.value),
+            style: he(h.value),
             "data-state": v.value.state,
             "data-clickable": m.value && !v.value.url ? "true" : "false",
-            onClick: T[0] || (T[0] = (E) => !v.value.url && x())
+            onClick: T[0] || (T[0] = (z) => !v.value.url && x())
           }, [
             v.value.url ? (i(), d("img", {
               key: 0,
@@ -27738,7 +27739,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
               class: "apex-imf__img",
               alt: ""
             }, null, 8, t2)) : (i(), d("div", a2, [
-              de(U, {
+              ce(U, {
                 name: v.value.state === "removing" ? "delete" : "image",
                 size: 28
               }, null, 8, ["name"]),
@@ -27802,9 +27803,9 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
             ], 64)) : k("", !0)
           ])
         ]),
-        de(Do, {
+        ce(Do, {
           visible: s.value,
-          "onUpdate:visible": T[2] || (T[2] = (E) => s.value = E),
+          "onUpdate:visible": T[2] || (T[2] = (z) => s.value = z),
           header: "Crop image",
           subtitle: e.target ? `The result will be ${e.target.width} × ${e.target.height}px` : void 0,
           icon: "crop",
@@ -27813,7 +27814,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
           onHide: B
         }, {
           footer: tt(() => [
-            de(Qt, {
+            ce(Qt, {
               variant: "text",
               severity: "secondary",
               size: "sm",
@@ -27824,7 +27825,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
               ])]),
               _: 1
             }),
-            de(Qt, {
+            ce(Qt, {
               severity: "success",
               size: "sm",
               icon: "check",
@@ -27838,7 +27839,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
             }, 8, ["disabled"])
           ]),
           default: tt(() => [
-            de(xc, {
+            ce(xc, {
               ref_key: "cropper",
               ref: l,
               src: r.value,
@@ -27848,10 +27849,10 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
               quality: e.quality,
               "max-dim": e.maxDim,
               onWarning: A,
-              onError: T[1] || (T[1] = (E) => t("error", E))
+              onError: T[1] || (T[1] = (z) => t("error", z))
             }, null, 8, ["src", "target", "lock-ratio", "type", "quality", "max-dim"]),
             c.value ? (i(), d("p", r2, [
-              de(U, {
+              ce(U, {
                 name: "info",
                 size: 15
               }),
@@ -27899,7 +27900,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
   },
   emits: ["item-click"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(!1), l = Tn(), r = b(() => a.home ? [a.home, ...a.items || []] : [...a.items || []]), s = b(() => {
+    const a = e, t = n, o = P(!1), l = Tn(), r = b(() => a.home ? [a.home, ...a.items || []] : [...a.items || []]), s = b(() => {
       const y = r.value, S = y.findIndex(($) => !Vl($.can, l));
       return S === -1 ? y : y.slice(0, S);
     }), u = b(() => s.value.length < r.value.length), c = b(() => {
@@ -27907,12 +27908,12 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
       return y.map((S, $) => ({ item: S, index: $, last: $ === y.length - 1 }));
     }), f = b(() => {
       const y = c.value, S = a.maxItems;
-      if (!S || o.value || y.length <= S) return y.map((D) => ({ ...D, gap: !1 }));
+      if (!S || o.value || y.length <= S) return y.map((E) => ({ ...E, gap: !1 }));
       const $ = y.slice(0, 1), A = y.slice(-Math.max(1, S - 2));
       return [
-        ...$.map((D) => ({ ...D, gap: !1 })),
+        ...$.map((E) => ({ ...E, gap: !1 })),
         { item: {}, index: -1, last: !1, gap: !0 },
-        ...A.map((D) => ({ ...D, gap: !1 }))
+        ...A.map((E) => ({ ...E, gap: !1 }))
       ];
     }), v = (y) => y.item.current === !0 || a.markCurrent && y.last && !u.value && y.item.current !== !1, m = b(() => {
       const y = a.linkComponent;
@@ -27936,27 +27937,27 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
     return (y, S) => c.value.length ? (i(), d("nav", {
       key: 0,
       class: "apex-bc",
-      style: ge(B.value),
+      style: he(B.value),
       "data-size": e.size,
       "data-wrap": e.wrap ? "true" : "false",
       "data-truncated": u.value ? "true" : "false",
       "aria-label": "Breadcrumb"
     }, [
       C("ol", u2, [
-        (i(!0), d(Z, null, se(f.value, ($, A) => (i(), d(Z, {
+        (i(!0), d(Z, null, ue(f.value, ($, A) => (i(), d(Z, {
           key: $.gap ? "gap" : $.index
         }, [
           $.gap ? (i(), d("li", d2, [
-            ue(y.$slots, "ellipsis", {
+            de(y.$slots, "ellipsis", {
               expand: () => o.value = !0
             }, () => [
               C("button", {
                 type: "button",
                 class: "apex-bc__more",
                 "aria-label": "Show hidden crumbs",
-                onClick: S[0] || (S[0] = (D) => o.value = !0)
+                onClick: S[0] || (S[0] = (E) => o.value = !0)
               }, [
-                de(U, {
+                ce(U, {
                   name: "more_horiz",
                   size: 18
                 })
@@ -27968,7 +27969,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
             "data-current": v($) ? "true" : "false",
             "data-disabled": $.item.disabled ? "true" : "false"
           }, [
-            ue(y.$slots, "item", {
+            de(y.$slots, "item", {
               item: $.item,
               index: $.index,
               isCurrent: v($)
@@ -27979,7 +27980,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
                 to: x($) ? $.item.to : void 0,
                 target: $.item.target,
                 "aria-current": v($) ? "page" : void 0,
-                onClick: (D) => w(D, $.item, $.index)
+                onClick: (E) => w(E, $.item, $.index)
               }, {
                 default: tt(() => [
                   $.item.icon ? (i(), ne(U, {
@@ -27994,7 +27995,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
             ])
           ], 8, c2)),
           A < f.value.length - 1 ? (i(), d("li", v2, [
-            ue(y.$slots, "separator", {}, () => [
+            de(y.$slots, "separator", {}, () => [
               M.value ? (i(), ne(U, {
                 key: 0,
                 name: e.separator,
@@ -28030,19 +28031,19 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
   },
   emits: ["show", "hide", "item-click"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = Tn(), r = b(() => Ml(t.items, l)), s = _(!1), u = _(null), c = _({ x: 0, y: 0 }), f = _(!1), v = _(null);
+    const t = e, o = a, l = Tn(), r = b(() => Ml(t.items, l)), s = P(!1), u = P(null), c = P({ x: 0, y: 0 }), f = P(!1), v = P(null);
     function m() {
       const T = u.value;
       if (!T) return;
-      const E = T.getBoundingClientRect(), W = t.padding;
-      let { x: F, y: q } = c.value;
-      F + E.width > window.innerWidth - W && (F = Math.max(W, F - E.width)), q + E.height > window.innerHeight - W && (q = Math.max(W, q - E.height)), T.style.insetInlineStart = F + "px", T.style.insetBlockStart = q + "px", f.value = !0;
+      const z = T.getBoundingClientRect(), W = t.padding;
+      let { x: V, y: q } = c.value;
+      V + z.width > window.innerWidth - W && (V = Math.max(W, V - z.width)), q + z.height > window.innerHeight - W && (q = Math.max(W, q - z.height)), T.style.insetInlineStart = V + "px", T.style.insetBlockStart = q + "px", f.value = !0;
     }
     function h(T) {
       t.disabled || (T.preventDefault(), c.value = { x: T.clientX, y: T.clientY }, v.value = T.target, f.value = !1, s.value = !0, o("show"), It(() => {
         m(), requestAnimationFrame(() => {
-          var E, W;
-          (W = (E = u.value) == null ? void 0 : E.querySelector('.apex-menu__row:not([data-disabled="true"])')) == null || W.focus();
+          var z, W;
+          (W = (z = u.value) == null ? void 0 : z.querySelector('.apex-menu__row:not([data-disabled="true"])')) == null || W.focus();
         });
       }));
     }
@@ -28050,12 +28051,12 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
       s.value && (s.value = !1, o("hide"));
     }
     const x = (T) => s.value ? g() : h(T);
-    function w(T, E) {
-      typeof T.command == "function" && T.command({ item: T, originalEvent: E, target: v.value }), o("item-click", { item: T, originalEvent: E }), g();
+    function w(T, z) {
+      typeof T.command == "function" && T.command({ item: T, originalEvent: z, target: v.value }), o("item-click", { item: T, originalEvent: z }), g();
     }
     function M(T) {
-      var E;
-      (E = u.value) != null && E.contains(T.target) || g();
+      var z;
+      (z = u.value) != null && z.contains(T.target) || g();
     }
     function B(T) {
       var q;
@@ -28065,11 +28066,11 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
         return;
       }
       if (T.key !== "ArrowDown" && T.key !== "ArrowUp") return;
-      const E = [...((q = u.value) == null ? void 0 : q.querySelectorAll(':scope > li > .apex-menu__row:not([data-disabled="true"])')) || []];
-      if (!E.length) return;
+      const z = [...((q = u.value) == null ? void 0 : q.querySelectorAll(':scope > li > .apex-menu__row:not([data-disabled="true"])')) || []];
+      if (!z.length) return;
       T.preventDefault();
-      const W = E.indexOf(document.activeElement), F = T.key === "ArrowDown" ? (W + 1) % E.length : W <= 0 ? E.length - 1 : W - 1;
-      E[F].focus();
+      const W = z.indexOf(document.activeElement), V = T.key === "ArrowDown" ? (W + 1) % z.length : W <= 0 ? z.length - 1 : W - 1;
+      z[V].focus();
     }
     const y = () => g();
     let S = null;
@@ -28084,28 +28085,28 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
     }), Nt(() => {
       A(), !(typeof document > "u") && (document.removeEventListener("pointerdown", M, !0), document.removeEventListener("keydown", B, !0), window.removeEventListener("resize", y), window.removeEventListener("scroll", y, !0));
     });
-    const D = b(() => {
+    const E = b(() => {
       const T = {
         zIndex: String(t.zIndex),
         visibility: f.value ? "visible" : "hidden"
       };
       return t.width && (T.minInlineSize = t.width), t.background && (T["--amn-bg"] = t.background), t.borderColor && (T["--amn-border"] = t.borderColor), t.radius && (T.borderRadius = t.radius), t.textColor && (T["--amn-fg"] = t.textColor), t.hoverBackground && (T["--amn-hover-bg"] = t.hoverBackground), t.hoverTextColor && (T["--amn-hover-fg"] = t.hoverTextColor), t.iconColor && (T["--amn-icon"] = t.iconColor), t.headerColor && (T["--amn-header-fg"] = t.headerColor), t.hintColor && (T["--amn-hint-fg"] = t.hintColor), t.separatorColor && (T["--amn-sep"] = t.separatorColor), t.rowRadius && (T["--amn-radius"] = t.rowRadius), T;
-    }), R = cl();
-    return n({ show: h, hide: g, toggle: x, visible: s, target: v }), (T, E) => (i(), ne(Ka, { to: "body" }, [
-      de(rn, { name: "apex-pop-fade" }, {
+    }), N = cl();
+    return n({ show: h, hide: g, toggle: x, visible: s, target: v }), (T, z) => (i(), ne(Ka, { to: "body" }, [
+      ce(rn, { name: "apex-pop-fade" }, {
         default: tt(() => [
           s.value ? (i(), d("ul", {
             key: 0,
             ref_key: "panel",
             ref: u,
             class: "apex-menu apex-ctxmenu",
-            style: ge(D.value),
+            style: he(E.value),
             role: "menu"
           }, [
-            (i(!0), d(Z, null, se(r.value, (W, F) => (i(), ne(ae(Ao), {
-              key: F,
+            (i(!0), d(Z, null, ue(r.value, (W, V) => (i(), ne(ae(Ao), {
+              key: V,
               item: W,
-              "item-render": R.item ? (q) => R.item(q) : void 0,
+              "item-render": N.item ? (q) => N.item(q) : void 0,
               onPick: w
             }, null, 8, ["item", "item-render"]))), 128))
           ], 4)) : k("", !0)
@@ -28146,7 +28147,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
   },
   emits: ["item-click"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = Tn(), l = b(() => Ml(a.items, o)), r = _(-1);
+    const a = e, t = n, o = Tn(), l = b(() => Ml(a.items, o)), r = P(-1);
     Ke(l, () => {
       r.value = -1;
     });
@@ -28173,7 +28174,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
     });
     return (h, g) => (i(), d("div", {
       class: "apex-dock",
-      style: ge(m.value),
+      style: he(m.value),
       "data-position": e.position,
       "data-vertical": s.value ? "true" : "false",
       "data-magnify": e.magnify ? "true" : "false",
@@ -28185,22 +28186,22 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
         role: "menubar",
         "aria-orientation": s.value ? "vertical" : "horizontal"
       }, [
-        (i(!0), d(Z, null, se(l.value, (x, w) => (i(), d("li", {
+        (i(!0), d(Z, null, ue(l.value, (x, w) => (i(), d("li", {
           key: w,
           class: "apex-dock__slot",
           "data-open": r.value === w ? "true" : "false"
         }, [
-          u(x) ? (i(!0), d(Z, { key: 0 }, se(x.items, (M, B) => (i(), d("button", {
+          u(x) ? (i(!0), d(Z, { key: 0 }, ue(x.items, (M, B) => (i(), d("button", {
             key: "c" + B,
             type: "button",
             class: "apex-dock__item apex-dock__child",
-            style: ge(v(B)),
+            style: he(v(B)),
             tabindex: r.value === w ? 0 : -1,
             "aria-label": M.label,
             "data-disabled": M.disabled ? "true" : "false",
             onClick: (y) => f(y, M, w, B)
           }, [
-            ue(h.$slots, "item", {
+            de(h.$slots, "item", {
               item: M,
               index: B,
               inGroup: !0
@@ -28227,7 +28228,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
             onClick: (M) => c(M, x, w)
           }, {
             default: tt(() => [
-              ue(h.$slots, "item", {
+              de(h.$slots, "item", {
                 item: x,
                 index: w,
                 inGroup: !1
@@ -28288,24 +28289,24 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
   },
   emits: ["item-click"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = Tn(), l = b(() => wh(a.items, o)), r = _(-1);
+    const a = e, t = n, o = Tn(), l = b(() => wh(a.items, o)), r = P(-1);
     Ke(l, () => {
       r.value = -1;
     });
-    const s = _(null), u = _(null), c = _(!1);
+    const s = P(null), u = P(null), c = P(!1);
     let f = null;
     function v() {
       var q;
       const $ = (q = s.value) == null ? void 0 : q.querySelector(".apex-mega__panel"), A = $ == null ? void 0 : $.parentElement;
       if (!$ || !A) return;
-      const D = 8, R = document.documentElement.clientWidth, T = A.getBoundingClientRect(), E = $.offsetWidth, W = a.orientation === "vertical" ? T.width + 6 : 0;
-      if (a.orientation === "vertical" && T.left + W + E > R - D && T.left - 6 - E >= D) {
+      const E = 8, N = document.documentElement.clientWidth, T = A.getBoundingClientRect(), z = $.offsetWidth, W = a.orientation === "vertical" ? T.width + 6 : 0;
+      if (a.orientation === "vertical" && T.left + W + z > N - E && T.left - 6 - z >= E) {
         c.value = !0, u.value = null;
         return;
       }
       c.value = !1;
-      const F = Math.max(D - T.left, Math.min(W, R - D - E - T.left));
-      u.value = F;
+      const V = Math.max(E - T.left, Math.min(W, N - E - z - T.left));
+      u.value = V;
     }
     Ke(r, ($) => {
       if ($ < 0) {
@@ -28335,19 +28336,19 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
         r.value >= 0 && g();
       }
     }
-    function w($, A, D) {
-      var R;
+    function w($, A, E) {
+      var N;
       if (!A.disabled) {
         if (m(A)) {
-          $.preventDefault(), r.value === D ? g() : h(D);
+          $.preventDefault(), r.value === E ? g() : h(E);
           return;
         }
-        r.value = -1, (R = A.command) == null || R.call(A, { item: A, originalEvent: $ }), t("item-click", { item: A, originalEvent: $ });
+        r.value = -1, (N = A.command) == null || N.call(A, { item: A, originalEvent: $ }), t("item-click", { item: A, originalEvent: $ });
       }
     }
     function M($, A) {
-      var D;
-      A.disabled || (r.value = -1, (D = A.command) == null || D.call(A, { item: A, originalEvent: $ }), t("item-click", { item: A, originalEvent: $ }));
+      var E;
+      A.disabled || (r.value = -1, (E = A.command) == null || E.call(A, { item: A, originalEvent: $ }), t("item-click", { item: A, originalEvent: $ }));
     }
     function B($) {
       var A;
@@ -28367,41 +28368,41 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
       ref_key: "root",
       ref: s,
       class: "apex-mega",
-      style: ge(S.value),
+      style: he(S.value),
       "data-orientation": e.orientation
     }, [
       $.$slots.start ? (i(), d("div", B2, [
-        ue($.$slots, "start")
+        de($.$slots, "start")
       ])) : k("", !0),
       C("ul", A2, [
-        (i(!0), d(Z, null, se(l.value, (D, R) => {
+        (i(!0), d(Z, null, ue(l.value, (E, N) => {
           var T;
           return i(), d("li", {
-            key: R,
+            key: N,
             class: "apex-mega__root",
-            "data-open": r.value === R ? "true" : "false",
-            onMouseenter: (E) => x(R, D),
-            onMouseleave: A[0] || (A[0] = (E) => g())
+            "data-open": r.value === N ? "true" : "false",
+            onMouseenter: (z) => x(N, E),
+            onMouseleave: A[0] || (A[0] = (z) => g())
           }, [
-            (i(), ne(ya(D.href && !m(D) ? "a" : "button"), {
+            (i(), ne(ya(E.href && !m(E) ? "a" : "button"), {
               class: "apex-mega__rootlink",
-              type: D.href && !m(D) ? void 0 : "button",
-              href: D.href,
-              target: D.target,
+              type: E.href && !m(E) ? void 0 : "button",
+              href: E.href,
+              target: E.target,
               role: "menuitem",
-              "aria-haspopup": m(D) ? "true" : void 0,
-              "aria-expanded": m(D) ? r.value === R : void 0,
-              "data-disabled": D.disabled ? "true" : "false",
-              onClick: (E) => w(E, D, R)
+              "aria-haspopup": m(E) ? "true" : void 0,
+              "aria-expanded": m(E) ? r.value === N : void 0,
+              "data-disabled": E.disabled ? "true" : "false",
+              onClick: (z) => w(z, E, N)
             }, {
               default: tt(() => [
-                D.icon ? (i(), ne(U, {
+                E.icon ? (i(), ne(U, {
                   key: 0,
-                  name: D.icon,
+                  name: E.icon,
                   size: 18
                 }, null, 8, ["name"])) : k("", !0),
-                C("span", null, I(D.label), 1),
-                m(D) ? (i(), ne(U, {
+                C("span", null, I(E.label), 1),
+                m(E) ? (i(), ne(U, {
                   key: 1,
                   name: e.orientation === "vertical" ? "chevron_right" : "expand_more",
                   size: 17,
@@ -28410,128 +28411,128 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
               ]),
               _: 2
             }, 1032, ["type", "href", "target", "aria-haspopup", "aria-expanded", "data-disabled", "onClick"])),
-            m(D) && r.value === R ? (i(), d("div", {
+            m(E) && r.value === N ? (i(), d("div", {
               key: 0,
               class: "apex-mega__panel",
-              "data-image": (T = D.panel) != null && T.image ? e.panelImagePosition : "none",
+              "data-image": (T = E.panel) != null && T.image ? e.panelImagePosition : "none",
               "data-flip": c.value ? "true" : "false",
-              style: ge(u.value !== null && !c.value ? { insetInlineStart: u.value + "px" } : void 0),
+              style: he(u.value !== null && !c.value ? { insetInlineStart: u.value + "px" } : void 0),
               role: "menu"
             }, [
-              ue($.$slots, "panel", {
-                item: D,
+              de($.$slots, "panel", {
+                item: E,
                 close: () => r.value = -1
               }, () => {
-                var E, W, F, q;
+                var z, W, V, q;
                 return [
                   C("div", D2, [
-                    (i(!0), d(Z, null, se(D.columns || [], (z, P) => (i(), d("section", {
-                      key: P,
+                    (i(!0), d(Z, null, ue(E.columns || [], (D, _) => (i(), d("section", {
+                      key: _,
                       class: "apex-mega__col",
-                      style: ge(z.span ? { gridColumn: `span ${z.span}` } : void 0)
+                      style: he(D.span ? { gridColumn: `span ${D.span}` } : void 0)
                     }, [
-                      z.image ? (i(), d("img", {
+                      D.image ? (i(), d("img", {
                         key: 0,
                         class: "apex-mega__colimg",
-                        src: z.image,
-                        alt: z.imageAlt || z.header || ""
+                        src: D.image,
+                        alt: D.imageAlt || D.header || ""
                       }, null, 8, T2)) : k("", !0),
-                      z.header ? (i(), d("h4", I2, [
-                        z.headerIcon ? (i(), ne(U, {
+                      D.header ? (i(), d("h4", I2, [
+                        D.headerIcon ? (i(), ne(U, {
                           key: 0,
-                          name: z.headerIcon,
+                          name: D.headerIcon,
                           size: 16
                         }, null, 8, ["name"])) : k("", !0),
-                        Ye(I(z.header), 1)
+                        Ye(I(D.header), 1)
                       ])) : k("", !0),
                       C("ul", {
                         class: "apex-mega__list",
-                        "data-layout": z.layout || "list"
+                        "data-layout": D.layout || "list"
                       }, [
-                        (i(!0), d(Z, null, se(z.items || [], (H, Q) => (i(), d("li", { key: Q }, [
-                          ue($.$slots, "item", {
-                            item: H,
-                            layout: z.layout || "list"
+                        (i(!0), d(Z, null, ue(D.items || [], (R, Q) => (i(), d("li", { key: Q }, [
+                          de($.$slots, "item", {
+                            item: R,
+                            layout: D.layout || "list"
                           }, () => [
-                            (i(), ne(ya(H.href ? "a" : "button"), {
+                            (i(), ne(ya(R.href ? "a" : "button"), {
                               class: "apex-mega__link",
-                              type: H.href ? void 0 : "button",
-                              href: H.href,
-                              target: H.target,
-                              "data-disabled": H.disabled ? "true" : "false",
-                              onClick: (G) => M(G, H)
+                              type: R.href ? void 0 : "button",
+                              href: R.href,
+                              target: R.target,
+                              "data-disabled": R.disabled ? "true" : "false",
+                              onClick: (G) => M(G, R)
                             }, {
                               default: tt(() => [
-                                H.image ? (i(), d("img", {
+                                R.image ? (i(), d("img", {
                                   key: 0,
                                   class: "apex-mega__thumb",
-                                  src: H.image,
-                                  alt: H.imageAlt || H.label || ""
-                                }, null, 8, _2)) : H.icon ? (i(), ne(U, {
+                                  src: R.image,
+                                  alt: R.imageAlt || R.label || ""
+                                }, null, 8, _2)) : R.icon ? (i(), ne(U, {
                                   key: 1,
-                                  name: H.icon,
+                                  name: R.icon,
                                   size: 18,
                                   class: "apex-mega__linkicon"
                                 }, null, 8, ["name"])) : k("", !0),
                                 C("span", P2, [
-                                  C("strong", null, I(H.label), 1),
-                                  H.help ? (i(), d("em", O2, I(H.help), 1)) : k("", !0)
+                                  C("strong", null, I(R.label), 1),
+                                  R.help ? (i(), d("em", O2, I(R.help), 1)) : k("", !0)
                                 ]),
-                                H.badge ? (i(), d("span", R2, I(H.badge), 1)) : k("", !0)
+                                R.badge ? (i(), d("span", R2, I(R.badge), 1)) : k("", !0)
                               ]),
                               _: 2
                             }, 1032, ["type", "href", "target", "data-disabled", "onClick"]))
                           ])
                         ]))), 128))
                       ], 8, L2),
-                      z.footer ? (i(), d("a", {
+                      D.footer ? (i(), d("a", {
                         key: 2,
                         class: "apex-mega__colfoot",
-                        href: z.footer.href || "#",
-                        onClick: (H) => M(H, z.footer)
+                        href: D.footer.href || "#",
+                        onClick: (R) => M(R, D.footer)
                       }, [
-                        Ye(I(z.footer.label), 1),
-                        de(U, {
+                        Ye(I(D.footer.label), 1),
+                        ce(U, {
                           name: "arrow_forward",
                           size: 16
                         })
                       ], 8, N2)) : k("", !0)
                     ], 4))), 128))
                   ]),
-                  (E = D.panel) != null && E.image || (W = D.panel) != null && W.title ? (i(), d("aside", F2, [
-                    D.panel.image ? (i(), d("img", {
+                  (z = E.panel) != null && z.image || (W = E.panel) != null && W.title ? (i(), d("aside", F2, [
+                    E.panel.image ? (i(), d("img", {
                       key: 0,
-                      src: D.panel.image,
-                      alt: D.panel.imageAlt || D.panel.title || ""
+                      src: E.panel.image,
+                      alt: E.panel.imageAlt || E.panel.title || ""
                     }, null, 8, V2)) : k("", !0),
-                    D.panel.title ? (i(), d("strong", H2, I(D.panel.title), 1)) : k("", !0),
-                    D.panel.text ? (i(), d("p", W2, I(D.panel.text), 1)) : k("", !0),
-                    D.panel.linkLabel ? (i(), d("a", {
+                    E.panel.title ? (i(), d("strong", H2, I(E.panel.title), 1)) : k("", !0),
+                    E.panel.text ? (i(), d("p", W2, I(E.panel.text), 1)) : k("", !0),
+                    E.panel.linkLabel ? (i(), d("a", {
                       key: 3,
                       class: "apex-mega__cta",
-                      href: D.panel.href || "#"
+                      href: E.panel.href || "#"
                     }, [
-                      Ye(I(D.panel.linkLabel), 1),
-                      de(U, {
+                      Ye(I(E.panel.linkLabel), 1),
+                      ce(U, {
                         name: "arrow_forward",
                         size: 16
                       })
                     ], 8, K2)) : k("", !0)
                   ])) : k("", !0),
-                  (q = (F = D.panel) == null ? void 0 : F.cards) != null && q.length ? (i(), d("div", q2, [
-                    (i(!0), d(Z, null, se(D.panel.cards, (z, P) => (i(), d("a", {
-                      key: P,
+                  (q = (V = E.panel) == null ? void 0 : V.cards) != null && q.length ? (i(), d("div", q2, [
+                    (i(!0), d(Z, null, ue(E.panel.cards, (D, _) => (i(), d("a", {
+                      key: _,
                       class: "apex-mega__card",
-                      href: z.href || "#",
-                      onClick: (H) => M(H, z)
+                      href: D.href || "#",
+                      onClick: (R) => M(R, D)
                     }, [
-                      z.image ? (i(), d("img", {
+                      D.image ? (i(), d("img", {
                         key: 0,
-                        src: z.image,
-                        alt: z.imageAlt || z.label || ""
+                        src: D.image,
+                        alt: D.imageAlt || D.label || ""
                       }, null, 8, U2)) : k("", !0),
-                      C("strong", null, I(z.label), 1),
-                      z.help ? (i(), d("em", Y2, I(z.help), 1)) : k("", !0)
+                      C("strong", null, I(D.label), 1),
+                      D.help ? (i(), d("em", Y2, I(D.help), 1)) : k("", !0)
                     ], 8, j2))), 128))
                   ])) : k("", !0)
                 ];
@@ -28541,7 +28542,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
         }), 128))
       ]),
       $.$slots.end ? (i(), d("div", G2, [
-        ue($.$slots, "end")
+        de($.$slots, "end")
       ])) : k("", !0)
     ], 12, M2));
   }
@@ -28570,34 +28571,34 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
   },
   emits: ["item-click", "show", "hide"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = Tn(), r = b(() => Ml(t.items, l)), s = _(!1), u = _(null), c = _(null), f = _({ x: 0, y: 0 }), v = _(!1);
+    const t = e, o = a, l = Tn(), r = b(() => Ml(t.items, l)), s = P(!1), u = P(null), c = P(null), f = P({ x: 0, y: 0 }), v = P(!1);
     function m() {
-      const A = u.value, D = Kn(c.value);
-      if (!A || !D) return;
-      const R = A.getBoundingClientRect(), T = Sl(D.getBoundingClientRect(), { width: R.width, height: R.height }, {
+      const A = u.value, E = Kn(c.value);
+      if (!A || !E) return;
+      const N = A.getBoundingClientRect(), T = Sl(E.getBoundingClientRect(), { width: N.width, height: N.height }, {
         side: t.side,
         align: t.align,
         gap: t.gap
       });
       f.value = { x: T.x, y: T.y }, v.value = !0;
     }
-    function h(A, D) {
-      c.value = D ?? A, v.value = !1, s.value = !0, o("show"), It(m);
+    function h(A, E) {
+      c.value = E ?? A, v.value = !1, s.value = !0, o("show"), It(m);
     }
     function g() {
       s.value && (s.value = !1, o("hide"));
     }
-    function x(A, D) {
-      s.value ? g() : h(A, D);
+    function x(A, E) {
+      s.value ? g() : h(A, E);
     }
-    function w(A, D) {
-      typeof A.command == "function" && A.command({ item: A, originalEvent: D }), o("item-click", { item: A, originalEvent: D }), t.popup && g();
+    function w(A, E) {
+      typeof A.command == "function" && A.command({ item: A, originalEvent: E }), o("item-click", { item: A, originalEvent: E }), t.popup && g();
     }
     function M(A) {
-      const D = u.value, R = Kn(c.value);
-      if (!D) return;
+      const E = u.value, N = Kn(c.value);
+      if (!E) return;
       const T = A.target;
-      D.contains(T) || R && R.contains(T) || g();
+      E.contains(T) || N && N.contains(T) || g();
     }
     function B(A) {
       A.key === "Escape" && (A.stopPropagation(), g());
@@ -28612,11 +28613,11 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
       const A = { minInlineSize: t.width };
       return t.background && (A["--amn-bg"] = t.background), t.borderColor && (A["--amn-border"] = t.borderColor), t.radius && (A.borderRadius = t.radius), t.textColor && (A["--amn-fg"] = t.textColor), t.hoverBackground && (A["--amn-hover-bg"] = t.hoverBackground), t.hoverTextColor && (A["--amn-hover-fg"] = t.hoverTextColor), t.iconColor && (A["--amn-icon"] = t.iconColor), t.headerColor && (A["--amn-header-fg"] = t.headerColor), t.hintColor && (A["--amn-hint-fg"] = t.hintColor), t.separatorColor && (A["--amn-sep"] = t.separatorColor), t.rowRadius && (A["--amn-radius"] = t.rowRadius), t.padding && (A.padding = t.padding), t.popup && (A.position = "fixed", A.insetInlineStart = f.value.x + "px", A.insetBlockStart = f.value.y + "px", A.zIndex = String(t.zIndex), A.visibility = v.value ? "visible" : "hidden"), A;
     }), $ = cl();
-    return n({ show: h, hide: g, toggle: x, visible: s }), (A, D) => (i(), ne(ya(e.popup ? Ka : "div"), {
+    return n({ show: h, hide: g, toggle: x, visible: s }), (A, E) => (i(), ne(ya(e.popup ? Ka : "div"), {
       to: e.popup ? "body" : void 0
     }, {
       default: tt(() => [
-        de(rn, {
+        ce(rn, {
           name: e.popup ? "apex-pop-fade" : "apex-none"
         }, {
           default: tt(() => [
@@ -28625,13 +28626,13 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
               ref_key: "panel",
               ref: u,
               class: "apex-menu apex-tmenu",
-              style: ge(S.value),
+              style: he(S.value),
               role: "menu"
             }, [
-              (i(!0), d(Z, null, se(r.value, (R, T) => (i(), ne(ae(Ao), {
+              (i(!0), d(Z, null, ue(r.value, (N, T) => (i(), ne(ae(Ao), {
                 key: T,
-                item: R,
-                "item-render": $.item ? (E) => $.item(E) : void 0,
+                item: N,
+                "item-render": $.item ? (z) => $.item(z) : void 0,
                 onPick: w
               }, null, 8, ["item", "item-render"]))), 128))
             ], 4)) : k("", !0)
@@ -28672,11 +28673,11 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
       error: "error",
       secondary: "chat_bubble",
       contrast: "bolt"
-    }, t = e, o = n, l = _(t.visible);
+    }, t = e, o = n, l = P(t.visible);
     Ke(() => t.visible, (g) => {
       l.value = g, g && v();
     });
-    const r = _(1);
+    const r = P(1);
     let s = null, u = null;
     function c() {
       s && (clearTimeout(s), s = null), u && (cancelAnimationFrame(u), u = null), r.value = 1;
@@ -28707,7 +28708,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
         l.value ? (i(), d("div", {
           key: 0,
           class: "apex-msg",
-          style: ge(h.value),
+          style: he(h.value),
           "data-severity": e.severity,
           "data-variant": e.variant,
           "data-size": e.size,
@@ -28716,7 +28717,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
           "data-translucent": e.translucent || e.blur ? "true" : "false",
           role: "alert"
         }, [
-          ue(g.$slots, "icon", {}, () => [
+          de(g.$slots, "icon", {}, () => [
             m.value ? (i(), ne(U, {
               key: 0,
               name: m.value,
@@ -28724,9 +28725,9 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
             }, null, 8, ["name"])) : k("", !0)
           ]),
           C("span", Q2, [
-            ue(g.$slots, "default")
+            de(g.$slots, "default")
           ]),
-          ue(g.$slots, "actions"),
+          de(g.$slots, "actions"),
           e.closable ? (i(), d("button", {
             key: 0,
             type: "button",
@@ -28734,7 +28735,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
             "aria-label": "Close",
             onClick: x[0] || (x[0] = (w) => f())
           }, [
-            de(U, {
+            ce(U, {
               name: "close",
               size: 17
             })
@@ -28743,7 +28744,7 @@ const PS = Vn, qs = lr, OS = _S, RS = /* @__PURE__ */ We({
             key: 1,
             class: "apex-msg__timer",
             "aria-hidden": "true",
-            style: ge({ transform: `scaleX(${r.value})` })
+            style: he({ transform: `scaleX(${r.value})` })
           }, null, 4)) : k("", !0)
         ], 12, J2)) : k("", !0)
       ]),
@@ -28802,7 +28803,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
   },
   emits: ["close", "life-end"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = eM(), l = _(!1), r = $l(a, () => "apex-toast-item"), s = b(() => {
+    const a = e, t = n, o = eM(), l = P(!1), r = $l(a, () => "apex-toast-item"), s = b(() => {
       const y = Ys.messages.filter(($) => a.group ? $.group === a.group : !$.group);
       return (a.newestOnTop ? [...y].reverse() : y).slice(0, a.max);
     }), u = /* @__PURE__ */ new Map();
@@ -28816,7 +28817,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
     function v(y, S) {
       const $ = u.get(y) ?? { started: 0, left: S, handle: null };
       $.started = performance.now(), $.handle = window.setTimeout(() => {
-        const A = Ys.messages.find((D) => D.id === y);
+        const A = Ys.messages.find((E) => E.id === y);
         f(y), o.remove(y), A && t("life-end", A);
       }, $.left), u.set(y, $);
     }
@@ -28868,7 +28869,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
     return (y, S) => (i(), ne(Ka, { to: "body" }, [
       C("div", {
         class: "apex-toast",
-        style: ge(M.value),
+        style: he(M.value),
         "data-position": e.position,
         "data-mode": e.mode,
         "data-fanned": x.value ? "true" : "false",
@@ -28877,14 +28878,14 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         onPointerenter: S[0] || (S[0] = ($) => l.value = !0),
         onPointerleave: S[1] || (S[1] = ($) => l.value = !1)
       }, [
-        de(qc, Bt(ae(r), { "move-class": "apex-toast-item-move" }), {
+        ce(qc, Bt(ae(r), { "move-class": "apex-toast-item-move" }), {
           default: tt(() => [
-            (i(!0), d(Z, null, se(s.value, ($, A) => (i(), d("div", {
+            (i(!0), d(Z, null, ue(s.value, ($, A) => (i(), d("div", {
               key: $.id,
               class: "apex-toast__item",
-              style: ge(w(A))
+              style: he(w(A))
             }, [
-              B.message ? ue(y.$slots, "message", {
+              B.message ? de(y.$slots, "message", {
                 message: $,
                 close: () => g($),
                 index: A
@@ -28896,7 +28897,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
                 icon: $.icon,
                 blur: e.blur,
                 closable: $.closable !== !1,
-                onClose: (D) => g($)
+                onClose: (E) => g($)
               }, Xl({
                 default: tt(() => [
                   $.summary ? (i(), d("span", aM, I($.summary), 1)) : k("", !0),
@@ -28907,7 +28908,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
                 B.actions ? {
                   name: "actions",
                   fn: tt(() => [
-                    ue(y.$slots, "actions", {
+                    de(y.$slots, "actions", {
                       message: $,
                       close: () => g($)
                     })
@@ -28939,7 +28940,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
   },
   emits: ["update:slide"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(a.slide), l = _(0), r = _(null), s = _(!1);
+    const a = e, t = n, o = P(a.slide), l = P(0), r = P(null), s = P(!1);
     let u = null;
     function c() {
       s.value = !0, u && clearTimeout(u), u = window.setTimeout(() => {
@@ -28965,12 +28966,12 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
       }
       const B = M.length - 1, y = a.loop ? x < 0 ? B : x > B ? 0 : x : Math.min(B, Math.max(0, x));
       o.value = y, c();
-      const S = r.value, $ = a.orientation === "vertical", A = Math.max(0, v(M[y])), D = $ ? S.scrollTop : S.scrollLeft;
-      S.scrollTo($ ? { top: A, behavior: w ? "smooth" : "auto" } : { left: A, behavior: w ? "smooth" : "auto" }), !(!w || Math.abs(A - D) < 2) && window.setTimeout(() => {
-        const R = r.value;
-        if (!R) return;
-        const T = $ ? R.scrollTop : R.scrollLeft;
-        Math.abs(T - D) < 2 && R.scrollTo($ ? { top: A, behavior: "auto" } : { left: A, behavior: "auto" });
+      const S = r.value, $ = a.orientation === "vertical", A = Math.max(0, v(M[y])), E = $ ? S.scrollTop : S.scrollLeft;
+      S.scrollTo($ ? { top: A, behavior: w ? "smooth" : "auto" } : { left: A, behavior: w ? "smooth" : "auto" }), !(!w || Math.abs(A - E) < 2) && window.setTimeout(() => {
+        const N = r.value;
+        if (!N) return;
+        const T = $ ? N.scrollTop : N.scrollLeft;
+        Math.abs(T - E) < 2 && N.scrollTo($ ? { top: A, behavior: "auto" } : { left: A, behavior: "auto" });
       }, 260);
     }
     const h = b(() => a.loop || o.value > 0), g = b(() => a.loop || o.value < l.value - 1);
@@ -29002,14 +29003,14 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         class: p(["apex-carousel", (M = e.ui) == null ? void 0 : M.root]),
         "data-orientation": e.orientation
       }, [
-        ue(x.$slots, "default")
+        de(x.$slots, "default")
       ], 10, oM);
     };
   }
 }), iM = ["data-orientation", "data-align", "data-auto"], sM = /* @__PURE__ */ We({
   __name: "ApexCarouselContent",
   setup(e) {
-    const n = Qa(Ql), a = _(null);
+    const n = Qa(Ql), a = P(null);
     let t = null;
     function o() {
       const u = a.value;
@@ -29020,8 +29021,8 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
       let g = 0, x = 1 / 0;
       const w = u.getBoundingClientRect();
       Array.from(u.children).forEach((B, y) => {
-        const S = B.getBoundingClientRect(), $ = c ? S.top - w.top + u.scrollTop : S.left - w.left + u.scrollLeft, A = c ? S.height : S.width, D = $ + (n.align.value === "center" ? A / 2 : n.align.value === "end" ? A : 0), R = Math.abs(D - (v + h));
-        R < x && (x = R, g = y);
+        const S = B.getBoundingClientRect(), $ = c ? S.top - w.top + u.scrollTop : S.left - w.left + u.scrollLeft, A = c ? S.height : S.width, E = $ + (n.align.value === "center" ? A / 2 : n.align.value === "end" ? A : 0), N = Math.abs(E - (v + h));
+        N < x && (x = N, g = y);
       });
       const M = c ? u.scrollTop : u.scrollLeft;
       M <= 1 ? g = 0 : M >= f - 1 && (g = u.children.length - 1), n.current.value = g;
@@ -29049,13 +29050,13 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         ref_key: "el",
         ref: a,
         class: p(["apex-carousel__track", (f = ae(n).ui.value) == null ? void 0 : f.track]),
-        style: ge(s.value),
+        style: he(s.value),
         "data-orientation": ae(n).orientation.value,
         "data-align": ae(n).align.value,
         "data-auto": ae(n).autoSize.value ? "true" : "false",
         onScroll: l
       }, [
-        ue(u.$slots, "default")
+        de(u.$slots, "default")
       ], 46, iM);
     };
   }
@@ -29068,7 +29069,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
       return i(), d("div", {
         class: p(["apex-carousel__item", (o = ae(n).ui.value) == null ? void 0 : o.item])
       }, [
-        ue(a.$slots, "default")
+        de(a.$slots, "default")
       ], 2);
     };
   }
@@ -29091,8 +29092,8 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         disabled: e.dir === "prev" ? !ae(a).canPrev.value : !ae(a).canNext.value,
         onClick: r[0] || (r[0] = (u) => e.dir === "prev" ? ae(a).prev() : ae(a).next())
       }, [
-        ue(l.$slots, "default", {}, () => [
-          de(U, {
+        de(l.$slots, "default", {}, () => [
+          ce(U, {
             name: e.icon || o(),
             size: e.size
           }, null, 8, ["name", "size"])
@@ -29116,7 +29117,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         "data-align": ae(n).indicatorPosition.value,
         role: "tablist"
       }, [
-        (i(!0), d(Z, null, se(ae(n).count.value, (l) => {
+        (i(!0), d(Z, null, ue(ae(n).count.value, (l) => {
           var r;
           return i(), d("button", {
             key: l,
@@ -29153,8 +29154,8 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         class: "apex-carousel__overlay",
         "data-orientation": ae(n).orientation.value
       }, [
-        de(hl, { dir: "prev" }),
-        de(hl, { dir: "next" })
+        ce(hl, { dir: "prev" }),
+        ce(hl, { dir: "next" })
       ], 8, vM)) : k("", !0),
       s.value ? (i(), d("div", {
         key: 1,
@@ -29162,19 +29163,19 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         "data-nav": a.value
       }, [
         l.value ? (i(), d("div", pM, [
-          de(hl, { dir: "prev" }),
+          ce(hl, { dir: "prev" }),
           l.value === "pair" ? (i(), ne(hl, {
             key: 0,
             dir: "next"
           })) : k("", !0)
         ])) : k("", !0),
-        de(wc, { variant: e.variant }, null, 8, ["variant"]),
+        ce(wc, { variant: e.variant }, null, 8, ["variant"]),
         r.value ? (i(), d("div", hM, [
           r.value === "pair" ? (i(), ne(hl, {
             key: 0,
             dir: "prev"
           })) : k("", !0),
-          de(hl, { dir: "next" })
+          ce(hl, { dir: "next" })
         ])) : k("", !0)
       ], 8, mM)) : k("", !0)
     ], 64));
@@ -29207,7 +29208,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
   },
   emits: ["update:modelValue", "slide-start", "slide-end"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(null), l = _(!1), r = b(() => a.orientation === "vertical"), s = b(() => Math.min(100, Math.max(0, a.modelValue)));
+    const a = e, t = n, o = P(null), l = P(!1), r = b(() => a.orientation === "vertical"), s = b(() => Math.min(100, Math.max(0, a.modelValue)));
     So("apexComparePos", s);
     function u(x) {
       a.disabled || t("update:modelValue", Math.min(100, Math.max(0, Math.round(x * 10) / 10)));
@@ -29268,7 +29269,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         ref_key: "root",
         ref: o,
         class: p(["apex-cmp", (M = e.ui) == null ? void 0 : M.root]),
-        style: ge(g.value),
+        style: he(g.value),
         "data-orientation": e.orientation,
         "data-disabled": e.disabled ? "true" : "false",
         "data-dragging": l.value ? "true" : "false",
@@ -29277,7 +29278,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         onPointerup: m,
         onPointercancel: m
       }, [
-        ue(x.$slots, "default"),
+        de(x.$slots, "default"),
         C("div", {
           class: p(["apex-cmp__divider", (B = e.ui) == null ? void 0 : B.divider]),
           "aria-hidden": "true"
@@ -29295,7 +29296,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
           "aria-orientation": e.orientation,
           onKeydown: h
         }, [
-          ue(x.$slots, "handle", { value: s.value }, () => {
+          de(x.$slots, "handle", { value: s.value }, () => {
             var S, $, A;
             return [
               C("span", {
@@ -29366,7 +29367,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
   },
   emits: ["update:modelValue", "update:open", "change"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(null), r = _(null), s = ["rotate-left", "rotate-right", "zoom-in", "zoom-out", "zoom-reset", "flip-h", "flip-v", "download", "fullscreen", "close"], u = {
+    const t = e, o = a, l = P(null), r = P(null), s = ["rotate-left", "rotate-right", "zoom-in", "zoom-out", "zoom-reset", "flip-h", "flip-v", "download", "fullscreen", "close"], u = {
       "rotate-left": "rotateLeft",
       "rotate-right": "rotateRight",
       "zoom-in": "zoomIn",
@@ -29383,7 +29384,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         return Ve === void 0 ? K.includes(qe) : Ve;
       }, Se = K.filter(re), Te = s.filter((qe) => !K.includes(qe) && re(qe));
       return [...Se, ...Te];
-    }), f = b(() => Math.min(Math.max(0, t.modelValue), Math.max(0, v.value.length - 1))), v = b(() => t.images || []), m = b(() => v.value[f.value] || {}), h = _(1), g = _(0), x = _(!1), w = _(!1), M = _({ x: 0, y: 0 });
+    }), f = b(() => Math.min(Math.max(0, t.modelValue), Math.max(0, v.value.length - 1))), v = b(() => t.images || []), m = b(() => v.value[f.value] || {}), h = P(1), g = P(0), x = P(!1), w = P(!1), M = P({ x: 0, y: 0 });
     function B() {
       h.value = 1, g.value = 0, x.value = !1, w.value = !1, M.value = { x: 0, y: 0 };
     }
@@ -29395,9 +29396,9 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
     }
     const S = b(() => t.loop || f.value > 0), $ = b(() => t.loop || f.value < v.value.length - 1);
     function A(K) {
-      K === "rotate-left" ? g.value -= 90 : K === "rotate-right" ? g.value += 90 : K === "zoom-in" ? h.value = Math.min(t.maxZoom, h.value + t.zoomStep) : K === "zoom-out" ? h.value = Math.max(0.25, h.value - t.zoomStep) : K === "zoom-reset" ? B() : K === "flip-h" ? x.value = !x.value : K === "flip-v" ? w.value = !w.value : K === "download" ? F() : K === "fullscreen" ? z() : K === "close" && o("update:open", !1);
+      K === "rotate-left" ? g.value -= 90 : K === "rotate-right" ? g.value += 90 : K === "zoom-in" ? h.value = Math.min(t.maxZoom, h.value + t.zoomStep) : K === "zoom-out" ? h.value = Math.max(0.25, h.value - t.zoomStep) : K === "zoom-reset" ? B() : K === "flip-h" ? x.value = !x.value : K === "flip-v" ? w.value = !w.value : K === "download" ? V() : K === "fullscreen" ? D() : K === "close" && o("update:open", !1);
     }
-    const D = {
+    const E = {
       "rotate-left": "rotate_left",
       "rotate-right": "rotate_right",
       "zoom-in": "zoom_in",
@@ -29408,7 +29409,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
       download: "download",
       fullscreen: "fullscreen",
       close: "close"
-    }, R = {
+    }, N = {
       "rotate-left": "Rotate left",
       "rotate-right": "Rotate right",
       "zoom-in": "Zoom in",
@@ -29421,16 +29422,16 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
       close: "Close"
     };
     function T(K) {
-      return K === "fullscreen" && q.value ? "fullscreen_exit" : D[K];
+      return K === "fullscreen" && q.value ? "fullscreen_exit" : E[K];
     }
-    function E(K) {
-      return K === "fullscreen" && q.value ? "Exit full screen" : R[K];
+    function z(K) {
+      return K === "fullscreen" && q.value ? "Exit full screen" : N[K];
     }
     function W(K, re, Se = !1) {
       const Te = document.createElement("a");
       Te.href = K, Se ? (Te.target = "_blank", Te.rel = "noopener") : Te.download = re, document.body.appendChild(Te), Te.click(), Te.remove();
     }
-    async function F() {
+    async function V() {
       var Se;
       const K = m.value.src;
       if (!K || typeof document > "u") return;
@@ -29444,8 +29445,8 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         W(K, re, !0);
       }
     }
-    const q = _(!1);
-    function z() {
+    const q = P(!1);
+    function D() {
       var Se, Te;
       const K = l.value;
       if (!K || typeof document > "u") return;
@@ -29462,12 +29463,12 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         q.value = !0;
       }) : q.value = !0;
     }
-    const P = b(() => h.value > 1), H = _(!1);
+    const _ = b(() => h.value > 1), R = P(!1);
     let Q = { x: 0, y: 0, px: 0, py: 0 };
     function G(K) {
       var re, Se;
-      if (P.value) {
-        H.value = !0, Q = { x: K.clientX, y: K.clientY, px: M.value.x, py: M.value.y };
+      if (_.value) {
+        R.value = !0, Q = { x: K.clientX, y: K.clientY, px: M.value.x, py: M.value.y };
         try {
           (Se = (re = K.currentTarget).setPointerCapture) == null || Se.call(re, K.pointerId);
         } catch {
@@ -29475,25 +29476,25 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
       }
     }
     function oe(K) {
-      H.value && (M.value = { x: Q.px + (K.clientX - Q.x), y: Q.py + (K.clientY - Q.y) });
+      R.value && (M.value = { x: Q.px + (K.clientX - Q.x), y: Q.py + (K.clientY - Q.y) });
     }
-    function ce() {
-      H.value = !1;
+    function be() {
+      R.value = !1;
     }
     function xe(K) {
       !K.ctrlKey && !K.metaKey || (K.preventDefault(), A(K.deltaY < 0 ? "zoom-in" : "zoom-out"));
     }
-    function ve(K) {
+    function se(K) {
       K.key === "ArrowLeft" ? (K.preventDefault(), y(f.value - 1)) : K.key === "ArrowRight" ? (K.preventDefault(), y(f.value + 1)) : K.key === "Escape" && q.value ? (K.preventDefault(), q.value = !1) : K.key === "Escape" && t.overlay && t.open ? o("update:open", !1) : K.key === "+" || K.key === "=" ? A("zoom-in") : K.key === "-" ? A("zoom-out") : K.key === "0" && B();
     }
     Ke(q, (K) => {
-      typeof document > "u" || (K ? document.addEventListener("keydown", ve, !0) : t.overlay && t.open || document.removeEventListener("keydown", ve, !0));
+      typeof document > "u" || (K ? document.addEventListener("keydown", se, !0) : t.overlay && t.open || document.removeEventListener("keydown", se, !0));
     }), Ke(() => t.open, (K) => {
-      !t.overlay || typeof document > "u" || (K ? (B(), document.addEventListener("keydown", ve, !0), document.documentElement.style.overflow = "hidden") : (document.removeEventListener("keydown", ve, !0), document.documentElement.style.overflow = ""));
+      !t.overlay || typeof document > "u" || (K ? (B(), document.addEventListener("keydown", se, !0), document.documentElement.style.overflow = "hidden") : (document.removeEventListener("keydown", se, !0), document.documentElement.style.overflow = ""));
     }), Nt(() => {
-      typeof document > "u" || (document.removeEventListener("keydown", ve, !0), t.overlay && t.open && (document.documentElement.style.overflow = ""));
+      typeof document > "u" || (document.removeEventListener("keydown", se, !0), t.overlay && t.open && (document.documentElement.style.overflow = ""));
     });
-    const be = b(() => ({
+    const ge = b(() => ({
       transform: `translate(${M.value.x}px, ${M.value.y}px) rotate(${g.value}deg) scale(${h.value * (x.value ? -1 : 1)}, ${h.value * (w.value ? -1 : 1)})`
     })), j = b(() => {
       const K = {};
@@ -29503,7 +29504,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
       to: e.overlay ? "body" : void 0
     }, {
       default: tt(() => [
-        de(rn, {
+        ce(rn, {
           name: e.overlay ? "apex-gal-fade" : "apex-none"
         }, {
           default: tt(() => {
@@ -29514,7 +29515,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
                 ref_key: "root",
                 ref: l,
                 class: p(["apex-gal", (Se = e.ui) == null ? void 0 : Se.root]),
-                style: ge(j.value),
+                style: he(j.value),
                 "data-overlay": e.overlay ? "true" : "false",
                 "data-fullscreen": q.value ? "true" : "false",
                 "data-hover-bar": e.hoverToolbar ? "true" : "false",
@@ -29524,38 +29525,38 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
                 role: "group",
                 "aria-label": "Image gallery",
                 tabindex: "-1",
-                onKeydown: ve
+                onKeydown: se
               }, [
                 C("div", {
                   ref_key: "stage",
                   ref: r,
                   class: p(["apex-gal__stage", (Te = e.ui) == null ? void 0 : Te.stage]),
-                  "data-pannable": P.value ? "true" : "false",
-                  "data-dragging": H.value ? "true" : "false",
+                  "data-pannable": _.value ? "true" : "false",
+                  "data-dragging": R.value ? "true" : "false",
                   onPointerdown: G,
                   onPointermove: oe,
-                  onPointerup: ce,
-                  onPointercancel: ce,
+                  onPointerup: be,
+                  onPointercancel: be,
                   onWheel: xe
                 }, [
                   c.value.length ? (i(), d("div", {
                     key: 0,
                     class: p(["apex-gal__bar", (qe = e.ui) == null ? void 0 : qe.bar])
                   }, [
-                    ue(K.$slots, "toolbar", { act: A }, () => [
-                      (i(!0), d(Z, null, se(c.value, (De) => {
+                    de(K.$slots, "toolbar", { act: A }, () => [
+                      (i(!0), d(Z, null, ue(c.value, (De) => {
                         var Ae;
                         return i(), d("button", {
                           key: De,
                           type: "button",
                           class: p(["apex-gal__act", (Ae = e.ui) == null ? void 0 : Ae.act]),
                           disabled: De === "download" && !m.value.src,
-                          "aria-label": E(De),
-                          title: E(De),
+                          "aria-label": z(De),
+                          title: z(De),
                           "aria-pressed": De === "fullscreen" ? q.value : void 0,
                           onClick: lt((Ce) => A(De), ["stop"])
                         }, [
-                          de(U, {
+                          ce(U, {
                             name: T(De),
                             size: 19
                           }, null, 8, ["name"])
@@ -29563,10 +29564,10 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
                       }), 128))
                     ])
                   ], 2)) : k("", !0),
-                  ue(K.$slots, "image", {
+                  de(K.$slots, "image", {
                     image: m.value,
                     index: f.value,
-                    style: ge(be.value)
+                    style: he(ge.value)
                   }, () => {
                     var De, Ae;
                     return [
@@ -29575,12 +29576,12 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
                         class: p(["apex-gal__img", (De = e.ui) == null ? void 0 : De.img]),
                         src: m.value.src,
                         alt: m.value.alt || "",
-                        style: ge(be.value),
+                        style: he(ge.value),
                         draggable: "false"
                       }, null, 14, MM)) : (i(), d("div", {
                         key: 1,
                         class: p(["apex-gal__img apex-gal__ph", (Ae = e.ui) == null ? void 0 : Ae.img]),
-                        style: ge([be.value, { background: m.value.background }])
+                        style: he([ge.value, { background: m.value.background }])
                       }, I(m.value.caption || m.value.alt || ""), 7))
                     ];
                   }),
@@ -29593,7 +29594,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
                       disabled: !S.value,
                       onClick: re[0] || (re[0] = lt((De) => y(f.value - 1), ["stop"]))
                     }, [
-                      de(U, {
+                      ce(U, {
                         name: "chevron_left",
                         size: 22
                       })
@@ -29606,7 +29607,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
                       disabled: !$.value,
                       onClick: re[1] || (re[1] = lt((De) => y(f.value + 1), ["stop"]))
                     }, [
-                      de(U, {
+                      ce(U, {
                         name: "chevron_right",
                         size: 22
                       })
@@ -29621,7 +29622,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
                   key: 0,
                   class: p(["apex-gal__thumbs", (Ie = e.ui) == null ? void 0 : Ie.thumbs])
                 }, [
-                  (i(!0), d(Z, null, se(v.value, (De, Ae) => {
+                  (i(!0), d(Z, null, ue(v.value, (De, Ae) => {
                     var Ce;
                     return i(), d("button", {
                       key: Ae,
@@ -29638,7 +29639,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
                       }, null, 8, EM)) : (i(), d("span", {
                         key: 1,
                         class: "apex-gal__thumbph",
-                        style: ge({ background: De.background })
+                        style: he({ background: De.background })
                       }, null, 4))
                     ], 10, zM);
                   }), 128))
@@ -29665,7 +29666,7 @@ const Ys = En, tM = ["data-position", "data-mode", "data-fanned"], aM = {
         class: p(["apex-cmp__item", (t = e.ui) == null ? void 0 : t.item]),
         "data-position": e.position
       }, [
-        ue(n.$slots, "default")
+        de(n.$slots, "default")
       ], 10, TM);
     };
   }
@@ -29727,7 +29728,7 @@ const PM = ["data-variant", "data-side", "data-collapsible", "data-collapsed", "
     }), Ke(() => o.open, (v) => t("update:open", v)), Ke(() => a.collapsible, (v) => {
       o.collapsible = v;
     });
-    const l = _(!1), r = b(() => a.collapsible !== "none" && !o.open), s = b(() => r.value && a.collapsible === "icon" && a.openOnHover && l.value), u = b(() => a.overlay), c = b(() => {
+    const l = P(!1), r = b(() => a.collapsible !== "none" && !o.open), s = b(() => r.value && a.collapsible === "icon" && a.openOnHover && l.value), u = b(() => a.overlay), c = b(() => {
       const v = {
         "--sbar-w": a.width,
         "--sbar-iconw": a.iconWidth,
@@ -29745,7 +29746,7 @@ const PM = ["data-variant", "data-side", "data-collapsible", "data-collapsed", "
     }), (v, m) => (i(), d(Z, null, [
       C("aside", {
         class: "apex-sbar",
-        style: ge(c.value),
+        style: he(c.value),
         "data-variant": e.variant,
         "data-side": e.side,
         "data-collapsible": e.collapsible,
@@ -29757,17 +29758,17 @@ const PM = ["data-variant", "data-side", "data-collapsible", "data-collapsed", "
       }, [
         C("div", OM, [
           v.$slots.header ? (i(), d("div", RM, [
-            ue(v.$slots, "header", {
+            de(v.$slots, "header", {
               collapsed: r.value && !s.value
             })
           ])) : k("", !0),
           C("div", NM, [
-            ue(v.$slots, "default", {
+            de(v.$slots, "default", {
               collapsed: r.value && !s.value
             })
           ]),
           v.$slots.footer ? (i(), d("div", FM, [
-            ue(v.$slots, "footer", {
+            de(v.$slots, "footer", {
               collapsed: r.value && !s.value
             })
           ])) : k("", !0)
@@ -29776,7 +29777,7 @@ const PM = ["data-variant", "data-side", "data-collapsible", "data-collapsed", "
       e.backdrop && u.value && ae(o).open ? (i(), d("div", {
         key: 0,
         class: "apex-sbar__backdrop",
-        style: ge({ zIndex: String(e.zIndex - 1) }),
+        style: he({ zIndex: String(e.zIndex - 1) }),
         onClick: f
       }, null, 4)) : k("", !0)
     ], 64));
@@ -29793,9 +29794,9 @@ const PM = ["data-variant", "data-side", "data-collapsible", "data-collapsed", "
     return (n, a) => (i(), d("div", {
       class: "apex-sbl",
       "data-variant": e.variant,
-      style: ge({ blockSize: e.height, "--sbl-bg": e.background, "--sbl-radius": e.radius })
+      style: he({ blockSize: e.height, "--sbl-bg": e.background, "--sbl-radius": e.radius })
     }, [
-      ue(n.$slots, "default")
+      de(n.$slots, "default")
     ], 12, HM));
   }
 }), KM = ["data-scroll"], qM = /* @__PURE__ */ We({
@@ -29808,7 +29809,7 @@ const PM = ["data-variant", "data-side", "data-collapsible", "data-collapsed", "
       class: "apex-sbar-inset",
       "data-scroll": e.scroll ? "true" : "false"
     }, [
-      ue(n.$slots, "default")
+      de(n.$slots, "default")
     ], 8, KM));
   }
 }), jM = ["aria-label", "aria-expanded"], UM = /* @__PURE__ */ We({
@@ -29828,8 +29829,8 @@ const PM = ["data-variant", "data-side", "data-collapsible", "data-collapsed", "
       "aria-expanded": ae(a).state.open,
       onClick: o[0] || (o[0] = (l) => ae(a).toggle())
     }, [
-      ue(t.$slots, "default", {}, () => [
-        de(U, {
+      de(t.$slots, "default", {}, () => [
+        ce(U, {
           name: e.icon,
           size: e.size
         }, null, 8, ["name", "size"])
@@ -30187,7 +30188,7 @@ const Ac = {
   },
   emits: ["click"],
   setup(e, { emit: n }) {
-    const a = e, t = n, o = _(null), l = _(null), r = b(() => a.target !== "window"), s = _(!1), u = _(!0), c = _(0), f = _(null);
+    const a = e, t = n, o = P(null), l = P(null), r = b(() => a.target !== "window"), s = P(!1), u = P(!0), c = P(0), f = P(null);
     let v = null, m = null, h = "";
     const g = b(() => parseFloat(a.offset) || 0);
     function x() {
@@ -30196,23 +30197,23 @@ const Ac = {
         const W = document.documentElement;
         return { top: window.scrollY, span: W.scrollHeight - W.clientHeight };
       }
-      const E = v;
-      return { top: E.scrollTop, span: E.scrollHeight - E.clientHeight };
+      const z = v;
+      return { top: z.scrollTop, span: z.scrollHeight - z.clientHeight };
     }
     function w() {
-      var P;
+      var _;
       if (!r.value || !v || v === window) {
         f.value = null;
         return;
       }
-      const W = v.getBoundingClientRect(), F = (P = l.value) == null ? void 0 : P.getBoundingClientRect(), q = (F == null ? void 0 : F.width) || parseFloat(a.size) || 42;
-      F != null && F.height || parseFloat(a.size), u.value = W.bottom > -g.value && W.top < window.innerHeight;
-      const z = a.position === "bottom-start" ? W.left + g.value : a.position === "bottom-center" ? W.left + (W.width - q) / 2 : W.right - g.value - q;
-      f.value = { top: W.bottom + g.value, left: z };
+      const W = v.getBoundingClientRect(), V = (_ = l.value) == null ? void 0 : _.getBoundingClientRect(), q = (V == null ? void 0 : V.width) || parseFloat(a.size) || 42;
+      V != null && V.height || parseFloat(a.size), u.value = W.bottom > -g.value && W.top < window.innerHeight;
+      const D = a.position === "bottom-start" ? W.left + g.value : a.position === "bottom-center" ? W.left + (W.width - q) / 2 : W.right - g.value - q;
+      f.value = { top: W.bottom + g.value, left: D };
     }
     function M() {
-      const { top: E, span: W } = x();
-      s.value = E > a.threshold, c.value = W > 0 ? Math.min(1, E / W) : 0, w();
+      const { top: z, span: W } = x();
+      s.value = z > a.threshold, c.value = W > 0 ? Math.min(1, z / W) : 0, w();
     }
     function B() {
       m || (m = requestAnimationFrame(() => {
@@ -30220,16 +30221,16 @@ const Ac = {
       }));
     }
     function y() {
-      var E;
-      return a.target === "window" ? window : a.target === "parent" ? ((E = o.value) == null ? void 0 : E.parentElement) ?? window : typeof document < "u" && document.querySelector(a.target) || window;
+      var z;
+      return a.target === "window" ? window : a.target === "parent" ? ((z = o.value) == null ? void 0 : z.parentElement) ?? window : typeof document < "u" && document.querySelector(a.target) || window;
     }
     function S() {
-      const E = v;
-      !r.value || !E || E === window || (h = E.style.marginBlockEnd || "", E.style.marginBlockEnd = `calc(${a.size} + ${a.offset} * 2)`);
+      const z = v;
+      !r.value || !z || z === window || (h = z.style.marginBlockEnd || "", z.style.marginBlockEnd = `calc(${a.size} + ${a.offset} * 2)`);
     }
     function $() {
-      const E = v;
-      !r.value || !E || E === window || (E.style.marginBlockEnd = h);
+      const z = v;
+      !r.value || !z || z === window || (z.style.marginBlockEnd = h);
     }
     Na(() => {
       v = y(), v.addEventListener("scroll", B, { passive: !0 }), S(), r.value && (window.addEventListener("scroll", B, { passive: !0 }), window.addEventListener("resize", B)), M();
@@ -30241,24 +30242,24 @@ const Ac = {
     function A() {
       return v ? v === window ? window.scrollY : v.scrollTop : 0;
     }
-    function D() {
+    function E() {
       if (!v) return;
-      const E = A(), W = (F) => {
-        v === window ? window.scrollTo({ top: 0, behavior: F }) : v.scrollTo({ top: 0, behavior: F });
+      const z = A(), W = (V) => {
+        v === window ? window.scrollTo({ top: 0, behavior: V }) : v.scrollTo({ top: 0, behavior: V });
       };
-      W(a.behavior), t("click"), !(a.behavior !== "smooth" || E <= 0) && window.setTimeout(() => {
-        Math.abs(A() - E) < 2 && W("auto");
+      W(a.behavior), t("click"), !(a.behavior !== "smooth" || z <= 0) && window.setTimeout(() => {
+        Math.abs(A() - z) < 2 && W("auto");
       }, 250);
     }
-    const R = b(() => s.value && (!r.value || u.value)), T = b(() => {
-      const E = {
+    const N = b(() => s.value && (!r.value || u.value)), T = b(() => {
+      const z = {
         "--apex-scrolltop-size": a.size,
         "--apex-scrolltop-offset": a.offset,
         zIndex: String(a.zIndex)
       };
-      return a.radius && (E["--apex-scrolltop-radius"] = a.radius), a.background && (E["--apex-scrolltop-bg"] = a.background), a.color && (E["--apex-scrolltop-fg"] = a.color), a.borderColor && (E["--apex-scrolltop-border"] = a.borderColor), a.shadow && (E["--apex-scrolltop-shadow"] = a.shadow), a.hoverBackground && (E["--apex-scrolltop-hover-bg"] = a.hoverBackground), a.hoverColor && (E["--apex-scrolltop-hover-fg"] = a.hoverColor), a.progressColor && (E["--apex-scrolltop-progress"] = a.progressColor), E["--apex-scrolltop-pct"] = Math.round(c.value * 100) + "%", f.value && (E.insetBlockStart = f.value.top + "px", E.insetInlineStart = f.value.left + "px"), E;
+      return a.radius && (z["--apex-scrolltop-radius"] = a.radius), a.background && (z["--apex-scrolltop-bg"] = a.background), a.color && (z["--apex-scrolltop-fg"] = a.color), a.borderColor && (z["--apex-scrolltop-border"] = a.borderColor), a.shadow && (z["--apex-scrolltop-shadow"] = a.shadow), a.hoverBackground && (z["--apex-scrolltop-hover-bg"] = a.hoverBackground), a.hoverColor && (z["--apex-scrolltop-hover-fg"] = a.hoverColor), a.progressColor && (z["--apex-scrolltop-progress"] = a.progressColor), z["--apex-scrolltop-pct"] = Math.round(c.value * 100) + "%", f.value && (z.insetBlockStart = f.value.top + "px", z.insetInlineStart = f.value.left + "px"), z;
     });
-    return (E, W) => (i(), d("div", {
+    return (z, W) => (i(), d("div", {
       ref_key: "root",
       ref: o,
       class: "apex-stt__dock"
@@ -30268,19 +30269,19 @@ const Ac = {
         ref: l,
         type: "button",
         class: "apex-stt",
-        style: ge(T.value),
-        "data-visible": R.value ? "true" : "false",
-        tabindex: R.value ? 0 : -1,
-        "aria-hidden": R.value ? void 0 : "true",
+        style: he(T.value),
+        "data-visible": N.value ? "true" : "false",
+        tabindex: N.value ? 0 : -1,
+        "aria-hidden": N.value ? void 0 : "true",
         "data-mode": r.value ? "docked" : "fixed",
         "data-position": e.position,
         "data-lift": e.hoverLift ? "true" : "false",
         "data-progress": e.showProgress ? "true" : "false",
         "aria-label": e.ariaLabel || e.label || "Scroll to top",
-        onClick: D
+        onClick: E
       }, [
-        ue(E.$slots, "default", {}, () => [
-          de(U, {
+        de(z.$slots, "default", {}, () => [
+          ce(U, {
             name: e.icon,
             size: 20
           }, null, 8, ["name"]),
@@ -30314,20 +30315,20 @@ const Ac = {
     return (l, r) => e.shape === "text" && e.lines > 1 ? (i(), d("div", {
       key: 0,
       class: "apex-skl-stack",
-      style: ge(t.value),
+      style: he(t.value),
       "aria-hidden": "true"
     }, [
-      (i(!0), d(Z, null, se(e.lines, (s) => (i(), d("span", {
+      (i(!0), d(Z, null, ue(e.lines, (s) => (i(), d("span", {
         key: s,
         class: "apex-skl",
         "data-shape": "text",
         "data-anim": e.animation,
-        style: ge(o(s - 1))
+        style: he(o(s - 1))
       }, null, 12, lB))), 128))
     ], 4)) : (i(), d("span", {
       key: 1,
       class: "apex-skl",
-      style: ge(t.value),
+      style: he(t.value),
       "data-shape": e.shape,
       "data-anim": e.animation,
       "aria-hidden": "true"
@@ -30502,7 +30503,7 @@ function rl(e) {
   var x;
   const { spec: n, range: a } = e, t = n.type || ((x = e.categories) != null && x.length ? "category" : "linear"), o = n.tickCount ?? 6;
   if (t === "category") {
-    const w = e.categories || [], M = Math.max(1, w.length), B = a[1] - a[0], y = !!n.band, S = y ? B / M : M > 1 ? B / (M - 1) : 0, $ = y ? S / 2 : 0, A = (R) => n.reverse ? a[1] - (R * S + $) : a[0] + R * S + $, D = typeof n.format == "function" ? n.format : void 0;
+    const w = e.categories || [], M = Math.max(1, w.length), B = a[1] - a[0], y = !!n.band, S = y ? B / M : M > 1 ? B / (M - 1) : 0, $ = y ? S / 2 : 0, A = (N) => n.reverse ? a[1] - (N * S + $) : a[0] + N * S + $, E = typeof n.format == "function" ? n.format : void 0;
     return {
       type: t,
       domain: [0, M - 1],
@@ -30510,12 +30511,12 @@ function rl(e) {
       categories: w,
       step: S || B,
       map: A,
-      invert: (R) => {
+      invert: (N) => {
         if (!S) return 0;
-        const T = n.reverse ? (a[1] - R) / S : (R - a[0]) / S, E = y ? Math.floor(T) : Math.round(T);
-        return Math.max(0, Math.min(M - 1, E));
+        const T = n.reverse ? (a[1] - N) / S : (N - a[0]) / S, z = y ? Math.floor(T) : Math.round(T);
+        return Math.max(0, Math.min(M - 1, z));
       },
-      ticks: w.map((R, T) => ({ value: T, label: D ? D(T, T) : R }))
+      ticks: w.map((N, T) => ({ value: T, label: E ? E(T, T) : N }))
     };
   }
   let l = n.min !== void 0 ? ou(n.min) : e.extent[0], r = n.max !== void 0 ? ou(n.max) : e.extent[1];
@@ -30789,9 +30790,9 @@ function CB(e) {
   }, B = [];
   if (e.xTicks.length) {
     const $ = w ? l + 2 : h + 8, A = Math.max(1, Math.ceil($ * e.xTicks.length / M.width));
-    for (let R = 0; R < e.xTicks.length; R += A) B.push(R);
-    const D = e.xTicks.length - 1;
-    B[B.length - 1] !== D && (D - (B[B.length - 1] ?? 0) < A * 0.6 && B.pop(), B.push(D));
+    for (let N = 0; N < e.xTicks.length; N += A) B.push(N);
+    const E = e.xTicks.length - 1;
+    B[B.length - 1] !== E && (E - (B[B.length - 1] ?? 0) < A * 0.6 && B.pop(), B.push(E));
   }
   return { plot: M, xRotate: w, xVisible: B };
 }
@@ -30949,8 +30950,8 @@ function Dc(e, n, a, t, o, l = "start", r = !1, s = !1) {
     right: { from: [h, n], to: [h, g] },
     bottom: { from: [h, g], to: [e, g] },
     left: { from: [e, g], to: [e, n] }
-  }, S = ["top", "right", "bottom", "left"], $ = S.indexOf(B), A = S.slice($ + 1).concat(S.slice(0, $)), D = y[A[0]], R = ["M" + D.from[0] + " " + D.from[1]].concat(A.map((T) => "L" + y[T].to[0] + " " + y[T].to[1])).join(" ");
-  return { fill: x, stroke: R };
+  }, S = ["top", "right", "bottom", "left"], $ = S.indexOf(B), A = S.slice($ + 1).concat(S.slice(0, $)), E = y[A[0]], N = ["M" + E.from[0] + " " + E.from[1]].concat(A.map((T) => "L" + y[T].to[0] + " " + y[T].to[1])).join(" ");
+  return { fill: x, stroke: N };
 }
 function wD(e, n, a, t, o = 0, l = !1, r = !1) {
   return Dc(
@@ -31385,8 +31386,8 @@ function xu(e, n, a, t, o) {
     let h = 0, g = 1 / 0;
     for (; c < s.length; ) {
       const M = s[c], B = h + M.value, y = B * r / v, S = m.concat([M]).reduce(($, A) => {
-        const D = A.value * r / y;
-        return Math.max($, Math.max(y / D, D / y));
+        const E = A.value * r / y;
+        return Math.max($, Math.max(y / E, E / y));
       }, 0);
       if (m.length && S > g) break;
       m.push(M), h = B, g = S, c += 1;
@@ -31464,7 +31465,7 @@ const YB = {
       }));
     });
     return (l, r) => o.value ? (i(), d("g", YB, [
-      (i(!0), d(Z, null, se(o.value, (s) => {
+      (i(!0), d(Z, null, ue(o.value, (s) => {
         var u;
         return i(), d("g", {
           key: s.key,
@@ -31548,7 +31549,7 @@ const YB = {
       };
     });
     return n({ view: l }), (r, s) => l.value ? (i(), d("g", eA, [
-      (i(!0), d(Z, null, se(l.value.cells, (u) => {
+      (i(!0), d(Z, null, ue(l.value.cells, (u) => {
         var c;
         return i(), d("rect", {
           key: u.key,
@@ -31564,7 +31565,7 @@ const YB = {
           onPointerleave: s[0] || (s[0] = (f) => o("leave"))
         }, null, 42, tA);
       }), 128)),
-      l.value.showLabels ? (i(!0), d(Z, { key: 0 }, se(l.value.cells, (u) => (i(), d("text", {
+      l.value.showLabels ? (i(!0), d(Z, { key: 0 }, ue(l.value.cells, (u) => (i(), d("text", {
         key: u.key + "-l",
         class: "apex-cht__cell-label",
         x: u.x + u.width / 2,
@@ -31572,7 +31573,7 @@ const YB = {
         "text-anchor": "middle",
         "dominant-baseline": "middle"
       }, I(u.label), 9, aA))), 128)) : k("", !0),
-      (i(!0), d(Z, null, se(l.value.columns, (u) => {
+      (i(!0), d(Z, null, ue(l.value.columns, (u) => {
         var c;
         return i(), d("text", {
           key: u.key,
@@ -31582,7 +31583,7 @@ const YB = {
           "text-anchor": "middle"
         }, I(u.label), 11, nA);
       }), 128)),
-      (i(!0), d(Z, null, se(l.value.rows, (u) => {
+      (i(!0), d(Z, null, ue(l.value.rows, (u) => {
         var c;
         return i(), d("text", {
           key: u.key,
@@ -31752,15 +31753,15 @@ const YB = {
         const L = rr(r, "referenceBand");
         return L.length ? L : t.referenceBands || [];
       })
-    }, f = _(null);
+    }, f = P(null);
     function v(L, X) {
-      const fe = te(), Me = V(L);
+      const fe = te(), Me = H(L);
       return q.value ? { px: Me.map(X.y), py: fe.map(X.x) } : { px: fe.map(X.x), py: Me.map(X.y) };
     }
-    const m = _(null), h = _(null), g = _({ width: 640, height: 320 }), x = _(/* @__PURE__ */ new Set()), w = Nl(null), M = _(-1), B = _({ x: 0, y: 0 }), y = b(() => {
+    const m = P(null), h = P(null), g = P({ width: 640, height: 320 }), x = P(/* @__PURE__ */ new Set()), w = Nl(null), M = P(-1), B = P({ x: 0, y: 0 }), y = b(() => {
       var L;
       return (((L = c.xAxis.value) == null ? void 0 : L.type) || "category") === "category";
-    }), S = Nl([]), $ = _([]);
+    }), S = Nl([]), $ = P([]);
     function A() {
       const L = gB(c.series.value || [], {
         categorical: y.value,
@@ -31768,38 +31769,38 @@ const YB = {
       });
       return yB(L.resolved), bB(L.resolved, t.stackMode), L;
     }
-    const D = b(() => (c.series.value || []).some((L) => L.type === "bar")), R = ["pie", "gauge", "radar", "polar"], T = b(() => c.series.value.some((L) => L.type === "heatmap")), E = b(() => c.series.value.some((L) => L.type === "treemap"));
+    const E = b(() => (c.series.value || []).some((L) => L.type === "bar")), N = ["pie", "gauge", "radar", "polar"], T = b(() => c.series.value.some((L) => L.type === "heatmap")), z = b(() => c.series.value.some((L) => L.type === "treemap"));
     b(() => c.series.value.some((L) => L.type === "candlestick"));
-    const W = b(() => (c.series.value || []).some((L) => R.includes(L.type || ""))), F = b(() => {
+    const W = b(() => (c.series.value || []).some((L) => N.includes(L.type || ""))), V = b(() => {
       var L;
-      return ((L = (c.series.value || []).find((X) => R.includes(X.type || ""))) == null ? void 0 : L.type) || "pie";
-    }), q = b(() => t.orientation === "horizontal"), z = _(!1);
-    function P() {
+      return ((L = (c.series.value || []).find((X) => N.includes(X.type || ""))) == null ? void 0 : L.type) || "pie";
+    }), q = b(() => t.orientation === "horizontal"), D = P(!1);
+    function _() {
       const L = t.direction !== "auto" ? t.direction === "rtl" : !!f.value && getComputedStyle(f.value).direction === "rtl";
-      return L === z.value ? !1 : (z.value = L, !0);
+      return L === D.value ? !1 : (D.value = L, !0);
     }
     Ke(() => t.direction, () => {
-      P() && pt(!1);
+      _() && pt(!1);
     });
-    const H = b(() => (c.series.value || []).some((L) => (L.fillOpacity ?? 0) > 0) || t.stackMode !== "none" || t.connectNulls === "zero"), Q = b(() => S.value.length > 0 && S.value.every((L) => L.type === "scatter" || L.type === "bubble")), G = _(null), oe = b(() => jr(l ? l.state.zoom : G.value)), ce = b(() => {
+    const R = b(() => (c.series.value || []).some((L) => (L.fillOpacity ?? 0) > 0) || t.stackMode !== "none" || t.connectNulls === "zero"), Q = b(() => S.value.length > 0 && S.value.every((L) => L.type === "scatter" || L.type === "bubble")), G = P(null), oe = b(() => jr(l ? l.state.zoom : G.value)), be = b(() => {
       var L;
       return ((L = oe.value) == null ? void 0 : L.x) ?? null;
     }), xe = b(() => {
       var L;
       return ((L = oe.value) == null ? void 0 : L.y) ?? null;
-    }), ve = b(() => {
+    }), se = b(() => {
       if (y.value) return [0, Math.max(0, $.value.length - 1)];
       const L = Nr(S.value);
       return Number.isFinite(L[0]) ? L : [0, 1];
-    }), be = b(() => {
+    }), ge = b(() => {
       const L = Ol(Ce());
       return Number.isFinite(L[0]) ? L : [0, 1];
     }), j = b(() => K.value.mode || (Q.value ? "xy" : "x")), K = b(() => typeof c.zoom.value == "object" ? c.zoom.value : { wheel: !!c.zoom.value, drag: !!c.zoom.value, pan: !!c.zoom.value, touch: !!c.zoom.value }), re = b(() => !!(K.value.wheel || K.value.drag || K.value.pan || K.value.touch));
     function Se(L) {
-      const X = jr(L), fe = X ? PB(X, ve.value, be.value) : null;
+      const X = jr(L), fe = X ? PB(X, se.value, ge.value) : null;
       l ? l.setZoom(fe) : G.value = fe, o("update:zoomRange", fe), o("zoom-change", {
         range: fe,
-        full: OB(fe, ve.value, be.value)
+        full: OB(fe, se.value, ge.value)
       }), ze(), ut(), Ft();
     }
     Ke(() => t.zoomRange, (L) => {
@@ -31847,7 +31848,7 @@ const YB = {
       xVisible: []
     }), De = Nl();
     function Ae(L) {
-      const X = ce.value;
+      const X = be.value;
       return X ? L.map((fe) => ({
         ...fe,
         points: fe.points.filter((Me) => Me.x >= X[0] && Me.x <= X[1])
@@ -31855,7 +31856,7 @@ const YB = {
     }
     function Ce() {
       const L = Ne.value;
-      return !L || me === null ? S.value : S.value.map((X) => {
+      return !L || ve === null ? S.value : S.value.map((X) => {
         const fe = L.values.get(X.id);
         return fe ? {
           ...X,
@@ -31870,11 +31871,11 @@ const YB = {
       var Ut;
       const L = Ce(), X = Ae(L), fe = L.some((Et) => !Et.hidden && Et.axis === "right"), Me = { x: 0, y: 0, width: g.value.width, height: g.value.height }, et = (Et) => {
         var Zt, ja, Wa;
-        const ea = ce.value, Oa = { ...c.xAxis.value || {}, band: D.value, reverse: z.value }, Va = q.value ? rl({
+        const ea = be.value, Oa = { ...c.xAxis.value || {}, band: E.value, reverse: D.value }, Va = q.value ? rl({
           spec: c.yAxis.value || {},
           range: [Et.x, Et.x + Et.width],
           extent: Ol(Ae(L), fe ? "left" : void 0),
-          includeZero: ((Zt = c.yAxis.value) == null ? void 0 : Zt.includeZero) ?? H.value
+          includeZero: ((Zt = c.yAxis.value) == null ? void 0 : Zt.includeZero) ?? R.value
         }) : rl({
           spec: ea ? { ...Oa, min: ea[0], max: ea[1], nice: !1 } : Oa,
           range: [Et.x, Et.x + Et.width],
@@ -31889,7 +31890,7 @@ const YB = {
           spec: c.yAxis.value || {},
           range: [Et.y + Et.height, Et.y],
           extent: Ol(Ae(L), fe ? "left" : void 0),
-          includeZero: ((ja = c.yAxis.value) == null ? void 0 : ja.includeZero) ?? H.value
+          includeZero: ((ja = c.yAxis.value) == null ? void 0 : ja.includeZero) ?? R.value
         }), wn = fe ? rl({
           spec: c.y2Axis.value || {},
           range: [Et.y + Et.height, Et.y],
@@ -31916,7 +31917,7 @@ const YB = {
         y2Spec: c.y2Axis.value,
         tickFont: ku,
         titleFont: ku,
-        rtl: z.value
+        rtl: D.value
       });
       Ie.value = kt;
       const mt = et(kt.plot), _e = at.value;
@@ -31932,7 +31933,7 @@ const YB = {
         });
         return;
       }
-      const L = typeof t.decimation == "number" ? t.decimation : Math.max(64, Math.round(Ie.value.plot.width * 2)), X = ce.value;
+      const L = typeof t.decimation == "number" ? t.decimation : Math.max(64, Math.round(Ie.value.plot.width * 2)), X = be.value;
       S.value.forEach((fe) => {
         const Me = X ? gt(fe.points, X) : fe.points;
         fe.drawn = Me.length > t.decimationThreshold ? ru(Me, L) : Me;
@@ -31951,16 +31952,16 @@ const YB = {
       const Me = L.findIndex((et) => et.x >= X[0]);
       return Me > 0 && fe[0] !== L[Me - 1] && fe.unshift(L[Me - 1]), fe;
     }
-    const Ct = b(() => S.value.some((L) => L.drawn.length < L.points.length)), Ht = b(() => W.value || T.value || E.value ? !1 : S.value.every((L) => L.hidden || L.type === "line")), Ze = b(() => Ht.value ? t.renderer === "canvas" ? !0 : t.renderer === "svg" ? !1 : S.value.reduce((X, fe) => X + (fe.hidden ? 0 : fe.drawn.length), 0) > t.decimationThreshold : !1), Ue = b(() => !t.animation || t.entrance === "none" ? "none" : t.entrance === "sweep" && W.value && F.value === "radar" ? "grow" : t.entrance !== "auto" ? t.entrance : S.value.length && S.value.every((fe) => fe.type === "scatter" || fe.type === "bubble") ? "scale" : W.value ? F.value === "radar" ? "grow" : "sweep" : S.value.length && S.value.every((fe) => fe.type === "line") ? "draw" : "grow"), Tt = b(() => Ue.value === "sweep" ? ye.value : 1), pe = b(() => t.entranceDirection === "ccw"), Oe = b(() => Math.max(0, Math.min(1, (Tt.value - 0.5) * 2)));
+    const Ct = b(() => S.value.some((L) => L.drawn.length < L.points.length)), Ht = b(() => W.value || T.value || z.value ? !1 : S.value.every((L) => L.hidden || L.type === "line")), Ze = b(() => Ht.value ? t.renderer === "canvas" ? !0 : t.renderer === "svg" ? !1 : S.value.reduce((X, fe) => X + (fe.hidden ? 0 : fe.drawn.length), 0) > t.decimationThreshold : !1), Ue = b(() => !t.animation || t.entrance === "none" ? "none" : t.entrance === "sweep" && W.value && V.value === "radar" ? "grow" : t.entrance !== "auto" ? t.entrance : S.value.length && S.value.every((fe) => fe.type === "scatter" || fe.type === "bubble") ? "scale" : W.value ? V.value === "radar" ? "grow" : "sweep" : S.value.length && S.value.every((fe) => fe.type === "line") ? "draw" : "grow"), Tt = b(() => Ue.value === "sweep" ? ye.value : 1), me = b(() => t.entranceDirection === "ccw"), Oe = b(() => Math.max(0, Math.min(1, (Tt.value - 0.5) * 2)));
     function ee(L, X, fe, Me) {
       if (Tt.value >= 1) return [L, X];
-      const ft = (Me - fe) * Tt.value, st = pe.value ? Me - X : L - fe, kt = pe.value ? Me - L : X - fe;
+      const ft = (Me - fe) * Tt.value, st = me.value ? Me - X : L - fe, kt = me.value ? Me - L : X - fe;
       if (st >= ft) return null;
       const mt = Math.min(kt, ft);
-      return pe.value ? [Me - mt, X] : [L, fe + mt];
+      return me.value ? [Me - mt, X] : [L, fe + mt];
     }
-    const ye = _(1), J = _(!1);
-    let he = null, Be = null;
+    const ye = P(1), J = P(!1);
+    let pe = null, Be = null;
     function Pe() {
       return typeof window > "u" || !window.matchMedia ? !1 : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     }
@@ -31975,9 +31976,9 @@ const YB = {
       ye.value = 0;
       const kt = () => {
         const mt = Math.min(1, (performance.now() - X) / ft);
-        ye.value = st(mt), mt < 1 ? he = requestAnimationFrame(kt) : he = null;
+        ye.value = st(mt), mt < 1 ? pe = requestAnimationFrame(kt) : pe = null;
       };
-      he = requestAnimationFrame(kt);
+      pe = requestAnimationFrame(kt);
     }
     const Je = b(() => {
       const L = Ie.value.plot, X = ye.value, fe = 3;
@@ -31996,10 +31997,10 @@ const YB = {
       if (Xe.value) return `url(#${Rt})`;
       if (Pt.value) return `url(#${Ee})`;
     });
-    let me = null, Le = null;
-    const Ne = _(null);
+    let ve = null, Le = null;
+    const Ne = P(null);
     function dt() {
-      me && (cancelAnimationFrame(me), me = null);
+      ve && (cancelAnimationFrame(ve), ve = null);
     }
     function pt(L) {
       const X = A();
@@ -32015,9 +32016,9 @@ const YB = {
       dt();
       const mt = () => {
         const _e = Math.min(1, (performance.now() - st) / kt);
-        wB(S.value, ft, fe, iu(_e), Me), S.value = [...S.value], ut(), Ft(), _e < 1 ? me = requestAnimationFrame(mt) : (Le = fe, me = null);
+        wB(S.value, ft, fe, iu(_e), Me), S.value = [...S.value], ut(), Ft(), _e < 1 ? ve = requestAnimationFrame(mt) : (Le = fe, ve = null);
       };
-      me = requestAnimationFrame(mt);
+      ve = requestAnimationFrame(mt);
     }
     function wt(L) {
       const [X, fe] = L.domain;
@@ -32026,7 +32027,7 @@ const YB = {
     function te() {
       return q.value ? De.value.left : De.value.x;
     }
-    function V(L) {
+    function H(L) {
       var fe, Me;
       if (q.value) return De.value.x;
       if (L.axis === "right" && ((fe = De.value) != null && fe.right)) return De.value.right;
@@ -32034,7 +32035,7 @@ const YB = {
       return X && X.length > 1 && X[qe(L)] || De.value.left;
     }
     function we(L) {
-      return V(L);
+      return H(L);
     }
     function je(L, X, fe) {
       if (typeof L == "function") {
@@ -32058,7 +32059,7 @@ const YB = {
         const Et = we(_e), ea = Et.map(wt(Et)), Oa = _e.spec.curve || t.curve, Va = _e.spec.tension ?? t.tension, Ha = {
           points: _e.drawn,
           mapX: (rt) => te().map(rt),
-          mapY: (rt) => V(_e).map(rt),
+          mapY: (rt) => H(_e).map(rt),
           curve: Oa,
           tension: Va,
           connectNulls: t.connectNulls,
@@ -32082,7 +32083,7 @@ const YB = {
         }) : [], El = _e.spec.markerShape || t.markerShape, oo = _e.spec.markerSize ?? t.markerSize, Fo = (_e.spec.showMarkers ?? (ml === 0 ? !1 : t.showMarkers ?? _e.drawn.length <= 40)) && _e.type === "line" ? _e.drawn.filter((rt) => rt.y !== null).map((rt) => {
           const Jt = v(_e, rt);
           return { p: rt, cx: Jt.px, cy: Jt.py };
-        }) : [], ol = te(), Pn = V(_e), pn = st.get((ft ? _e.id : _e.spec.stack) || "_"), Vo = Pn.map(wt(Pn)), Yn = Array.isArray(_e.color) ? _e.color : null, pl = typeof _e.color == "function" ? _e.color : null, ro = _e.spec.minBarLength ?? t.minBarLength ?? 0, io = _e.type === "bar" && pn ? _e.drawn.filter((rt) => rt.y !== null).map((rt) => {
+        }) : [], ol = te(), Pn = H(_e), pn = st.get((ft ? _e.id : _e.spec.stack) || "_"), Vo = Pn.map(wt(Pn)), Yn = Array.isArray(_e.color) ? _e.color : null, pl = typeof _e.color == "function" ? _e.color : null, ro = _e.spec.minBarLength ?? t.minBarLength ?? 0, io = _e.type === "bar" && pn ? _e.drawn.filter((rt) => rt.y !== null).map((rt) => {
           const Jt = ol.map(rt.x) + pn.offset, nn = rt.y0 === null || rt.y0 === void 0 ? Vo : Pn.map(rt.y0), gn = Pn.map(rt.y), Ua = rt.y < (rt.y0 ?? 0), ga = Math.abs(gn - nn), Za = ro ? Math.max(ga, ro) : ga, Wo = nn + (gn >= nn ? Za : -Za), so = Math.min(nn, Wo), ma = q.value ? { x: so, y: Jt - pn.width / 2, width: Za, height: pn.width } : { x: Jt - pn.width / 2, y: so, width: pn.width, height: Za }, yn = Ec(
             _e.spec.barRadius ?? t.barRadius,
             q.value,
@@ -32113,7 +32114,7 @@ const YB = {
             fill: kr || vl,
             negative: Ua
           };
-        }) : [], N = _e.spec.candleVariant || "candle", ht = _e.type === "candlestick" ? qB(_e.points, N) : null, jt = pn ? pn.width : Math.max(2, ol.step * (_e.spec.barWidthRatio ?? t.barWidthRatio)), na = (_e.type === "candlestick" ? jB(
+        }) : [], F = _e.spec.candleVariant || "candle", ht = _e.type === "candlestick" ? qB(_e.points, F) : null, jt = pn ? pn.width : Math.max(2, ol.step * (_e.spec.barWidthRatio ?? t.barWidthRatio)), na = (_e.type === "candlestick" ? jB(
           _e.drawn.filter((rt) => rt.ohlc).map((rt) => ({
             key: `${_e.id}-${rt.key}`,
             point: rt,
@@ -32176,7 +32177,7 @@ const YB = {
           }), so = He.value.sparse ? Wo.filter((ma) => ma.priority < 2) : Wo;
           hn = He.value.collision === !1 ? so : qr(so, "600 10.5px var(--font-sans, system-ui)");
         }
-        const Ho = N, Oc = _e.spec.upColor || "var(--accent-success)", Rc = _e.spec.downColor || "var(--accent-danger)", Nc = _e.type === "bubble" ? _e.points.reduce((rt, Jt) => Jt.r === null || Jt.r === void 0 ? rt : [Math.min(rt[0], Jt.r), Math.max(rt[1], Jt.r)], [1 / 0, -1 / 0]) : [0, 0], Di = _e.spec.renderMarker, Fc = _e.type === "scatter" || _e.type === "bubble" ? _e.drawn.filter((rt) => rt.y !== null).map((rt) => {
+        const Ho = F, Oc = _e.spec.upColor || "var(--accent-success)", Rc = _e.spec.downColor || "var(--accent-danger)", Nc = _e.type === "bubble" ? _e.points.reduce((rt, Jt) => Jt.r === null || Jt.r === void 0 ? rt : [Math.min(rt[0], Jt.r), Math.max(rt[1], Jt.r)], [1 / 0, -1 / 0]) : [0, 0], Di = _e.spec.renderMarker, Fc = _e.type === "scatter" || _e.type === "bubble" ? _e.drawn.filter((rt) => rt.y !== null).map((rt) => {
           const Jt = _e.type === "bubble" ? BB(rt.r, Nc, _e.spec.minSize ?? 4, _e.spec.maxSize ?? 22) : _e.spec.markerSize ?? t.markerSize ?? 4, nn = Ue.value === "scale" ? Jt * ye.value : Jt, gn = Yn ? Yn[rt.index % Yn.length] : pl ? pl({
             point: rt,
             index: rt.index,
@@ -32291,7 +32292,7 @@ const YB = {
     function ba(L) {
       var et, ft, st, kt;
       if (((et = c.tooltip.value) == null ? void 0 : et.show) === !1) return;
-      if (W.value || T.value || E.value) {
+      if (W.value || T.value || z.value) {
         const mt = Wt(L);
         mt && (B.value = mt);
         return;
@@ -32315,8 +32316,8 @@ const YB = {
            centre belongs to the neighbour, which is the bug this replaces. */
         /* A point chart snaps in 2D: picking by horizontal distance alone makes two
            points at the same x and far apart in y indistinguishable. */
-        snap: ((st = c.tooltip.value) == null ? void 0 : st.snap) || (Q.value ? "xy" : D.value ? "band" : q.value ? "y" : "x"),
-        bandIndex: D.value && De.value ? Math.round(te().invert(q.value ? X.y : X.x)) : void 0,
+        snap: ((st = c.tooltip.value) == null ? void 0 : st.snap) || (Q.value ? "xy" : E.value ? "band" : q.value ? "y" : "x"),
+        bandIndex: E.value && De.value ? Math.round(te().invert(q.value ? X.y : X.x)) : void 0,
         radius: t.pointHitRadius
       });
       w.value = Me, l == null || l.setHover(((kt = Me == null ? void 0 : Me.entries[0]) == null ? void 0 : kt.point.key) ?? null), o("hover-change", Me);
@@ -32349,11 +32350,11 @@ const YB = {
     }), Ke(() => l == null ? void 0 : l.state.hidden.length, () => {
       l && (x.value = new Set(l.state.hidden), pt(!1));
     });
-    const pa = _(null);
+    const pa = P(null);
     let xa = null, Ma = null;
     function Fa() {
-      const L = oe.value, X = { x: (L == null ? void 0 : L.x) || ve.value };
-      return j.value !== "x" ? X.y = (L == null ? void 0 : L.y) || be.value : L != null && L.y && (X.y = L.y), X;
+      const L = oe.value, X = { x: (L == null ? void 0 : L.x) || se.value };
+      return j.value !== "x" ? X.y = (L == null ? void 0 : L.y) || ge.value : L != null && L.y && (X.y = L.y), X;
     }
     function za(L) {
       if (!K.value.wheel || !De.value) return;
@@ -32368,8 +32369,8 @@ const YB = {
         Fa(),
         fe,
         L.deltaY > 0 ? 1.25 : 0.8,
-        ve.value,
-        be.value
+        se.value,
+        ge.value
       ));
     }
     function dn(L) {
@@ -32395,7 +32396,7 @@ const YB = {
             x: De.value.x.invert(xa.px) - De.value.x.invert(X.x),
             y: De.value.left.invert(xa.py) - De.value.left.invert(X.y)
           };
-          Se(bu(xa.win, fe, ve.value, be.value));
+          Se(bu(xa.win, fe, se.value, ge.value));
           return;
         }
         pa.value && (pa.value = { ...pa.value, x1: X.x, y1: X.y });
@@ -32427,7 +32428,7 @@ const YB = {
       if (!Ma || L.touches.length !== 2 || !De.value) return;
       L.preventDefault();
       const X = Math.abs(L.touches[0].clientX - L.touches[1].clientX) || 1, fe = (L.touches[0].clientX + L.touches[1].clientX) / 2, Me = (st = m.value) == null ? void 0 : st.getBoundingClientRect(), et = (L.touches[0].clientY + L.touches[1].clientY) / 2, ft = Me ? { x: De.value.x.invert(fe - Me.left), y: De.value.left.invert(et - Me.top) } : { x: (Ma.win.x[0] + Ma.win.x[1]) / 2, y: 0 };
-      Se(yu(Ma.win, ft, Ma.dist / X, ve.value, be.value));
+      Se(yu(Ma.win, ft, Ma.dist / X, se.value, ge.value));
     }
     function Y() {
       Ma = null;
@@ -32541,7 +32542,7 @@ const YB = {
       if (W.value || T.value) return le.value;
       const L = (Me = (fe = w.value) == null ? void 0 : fe.entries[0]) == null ? void 0 : Me.point;
       return !L || !De.value ? "" : y.value ? $.value[L.x] ?? String(L.key) : De.value.x.ticks[0] ? new Intl.DateTimeFormat(t.locale, ((et = c.xAxis.value) == null ? void 0 : et.type) === "time" ? { month: "short", day: "numeric", year: "numeric" } : {}).format(new Date(L.x)) : String(L.key);
-    }), ta = _([]), In = b(() => ta.value.map((L, X) => ({ key: `${L.name}-${X}`, name: L.name ?? "", index: X }))), Ln = b(() => c.series.value);
+    }), ta = P([]), In = b(() => ta.value.map((L, X) => ({ key: `${L.name}-${X}`, name: L.name ?? "", index: X }))), Ln = b(() => c.series.value);
     function jn(L) {
       L.drillable && (ta.value = [...ta.value, L.node]);
     }
@@ -32552,7 +32553,7 @@ const YB = {
       ta.value = ta.value.slice(0, -1);
     }
     const fa = b(() => {
-      const L = g.value.width, X = g.value.height, fe = t.startAngle, Me = t.endAngle ?? Cn, et = F.value === "gauge", ft = 18, st = et ? Math.min((L - ft * 2) / 2, (X - ft) * (Math.abs(Me - fe) < Math.PI * 1.2 ? 1 : 0.5)) : Math.min(L - ft * 2, X - ft * 2) / 2;
+      const L = g.value.width, X = g.value.height, fe = t.startAngle, Me = t.endAngle ?? Cn, et = V.value === "gauge", ft = 18, st = et ? Math.min((L - ft * 2) / 2, (X - ft) * (Math.abs(Me - fe) < Math.PI * 1.2 ? 1 : 0.5)) : Math.min(L - ft * 2, X - ft * 2) / 2;
       return {
         cx: L / 2,
         cy: et && Math.abs(Me - fe) < Math.PI * 1.2 ? X - ft - 8 : X / 2,
@@ -32562,7 +32563,7 @@ const YB = {
         end: Me
       };
     }), Xt = b(() => {
-      if (F.value !== "pie") return [];
+      if (V.value !== "pie") return [];
       const L = fa.value, X = S.value.filter((Me) => Me.type === "pie" && !Me.hidden), fe = X.length ? (L.r - L.r0) / X.length : 0;
       return X.map((Me, et) => {
         const ft = L.r - fe * et, st = Math.max(L.r0, ft - fe * 0.86), kt = Me.spec.startAngle ?? L.start, mt = Me.spec.endAngle ?? L.end, _e = EB(
@@ -32593,7 +32594,7 @@ const YB = {
       });
     }), Ga = b(() => {
       var ft;
-      if (F.value !== "gauge") return null;
+      if (V.value !== "gauge") return null;
       const L = S.value.find((st) => st.type === "gauge" && !st.hidden);
       if (!L) return null;
       const X = ((ft = L.drawn.find((st) => st.y !== null)) == null ? void 0 : ft.y) ?? 0, fe = {
@@ -32604,11 +32605,11 @@ const YB = {
       }, Me = TB(fe, X, L.spec.min ?? 0, L.spec.max ?? 100), et = (fe.end - fe.start) * Me.fraction * Tt.value;
       return {
         ...Me,
-        value: pe.value ? sl(fe.cx, fe.cy, fe.r0, fe.r, fe.end - et, fe.end) : sl(fe.cx, fe.cy, fe.r0, fe.r, fe.start, fe.start + et),
+        value: me.value ? sl(fe.cx, fe.cy, fe.r0, fe.r, fe.end - et, fe.end) : sl(fe.cx, fe.cy, fe.r0, fe.r, fe.start, fe.start + et),
         color: bn(S.value.indexOf(L), L.color)
       };
     }), _a = b(() => {
-      if (F.value !== "radar" && F.value !== "polar") return null;
+      if (V.value !== "radar" && V.value !== "polar") return null;
       const L = fa.value, X = S.value.filter((st) => (st.type === "radar" || st.type === "polar") && !st.hidden);
       if (!X.length) return null;
       const fe = DB($.value.length || 1, L.start), Me = X.reduce((st, kt) => {
@@ -32709,7 +32710,7 @@ const YB = {
         entries: [{ series: Me, point: X, px: 0, py: 0 }]
       }, le.value = fe);
     }
-    const le = _("");
+    const le = P("");
     function ke(L) {
       const X = S.value[0];
       !X || L.value === null || (w.value = {
@@ -32781,7 +32782,7 @@ const YB = {
     }), _t = b(() => typeof c.navigator.value == "object" ? c.navigator.value : {}), va = b(() => c.navigator.value ? _t.value.height ?? 54 : 0), bt = b(() => {
       var wn;
       if (!c.navigator.value || !S.value.length) return null;
-      const L = ve.value, X = g.value.width, fe = Ie.value.plot, Me = { x: fe.x, width: fe.width, y: 4, height: va.value - 12 }, et = _t.value.series ? S.value.find((Zt) => Zt.id === _t.value.series) : S.value.find((Zt) => !Zt.hidden);
+      const L = se.value, X = g.value.width, fe = Ie.value.plot, Me = { x: fe.x, width: fe.width, y: 4, height: va.value - 12 }, et = _t.value.series ? S.value.find((Zt) => Zt.id === _t.value.series) : S.value.find((Zt) => !Zt.hidden);
       if (!et) return null;
       const ft = rl({
         spec: { type: (wn = c.xAxis.value) == null ? void 0 : wn.type, nice: !1, min: L[0], max: L[1] },
@@ -32812,7 +32813,7 @@ const YB = {
           width: ea,
           height: Math.max(1, Math.abs(Et - ja))
         };
-      }) : [], Va = ce.value || L, Ha = xe.value;
+      }) : [], Va = be.value || L, Ha = xe.value;
       return {
         navBars: Oa,
         navPoints: Ut,
@@ -32838,8 +32839,8 @@ const YB = {
         px: L.clientX,
         py: L.clientY,
         win: {
-          x: ce.value || ve.value,
-          ...bt.value.twoAxis ? { y: xe.value || be.value } : {}
+          x: be.value || se.value,
+          ...bt.value.twoAxis ? { y: xe.value || ge.value } : {}
         }
       }, window.addEventListener("pointermove", $t), window.addEventListener("pointerup", Ba));
     }
@@ -32852,13 +32853,13 @@ const YB = {
       const Me = X.scale.invert(L.clientX - fe.left);
       if (xt.mode === "move") {
         const ft = X.scale.invert(xt.px - fe.left), st = X.twoAxis ? X.yScale.invert(xt.py - fe.top) - X.yScale.invert(L.clientY - fe.top) : 0;
-        Se(bu(xt.win, { x: Me - ft, y: -st }, ve.value, be.value));
+        Se(bu(xt.win, { x: Me - ft, y: -st }, se.value, ge.value));
       } else xt.mode === "start" ? Se({ ...xt.win, x: [Math.min(Me, xt.win.x[1]), xt.win.x[1]] }) : Se({ ...xt.win, x: [xt.win.x[0], Math.max(Me, xt.win.x[0])] });
     }
     function Ba() {
       xt = null, window.removeEventListener("pointermove", $t), window.removeEventListener("pointerup", Ba);
     }
-    const Ca = _(null), an = _(0), Ta = b(() => De.value ? {
+    const Ca = P(null), an = P(0), Ta = b(() => De.value ? {
       plot: Ie.value.plot,
       x: De.value.x,
       y: De.value.left,
@@ -32879,7 +32880,7 @@ const YB = {
       var fe;
       return (fe = X.onHover) == null ? void 0 : fe.call(X, L);
     }));
-    const ll = _(!1), eo = b(() => t.toolbar ? (typeof t.toolbar == "object" && t.toolbar.items ? t.toolbar.items : ["png", "svg", "csv", "reset-zoom"]).filter((X) => X !== "reset-zoom" || re.value) : []);
+    const ll = P(!1), eo = b(() => t.toolbar ? (typeof t.toolbar == "object" && t.toolbar.items ? t.toolbar.items : ["png", "svg", "csv", "reset-zoom"]).filter((X) => X !== "reset-zoom" || re.value) : []);
     async function Io(L) {
       if (ll.value = !1, L === "reset-zoom") {
         Se(null);
@@ -32924,13 +32925,13 @@ const YB = {
       if (L && typeof ResizeObserver < "u") {
         Aa = new ResizeObserver(() => {
           const fe = L.getBoundingClientRect();
-          !fe.width || !fe.height || (g.value = { width: Math.round(fe.width), height: Math.round(fe.height) }, P(), ze(), ut(), Ft());
+          !fe.width || !fe.height || (g.value = { width: Math.round(fe.width), height: Math.round(fe.height) }, _(), ze(), ut(), Ft());
         }), Aa.observe(L);
         const X = L.getBoundingClientRect();
         g.value = { width: Math.round(X.width) || 640, height: Math.round(X.height) || 320 };
       }
       if (pt(!0), It(() => {
-        P() && pt(!1);
+        _() && pt(!1);
       }), !t.entranceOnVisible || typeof IntersectionObserver > "u") {
         It(Re);
         return;
@@ -32939,7 +32940,7 @@ const YB = {
         X.some((fe) => fe.isIntersecting) && (Re(), Be == null || Be.disconnect(), Be = null);
       }, { threshold: 0.25 }), f.value && Be.observe(f.value);
     }), Nt(() => {
-      Aa == null || Aa.disconnect(), Be == null || Be.disconnect(), he && cancelAnimationFrame(he), dt();
+      Aa == null || Aa.disconnect(), Be == null || Be.disconnect(), pe && cancelAnimationFrame(pe), dt();
     }), Ke(ye, () => {
       Ze.value && Ft();
     }), Ke(() => c.series.value, () => pt(!0), { deep: !0 }), Ke(() => [
@@ -32971,7 +32972,7 @@ const YB = {
     const ua = c.xAxis, Ia = c.yAxis, aa = c.y2Axis, wa = c.legend, Sn = c.tooltip, _n = c.hover, Bl = c.title, Al = c.caption, Po = c.navigator, Oo = b(() => ({
       "--apex-cht-h": $a(t.height),
       "--apex-cht-nav-h": `${va.value}px`
-    })), kn = _(null);
+    })), kn = P(null);
     function Ro(L) {
       return De.value ? De.value.x.map(L) : 0;
     }
@@ -32991,36 +32992,36 @@ const YB = {
       /* Programmatic zoom, so a toolbar or a URL can drive the window. */
       zoomTo: (L) => Se(L),
       resetZoom: () => Se(null),
-      zoomRange: () => ce.value
+      zoomRange: () => be.value
     }), (L, X) => {
       var fe, Me, et, ft, st, kt, mt, _e, Ut, Et, ea, Oa, Va, Ha, wn, Zt, ja, Wa, to, ao, fl, no, vl, ml, lo, zl, No, El, oo, xr, Fo, ol, Pn, pn, Vo, Yn, pl, ro, io;
       return i(), d("figure", {
         ref_key: "root",
         ref: f,
         class: p(["apex-cht", (fe = e.ui) == null ? void 0 : fe.root]),
-        style: ge(Oo.value),
+        style: he(Oo.value),
         "data-decimated": Ct.value ? "true" : "false",
-        "data-family": W.value ? "radial" : E.value ? "treemap" : T.value ? "heatmap" : "cartesian",
+        "data-family": W.value ? "radial" : z.value ? "treemap" : T.value ? "heatmap" : "cartesian",
         "data-orientation": e.orientation,
-        "data-dir": z.value ? "rtl" : "ltr",
-        "data-zoomed": ce.value ? "true" : "false",
+        "data-dir": D.value ? "rtl" : "ltr",
+        "data-zoomed": be.value ? "true" : "false",
         "data-renderer": Ze.value ? "canvas" : "svg",
         "data-hovered": w.value ? "true" : "false"
       }, [
-        E.value && In.value.length ? (i(), d("nav", iA, [
+        z.value && In.value.length ? (i(), d("nav", iA, [
           C("button", {
             type: "button",
-            onClick: X[0] || (X[0] = (N) => ta.value = [])
+            onClick: X[0] || (X[0] = (F) => ta.value = [])
           }, "All"),
-          (i(!0), d(Z, null, se(In.value, (N) => (i(), d("button", {
-            key: N.key,
+          (i(!0), d(Z, null, ue(In.value, (F) => (i(), d("button", {
+            key: F.key,
             type: "button",
-            onClick: (ht) => Kt(N.index)
-          }, I(N.name), 9, sA))), 128)),
+            onClick: (ht) => Kt(F.index)
+          }, I(F.name), 9, sA))), 128)),
           C("button", {
             type: "button",
             class: "apex-cht__crumb-up",
-            onClick: X[1] || (X[1] = (N) => Ea())
+            onClick: X[1] || (X[1] = (F) => Ea())
           }, "Back")
         ])) : k("", !0),
         ae(Bl) || ae(Al) ? (i(), d("figcaption", {
@@ -33041,25 +33042,25 @@ const YB = {
           class: p(["apex-cht__legend", (mt = e.ui) == null ? void 0 : mt.legend]),
           "data-align": ((_e = ae(wa)) == null ? void 0 : _e.align) || "center"
         }, [
-          L.$slots.legend ? ue(L.$slots, "legend", {
+          L.$slots.legend ? de(L.$slots, "legend", {
             series: S.value,
-            colors: S.value.map((N, ht) => ae(bn)(ht, N.color)),
-            hidden: S.value.filter((N) => N.hidden).map((N) => N.id),
+            colors: S.value.map((F, ht) => ae(bn)(ht, F.color)),
+            hidden: S.value.filter((F) => F.hidden).map((F) => F.id),
             toggle: Mt
-          }, void 0, void 0, 0) : (i(!0), d(Z, { key: 1 }, se(S.value, (N, ht) => {
+          }, void 0, void 0, 0) : (i(!0), d(Z, { key: 1 }, ue(S.value, (F, ht) => {
             var jt, ot;
             return i(), d("button", {
-              key: N.id,
+              key: F.id,
               type: "button",
               class: p(["apex-cht__key", (jt = e.ui) == null ? void 0 : jt.key]),
-              "data-off": N.hidden ? "true" : "false",
-              onClick: (na) => Mt(N)
+              "data-off": F.hidden ? "true" : "false",
+              onClick: (na) => Mt(F)
             }, [
               C("span", {
                 class: p(["apex-cht__swatch", (ot = e.ui) == null ? void 0 : ot.swatch]),
-                style: ge({ background: ae(bn)(ht, N.color) })
+                style: he({ background: ae(bn)(ht, F.color) })
               }, null, 6),
-              Ye(I(N.name), 1)
+              Ye(I(F.name), 1)
             ], 10, dA);
           }), 128))
         ], 10, uA)) : k("", !0),
@@ -33072,18 +33073,18 @@ const YB = {
             class: p(["apex-cht__tool", (Et = e.ui) == null ? void 0 : Et.tool]),
             "aria-expanded": ll.value,
             "aria-label": "Chart menu",
-            onClick: X[2] || (X[2] = (N) => ll.value = !ll.value)
+            onClick: X[2] || (X[2] = (F) => ll.value = !ll.value)
           }, [...X[6] || (X[6] = [
             C("span", null, null, -1),
             C("span", null, null, -1),
             C("span", null, null, -1)
           ])], 10, cA),
           ll.value ? (i(), d("div", fA, [
-            (i(!0), d(Z, null, se(eo.value, (N) => (i(), d("button", {
-              key: N,
+            (i(!0), d(Z, null, ue(eo.value, (F) => (i(), d("button", {
+              key: F,
               type: "button",
-              onClick: (ht) => Io(N)
-            }, I(N === "png" ? "Download PNG" : N === "svg" ? "Download SVG" : N === "csv" ? "Download CSV" : "Reset zoom"), 9, vA))), 128))
+              onClick: (ht) => Io(F)
+            }, I(F === "png" ? "Download PNG" : F === "svg" ? "Download SVG" : F === "csv" ? "Download CSV" : "Reset zoom"), 9, vA))), 128))
           ])) : k("", !0)
         ], 2)) : k("", !0),
         C("div", {
@@ -33128,49 +33129,49 @@ const YB = {
                   height: Ie.value.plot.height + 2
                 }, null, 8, gA)
               ]),
-              (i(!0), d(Z, null, se(At.value, (N) => (i(), d(Z, {
-                key: `d-${N.series.id}`
+              (i(!0), d(Z, null, ue(At.value, (F) => (i(), d(Z, {
+                key: `d-${F.series.id}`
               }, [
-                N.grad ? (i(), d("linearGradient", {
+                F.grad ? (i(), d("linearGradient", {
                   key: 0,
-                  id: N.strokeId,
+                  id: F.strokeId,
                   gradientUnits: "userSpaceOnUse",
-                  x1: Lt(N.strokeCoords.x1),
-                  y1: Vt(N.strokeCoords.y1),
-                  x2: Lt(N.strokeCoords.x2),
-                  y2: Vt(N.strokeCoords.y2)
+                  x1: Lt(F.strokeCoords.x1),
+                  y1: Vt(F.strokeCoords.y1),
+                  x2: Lt(F.strokeCoords.x2),
+                  y2: Vt(F.strokeCoords.y2)
                 }, [
-                  (i(!0), d(Z, null, se(N.grad.stops, (ht, jt) => (i(), d("stop", {
+                  (i(!0), d(Z, null, ue(F.grad.stops, (ht, jt) => (i(), d("stop", {
                     key: jt,
                     offset: ht.offset,
                     "stop-color": ht.color,
                     "stop-opacity": ht.opacity
                   }, null, 8, bA))), 128))
                 ], 8, yA)) : k("", !0),
-                N.grad && N.radial ? (i(), d("radialGradient", {
+                F.grad && F.radial ? (i(), d("radialGradient", {
                   key: 1,
-                  id: N.fillId,
+                  id: F.fillId,
                   cx: "0.4",
                   cy: "0.35",
                   r: "0.75"
                 }, [
-                  (i(!0), d(Z, null, se(N.grad.stops, (ht, jt) => (i(), d("stop", {
+                  (i(!0), d(Z, null, ue(F.grad.stops, (ht, jt) => (i(), d("stop", {
                     key: jt,
                     offset: ht.offset,
                     "stop-color": ht.color,
                     "stop-opacity": ht.opacity
                   }, null, 8, kA))), 128))
                 ], 8, xA)) : k("", !0),
-                N.grad && !N.radial ? (i(), d("linearGradient", {
+                F.grad && !F.radial ? (i(), d("linearGradient", {
                   key: 2,
-                  id: N.fillId,
+                  id: F.fillId,
                   gradientUnits: "userSpaceOnUse",
-                  x1: Lt(N.fillCoords.x1),
-                  y1: Vt(N.fillCoords.y1),
-                  x2: Lt(N.fillCoords.x2),
-                  y2: Vt(N.fillCoords.y2)
+                  x1: Lt(F.fillCoords.x1),
+                  y1: Vt(F.fillCoords.y1),
+                  x2: Lt(F.fillCoords.x2),
+                  y2: Vt(F.fillCoords.y2)
                 }, [
-                  (i(!0), d(Z, null, se(N.grad.stops, (ht, jt) => (i(), d("stop", {
+                  (i(!0), d(Z, null, ue(F.grad.stops, (ht, jt) => (i(), d("stop", {
                     key: jt,
                     offset: ht.offset,
                     "stop-color": ht.color,
@@ -33179,7 +33180,7 @@ const YB = {
                 ], 8, wA)) : k("", !0)
               ], 64))), 128))
             ]),
-            E.value ? (i(), ne(QB, {
+            z.value ? (i(), ne(QB, {
               key: 0,
               ui: e.ui,
               series: Ln.value,
@@ -33189,10 +33190,10 @@ const YB = {
               locale: e.locale,
               onDrill: jn
             }, null, 8, ["ui", "series", "drill-path", "width", "height", "locale"])) : W.value ? (i(), d("g", $A, [
-              F.value === "pie" ? (i(!0), d(Z, { key: 0 }, se(Xt.value, (N) => (i(), d("g", {
-                key: N.seriesId
+              V.value === "pie" ? (i(!0), d(Z, { key: 0 }, ue(Xt.value, (F) => (i(), d("g", {
+                key: F.seriesId
               }, [
-                (i(!0), d(Z, null, se(N.slices, (ht) => {
+                (i(!0), d(Z, null, ue(F.slices, (ht) => {
                   var jt;
                   return i(), d("path", {
                     key: ht.key,
@@ -33204,7 +33205,7 @@ const YB = {
                     onPointerleave: ca
                   }, null, 42, SA);
                 }), 128))
-              ]))), 128)) : F.value === "gauge" && Ga.value ? (i(), d(Z, { key: 1 }, [
+              ]))), 128)) : V.value === "gauge" && Ga.value ? (i(), d(Z, { key: 1 }, [
                 C("path", {
                   class: "apex-cht__gauge-track",
                   d: Ga.value.track
@@ -33216,82 +33217,82 @@ const YB = {
                 }, null, 8, BA)
               ], 64)) : _a.value ? (i(), d(Z, { key: 2 }, [
                 C("g", AA, [
-                  (i(!0), d(Z, null, se(_a.value.rings, (N) => (i(), d("path", {
-                    key: N.key,
-                    d: N.d
+                  (i(!0), d(Z, null, ue(_a.value.rings, (F) => (i(), d("path", {
+                    key: F.key,
+                    d: F.d
                   }, null, 8, zA))), 128)),
-                  (i(!0), d(Z, null, se(_a.value.spokes, (N) => (i(), d("line", {
-                    key: N.key,
+                  (i(!0), d(Z, null, ue(_a.value.spokes, (F) => (i(), d("line", {
+                    key: F.key,
                     x1: _a.value.frame.cx,
                     y1: _a.value.frame.cy,
-                    x2: N.x2,
-                    y2: N.y2
+                    x2: F.x2,
+                    y2: F.y2
                   }, null, 8, EA))), 128))
                 ]),
-                (i(!0), d(Z, null, se(_a.value.spokes, (N) => {
+                (i(!0), d(Z, null, ue(_a.value.spokes, (F) => {
                   var ht;
                   return i(), d("text", {
-                    key: N.key + "-t",
+                    key: F.key + "-t",
                     class: p(["apex-cht__tick", (ht = e.ui) == null ? void 0 : ht.tick]),
-                    x: N.lx,
-                    y: N.ly,
-                    "text-anchor": N.anchor,
+                    x: F.lx,
+                    y: F.ly,
+                    "text-anchor": F.anchor,
                     "dominant-baseline": "middle"
-                  }, I(N.text), 11, DA);
+                  }, I(F.text), 11, DA);
                 }), 128)),
-                (i(!0), d(Z, null, se(_a.value.shapes, (N) => (i(), d(Z, {
-                  key: N.id
+                (i(!0), d(Z, null, ue(_a.value.shapes, (F) => (i(), d(Z, {
+                  key: F.id
                 }, [
-                  N.polygon ? (i(), d("path", {
+                  F.polygon ? (i(), d("path", {
                     key: 0,
                     class: "apex-cht__radar-shape",
-                    d: N.polygon,
-                    fill: N.color,
-                    "fill-opacity": N.fillOpacity,
-                    stroke: N.color
+                    d: F.polygon,
+                    fill: F.color,
+                    "fill-opacity": F.fillOpacity,
+                    stroke: F.color
                   }, null, 8, TA)) : k("", !0),
-                  (i(!0), d(Z, null, se(N.sectors, (ht) => {
+                  (i(!0), d(Z, null, ue(F.sectors, (ht) => {
                     var jt;
                     return i(), d("path", {
                       key: ht.key,
                       class: p(["apex-cht__slice", (jt = e.ui) == null ? void 0 : jt.slice]),
                       d: ht.d,
-                      fill: N.color,
-                      "fill-opacity": N.fillOpacity,
-                      onPointerenter: (ot) => O(N.id, ht.point, ht.label),
+                      fill: F.color,
+                      "fill-opacity": F.fillOpacity,
+                      onPointerenter: (ot) => O(F.id, ht.point, ht.label),
                       onPointerleave: ca
                     }, null, 42, IA);
                   }), 128)),
-                  (i(!0), d(Z, null, se(N.points, (ht) => (i(), d("circle", {
+                  (i(!0), d(Z, null, ue(F.points, (ht) => (i(), d("circle", {
                     key: ht.key,
                     class: "apex-cht__dot",
                     cx: ht.cx,
                     cy: ht.cy,
                     r: "3",
-                    fill: N.color
+                    fill: F.color
                   }, null, 8, LA))), 128))
                 ], 64))), 128))
               ], 64)) : k("", !0),
               Xa.value.length ? (i(), d("g", _A, [
-                (i(!0), d(Z, null, se(Xa.value, (N) => (i(), d("path", {
-                  key: `ld-${N.key}`,
-                  d: `M${N.ax} ${N.ay}L${N.ex} ${N.ey}L${N.tx} ${N.ty}`
+                (i(!0), d(Z, null, ue(Xa.value, (F) => (i(), d("path", {
+                  key: `ld-${F.key}`,
+                  d: `M${F.ax} ${F.ay}L${F.ex} ${F.ey}L${F.tx} ${F.ty}`
                 }, null, 8, PA))), 128)),
-                (i(!0), d(Z, null, se(Xa.value, (N) => (i(), d("text", {
-                  key: `lt-${N.key}`,
+                (i(!0), d(Z, null, ue(Xa.value, (F) => (i(), d("text", {
+                  key: `lt-${F.key}`,
                   class: "apex-cht__leader-text",
-                  x: N.tx + (N.side === "right" ? 4 : -4),
-                  y: N.ty,
-                  "text-anchor": N.anchor,
+                  x: F.tx + (F.side === "right" ? 4 : -4),
+                  y: F.ty,
+                  "text-anchor": F.anchor,
                   "dominant-baseline": "middle"
-                }, I(N.text), 9, OA))), 128))
+                }, I(F.text), 9, OA))), 128))
               ])) : k("", !0),
               e.centerValue ? (i(), d("text", {
                 key: 4,
                 class: "apex-cht__center-value",
                 opacity: Oe.value,
                 x: fa.value.cx,
-                y: F.value === "gauge" ? fa.value.cy - 6 : fa.value.cy,
+                y: V.value === "gauge" ? fa.value.cy - 6 : fa.value.cy,
                 "text-anchor": "middle",
                 "dominant-baseline": "middle"
               }, I(e.centerValue), 9, RA)) : k("", !0),
@@ -33300,130 +33301,130 @@ const YB = {
                 class: "apex-cht__center-label",
                 opacity: Oe.value,
                 x: fa.value.cx,
-                y: (F.value === "gauge" ? fa.value.cy - 6 : fa.value.cy) + 18,
+                y: (V.value === "gauge" ? fa.value.cy - 6 : fa.value.cy) + 18,
                 "text-anchor": "middle",
                 "dominant-baseline": "middle"
               }, I(e.centerLabel), 9, NA)) : k("", !0)
             ])) : De.value ? (i(), d("g", FA, [
-              Ve.value.length > 1 ? (i(!0), d(Z, { key: 0 }, se(Ve.value, (N) => {
+              Ve.value.length > 1 ? (i(!0), d(Z, { key: 0 }, ue(Ve.value, (F) => {
                 var ht, jt, ot;
                 return i(), d("g", {
-                  key: `pane-${N.index}`
+                  key: `pane-${F.index}`
                 }, [
                   ((ht = ae(Ia)) == null ? void 0 : ht.grid) ?? !0 ? (i(), d("g", {
                     key: 0,
                     class: p(["apex-cht__grid", (jt = e.ui) == null ? void 0 : jt.grid])
                   }, [
-                    (i(!0), d(Z, null, se(N.ticks, (na) => (i(), d("line", {
-                      key: `pg${N.index}-${na.value}`,
-                      x1: N.rect.x,
-                      x2: N.rect.x + N.rect.width,
-                      y1: N.scale.map(na.value),
-                      y2: N.scale.map(na.value)
+                    (i(!0), d(Z, null, ue(F.ticks, (na) => (i(), d("line", {
+                      key: `pg${F.index}-${na.value}`,
+                      x1: F.rect.x,
+                      x2: F.rect.x + F.rect.width,
+                      y1: F.scale.map(na.value),
+                      y2: F.scale.map(na.value)
                     }, null, 8, VA))), 128))
                   ], 2)) : k("", !0),
-                  (i(!0), d(Z, null, se(N.ticks, (na) => {
+                  (i(!0), d(Z, null, ue(F.ticks, (na) => {
                     var hn;
                     return i(), d("text", {
-                      key: `pt${N.index}-${na.value}`,
+                      key: `pt${F.index}-${na.value}`,
                       class: p(["apex-cht__tick", (hn = e.ui) == null ? void 0 : hn.tick]),
-                      x: z.value ? N.rect.x + N.rect.width + 8 : N.rect.x - 8,
-                      y: N.scale.map(na.value),
-                      "text-anchor": z.value ? "start" : "end",
+                      x: D.value ? F.rect.x + F.rect.width + 8 : F.rect.x - 8,
+                      y: F.scale.map(na.value),
+                      "text-anchor": D.value ? "start" : "end",
                       "dominant-baseline": "middle"
                     }, I(na.label), 11, HA);
                   }), 128)),
-                  N.label ? (i(), d("text", {
+                  F.label ? (i(), d("text", {
                     key: 1,
                     class: p(["apex-cht__axis-title", (ot = e.ui) == null ? void 0 : ot.axisTitle]),
                     "text-anchor": "middle",
-                    transform: `translate(11 ${N.rect.y + N.rect.height / 2}) rotate(-90)`
-                  }, I(N.label), 11, WA)) : k("", !0)
+                    transform: `translate(11 ${F.rect.y + F.rect.height / 2}) rotate(-90)`
+                  }, I(F.label), 11, WA)) : k("", !0)
                 ]);
               }), 128)) : k("", !0),
               Ve.value.length === 1 && (((Va = ae(Ia)) == null ? void 0 : Va.grid) ?? !0) ? (i(), d("g", {
                 key: 1,
                 class: p(["apex-cht__grid", (Ha = e.ui) == null ? void 0 : Ha.grid])
               }, [
-                (i(!0), d(Z, null, se(q.value ? De.value.x.ticks : De.value.left.ticks, (N) => (i(), d("line", {
-                  key: `g${N.value}`,
-                  x1: q.value ? De.value.x.map(N.value) : Ie.value.plot.x,
-                  x2: q.value ? De.value.x.map(N.value) : Ie.value.plot.x + Ie.value.plot.width,
-                  y1: q.value ? Ie.value.plot.y : De.value.left.map(N.value),
-                  y2: q.value ? Ie.value.plot.y + Ie.value.plot.height : De.value.left.map(N.value)
+                (i(!0), d(Z, null, ue(q.value ? De.value.x.ticks : De.value.left.ticks, (F) => (i(), d("line", {
+                  key: `g${F.value}`,
+                  x1: q.value ? De.value.x.map(F.value) : Ie.value.plot.x,
+                  x2: q.value ? De.value.x.map(F.value) : Ie.value.plot.x + Ie.value.plot.width,
+                  y1: q.value ? Ie.value.plot.y : De.value.left.map(F.value),
+                  y2: q.value ? Ie.value.plot.y + Ie.value.plot.height : De.value.left.map(F.value)
                 }, null, 8, KA))), 128))
               ], 2)) : k("", !0),
               C("g", qA, [
-                (i(!0), d(Z, null, se(yt.value, (N) => (i(), d("rect", {
-                  key: N.key,
-                  x: N.x,
-                  y: N.y,
-                  width: N.width,
-                  height: N.height,
-                  fill: N.color,
-                  opacity: N.opacity
+                (i(!0), d(Z, null, ue(yt.value, (F) => (i(), d("rect", {
+                  key: F.key,
+                  x: F.x,
+                  y: F.y,
+                  width: F.width,
+                  height: F.height,
+                  fill: F.color,
+                  opacity: F.opacity
                 }, null, 8, jA))), 128)),
-                (i(!0), d(Z, null, se(yt.value, (N) => Da((i(), d("text", {
-                  key: N.key + "-t",
+                (i(!0), d(Z, null, ue(yt.value, (F) => Da((i(), d("text", {
+                  key: F.key + "-t",
                   class: "apex-cht__ref-label",
-                  x: N.lx,
-                  y: N.ly,
-                  fill: N.color
-                }, I(N.label), 9, UA)), [
-                  [ko, N.label]
+                  x: F.lx,
+                  y: F.ly,
+                  fill: F.color
+                }, I(F.label), 9, UA)), [
+                  [ko, F.label]
                 ])), 128))
               ]),
               Un.value.length ? (i(), d("g", YA, [
-                (i(!0), d(Z, null, se(Un.value, (N, ht) => (i(), d(Z, {
+                (i(!0), d(Z, null, ue(Un.value, (F, ht) => (i(), d(Z, {
                   key: "pb-" + ht
                 }, [
-                  N.type === "line" ? (i(), d("line", {
+                  F.type === "line" ? (i(), d("line", {
                     key: 0,
-                    x1: N.x1,
-                    y1: N.y1,
-                    x2: N.x2,
-                    y2: N.y2,
-                    stroke: N.stroke,
-                    "stroke-width": N.width || 1,
-                    "stroke-dasharray": N.dash,
-                    opacity: N.opacity
-                  }, null, 8, GA)) : N.type === "rect" ? (i(), d("rect", {
+                    x1: F.x1,
+                    y1: F.y1,
+                    x2: F.x2,
+                    y2: F.y2,
+                    stroke: F.stroke,
+                    "stroke-width": F.width || 1,
+                    "stroke-dasharray": F.dash,
+                    opacity: F.opacity
+                  }, null, 8, GA)) : F.type === "rect" ? (i(), d("rect", {
                     key: 1,
-                    x: N.x,
-                    y: N.y,
-                    width: N.width,
-                    height: N.height,
-                    fill: N.fill,
-                    stroke: N.stroke,
-                    rx: N.radius,
-                    opacity: N.opacity
-                  }, null, 8, XA)) : N.type === "text" ? (i(), d("text", {
+                    x: F.x,
+                    y: F.y,
+                    width: F.width,
+                    height: F.height,
+                    fill: F.fill,
+                    stroke: F.stroke,
+                    rx: F.radius,
+                    opacity: F.opacity
+                  }, null, 8, XA)) : F.type === "text" ? (i(), d("text", {
                     key: 2,
-                    x: N.x,
-                    y: N.y,
-                    fill: N.fill,
-                    "font-size": N.size,
-                    "font-weight": N.weight,
-                    "text-anchor": N.anchor,
-                    "dominant-baseline": N.baseline,
-                    opacity: N.opacity
-                  }, I(N.text), 9, ZA)) : N.type === "path" ? (i(), d("path", {
+                    x: F.x,
+                    y: F.y,
+                    fill: F.fill,
+                    "font-size": F.size,
+                    "font-weight": F.weight,
+                    "text-anchor": F.anchor,
+                    "dominant-baseline": F.baseline,
+                    opacity: F.opacity
+                  }, I(F.text), 9, ZA)) : F.type === "path" ? (i(), d("path", {
                     key: 3,
-                    d: N.d,
-                    fill: N.fill || "none",
-                    stroke: N.stroke,
-                    "stroke-width": N.width,
-                    "stroke-dasharray": N.dash,
-                    opacity: N.opacity
+                    d: F.d,
+                    fill: F.fill || "none",
+                    stroke: F.stroke,
+                    "stroke-width": F.width,
+                    "stroke-dasharray": F.dash,
+                    opacity: F.opacity
                   }, null, 8, JA)) : (i(), d("circle", {
                     key: 4,
-                    cx: N.cx,
-                    cy: N.cy,
-                    r: N.r,
-                    fill: N.fill,
-                    stroke: N.stroke,
-                    "stroke-width": N.width,
-                    opacity: N.opacity
+                    cx: F.cx,
+                    cy: F.cy,
+                    r: F.r,
+                    fill: F.fill,
+                    stroke: F.stroke,
+                    "stroke-width": F.width,
+                    opacity: F.opacity
                   }, null, 8, QA))
                 ], 64))), 128))
               ])) : k("", !0),
@@ -33437,38 +33438,38 @@ const YB = {
                   y1: Ie.value.plot.y + Ie.value.plot.height,
                   y2: Ie.value.plot.y + Ie.value.plot.height
                 }, null, 8, ez)) : k("", !0),
-                (((ja = ae(ua)) == null ? void 0 : ja.ticks) ?? !0) && !T.value ? (i(!0), d(Z, { key: 1 }, se(Ie.value.xVisible, (N) => {
+                (((ja = ae(ua)) == null ? void 0 : ja.ticks) ?? !0) && !T.value ? (i(!0), d(Z, { key: 1 }, ue(Ie.value.xVisible, (F) => {
                   var ht;
                   return i(), d("text", {
-                    key: `x${N}`,
+                    key: `x${F}`,
                     class: p(["apex-cht__tick", (ht = e.ui) == null ? void 0 : ht.tick]),
-                    x: De.value.x.map(De.value.x.ticks[N].value),
+                    x: De.value.x.map(De.value.x.ticks[F].value),
                     y: Ie.value.plot.y + Ie.value.plot.height + 17,
                     "text-anchor": Ie.value.xRotate ? "end" : "middle",
-                    transform: Ie.value.xRotate ? `rotate(${Ie.value.xRotate} ${De.value.x.map(De.value.x.ticks[N].value)} ${Ie.value.plot.y + Ie.value.plot.height + 17})` : void 0
-                  }, I(De.value.x.ticks[N].label), 11, tz);
+                    transform: Ie.value.xRotate ? `rotate(${Ie.value.xRotate} ${De.value.x.map(De.value.x.ticks[F].value)} ${Ie.value.plot.y + Ie.value.plot.height + 17})` : void 0
+                  }, I(De.value.x.ticks[F].label), 11, tz);
                 }), 128)) : k("", !0),
-                Ve.value.length === 1 && (((Wa = ae(Ia)) == null ? void 0 : Wa.ticks) ?? !0) && !T.value ? (i(!0), d(Z, { key: 2 }, se(De.value.left.ticks, (N) => {
+                Ve.value.length === 1 && (((Wa = ae(Ia)) == null ? void 0 : Wa.ticks) ?? !0) && !T.value ? (i(!0), d(Z, { key: 2 }, ue(De.value.left.ticks, (F) => {
                   var ht;
                   return i(), d("text", {
-                    key: `y${N.value}`,
+                    key: `y${F.value}`,
                     class: p(["apex-cht__tick", (ht = e.ui) == null ? void 0 : ht.tick]),
-                    x: z.value ? Ie.value.plot.x + Ie.value.plot.width + 8 : Ie.value.plot.x - 8,
-                    y: De.value.left.map(N.value),
-                    "text-anchor": z.value ? "start" : "end",
+                    x: D.value ? Ie.value.plot.x + Ie.value.plot.width + 8 : Ie.value.plot.x - 8,
+                    y: De.value.left.map(F.value),
+                    "text-anchor": D.value ? "start" : "end",
                     "dominant-baseline": "middle"
-                  }, I(N.label), 11, az);
+                  }, I(F.label), 11, az);
                 }), 128)) : k("", !0),
-                De.value.right && (((to = ae(aa)) == null ? void 0 : to.ticks) ?? !0) ? (i(!0), d(Z, { key: 3 }, se(De.value.right.ticks, (N) => {
+                De.value.right && (((to = ae(aa)) == null ? void 0 : to.ticks) ?? !0) ? (i(!0), d(Z, { key: 3 }, ue(De.value.right.ticks, (F) => {
                   var ht;
                   return i(), d("text", {
-                    key: `y2${N.value}`,
+                    key: `y2${F.value}`,
                     class: p(["apex-cht__tick", (ht = e.ui) == null ? void 0 : ht.tick]),
                     x: Ie.value.plot.x + Ie.value.plot.width + 8,
-                    y: De.value.right.map(N.value),
+                    y: De.value.right.map(F.value),
                     "text-anchor": "start",
                     "dominant-baseline": "middle"
-                  }, I(N.label), 11, nz);
+                  }, I(F.label), 11, nz);
                 }), 128)) : k("", !0),
                 (ao = ae(ua)) != null && ao.label ? (i(), d("text", {
                   key: 4,
@@ -33491,25 +33492,25 @@ const YB = {
                 }, I(ae(aa).label), 11, rz)) : k("", !0)
               ], 2),
               C("g", iz, [
-                (i(!0), d(Z, null, se(nt.value, (N) => (i(), d("line", {
-                  key: N.key,
-                  x1: N.x1,
-                  y1: N.y1,
-                  x2: N.x2,
-                  y2: N.y2,
-                  stroke: N.color,
-                  "stroke-width": N.width,
-                  "stroke-dasharray": N.dash
+                (i(!0), d(Z, null, ue(nt.value, (F) => (i(), d("line", {
+                  key: F.key,
+                  x1: F.x1,
+                  y1: F.y1,
+                  x2: F.x2,
+                  y2: F.y2,
+                  stroke: F.color,
+                  "stroke-width": F.width,
+                  "stroke-dasharray": F.dash
                 }, null, 8, sz))), 128)),
-                (i(!0), d(Z, null, se(nt.value, (N) => Da((i(), d("text", {
-                  key: N.key + "-t",
+                (i(!0), d(Z, null, ue(nt.value, (F) => Da((i(), d("text", {
+                  key: F.key + "-t",
                   class: "apex-cht__ref-label",
-                  x: N.lx,
-                  y: N.ly,
-                  "text-anchor": N.anchor,
-                  fill: N.color
-                }, I(N.label), 9, uz)), [
-                  [ko, N.label]
+                  x: F.lx,
+                  y: F.ly,
+                  "text-anchor": F.anchor,
+                  fill: F.color
+                }, I(F.label), 9, uz)), [
+                  [ko, F.label]
                 ])), 128))
               ]),
               w.value && (((zl = ae(Sn)) == null ? void 0 : zl.crosshair) ?? !0) ? (i(), d("line", {
@@ -33533,49 +33534,49 @@ const YB = {
                 class: p(["apex-cht__series", (No = e.ui) == null ? void 0 : No.series]),
                 "clip-path": Dt.value
               }, [
-                (i(!0), d(Z, null, se(At.value, (N) => {
+                (i(!0), d(Z, null, ue(At.value, (F) => {
                   var ht, jt;
                   return i(), d("g", {
-                    key: N.series.id,
-                    opacity: N.opacity,
+                    key: F.series.id,
+                    opacity: F.opacity,
                     style: { transition: "opacity 120ms" }
                   }, [
-                    N.series.hidden ? k("", !0) : (i(), d(Z, { key: 0 }, [
-                      N.area ? (i(), d("path", {
+                    F.series.hidden ? k("", !0) : (i(), d(Z, { key: 0 }, [
+                      F.area ? (i(), d("path", {
                         key: 0,
                         class: p(["apex-cht__area", (ht = e.ui) == null ? void 0 : ht.area]),
-                        d: N.area,
-                        fill: N.fillPaint,
-                        opacity: N.fillOpacity
+                        d: F.area,
+                        fill: F.fillPaint,
+                        opacity: F.fillOpacity
                       }, null, 10, vz)) : k("", !0),
-                      N.fillOpacity > 0 ? (i(!0), d(Z, { key: 1 }, se(N.pieces, (ot) => {
+                      F.fillOpacity > 0 ? (i(!0), d(Z, { key: 1 }, ue(F.pieces, (ot) => {
                         var na;
                         return i(), d("path", {
                           key: `a-${ot.key}`,
                           class: p(["apex-cht__area", (na = e.ui) == null ? void 0 : na.area]),
                           d: ot.area,
                           fill: ot.fill,
-                          opacity: N.fillOpacity
+                          opacity: F.fillOpacity
                         }, null, 10, mz);
                       }), 128)) : k("", !0),
-                      N.border && N.line ? (i(), d("path", {
+                      F.border && F.line ? (i(), d("path", {
                         key: 2,
                         class: "apex-cht__border",
-                        d: N.line,
-                        stroke: N.border.color,
-                        "stroke-width": N.border.width,
-                        "stroke-dasharray": N.border.dash,
-                        "stroke-linecap": N.border.cap
+                        d: F.line,
+                        stroke: F.border.color,
+                        "stroke-width": F.border.width,
+                        "stroke-dasharray": F.border.dash,
+                        "stroke-linecap": F.border.cap
                       }, null, 8, pz)) : k("", !0),
-                      N.border ? (i(!0), d(Z, { key: 3 }, se(N.pieces, (ot) => (i(), d("path", {
+                      F.border ? (i(!0), d(Z, { key: 3 }, ue(F.pieces, (ot) => (i(), d("path", {
                         key: `b-${ot.key}`,
                         class: "apex-cht__border",
                         d: ot.line,
-                        stroke: N.border.color,
-                        "stroke-width": N.border.width,
-                        "stroke-dasharray": N.border.dash
+                        stroke: F.border.color,
+                        "stroke-width": F.border.width,
+                        "stroke-dasharray": F.border.dash
                       }, null, 8, hz))), 128)) : k("", !0),
-                      (i(!0), d(Z, null, se(N.candles, (ot) => (i(), d(Z, {
+                      (i(!0), d(Z, null, ue(F.candles, (ot) => (i(), d(Z, {
                         key: ot.key
                       }, [
                         C("line", {
@@ -33584,41 +33585,41 @@ const YB = {
                           x2: ot.wickX,
                           y1: ot.wickY1,
                           y2: ot.wickY2,
-                          stroke: ot.tone === "neutral" ? N.neutralColor : ot.tone === "up" ? N.upColor : N.downColor,
-                          "stroke-width": N.wickWidth
+                          stroke: ot.tone === "neutral" ? F.neutralColor : ot.tone === "up" ? F.upColor : F.downColor,
+                          "stroke-width": F.wickWidth
                         }, null, 8, gz),
-                        N.candleVariant === "ohlc" ? (i(), d("line", {
+                        F.candleVariant === "ohlc" ? (i(), d("line", {
                           key: 0,
                           x1: ot.openTick.x1,
                           x2: ot.openTick.x2,
                           y1: ot.openTick.y,
                           y2: ot.openTick.y,
                           class: "apex-cht__wick",
-                          stroke: ot.tone === "neutral" ? N.neutralColor : ot.tone === "up" ? N.upColor : N.downColor,
-                          "stroke-width": N.wickWidth
+                          stroke: ot.tone === "neutral" ? F.neutralColor : ot.tone === "up" ? F.upColor : F.downColor,
+                          "stroke-width": F.wickWidth
                         }, null, 8, yz)) : k("", !0),
-                        N.candleVariant === "ohlc" ? (i(), d("line", {
+                        F.candleVariant === "ohlc" ? (i(), d("line", {
                           key: 1,
                           x1: ot.closeTick.x1,
                           x2: ot.closeTick.x2,
                           y1: ot.closeTick.y,
                           y2: ot.closeTick.y,
                           class: "apex-cht__wick",
-                          stroke: ot.tone === "neutral" ? N.neutralColor : ot.tone === "up" ? N.upColor : N.downColor,
-                          "stroke-width": N.wickWidth
+                          stroke: ot.tone === "neutral" ? F.neutralColor : ot.tone === "up" ? F.upColor : F.downColor,
+                          "stroke-width": F.wickWidth
                         }, null, 8, bz)) : k("", !0),
-                        N.candleVariant !== "ohlc" ? (i(), d("rect", {
+                        F.candleVariant !== "ohlc" ? (i(), d("rect", {
                           key: 2,
                           class: "apex-cht__candle",
                           x: ot.bodyX,
                           y: ot.bodyY,
                           width: ot.bodyW,
                           height: ot.bodyH,
-                          fill: ot.filled ? ot.tone === "neutral" ? N.neutralColor : ot.tone === "up" ? N.upColor : N.downColor : "none",
-                          stroke: ot.tone === "neutral" ? N.neutralColor : ot.tone === "up" ? N.upColor : N.downColor
+                          fill: ot.filled ? ot.tone === "neutral" ? F.neutralColor : ot.tone === "up" ? F.upColor : F.downColor : "none",
+                          stroke: ot.tone === "neutral" ? F.neutralColor : ot.tone === "up" ? F.upColor : F.downColor
                         }, null, 8, xz)) : k("", !0)
                       ], 64))), 128)),
-                      (i(!0), d(Z, null, se(N.barRects, (ot) => {
+                      (i(!0), d(Z, null, ue(F.barRects, (ot) => {
                         var na;
                         return i(), d("path", {
                           key: `bar-${ot.key}`,
@@ -33627,15 +33628,15 @@ const YB = {
                           fill: ot.fill
                         }, null, 10, kz);
                       }), 128)),
-                      N.barBorder ? (i(!0), d(Z, { key: 4 }, se(N.barRects, (ot) => (i(), d("path", {
+                      F.barBorder ? (i(!0), d(Z, { key: 4 }, ue(F.barRects, (ot) => (i(), d("path", {
                         key: `bb-${ot.key}`,
                         class: "apex-cht__bar-border",
                         d: ot.stroke,
-                        stroke: N.barBorder.color,
-                        "stroke-width": N.barBorder.width,
-                        "stroke-dasharray": N.barBorder.dash
+                        stroke: F.barBorder.color,
+                        "stroke-width": F.barBorder.width,
+                        "stroke-dasharray": F.barBorder.dash
                       }, null, 8, wz))), 128)) : k("", !0),
-                      (i(!0), d(Z, null, se(N.points, (ot) => {
+                      (i(!0), d(Z, null, ue(F.points, (ot) => {
                         var na, hn;
                         return i(), d(Z, {
                           key: `pt-${ot.key}`
@@ -33645,9 +33646,9 @@ const YB = {
                             class: p(["apex-cht__point", (na = e.ui) == null ? void 0 : na.point]),
                             d: ot.d,
                             fill: ot.fill,
-                            "fill-opacity": N.type === "bubble" ? N.fillOpacity || 0.55 : 1,
-                            stroke: N.pointBorder.color || N.strokePaint,
-                            "stroke-width": N.pointBorder.width,
+                            "fill-opacity": F.type === "bubble" ? F.fillOpacity || 0.55 : 1,
+                            stroke: F.pointBorder.color || F.strokePaint,
+                            "stroke-width": F.pointBorder.width,
                             transform: `translate(${ot.cx} ${ot.cy})`
                           }, null, 10, Cz)) : (i(), d("circle", {
                             key: 1,
@@ -33655,25 +33656,25 @@ const YB = {
                             cx: ot.cx,
                             cy: ot.cy,
                             r: ot.r,
-                            fill: N.radial ? N.fillPaint : ot.fill,
-                            "fill-opacity": N.type === "bubble" ? N.fillOpacity || 0.55 : 1,
-                            stroke: N.pointBorder.color || N.strokePaint,
-                            "stroke-width": N.pointBorder.width
+                            fill: F.radial ? F.fillPaint : ot.fill,
+                            "fill-opacity": F.type === "bubble" ? F.fillOpacity || 0.55 : 1,
+                            stroke: F.pointBorder.color || F.strokePaint,
+                            "stroke-width": F.pointBorder.width
                           }, null, 10, $z))
                         ], 64);
                       }), 128)),
-                      N.line ? (i(), d("path", {
+                      F.line ? (i(), d("path", {
                         key: 5,
                         class: p(["apex-cht__line", (jt = e.ui) == null ? void 0 : jt.line]),
-                        d: N.line,
-                        stroke: N.strokePaint,
-                        "stroke-width": N.width,
-                        "stroke-dasharray": N.dash,
-                        "stroke-dashoffset": N.dashOffset,
-                        "stroke-linecap": N.cap,
-                        "stroke-linejoin": N.join
+                        d: F.line,
+                        stroke: F.strokePaint,
+                        "stroke-width": F.width,
+                        "stroke-dasharray": F.dash,
+                        "stroke-dashoffset": F.dashOffset,
+                        "stroke-linecap": F.cap,
+                        "stroke-linejoin": F.join
                       }, null, 10, Sz)) : k("", !0),
-                      (i(!0), d(Z, null, se(N.pieces, (ot) => {
+                      (i(!0), d(Z, null, ue(F.pieces, (ot) => {
                         var na;
                         return i(), d("path", {
                           key: `l-${ot.key}`,
@@ -33682,29 +33683,29 @@ const YB = {
                           stroke: ot.color,
                           "stroke-width": ot.width,
                           "stroke-dasharray": ot.dash,
-                          "stroke-linecap": N.cap
+                          "stroke-linecap": F.cap
                         }, null, 10, Mz);
                       }), 128)),
-                      (i(!0), d(Z, null, se(N.markers, (ot) => (i(), d(Z, {
-                        key: `m-${N.series.id}-${ot.p.key}`
+                      (i(!0), d(Z, null, ue(F.markers, (ot) => (i(), d(Z, {
+                        key: `m-${F.series.id}-${ot.p.key}`
                       }, [
-                        N.markerGeometry ? (i(), d("path", {
+                        F.markerGeometry ? (i(), d("path", {
                           key: 1,
                           class: "apex-cht__dot",
-                          d: N.markerGeometry,
-                          fill: N.strokePaint,
-                          transform: `translate(${ot.cx} ${ot.cy})${N.rotation ? ` rotate(${N.rotation})` : ""}`
+                          d: F.markerGeometry,
+                          fill: F.strokePaint,
+                          transform: `translate(${ot.cx} ${ot.cy})${F.rotation ? ` rotate(${F.rotation})` : ""}`
                         }, null, 8, Az)) : (i(), d("circle", {
                           key: 0,
                           class: "apex-cht__dot",
                           cx: ot.cx,
                           cy: ot.cy,
-                          r: N.markerSize,
-                          fill: N.strokePaint
+                          r: F.markerSize,
+                          fill: F.strokePaint
                         }, null, 8, Bz))
                       ], 64))), 128)),
-                      (i(!0), d(Z, null, se(N.labels, (ot, na) => (i(), d("text", {
-                        key: `t-${N.series.id}-${na}`,
+                      (i(!0), d(Z, null, ue(F.labels, (ot, na) => (i(), d("text", {
+                        key: `t-${F.series.id}-${na}`,
                         class: "apex-cht__label",
                         x: ot.x,
                         y: ot.y,
@@ -33717,61 +33718,61 @@ const YB = {
                 }), 128))
               ], 10, cz)),
               nl.value.length ? (i(), d("g", Ez, [
-                (i(!0), d(Z, null, se(nl.value, (N, ht) => (i(), d(Z, {
+                (i(!0), d(Z, null, ue(nl.value, (F, ht) => (i(), d(Z, {
                   key: "pa-" + ht
                 }, [
-                  N.type === "line" ? (i(), d("line", {
+                  F.type === "line" ? (i(), d("line", {
                     key: 0,
-                    x1: N.x1,
-                    y1: N.y1,
-                    x2: N.x2,
-                    y2: N.y2,
-                    stroke: N.stroke,
-                    "stroke-width": N.width || 1,
-                    "stroke-dasharray": N.dash,
-                    opacity: N.opacity
-                  }, null, 8, Dz)) : N.type === "rect" ? (i(), d("rect", {
+                    x1: F.x1,
+                    y1: F.y1,
+                    x2: F.x2,
+                    y2: F.y2,
+                    stroke: F.stroke,
+                    "stroke-width": F.width || 1,
+                    "stroke-dasharray": F.dash,
+                    opacity: F.opacity
+                  }, null, 8, Dz)) : F.type === "rect" ? (i(), d("rect", {
                     key: 1,
-                    x: N.x,
-                    y: N.y,
-                    width: N.width,
-                    height: N.height,
-                    fill: N.fill,
-                    stroke: N.stroke,
-                    rx: N.radius,
-                    opacity: N.opacity
-                  }, null, 8, Tz)) : N.type === "text" ? (i(), d("text", {
+                    x: F.x,
+                    y: F.y,
+                    width: F.width,
+                    height: F.height,
+                    fill: F.fill,
+                    stroke: F.stroke,
+                    rx: F.radius,
+                    opacity: F.opacity
+                  }, null, 8, Tz)) : F.type === "text" ? (i(), d("text", {
                     key: 2,
-                    x: N.x,
-                    y: N.y,
-                    fill: N.fill,
-                    "font-size": N.size,
-                    "font-weight": N.weight,
-                    "text-anchor": N.anchor,
-                    "dominant-baseline": N.baseline,
-                    opacity: N.opacity
-                  }, I(N.text), 9, Iz)) : N.type === "path" ? (i(), d("path", {
+                    x: F.x,
+                    y: F.y,
+                    fill: F.fill,
+                    "font-size": F.size,
+                    "font-weight": F.weight,
+                    "text-anchor": F.anchor,
+                    "dominant-baseline": F.baseline,
+                    opacity: F.opacity
+                  }, I(F.text), 9, Iz)) : F.type === "path" ? (i(), d("path", {
                     key: 3,
-                    d: N.d,
-                    fill: N.fill || "none",
-                    stroke: N.stroke,
-                    "stroke-width": N.width,
-                    "stroke-dasharray": N.dash,
-                    opacity: N.opacity
+                    d: F.d,
+                    fill: F.fill || "none",
+                    stroke: F.stroke,
+                    "stroke-width": F.width,
+                    "stroke-dasharray": F.dash,
+                    opacity: F.opacity
                   }, null, 8, Lz)) : (i(), d("circle", {
                     key: 4,
-                    cx: N.cx,
-                    cy: N.cy,
-                    r: N.r,
-                    fill: N.fill,
-                    stroke: N.stroke,
-                    "stroke-width": N.width,
-                    opacity: N.opacity
+                    cx: F.cx,
+                    cy: F.cy,
+                    r: F.r,
+                    fill: F.fill,
+                    stroke: F.stroke,
+                    "stroke-width": F.width,
+                    opacity: F.opacity
                   }, null, 8, _z))
                 ], 64))), 128))
               ])) : k("", !0),
               De.value ? (i(), d("g", Pz, [
-                ue(L.$slots, "annotation", {
+                de(L.$slots, "annotation", {
                   plot: Ie.value.plot,
                   scales: De.value,
                   x: Ro,
@@ -33787,17 +33788,17 @@ const YB = {
                 height: ie.value.height
               }, null, 8, Oz)) : k("", !0),
               w.value ? (i(), d("g", Rz, [
-                (i(!0), d(Z, null, se(w.value.entries, (N) => {
+                (i(!0), d(Z, null, ue(w.value.entries, (F) => {
                   var ht, jt, ot, na, hn, Ho;
                   return i(), d("circle", {
-                    key: `a-${N.series.id}`,
-                    cx: N.px,
-                    cy: N.py,
+                    key: `a-${F.series.id}`,
+                    cx: F.px,
+                    cy: F.py,
                     r: e.markerSize * (((ht = ae(_n)) == null ? void 0 : ht.radiusMultiplier) ?? 1.9),
-                    fill: ((jt = ae(_n)) == null ? void 0 : jt.color) || ((ot = At.value[S.value.indexOf(N.series)]) == null ? void 0 : ot.flatColor),
+                    fill: ((jt = ae(_n)) == null ? void 0 : jt.color) || ((ot = At.value[S.value.indexOf(F.series)]) == null ? void 0 : ot.flatColor),
                     stroke: (na = ae(_n)) == null ? void 0 : na.borderColor,
                     "stroke-width": (hn = ae(_n)) == null ? void 0 : hn.borderWidth,
-                    style: ge((Ho = ae(_n)) != null && Ho.brightness ? { filter: `brightness(${ae(_n).brightness})` } : void 0)
+                    style: he((Ho = ae(_n)) != null && Ho.brightness ? { filter: `brightness(${ae(_n).brightness})` } : void 0)
                   }, null, 12, Nz);
                 }), 128))
               ])) : k("", !0)
@@ -33808,14 +33809,14 @@ const YB = {
             ref_key: "canvasEl",
             ref: h,
             class: "apex-cht__canvas",
-            style: ge({ width: g.value.width + "px", height: g.value.height + "px" })
+            style: he({ width: g.value.width + "px", height: g.value.height + "px" })
           }, null, 4)) : k("", !0),
           w.value && ((El = ae(Sn)) == null ? void 0 : El.show) !== !1 ? (i(), d("div", {
             key: 1,
             class: p(["apex-cht__tip", (oo = e.ui) == null ? void 0 : oo.tip]),
-            style: ge(sa.value)
+            style: he(sa.value)
           }, [
-            L.$slots.tooltip ? ue(L.$slots, "tooltip", {
+            L.$slots.tooltip ? de(L.$slots, "tooltip", {
               entries: w.value.entries,
               category: tn.value,
               rows: zt.value,
@@ -33824,49 +33825,49 @@ const YB = {
               C("span", {
                 class: p(["apex-cht__tip-title", (xr = e.ui) == null ? void 0 : xr.tipTitle])
               }, I(tn.value), 3),
-              Ge.value ? (i(!0), d(Z, { key: 0 }, se(Ge.value.rows, (N) => {
+              Ge.value ? (i(!0), d(Z, { key: 0 }, ue(Ge.value.rows, (F) => {
                 var ht;
                 return i(), d("span", {
-                  key: N.label,
+                  key: F.label,
                   class: p(["apex-cht__tip-row", (ht = e.ui) == null ? void 0 : ht.tipRow])
                 }, [
-                  C("span", Fz, I(N.label), 1),
-                  C("b", null, I(N.value), 1)
+                  C("span", Fz, I(F.label), 1),
+                  C("b", null, I(F.value), 1)
                 ], 2);
               }), 128)) : k("", !0),
-              (i(!0), d(Z, null, se(Ge.value ? Gt.value : zt.value, (N) => {
+              (i(!0), d(Z, null, ue(Ge.value ? Gt.value : zt.value, (F) => {
                 var ht, jt;
                 return i(), d("span", {
-                  key: N.key,
+                  key: F.key,
                   class: p(["apex-cht__tip-row", (ht = e.ui) == null ? void 0 : ht.tipRow])
                 }, [
                   C("span", {
                     class: p(["apex-cht__swatch", (jt = e.ui) == null ? void 0 : jt.swatch]),
-                    style: ge({ background: N.color })
+                    style: he({ background: F.color })
                   }, null, 6),
-                  C("span", Vz, I(N.name), 1),
-                  C("b", null, I(N.value), 1)
+                  C("span", Vz, I(F.name), 1),
+                  C("b", null, I(F.value), 1)
                 ], 2);
               }), 128))
             ], 64))
           ], 6)) : k("", !0)
         ], 42, mA),
-        W.value && F.value === "pie" && ((Fo = ae(wa)) == null ? void 0 : Fo.show) !== !1 && Xt.value.length ? (i(), d("div", {
+        W.value && V.value === "pie" && ((Fo = ae(wa)) == null ? void 0 : Fo.show) !== !1 && Xt.value.length ? (i(), d("div", {
           key: 4,
           class: p(["apex-cht__legend", (ol = e.ui) == null ? void 0 : ol.legend]),
           "data-align": ((Pn = ae(wa)) == null ? void 0 : Pn.align) || "center"
         }, [
-          (i(!0), d(Z, null, se(Xt.value[0].slices, (N) => {
+          (i(!0), d(Z, null, ue(Xt.value[0].slices, (F) => {
             var ht, jt;
             return i(), d("span", {
-              key: N.key,
+              key: F.key,
               class: p(["apex-cht__key", (ht = e.ui) == null ? void 0 : ht.key])
             }, [
               C("span", {
                 class: p(["apex-cht__swatch", (jt = e.ui) == null ? void 0 : jt.swatch]),
-                style: ge({ background: N.color, blockSize: "9px", inlineSize: "9px", borderRadius: "3px" })
+                style: he({ background: F.color, blockSize: "9px", inlineSize: "9px", borderRadius: "3px" })
               }, null, 6),
-              Ye(I(N.label), 1)
+              Ye(I(F.label), 1)
             ], 2);
           }), 128))
         ], 10, Hz)) : k("", !0),
@@ -33880,20 +33881,20 @@ const YB = {
             class: "apex-cht__nav-svg",
             viewBox: `0 0 ${g.value.width} ${va.value}`
           }, [
-            bt.value.navPoints.length ? (i(!0), d(Z, { key: 0 }, se(bt.value.navPoints, (N) => (i(), d("circle", {
-              key: N.key,
+            bt.value.navPoints.length ? (i(!0), d(Z, { key: 0 }, ue(bt.value.navPoints, (F) => (i(), d("circle", {
+              key: F.key,
               class: "apex-cht__nav-point",
-              cx: N.cx,
-              cy: N.cy,
+              cx: F.cx,
+              cy: F.cy,
               r: "1.6",
               fill: bt.value.color
-            }, null, 8, Kz))), 128)) : bt.value.navBars.length ? (i(!0), d(Z, { key: 1 }, se(bt.value.navBars, (N) => (i(), d("rect", {
-              key: N.key,
+            }, null, 8, Kz))), 128)) : bt.value.navBars.length ? (i(!0), d(Z, { key: 1 }, ue(bt.value.navBars, (F) => (i(), d("rect", {
+              key: F.key,
               class: "apex-cht__nav-bar",
-              x: N.x,
-              y: N.y,
-              width: N.width,
-              height: N.height,
+              x: F.x,
+              y: F.y,
+              width: F.width,
+              height: F.height,
               fill: bt.value.color
             }, null, 8, qz))), 128)) : (i(), d(Z, { key: 2 }, [
               C("path", {
@@ -33943,7 +33944,7 @@ const YB = {
               y: bt.value.y0,
               width: Math.max(1, bt.value.x1 - bt.value.x0),
               height: Math.max(1, bt.value.y1 - bt.value.y0),
-              onPointerdown: X[3] || (X[3] = (N) => ha(N, "move"))
+              onPointerdown: X[3] || (X[3] = (F) => ha(F, "move"))
             }, null, 40, Jz),
             C("rect", {
               class: "apex-cht__nav-grip",
@@ -33951,7 +33952,7 @@ const YB = {
               y: bt.value.y0,
               width: "6",
               height: Math.max(1, bt.value.y1 - bt.value.y0),
-              onPointerdown: X[4] || (X[4] = (N) => ha(N, "start"))
+              onPointerdown: X[4] || (X[4] = (F) => ha(F, "start"))
             }, null, 40, Qz),
             C("rect", {
               class: "apex-cht__nav-grip",
@@ -33959,7 +33960,7 @@ const YB = {
               y: bt.value.y0,
               width: "6",
               height: Math.max(1, bt.value.y1 - bt.value.y0),
-              onPointerdown: X[5] || (X[5] = (N) => ha(N, "end"))
+              onPointerdown: X[5] || (X[5] = (F) => ha(F, "end"))
             }, null, 40, eE)
           ], 8, Wz))
         ], 2)) : k("", !0),
@@ -33968,47 +33969,47 @@ const YB = {
           class: p(["apex-cht__legend", (pl = e.ui) == null ? void 0 : pl.legend]),
           "data-align": ((ro = ae(wa)) == null ? void 0 : ro.align) || "center"
         }, [
-          L.$slots.legend ? ue(L.$slots, "legend", {
+          L.$slots.legend ? de(L.$slots, "legend", {
             series: S.value,
-            colors: S.value.map((N, ht) => ae(bn)(ht, N.color)),
-            hidden: S.value.filter((N) => N.hidden).map((N) => N.id),
+            colors: S.value.map((F, ht) => ae(bn)(ht, F.color)),
+            hidden: S.value.filter((F) => F.hidden).map((F) => F.id),
             toggle: Mt
-          }, void 0, void 0, 0) : (i(!0), d(Z, { key: 1 }, se(S.value, (N, ht) => {
+          }, void 0, void 0, 0) : (i(!0), d(Z, { key: 1 }, ue(S.value, (F, ht) => {
             var jt, ot;
             return i(), d("button", {
-              key: N.id,
+              key: F.id,
               type: "button",
               class: p(["apex-cht__key", (jt = e.ui) == null ? void 0 : jt.key]),
-              "data-off": N.hidden ? "true" : "false",
-              onClick: (na) => Mt(N)
+              "data-off": F.hidden ? "true" : "false",
+              onClick: (na) => Mt(F)
             }, [
               C("span", {
                 class: p(["apex-cht__swatch", (ot = e.ui) == null ? void 0 : ot.swatch]),
-                style: ge({ background: ae(bn)(ht, N.color) })
+                style: he({ background: ae(bn)(ht, F.color) })
               }, null, 6),
-              Ye(I(N.name), 1)
+              Ye(I(F.name), 1)
             ], 10, aE);
           }), 128))
         ], 10, tE)) : k("", !0),
-        ue(L.$slots, "default"),
+        de(L.$slots, "default"),
         C("span", nE, I(Pa.value), 1),
         e.dataTable ? (i(), d("table", lE, [
           C("caption", null, I(e.title || "Chart data"), 1),
           C("thead", null, [
             C("tr", null, [
               X[7] || (X[7] = C("th", { scope: "col" }, "Category", -1)),
-              (i(!0), d(Z, null, se(S.value, (N) => (i(), d("th", {
-                key: N.id,
+              (i(!0), d(Z, null, ue(S.value, (F) => (i(), d("th", {
+                key: F.id,
                 scope: "col"
-              }, I(N.name), 1))), 128))
+              }, I(F.name), 1))), 128))
             ])
           ]),
           C("tbody", null, [
-            (i(!0), d(Z, null, se(((io = S.value[0]) == null ? void 0 : io.points) || [], (N, ht) => (i(), d("tr", {
-              key: String(N.key)
+            (i(!0), d(Z, null, ue(((io = S.value[0]) == null ? void 0 : io.points) || [], (F, ht) => (i(), d("tr", {
+              key: String(F.key)
             }, [
-              C("th", oE, I(y.value ? $.value[N.x] : N.key), 1),
-              (i(!0), d(Z, null, se(S.value, (jt) => {
+              C("th", oE, I(y.value ? $.value[F.x] : F.key), 1),
+              (i(!0), d(Z, null, ue(S.value, (jt) => {
                 var ot;
                 return i(), d("td", {
                   key: jt.id
@@ -34049,7 +34050,7 @@ const YB = {
       zoomTo: (s) => r.setZoom(s),
       resetZoom: () => r.setZoom(null)
     }), (s, u) => (i(), d("div", iE, [
-      ue(s.$slots, "default")
+      de(s.$slots, "default")
     ]));
   }
 });
@@ -34208,7 +34209,7 @@ function wu(e, n, a) {
   return t ? t.locked && n !== a ? !1 : t.allowedTo ? n === a || t.allowedTo.includes(a) : !0 : !0;
 }
 function SD(e = []) {
-  const n = _([...e]), a = _([]), t = _([]);
+  const n = P([...e]), a = P([]), t = P([]);
   function o(l) {
     a.value.push(n.value), t.value = [], n.value = l;
   }
@@ -34267,7 +34268,7 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
           key: 0,
           class: p(["apex-kb__labels", (w = e.ui) == null ? void 0 : w.labels])
         }, [
-          (i(!0), d(Z, null, se(o.value, ($) => {
+          (i(!0), d(Z, null, ue(o.value, ($) => {
             var A;
             return i(), d("span", {
               key: $,
@@ -34292,7 +34293,7 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
             key: 1,
             class: p(["apex-kb__chip", (y = e.ui) == null ? void 0 : y.chip])
           }, [
-            de(U, {
+            ce(U, {
               name: "check_box",
               size: 14
             }),
@@ -34302,13 +34303,13 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
             key: 2,
             class: p(["apex-kb__chip", (S = e.ui) == null ? void 0 : S.chip])
           }, [
-            de(U, {
+            ce(U, {
               name: "event",
               size: 14
             }),
             Ye(I(u.value), 1)
           ], 2)) : k("", !0),
-          (i(!0), d(Z, null, se(f.value, ($) => {
+          (i(!0), d(Z, null, ue(f.value, ($) => {
             var A;
             return i(), d("span", {
               key: $.key,
@@ -34329,7 +34330,7 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
             class: "apex-kb__note"
           })) : k("", !0),
           l.value.length ? (i(), d("span", AE, [
-            (i(!0), d(Z, null, se(l.value.slice(0, 3), ($, A) => (i(), ne(vr, {
+            (i(!0), d(Z, null, ue(l.value.slice(0, 3), ($, A) => (i(), ne(vr, {
               key: A,
               size: "xs",
               "auto-color": "",
@@ -34386,7 +34387,7 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
   },
   emits: ["card-move", "card-click", "card-activate", "card-contextmenu", "selection-change", "add-card", "column-collapse", "wip-blocked", "column-reorder"],
   setup(e, { expose: n, emit: a }) {
-    const t = e, o = a, l = _(null), r = b(() => $E(t.items || [])), s = b(() => {
+    const t = e, o = a, l = P(null), r = b(() => $E(t.items || [])), s = b(() => {
       var ye;
       const ee = (ye = t.permissions) == null ? void 0 : ye.hiddenColumns;
       return ee != null && ee.length ? (t.columns || []).filter((J) => !ee.includes(J.id)) : t.columns || [];
@@ -34396,12 +34397,12 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
         return ((J = (ye = t.permissions) == null ? void 0 : ye.canDrag) == null ? void 0 : J.call(ye, ee)) ?? !0;
       },
       drop: (ee, ye, J) => {
-        var he, Be;
-        return ((Be = (he = t.permissions) == null ? void 0 : he.canDrop) == null ? void 0 : Be.call(he, { item: ee, columnId: ye, swimlaneId: J })) ?? !0;
+        var pe, Be;
+        return ((Be = (pe = t.permissions) == null ? void 0 : pe.canDrop) == null ? void 0 : Be.call(pe, { item: ee, columnId: ye, swimlaneId: J })) ?? !0;
       },
       create: (ee, ye) => {
-        var J, he;
-        return ((he = (J = t.permissions) == null ? void 0 : J.canCreate) == null ? void 0 : he.call(J, { columnId: ee, swimlaneId: ye })) ?? !0;
+        var J, pe;
+        return ((pe = (J = t.permissions) == null ? void 0 : J.canCreate) == null ? void 0 : pe.call(J, { columnId: ee, swimlaneId: ye })) ?? !0;
       },
       edit: (ee) => {
         var ye, J;
@@ -34418,9 +34419,9 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
       const ee = t.columnGroups || [], ye = [];
       let J = 0;
       for (; J < s.value.length; ) {
-        const he = s.value[J], Be = ee.find((Re) => Re.columnIds.includes(he.id));
-        if (he.pinned) {
-          ye.push({ group: Be, span: 1, col: he }), J += 1;
+        const pe = s.value[J], Be = ee.find((Re) => Re.columnIds.includes(pe.id));
+        if (pe.pinned) {
+          ye.push({ group: Be, span: 1, col: pe }), J += 1;
           continue;
         }
         if (!Be) {
@@ -34438,9 +34439,9 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
       return ye;
     }), v = b(() => {
       var Pe;
-      const ee = /* @__PURE__ */ new Map(), ye = (Re) => Re.length ? `calc(${Re.join(" + ")} + ${t.gap} * ${Re.length})` : "0px", J = (Re) => B.value.has(Re.id) ? "46px" : t.columnWidth, he = (Pe = t.swimlanes) != null && Pe.length ? [t.laneWidth] : [];
+      const ee = /* @__PURE__ */ new Map(), ye = (Re) => Re.length ? `calc(${Re.join(" + ")} + ${t.gap} * ${Re.length})` : "0px", J = (Re) => B.value.has(Re.id) ? "46px" : t.columnWidth, pe = (Pe = t.swimlanes) != null && Pe.length ? [t.laneWidth] : [];
       s.value.forEach((Re) => {
-        Re.pinned === "start" && (ee.set(Re.id, ye(he)), he.push(J(Re)));
+        Re.pinned === "start" && (ee.set(Re.id, ye(pe)), pe.push(J(Re)));
       });
       const Be = [];
       return [...s.value].reverse().forEach((Re) => {
@@ -34452,10 +34453,10 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
       if (ye)
         return ee.pinned === "end" ? { position: "sticky", insetInlineEnd: ye, zIndex: "2" } : { position: "sticky", insetInlineStart: ye, zIndex: "2" };
     }
-    const h = _(null), g = _(null);
+    const h = P(null), g = P(null);
     function x(ee, ye, J) {
-      var he;
-      !t.reorderableColumns || ye.locked || ee.button !== 0 || ((he = t.permissions) == null ? void 0 : he.canReorderColumns) !== !1 && (ee.target.closest("button") || (h.value = { columnId: ye.id, fromIndex: J }, window.addEventListener("pointermove", w), window.addEventListener("pointerup", M)));
+      var pe;
+      !t.reorderableColumns || ye.locked || ee.button !== 0 || ((pe = t.permissions) == null ? void 0 : pe.canReorderColumns) !== !1 && (ee.target.closest("button") || (h.value = { columnId: ye.id, fromIndex: J }, window.addEventListener("pointermove", w), window.addEventListener("pointerup", M)));
     }
     function w(ee) {
       const ye = document.elementsFromPoint(ee.clientX, ee.clientY).find((J) => J.dataset && J.dataset.kbHead);
@@ -34465,7 +34466,7 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
       const ee = h.value, ye = g.value;
       ee && ye !== null && ye !== ee.fromIndex && o("column-reorder", { columnId: ee.columnId, fromIndex: ee.fromIndex, toIndex: ye }), h.value = null, g.value = null, window.removeEventListener("pointermove", w), window.removeEventListener("pointerup", M);
     }
-    const B = _(new Set((t.columns || []).filter((ee) => ee.collapsed).map((ee) => ee.id))), y = _(new Set((t.swimlanes || []).filter((ee) => ee.collapsed).map((ee) => ee.id)));
+    const B = P(new Set((t.columns || []).filter((ee) => ee.collapsed).map((ee) => ee.id))), y = P(new Set((t.swimlanes || []).filter((ee) => ee.collapsed).map((ee) => ee.id)));
     function S(ee, ye) {
       return r.value.get(On(ee, ye)) || [];
     }
@@ -34475,63 +34476,63 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
     function A(ee) {
       return ee.limit !== void 0 && $(ee.id) > ee.limit;
     }
-    const D = b(() => {
+    const E = b(() => {
       var ee;
       return t.virtualScroll && !((ee = t.swimlanes) != null && ee.length);
-    }), R = _(/* @__PURE__ */ new Map()), T = _(0), E = b(() => T.value || t.virtualScrollItemHeight);
+    }), N = P(/* @__PURE__ */ new Map()), T = P(0), z = b(() => T.value || t.virtualScrollItemHeight);
     function W(ee, ye) {
-      if (!D.value) return;
-      const J = ee.currentTarget, he = new Map(R.value);
-      he.set(ye, { top: J.scrollTop, height: J.clientHeight }), R.value = he;
+      if (!E.value) return;
+      const J = ee.currentTarget, pe = new Map(N.value);
+      pe.set(ye, { top: J.scrollTop, height: J.clientHeight }), N.value = pe;
     }
-    function F() {
+    function V() {
       var J;
-      if (T.value || !D.value) return;
+      if (T.value || !E.value) return;
       const ee = (J = l.value) == null ? void 0 : J.querySelector("[data-kb-card]");
       if (!ee) return;
       const ye = parseFloat(getComputedStyle(ee.parentElement).rowGap) || 9;
       T.value = ee.offsetHeight + ye;
     }
-    Na(() => It(F)), Ke(() => t.items, () => It(F));
+    Na(() => It(V)), Ke(() => t.items, () => It(V));
     function q(ee, ye) {
-      if (!D.value) return { start: 0, end: ye, padTop: 0, padBottom: 0 };
-      const J = R.value.get(ee) || { top: 0, height: 480 }, he = E.value, Be = t.virtualScrollBuffer, Pe = Math.max(0, Math.floor(J.top / he) - Be), Re = Math.min(ye, Math.ceil((J.top + J.height) / he) + Be);
-      return { start: Pe, end: Re, padTop: Pe * he, padBottom: Math.max(0, (ye - Re) * he) };
+      if (!E.value) return { start: 0, end: ye, padTop: 0, padBottom: 0 };
+      const J = N.value.get(ee) || { top: 0, height: 480 }, pe = z.value, Be = t.virtualScrollBuffer, Pe = Math.max(0, Math.floor(J.top / pe) - Be), Re = Math.min(ye, Math.ceil((J.top + J.height) / pe) + Be);
+      return { start: Pe, end: Re, padTop: Pe * pe, padBottom: Math.max(0, (ye - Re) * pe) };
     }
-    const z = _([]), P = (ee) => z.value.includes(ee.id), H = _(null);
+    const D = P([]), _ = (ee) => D.value.includes(ee.id), R = P(null);
     function Q() {
-      o("selection-change", { items: (t.items || []).filter((ee) => z.value.includes(ee.id)) });
+      o("selection-change", { items: (t.items || []).filter((ee) => D.value.includes(ee.id)) });
     }
     function G(ee, ye) {
       if (t.selectionMode === "none") return;
       const J = t.selectionMode === "multiple";
-      if (J && ye.shiftKey && H.value) {
-        const he = S(H.value.columnId, H.value.swimlaneId), Be = he.findIndex((Re) => Re.id === H.value.id), Pe = he.findIndex((Re) => Re.id === ee.id);
+      if (J && ye.shiftKey && R.value) {
+        const pe = S(R.value.columnId, R.value.swimlaneId), Be = pe.findIndex((Re) => Re.id === R.value.id), Pe = pe.findIndex((Re) => Re.id === ee.id);
         if (Be > -1 && Pe > -1) {
           const [Re, Je] = Be < Pe ? [Be, Pe] : [Pe, Be];
-          z.value = he.slice(Re, Je + 1).map((Xe) => Xe.id), Q();
+          D.value = pe.slice(Re, Je + 1).map((Xe) => Xe.id), Q();
           return;
         }
       }
-      J && (ye.metaKey || ye.ctrlKey) ? z.value = P(ee) ? z.value.filter((he) => he !== ee.id) : [...z.value, ee.id] : z.value = P(ee) && z.value.length === 1 ? [] : [ee.id], H.value = ee, Q();
+      J && (ye.metaKey || ye.ctrlKey) ? D.value = _(ee) ? D.value.filter((pe) => pe !== ee.id) : [...D.value, ee.id] : D.value = _(ee) && D.value.length === 1 ? [] : [ee.id], R.value = ee, Q();
     }
     function oe(ee, ye) {
-      t.selectionMode === "multiple" && (z.value = S(ee, ye).map((J) => J.id), Q());
+      t.selectionMode === "multiple" && (D.value = S(ee, ye).map((J) => J.id), Q());
     }
-    function ce() {
-      z.value = [], H.value = null, Q();
+    function be() {
+      D.value = [], R.value = null, Q();
     }
-    const xe = _(null), ve = _({ x: 0, y: 0 }), be = _(null);
+    const xe = P(null), se = P({ x: 0, y: 0 }), ge = P(null);
     let j = null, K = null;
     function re(ee, ye, J) {
       !t.draggable || ee.button !== 0 || u.drag(ye) && (ee.target.closest("button,a,input,select,textarea") || (j = { item: ye, el: ee.currentTarget, x: ee.clientX, y: ee.clientY, index: J }, window.addEventListener("pointermove", Te), window.addEventListener("pointerup", Ie), window.addEventListener("keydown", De, !0)));
     }
     function Se(ee) {
       if (!j) return;
-      const { item: ye, el: J, index: he } = j, Be = J.getBoundingClientRect(), Pe = P(ye) && z.value.length > 1 ? (t.items || []).filter((Re) => z.value.includes(Re.id)) : [ye];
+      const { item: ye, el: J, index: pe } = j, Be = J.getBoundingClientRect(), Pe = _(ye) && D.value.length > 1 ? (t.items || []).filter((Re) => D.value.includes(Re.id)) : [ye];
       xe.value = {
         items: Pe,
-        from: { columnId: ye.columnId, swimlaneId: ye.swimlaneId, index: he },
+        from: { columnId: ye.columnId, swimlaneId: ye.swimlaneId, index: pe },
         width: Be.width,
         offsetX: j.x - Be.left,
         offsetY: j.y - Be.top,
@@ -34539,20 +34540,20 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
       }, document.body.style.userSelect = "none", K = requestAnimationFrame(Ve);
     }
     function Te(ee) {
-      if (ve.value = { x: ee.clientX, y: ee.clientY }, !xe.value) {
+      if (se.value = { x: ee.clientX, y: ee.clientY }, !xe.value) {
         if (!j || Math.hypot(ee.clientX - j.x, ee.clientY - j.y) < 5) return;
         Se();
       }
       qe(ee.clientX, ee.clientY);
     }
     function qe(ee, ye) {
-      var Dt, me, Le;
+      var Dt, ve, Le;
       const J = document.elementsFromPoint(ee, ye).find((Ne) => Ne.dataset && Ne.dataset.kbCell);
       if (!J) {
-        be.value = null;
+        ge.value = null;
         return;
       }
-      const he = J.dataset.kbColumn, Be = J.dataset.kbLane || void 0, Pe = new Set((Dt = xe.value) == null ? void 0 : Dt.items.map((Ne) => Ne.id)), Re = Array.from(J.querySelectorAll("[data-kb-card]")).filter((Ne) => !Pe.has(Ne.dataset.kbCard) && !Pe.has(Number(Ne.dataset.kbCard)));
+      const pe = J.dataset.kbColumn, Be = J.dataset.kbLane || void 0, Pe = new Set((Dt = xe.value) == null ? void 0 : Dt.items.map((Ne) => Ne.id)), Re = Array.from(J.querySelectorAll("[data-kb-card]")).filter((Ne) => !Pe.has(Ne.dataset.kbCard) && !Pe.has(Number(Ne.dataset.kbCard)));
       let Je = Re.length;
       for (let Ne = 0; Ne < Re.length; Ne += 1) {
         const dt = Re[Ne].getBoundingClientRect();
@@ -34561,18 +34562,18 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
           break;
         }
       }
-      const Xe = ((me = xe.value) == null ? void 0 : me.from.columnId) || he, St = (t.columns || []).find((Ne) => Ne.id === he), Rt = t.wipMode === "block" && (St == null ? void 0 : St.limit) !== void 0 && he !== Xe && $(he) >= St.limit, Ee = (Le = xe.value) == null ? void 0 : Le.items.some((Ne) => !u.drop(Ne, he, Be)), Pt = !wu(t.columns || [], Xe, he) || !!Rt || !!Ee;
-      be.value = { columnId: he, swimlaneId: Be, index: Je, blocked: Pt };
+      const Xe = ((ve = xe.value) == null ? void 0 : ve.from.columnId) || pe, St = (t.columns || []).find((Ne) => Ne.id === pe), Rt = t.wipMode === "block" && (St == null ? void 0 : St.limit) !== void 0 && pe !== Xe && $(pe) >= St.limit, Ee = (Le = xe.value) == null ? void 0 : Le.items.some((Ne) => !u.drop(Ne, pe, Be)), Pt = !wu(t.columns || [], Xe, pe) || !!Rt || !!Ee;
+      ge.value = { columnId: pe, swimlaneId: Be, index: Je, blocked: Pt };
     }
     function Ve() {
       const ee = l.value;
       if (xe.value && ee) {
-        const ye = ee.getBoundingClientRect(), { x: J, y: he } = ve.value, Be = 56;
+        const ye = ee.getBoundingClientRect(), { x: J, y: pe } = se.value, Be = 56;
         J - ye.left < Be ? ee.scrollLeft -= 14 : ye.right - J < Be && (ee.scrollLeft += 14);
-        const Pe = document.elementsFromPoint(J, he).find((Re) => Re.dataset && Re.dataset.kbCell);
+        const Pe = document.elementsFromPoint(J, pe).find((Re) => Re.dataset && Re.dataset.kbCell);
         if (Pe) {
           const Re = Pe.getBoundingClientRect();
-          he - Re.top < Be ? Pe.scrollTop -= 10 : Re.bottom - he < Be && (Pe.scrollTop += 10);
+          pe - Re.top < Be ? Pe.scrollTop -= 10 : Re.bottom - pe < Be && (Pe.scrollTop += 10);
         }
         K = requestAnimationFrame(Ve);
       } else K && (cancelAnimationFrame(K), K = null);
@@ -34581,12 +34582,12 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
       wu(t.columns || [], ee.from.columnId, ee.to.columnId) && (t.confirmMove && !await t.confirmMove(ee) || o("card-move", ee));
     }
     function Ot(ee) {
-      const ye = xe.value, J = be.value;
+      const ye = xe.value, J = ge.value;
       ee && ye && J && !J.blocked ? (!(J.columnId === ye.from.columnId && (J.swimlaneId ?? void 0) === (ye.from.swimlaneId ?? void 0)) || J.index !== ye.from.index) && at({
         items: ye.items,
         from: ye.from,
         to: { columnId: J.columnId, swimlaneId: J.swimlaneId, index: J.index }
-      }) : ee && (J != null && J.blocked) && o("wip-blocked", { columnId: J.columnId }), xe.value = null, be.value = null, j = null, document.body.style.userSelect = "", window.removeEventListener("pointermove", Te), window.removeEventListener("pointerup", Ie), window.removeEventListener("keydown", De, !0);
+      }) : ee && (J != null && J.blocked) && o("wip-blocked", { columnId: J.columnId }), xe.value = null, ge.value = null, j = null, document.body.style.userSelect = "", window.removeEventListener("pointermove", Te), window.removeEventListener("pointerup", Ie), window.removeEventListener("keydown", De, !0);
     }
     function Ie() {
       Ot(!0);
@@ -34596,14 +34597,14 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
     }
     const Ae = b(() => xe.value ? {
       inlineSize: xe.value.width + "px",
-      insetInlineStart: ve.value.x - xe.value.offsetX + "px",
-      insetBlockStart: ve.value.y - xe.value.offsetY + "px"
+      insetInlineStart: se.value.x - xe.value.offsetX + "px",
+      insetBlockStart: se.value.y - xe.value.offsetY + "px"
     } : void 0);
     function Ce(ee, ye, J) {
       var Re;
-      const he = Array.from(((Re = l.value) == null ? void 0 : Re.querySelectorAll("[data-kb-card]")) || []);
-      if (!he.length) return;
-      const Be = ee.getBoundingClientRect(), Pe = he.filter((Je) => Je !== ee).map((Je) => ({ el: Je, b: Je.getBoundingClientRect() })).filter(({ b: Je }) => ye ? Math.sign(Je.left - Be.left) === ye : Math.sign(Je.top - Be.top) === J).sort((Je, Xe) => Math.abs(Je.b.left - Be.left) + Math.abs(Je.b.top - Be.top) - (Math.abs(Xe.b.left - Be.left) + Math.abs(Xe.b.top - Be.top)))[0];
+      const pe = Array.from(((Re = l.value) == null ? void 0 : Re.querySelectorAll("[data-kb-card]")) || []);
+      if (!pe.length) return;
+      const Be = ee.getBoundingClientRect(), Pe = pe.filter((Je) => Je !== ee).map((Je) => ({ el: Je, b: Je.getBoundingClientRect() })).filter(({ b: Je }) => ye ? Math.sign(Je.left - Be.left) === ye : Math.sign(Je.top - Be.top) === J).sort((Je, Xe) => Math.abs(Je.b.left - Be.left) + Math.abs(Je.b.top - Be.top) - (Math.abs(Xe.b.left - Be.left) + Math.abs(Xe.b.top - Be.top)))[0];
       Pe == null || Pe.el.focus();
     }
     function ze(ee, ye, J) {
@@ -34612,7 +34613,7 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
         return;
       }
       if (ee.key === "Escape") {
-        ce();
+        be();
         return;
       }
       if ((ee.ctrlKey || ee.metaKey) && (ee.key === "a" || ee.key === "A")) {
@@ -34629,9 +34630,9 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
         St && (ee.preventDefault(), Ce(ee.currentTarget, St[0], St[1]));
         return;
       }
-      const he = t.columns || [], Be = he.findIndex((Xe) => Xe.id === ye.columnId), Pe = t.swimlanes || [], Re = Pe.findIndex((Xe) => Xe.id === ye.swimlaneId);
+      const pe = t.columns || [], Be = pe.findIndex((Xe) => Xe.id === ye.columnId), Pe = t.swimlanes || [], Re = Pe.findIndex((Xe) => Xe.id === ye.swimlaneId);
       let Je = null;
-      ee.key === "ArrowRight" && Be < he.length - 1 ? Je = { columnId: he[Be + 1].id, swimlaneId: ye.swimlaneId, index: S(he[Be + 1].id, ye.swimlaneId).length } : ee.key === "ArrowLeft" && Be > 0 ? Je = { columnId: he[Be - 1].id, swimlaneId: ye.swimlaneId, index: S(he[Be - 1].id, ye.swimlaneId).length } : ee.shiftKey && ee.key === "ArrowDown" && Re > -1 && Re < Pe.length - 1 ? Je = { columnId: ye.columnId, swimlaneId: Pe[Re + 1].id, index: 0 } : ee.shiftKey && ee.key === "ArrowUp" && Re > 0 ? Je = { columnId: ye.columnId, swimlaneId: Pe[Re - 1].id, index: 0 } : ee.key === "ArrowDown" ? Je = { columnId: ye.columnId, swimlaneId: ye.swimlaneId, index: J + 2 } : ee.key === "ArrowUp" && J > 0 && (Je = { columnId: ye.columnId, swimlaneId: ye.swimlaneId, index: J - 1 }), Je && (ee.preventDefault(), at({ items: [ye], from: { columnId: ye.columnId, swimlaneId: ye.swimlaneId, index: J }, to: Je }));
+      ee.key === "ArrowRight" && Be < pe.length - 1 ? Je = { columnId: pe[Be + 1].id, swimlaneId: ye.swimlaneId, index: S(pe[Be + 1].id, ye.swimlaneId).length } : ee.key === "ArrowLeft" && Be > 0 ? Je = { columnId: pe[Be - 1].id, swimlaneId: ye.swimlaneId, index: S(pe[Be - 1].id, ye.swimlaneId).length } : ee.shiftKey && ee.key === "ArrowDown" && Re > -1 && Re < Pe.length - 1 ? Je = { columnId: ye.columnId, swimlaneId: Pe[Re + 1].id, index: 0 } : ee.shiftKey && ee.key === "ArrowUp" && Re > 0 ? Je = { columnId: ye.columnId, swimlaneId: Pe[Re - 1].id, index: 0 } : ee.key === "ArrowDown" ? Je = { columnId: ye.columnId, swimlaneId: ye.swimlaneId, index: J + 2 } : ee.key === "ArrowUp" && J > 0 && (Je = { columnId: ye.columnId, swimlaneId: ye.swimlaneId, index: J - 1 }), Je && (ee.preventDefault(), at({ items: [ye], from: { columnId: ye.columnId, swimlaneId: ye.swimlaneId, index: J }, to: Je }));
     }
     function ut(ee) {
       const ye = new Set(B.value);
@@ -34658,59 +34659,59 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
     function Ze() {
       var ye, J;
       const ee = {};
-      return (ye = l.value) == null || ye.querySelectorAll("[data-kb-cell]").forEach((he) => {
-        he.scrollTop && (ee[he.dataset.kbCell] = he.scrollTop);
+      return (ye = l.value) == null || ye.querySelectorAll("[data-kb-cell]").forEach((pe) => {
+        pe.scrollTop && (ee[pe.dataset.kbCell] = pe.scrollTop);
       }), {
         collapsedColumns: [...B.value],
         closedSwimlanes: [...y.value],
-        selection: [...z.value],
+        selection: [...D.value],
         boardScroll: ((J = l.value) == null ? void 0 : J.scrollLeft) || 0,
         cellScroll: ee
       };
     }
     function Ue(ee) {
-      ee && (B.value = new Set(ee.collapsedColumns || []), y.value = new Set(ee.closedSwimlanes || []), z.value = [...ee.selection || []], It(() => {
+      ee && (B.value = new Set(ee.collapsedColumns || []), y.value = new Set(ee.closedSwimlanes || []), D.value = [...ee.selection || []], It(() => {
         l.value && (l.value.scrollLeft = ee.boardScroll || 0, Object.entries(ee.cellScroll || {}).forEach(([ye, J]) => {
           var Be;
-          const he = (Be = l.value) == null ? void 0 : Be.querySelector(`[data-kb-cell="${ye}"]`);
-          he && (he.scrollTop = J);
+          const pe = (Be = l.value) == null ? void 0 : Be.querySelector(`[data-kb-cell="${ye}"]`);
+          pe && (pe.scrollTop = J);
         }), Q());
       }));
     }
     function Tt() {
-      const ee = new Map(s.value.map((he) => [he.id, he.title])), ye = new Map((t.swimlanes || []).map((he) => [he.id, he.title])), J = { ..._c, ...t.cardFields || {} };
-      return (t.items || []).filter((he) => ee.has(he.columnId)).map((he) => ({
-        id: he.id,
-        title: (J.title ? he[J.title] : "") ?? "",
-        column: ee.get(he.columnId) ?? he.columnId,
-        swimlane: he.swimlaneId ? ye.get(he.swimlaneId) ?? he.swimlaneId : "",
-        order: he.order ?? 0,
-        priority: (J.priority ? he[J.priority] : "") ?? "",
-        assignees: Array.isArray(he[J.assignees || ""]) ? he[J.assignees].join("; ") : "",
-        labels: Array.isArray(he[J.labels || ""]) ? he[J.labels].join("; ") : "",
-        due: (J.due ? he[J.due] : "") ?? ""
+      const ee = new Map(s.value.map((pe) => [pe.id, pe.title])), ye = new Map((t.swimlanes || []).map((pe) => [pe.id, pe.title])), J = { ..._c, ...t.cardFields || {} };
+      return (t.items || []).filter((pe) => ee.has(pe.columnId)).map((pe) => ({
+        id: pe.id,
+        title: (J.title ? pe[J.title] : "") ?? "",
+        column: ee.get(pe.columnId) ?? pe.columnId,
+        swimlane: pe.swimlaneId ? ye.get(pe.swimlaneId) ?? pe.swimlaneId : "",
+        order: pe.order ?? 0,
+        priority: (J.priority ? pe[J.priority] : "") ?? "",
+        assignees: Array.isArray(pe[J.assignees || ""]) ? pe[J.assignees].join("; ") : "",
+        labels: Array.isArray(pe[J.labels || ""]) ? pe[J.labels].join("; ") : "",
+        due: (J.due ? pe[J.due] : "") ?? ""
       }));
     }
-    function pe() {
+    function me() {
       return JSON.stringify(Tt(), null, 2);
     }
     function Oe() {
-      const ee = Tt(), ye = Object.keys(ee[0] || { id: "", title: "", column: "" }), J = (he) => `"${String(he ?? "").replace(/"/g, '""')}"`;
-      return [ye.join(","), ...ee.map((he) => ye.map((Be) => J(he[Be])).join(","))].join(`
+      const ee = Tt(), ye = Object.keys(ee[0] || { id: "", title: "", column: "" }), J = (pe) => `"${String(pe ?? "").replace(/"/g, '""')}"`;
+      return [ye.join(","), ...ee.map((pe) => ye.map((Be) => J(pe[Be])).join(","))].join(`
 `);
     }
-    return n({ clearSelection: ce, selectAll: oe, getState: Ze, setState: Ue, exportJson: pe, exportCsv: Oe, exportRows: Tt }), (ee, ye) => {
-      var J, he, Be, Pe, Re, Je, Xe, St, Rt;
+    return n({ clearSelection: be, selectAll: oe, getState: Ze, setState: Ue, exportJson: me, exportCsv: Oe, exportRows: Tt }), (ee, ye) => {
+      var J, pe, Be, Pe, Re, Je, Xe, St, Rt;
       return i(), d("div", {
         ref_key: "root",
         ref: l,
         class: p(["apex-kb", (J = e.ui) == null ? void 0 : J.root]),
-        style: ge(Ht.value),
+        style: he(Ht.value),
         "data-density": e.density,
-        "data-lanes": (he = e.swimlanes) != null && he.length ? "true" : "false",
+        "data-lanes": (pe = e.swimlanes) != null && pe.length ? "true" : "false",
         "data-dragging": xe.value ? "true" : "false",
         "data-reorder": e.reorderableColumns ? "true" : "false",
-        "data-virtual": D.value ? "true" : "false"
+        "data-virtual": E.value ? "true" : "false"
       }, [
         C("div", {
           class: p(["apex-kb__grid", (Be = e.ui) == null ? void 0 : Be.grid])
@@ -34720,14 +34721,14 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
             class: p(["apex-kb__groups", (Re = e.ui) == null ? void 0 : Re.head])
           }, [
             (Je = e.swimlanes) != null && Je.length ? (i(), d("div", DE)) : k("", !0),
-            (i(!0), d(Z, null, se(f.value, (Ee, Pt) => {
-              var Dt, me, Le;
+            (i(!0), d(Z, null, ue(f.value, (Ee, Pt) => {
+              var Dt, ve, Le;
               return i(), d("div", {
                 key: Pt,
                 class: p(["apex-kb__group", (Dt = e.ui) == null ? void 0 : Dt.group]),
-                style: ge({
+                style: he({
                   gridColumn: "span " + Ee.span,
-                  ...(me = Ee.group) != null && me.accent ? { "--apex-kb-accent": Ee.group.accent } : {},
+                  ...(ve = Ee.group) != null && ve.accent ? { "--apex-kb-accent": Ee.group.accent } : {},
                   ...Ee.col ? m(Ee.col) || {} : {}
                 }),
                 "data-pinned": ((Le = Ee.col) == null ? void 0 : Le.pinned) || "false",
@@ -34741,20 +34742,20 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
             class: p(["apex-kb__head", (Xe = e.ui) == null ? void 0 : Xe.head])
           }, [
             (St = e.swimlanes) != null && St.length ? (i(), d("div", LE)) : k("", !0),
-            (i(!0), d(Z, null, se(s.value, (Ee, Pt) => {
-              var Dt, me;
+            (i(!0), d(Z, null, ue(s.value, (Ee, Pt) => {
+              var Dt, ve;
               return i(), d("div", {
                 key: Ee.id,
                 class: p(["apex-kb__col-head", (Dt = e.ui) == null ? void 0 : Dt.column]),
                 "data-kb-head": Pt,
                 "data-collapsed": B.value.has(Ee.id) ? "true" : "false",
                 "data-pinned": Ee.pinned || "false",
-                "data-drag": ((me = h.value) == null ? void 0 : me.columnId) === Ee.id ? "true" : "false",
+                "data-drag": ((ve = h.value) == null ? void 0 : ve.columnId) === Ee.id ? "true" : "false",
                 "data-drop": g.value === Pt && h.value && h.value.fromIndex !== Pt ? "true" : "false",
-                style: ge({ ...Ee.accent ? { "--apex-kb-accent": Ee.accent } : {}, ...m(Ee) || {} }),
+                style: he({ ...Ee.accent ? { "--apex-kb-accent": Ee.accent } : {}, ...m(Ee) || {} }),
                 onPointerdown: (Le) => x(Le, Ee, Pt)
               }, [
-                ue(ee.$slots, "column-header", {
+                de(ee.$slots, "column-header", {
                   column: Ee,
                   count: $(Ee.id),
                   over: A(Ee)
@@ -34768,7 +34769,7 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
                       "aria-label": B.value.has(Ee.id) ? "Expand " + Ee.title : "Collapse " + Ee.title,
                       onClick: (dt) => ut(Ee)
                     }, [
-                      de(U, {
+                      ce(U, {
                         name: B.value.has(Ee.id) ? "chevron_right" : "expand_more",
                         size: 18
                       }, null, 8, ["name"])
@@ -34803,7 +34804,7 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
               ], 46, _E);
             }), 128))
           ], 2),
-          (i(!0), d(Z, null, se(c.value, (Ee, Pt) => {
+          (i(!0), d(Z, null, ue(c.value, (Ee, Pt) => {
             var Dt;
             return i(), d("div", {
               key: (Ee == null ? void 0 : Ee.id) || Pt,
@@ -34814,11 +34815,11 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
                 key: 0,
                 class: p(["apex-kb__lane-head", (Dt = e.ui) == null ? void 0 : Dt.lane])
               }, [
-                ue(ee.$slots, "swimlane-header", {
+                de(ee.$slots, "swimlane-header", {
                   swimlane: Ee,
-                  count: (e.items || []).filter((me) => me.swimlaneId === Ee.id).length
+                  count: (e.items || []).filter((ve) => ve.swimlaneId === Ee.id).length
                 }, () => {
-                  var me, Le;
+                  var ve, Le;
                   return [
                     C("button", {
                       type: "button",
@@ -34826,7 +34827,7 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
                       "aria-label": "Toggle " + Ee.title,
                       onClick: (Ne) => gt(Ee)
                     }, [
-                      de(U, {
+                      ce(U, {
                         name: y.value.has(Ee.id) ? "chevron_right" : "expand_more",
                         size: 18
                       }, null, 8, ["name"])
@@ -34838,7 +34839,7 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
                       class: "apex-kb__lane-icon"
                     }, null, 8, ["name"])) : k("", !0),
                     C("span", {
-                      class: p(["apex-kb__lane-title", (me = e.ui) == null ? void 0 : me.laneTitle])
+                      class: p(["apex-kb__lane-title", (ve = e.ui) == null ? void 0 : ve.laneTitle])
                     }, I(Ee.title), 3),
                     C("span", {
                       class: p(["apex-kb__count", (Le = e.ui) == null ? void 0 : Le.count])
@@ -34846,43 +34847,43 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
                   ];
                 })
               ], 2)) : k("", !0),
-              (i(!0), d(Z, null, se(s.value, (me) => {
+              (i(!0), d(Z, null, ue(s.value, (ve) => {
                 var Le, Ne, dt, pt;
                 return i(), d("div", {
-                  key: me.id,
+                  key: ve.id,
                   class: p(["apex-kb__cell", (Le = e.ui) == null ? void 0 : Le.cell]),
-                  "data-kb-cell": ae(On)(me.id, Ee == null ? void 0 : Ee.id),
-                  "data-kb-column": me.id,
+                  "data-kb-cell": ae(On)(ve.id, Ee == null ? void 0 : Ee.id),
+                  "data-kb-column": ve.id,
                   "data-kb-lane": (Ee == null ? void 0 : Ee.id) || "",
-                  onScroll: (wt) => W(wt, ae(On)(me.id, Ee == null ? void 0 : Ee.id)),
-                  "data-collapsed": B.value.has(me.id) ? "true" : "false",
-                  "data-pinned": me.pinned || "false",
-                  style: ge(m(me)),
-                  "data-target": be.value && be.value.columnId === me.id && (be.value.swimlaneId ?? void 0) === ((Ee == null ? void 0 : Ee.id) ?? void 0) ? "true" : "false",
-                  "data-blocked": (Ne = be.value) != null && Ne.blocked && be.value.columnId === me.id ? "true" : "false"
+                  onScroll: (wt) => W(wt, ae(On)(ve.id, Ee == null ? void 0 : Ee.id)),
+                  "data-collapsed": B.value.has(ve.id) ? "true" : "false",
+                  "data-pinned": ve.pinned || "false",
+                  style: he(m(ve)),
+                  "data-target": ge.value && ge.value.columnId === ve.id && (ge.value.swimlaneId ?? void 0) === ((Ee == null ? void 0 : Ee.id) ?? void 0) ? "true" : "false",
+                  "data-blocked": (Ne = ge.value) != null && Ne.blocked && ge.value.columnId === ve.id ? "true" : "false"
                 }, [
-                  B.value.has(me.id) ? k("", !0) : (i(), d(Z, { key: 0 }, [
-                    q(ae(On)(me.id, Ee == null ? void 0 : Ee.id), S(me.id, Ee == null ? void 0 : Ee.id).length).padTop ? (i(), d("div", {
+                  B.value.has(ve.id) ? k("", !0) : (i(), d(Z, { key: 0 }, [
+                    q(ae(On)(ve.id, Ee == null ? void 0 : Ee.id), S(ve.id, Ee == null ? void 0 : Ee.id).length).padTop ? (i(), d("div", {
                       key: 0,
                       class: "apex-kb__pad",
-                      style: ge({ blockSize: q(ae(On)(me.id, Ee == null ? void 0 : Ee.id), S(me.id, Ee == null ? void 0 : Ee.id).length).padTop + "px" }),
+                      style: he({ blockSize: q(ae(On)(ve.id, Ee == null ? void 0 : Ee.id), S(ve.id, Ee == null ? void 0 : Ee.id).length).padTop + "px" }),
                       "aria-hidden": "true"
                     }, null, 4)) : k("", !0),
-                    (i(!0), d(Z, null, se(S(me.id, Ee == null ? void 0 : Ee.id), (wt, te) => {
-                      var V, we, je;
+                    (i(!0), d(Z, null, ue(S(ve.id, Ee == null ? void 0 : Ee.id), (wt, te) => {
+                      var H, we, je;
                       return i(), d(Z, {
                         key: wt.id
                       }, [
-                        be.value && be.value.columnId === me.id && (be.value.swimlaneId ?? void 0) === ((Ee == null ? void 0 : Ee.id) ?? void 0) && be.value.index === te ? (i(), d("div", {
+                        ge.value && ge.value.columnId === ve.id && (ge.value.swimlaneId ?? void 0) === ((Ee == null ? void 0 : Ee.id) ?? void 0) && ge.value.index === te ? (i(), d("div", {
                           key: 0,
-                          class: p(["apex-kb__ind", (V = e.ui) == null ? void 0 : V.indicator])
+                          class: p(["apex-kb__ind", (H = e.ui) == null ? void 0 : H.indicator])
                         }, null, 2)) : k("", !0),
-                        te >= q(ae(On)(me.id, Ee == null ? void 0 : Ee.id), S(me.id, Ee == null ? void 0 : Ee.id).length).start && te < q(ae(On)(me.id, Ee == null ? void 0 : Ee.id), S(me.id, Ee == null ? void 0 : Ee.id).length).end ? (i(), d("div", {
+                        te >= q(ae(On)(ve.id, Ee == null ? void 0 : Ee.id), S(ve.id, Ee == null ? void 0 : Ee.id).length).start && te < q(ae(On)(ve.id, Ee == null ? void 0 : Ee.id), S(ve.id, Ee == null ? void 0 : Ee.id).length).end ? (i(), d("div", {
                           key: 1,
                           class: p(["apex-kb__card", (we = e.ui) == null ? void 0 : we.card]),
                           "data-kb-card": wt.id,
                           tabindex: "0",
-                          "data-selected": P(wt) ? "true" : "false",
+                          "data-selected": _(wt) ? "true" : "false",
                           "data-ghost": (je = xe.value) != null && je.items.some((He) => He.id === wt.id) ? "true" : "false",
                           "data-locked": u.drag(wt) ? "false" : "true",
                           "data-readonly": u.edit(wt) ? "false" : "true",
@@ -34894,35 +34895,35 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
                           onContextmenu: (He) => o("card-contextmenu", { item: wt, originalEvent: He }),
                           onKeydown: (He) => ze(He, wt, te)
                         }, [
-                          ue(ee.$slots, "card", {
+                          de(ee.$slots, "card", {
                             item: wt,
-                            selected: P(wt),
+                            selected: _(wt),
                             canEdit: u.edit(wt),
                             canDelete: u.del(wt),
                             canDrag: u.drag(wt)
                           }, () => [
-                            de(Pc, {
+                            ce(Pc, {
                               item: wt,
                               fields: e.cardFields,
-                              selected: P(wt),
+                              selected: _(wt),
                               ui: e.ui
                             }, null, 8, ["item", "fields", "selected", "ui"])
                           ])
                         ], 42, VE)) : k("", !0)
                       ], 64);
                     }), 128)),
-                    q(ae(On)(me.id, Ee == null ? void 0 : Ee.id), S(me.id, Ee == null ? void 0 : Ee.id).length).padBottom ? (i(), d("div", {
+                    q(ae(On)(ve.id, Ee == null ? void 0 : Ee.id), S(ve.id, Ee == null ? void 0 : Ee.id).length).padBottom ? (i(), d("div", {
                       key: 1,
                       class: "apex-kb__pad",
-                      style: ge({ blockSize: q(ae(On)(me.id, Ee == null ? void 0 : Ee.id), S(me.id, Ee == null ? void 0 : Ee.id).length).padBottom + "px" }),
+                      style: he({ blockSize: q(ae(On)(ve.id, Ee == null ? void 0 : Ee.id), S(ve.id, Ee == null ? void 0 : Ee.id).length).padBottom + "px" }),
                       "aria-hidden": "true"
                     }, null, 4)) : k("", !0),
-                    be.value && be.value.columnId === me.id && (be.value.swimlaneId ?? void 0) === ((Ee == null ? void 0 : Ee.id) ?? void 0) && be.value.index >= S(me.id, Ee == null ? void 0 : Ee.id).length ? (i(), d("div", {
+                    ge.value && ge.value.columnId === ve.id && (ge.value.swimlaneId ?? void 0) === ((Ee == null ? void 0 : Ee.id) ?? void 0) && ge.value.index >= S(ve.id, Ee == null ? void 0 : Ee.id).length ? (i(), d("div", {
                       key: 2,
                       class: p(["apex-kb__ind", (dt = e.ui) == null ? void 0 : dt.indicator])
                     }, null, 2)) : k("", !0),
-                    S(me.id, Ee == null ? void 0 : Ee.id).length ? k("", !0) : ue(ee.$slots, "empty", {
-                      column: me,
+                    S(ve.id, Ee == null ? void 0 : Ee.id).length ? k("", !0) : de(ee.$slots, "empty", {
+                      column: ve,
                       swimlane: Ee
                     }, () => {
                       var wt;
@@ -34932,14 +34933,14 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
                         }, "No cards", 2)
                       ];
                     }, void 0, 3),
-                    ue(ee.$slots, "column-footer", { column: me }),
-                    e.showAddCard && u.create(me.id, Ee == null ? void 0 : Ee.id) ? (i(), d("button", {
+                    de(ee.$slots, "column-footer", { column: ve }),
+                    e.showAddCard && u.create(ve.id, Ee == null ? void 0 : Ee.id) ? (i(), d("button", {
                       key: 4,
                       type: "button",
                       class: p(["apex-kb__add", (pt = e.ui) == null ? void 0 : pt.add]),
-                      onClick: (wt) => o("add-card", { columnId: me.id, swimlaneId: Ee == null ? void 0 : Ee.id })
+                      onClick: (wt) => o("add-card", { columnId: ve.id, swimlaneId: Ee == null ? void 0 : Ee.id })
                     }, [
-                      de(U, {
+                      ce(U, {
                         name: "add",
                         size: 16
                       }),
@@ -34954,10 +34955,10 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
         xe.value ? (i(), d("div", {
           key: 0,
           class: p(["apex-kb__preview", (Rt = e.ui) == null ? void 0 : Rt.preview]),
-          style: ge(Ae.value),
+          style: he(Ae.value),
           "aria-hidden": "true"
         }, [
-          ue(ee.$slots, "drag-preview", {
+          de(ee.$slots, "drag-preview", {
             items: xe.value.items,
             count: xe.value.items.length
           }, () => [
@@ -34990,14 +34991,14 @@ const ME = ["data-label"], BE = ["data-prio"], AE = {
       o == null || o.focus();
     }
     return (t, o) => e.errors && Object.keys(e.errors).length ? (i(), d("div", jE, [
-      de(U, {
+      ce(U, {
         name: "error",
         class: "apex-summary__icon"
       }),
       C("div", null, [
         C("h3", null, I(e.title || ae(n)("apexui.errorSummaryTitle")), 1),
         C("ul", null, [
-          (i(!0), d(Z, null, se(e.errors, (l, r) => (i(), d("li", { key: r }, [
+          (i(!0), d(Z, null, ue(e.errors, (l, r) => (i(), d("li", { key: r }, [
             C("a", {
               href: `#${r}`,
               onClick: lt((s) => a(String(r)), ["prevent"])

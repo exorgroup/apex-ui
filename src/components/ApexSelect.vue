@@ -155,10 +155,15 @@ onBeforeUnmount(() => {
    drawn only when the screen asked for no float, or the two overlap — the label floats only for
    a placeholder the screen passed itself. The same rule in Multiselect, CascadeSelect, TreeSelect. */
 const isFloat = useFloatLabel(props);
+/* The label rises whenever the box shows TEXT, not only when the model holds a value: an option
+   whose value is null or '' ("All venues") is shown when the model is empty, so a "filled" read from
+   the model alone left the label down, drawn across the option (Till reports, TL17/009b). `filled`
+   still means "has a value" for the clear button — there is nothing to clear on an "All" option. */
+const showsText = computed(() => filled.value || !!selected.value);
 </script>
 
 <template>
-  <ApexField v-bind="fieldProps" :value="modelValue" :filled="filled || (isFloat && !!placeholder)" :focused="focused || open"
+  <ApexField v-bind="fieldProps" :value="modelValue" :filled="showsText || (isFloat && !!placeholder)" :focused="focused || open"
              v-slot="{ id, describedBy, invalid, statusGlyph, ui }">
     <!-- native -->
     <div v-if="native" class="apex-ctl apex-ctl--select" :class="ui.control" :data-focused="focused ? 'true' : 'false'"
@@ -169,7 +174,7 @@ const isFloat = useFloatLabel(props);
               :aria-invalid="invalid || undefined" :aria-label="labelPlacement === 'hidden' ? label : undefined"
               @change="emit('update:modelValue', ($event.target as HTMLSelectElement).value); emit('change')"
               @focus="focused = true" @blur="focused = false">
-        <option value="" disabled>{{ placeholder || (isFloat ? '' : t('apexui.select')) }}</option>
+        <option v-if="!selected" value="" disabled>{{ placeholder || (isFloat ? '' : t('apexui.select')) }}</option>
         <option v-for="o in opts" :key="String(o.value)" :value="o.value" :disabled="o.disabled">{{ o.label }}</option>
       </select>
       <ApexIcon v-if="statusGlyph" :name="statusGlyph" class="apex-ctl__status" :size="18" />
