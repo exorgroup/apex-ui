@@ -3,7 +3,10 @@
 All notable changes to `@exorgroup/apex-ui` and `@exorgroup/apex-form`.
 Semantic versioning; the two packages release in lockstep until 1.0.
 
-## [Unreleased]
+## [1.0.0] — 2026-12-19
+
+First stable release, with apex-till 1.0.0 and apex-locale 1.0.0 (Apex Till TL17). From here a released tag is never
+moved: a fix is a patch (1.0.1), a feature a minor (1.1.0).
 
 ### Fixed — apex-ui
 - ApexSelect lifts its floating label over an option whose value is null or `''` — the "All venues" choice shown while
