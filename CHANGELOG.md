@@ -3,6 +3,15 @@
 All notable changes to `@exorgroup/apex-ui` and `@exorgroup/apex-form`.
 Semantic versioning; the two packages release in lockstep until 1.0.
 
+## [1.1.0] — 2026-12-23
+
+### Added — apex-ui
+- ApexPassword warns "Caps Lock is on" while it has focus and Caps Lock is on (`capsLockWarning`, default `true`). A
+  browser reports Caps Lock only on a key event, so the field reads it on every keydown / keyup and forgets it on blur —
+  back in focus it waits for the next key rather than show a stale answer. The line is the field's warning message
+  (`role="status"`), text `apexui.capsLock`, class `ui.caps`, tokens `--apex-pw-caps-fs` / `--apex-pw-caps-fg`. First
+  used by TBX's sign-in pages. (`tests/password-caps-lock.spec.ts`.)
+
 ## [1.0.0] — 2026-12-19
 
 First stable release, with apex-till 1.0.0 and apex-locale 1.0.0 (Apex Till TL17). From here a released tag is never

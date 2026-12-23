@@ -1,6 +1,6 @@
 {
   "name": "@exorgroup/apex-ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "APEX Pando UI â€” Vue 3 form controls for Laravel applications.",
   "license": "proprietary",
   "type": "module",

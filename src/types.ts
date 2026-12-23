@@ -142,6 +142,8 @@ export interface ApexFieldClasses {
   strength?: string;
   /** ApexPassword — the requirements list. */
   rules?: string;
+  /** ApexPassword — the Caps Lock warning line. */
+  caps?: string;
   /** ApexTags — one tag chip. */
   chip?: string;
   /** ApexStepper — the decrement and increment buttons. */
@@ -1541,6 +1543,7 @@ export interface ApexStrings {
   'apexui.addNew': string;
   'apexui.showPassword': string;
   'apexui.hidePassword': string;
+  'apexui.capsLock': string;
   'apexui.loading': string;
   'apexui.required': string;
   'apexui.optional': string;

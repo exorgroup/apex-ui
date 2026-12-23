@@ -1083,6 +1083,7 @@ export declare const components: {
         minLength?: number;
         strengthLabels?: [string, string, string, string];
         autocomplete?: string;
+        capsLockWarning?: boolean;
     }, {}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {
         "update:modelValue": (v: string) => void;
         blur: () => void;
@@ -1103,6 +1104,7 @@ export declare const components: {
         minLength?: number;
         strengthLabels?: [string, string, string, string];
         autocomplete?: string;
+        capsLockWarning?: boolean;
     }> & Readonly<{
         onBlur?: (() => any) | undefined;
         onFocus?: (() => any) | undefined;
@@ -1118,6 +1120,7 @@ export declare const components: {
         minLength: number;
         toggleMask: boolean;
         checklist: boolean;
+        capsLockWarning: boolean;
     }, {}, {}, {}, string, import("vue").ComponentProvideOptions, false, {}, any>;
     Tags: import("vue").DefineComponent<import("./types").ApexFieldProps & {
         modelValue?: string[];

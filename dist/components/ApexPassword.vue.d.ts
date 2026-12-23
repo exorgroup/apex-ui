@@ -27,6 +27,8 @@ type __VLS_Props = ApexFieldProps & {
     /** Labels for the four strength bands. */
     strengthLabels?: [string, string, string, string];
     autocomplete?: string;
+    /** Warn while the field has focus and Caps Lock is on. */
+    capsLockWarning?: boolean;
 };
 declare const _default: import("vue").DefineComponent<__VLS_Props, {}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {
     "update:modelValue": (v: string) => void;
@@ -51,5 +53,6 @@ declare const _default: import("vue").DefineComponent<__VLS_Props, {}, {}, {}, {
     minLength: number;
     toggleMask: boolean;
     checklist: boolean;
+    capsLockWarning: boolean;
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, false, {}, any>;
 export default _default;

@@ -11,6 +11,7 @@ export const APEX_FALLBACK_STRINGS: ApexStrings = {
   'apexui.addNew': 'Add new…',
   'apexui.showPassword': 'Show password',
   'apexui.hidePassword': 'Hide password',
+  'apexui.capsLock': 'Caps Lock is on',
   'apexui.loading': 'Loading',
   'apexui.required': 'Required',
   'apexui.optional': 'Optional',

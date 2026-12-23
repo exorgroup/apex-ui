@@ -2,12 +2,14 @@
 /**
  * ApexPassword — ApexInput for password entry, plus a strength meter and a
  * live requirements checklist. Both can sit under the field or inside a
- * popover that opens on focus.
+ * popover that opens on focus. While it has focus and Caps Lock is on, a
+ * warning line says so (`capsLockWarning`, on by default).
  */
 import { computed, ref } from 'vue';
 import ApexInput from './ApexInput.vue';
 import ApexIcon from './ApexIcon.vue';
 import { pickFieldProps } from '../core/utils';
+import { useApexI18n } from '../core/i18n';
 import type { ApexFieldProps } from '../types';
 
 export interface PasswordRule {
@@ -39,8 +41,10 @@ const props = withDefaults(defineProps<ApexFieldProps & {
   /** Labels for the four strength bands. */
   strengthLabels?: [string, string, string, string];
   autocomplete?: string;
+  /** Warn while the field has focus and Caps Lock is on. */
+  capsLockWarning?: boolean;
 }>(), {
-  toggleMask: true, meter: true, checklist: true, minLength: 8,
+  toggleMask: true, meter: true, checklist: true, minLength: 8, capsLockWarning: true,
   autocomplete: 'new-password', statusIcon: true,
 });
 
@@ -50,7 +54,14 @@ const emit = defineEmits<{
   (e: 'strength', payload: { score: number; label: string }): void;
 }>();
 
+const t = useApexI18n();
 const focused = ref(false);
+/** Caps Lock as the last key event in the field reported it; a browser only tells on a key event. */
+const capsOn = ref(false);
+function readCaps(e: KeyboardEvent) {
+  capsOn.value = typeof e.getModifierState === 'function' && e.getModifierState('CapsLock');
+}
+const showCaps = computed(() => props.capsLockWarning && focused.value && capsOn.value);
 const value = computed(() => String(props.modelValue ?? ''));
 
 const DEFAULT_RULES: PasswordRule[] = [
@@ -113,13 +124,18 @@ function onInput(v: string) {
 </script>
 
 <template>
-  <div class="apex-pw" :data-popover="popover ? 'true' : 'false'">
+  <div class="apex-pw" :data-popover="popover ? 'true' : 'false'" @keydown="readCaps" @keyup="readCaps">
     <ApexInput v-bind="inputProps" type="password" :model-value="modelValue"
                :trailing-action="undefined"
                @update:model-value="onInput" @focus="focused = true; emit('focus')"
-               @blur="focused = false; emit('blur')">
+               @blur="focused = false; capsOn = false; emit('blur')">
       <template v-if="!toggleMask" #trailing><span></span></template>
     </ApexInput>
+
+    <p v-if="showCaps" class="apex-pw__caps" :class="ui?.caps" role="status">
+      <ApexIcon name="keyboard_capslock" :size="16" />
+      <span>{{ t('apexui.capsLock') }}</span>
+    </p>
 
     <div v-if="showPanel" class="apex-pw__panel" :class="ui?.panel" :data-floating="popover ? 'true' : 'false'">
       <div v-if="meter" class="apex-pw__meter" :class="ui?.meter" :data-score="score"
