@@ -2945,6 +2945,7 @@ export const ENTRIES: DocEntry[] = [
       { key: 'leadingIcon', type: 'text' }, { key: 'toggleMask', type: 'bool' },
       { key: 'meter', type: 'bool' }, { key: 'checklist', type: 'bool' },
       { key: 'popover', type: 'bool' }, { key: 'minLength', type: 'number' },
+      { key: 'capsLockWarning', type: 'bool' },
       { key: 'required', type: 'bool' }, { key: 'disabled', type: 'bool' },
     ],
     props: [
@@ -2956,6 +2957,7 @@ export const ENTRIES: DocEntry[] = [
       ['requirements', 'PasswordRule[]', '5 defaults', '{ label, test: RegExp | (v) => boolean, advisory? } — not to be confused with the shared `rules` formatting prop'],
       ['minLength', 'number', '8', 'Used by the default length rule'],
       ['strengthLabels', '[string, string, string, string]', "'Too weak' … 'Strong'", 'Band labels'],
+      ['capsLockWarning', 'boolean', 'true', "While focused, a warning line when Caps Lock is on — text 'apexui.capsLock', class ui.caps (1.1.0)"],
     ],
     events: [['update:modelValue', 'string'], ['strength', '{ score: 0-4, label }'], ['focus / blur', '—']],
   },
